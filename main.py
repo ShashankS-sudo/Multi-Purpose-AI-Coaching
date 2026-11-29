@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -15,6 +15,12 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from config.loader import get_settings
+from services.auth_service import (
+    login_user,
+    register_user,
+    verify_otp,
+    verify_user_sha_access,
+)
 from services.db import get_db_connection
 from services.sandbox_service import evaluate_problem, execute_code
 from services.speech_service import (
@@ -68,6 +74,30 @@ class TTSRequest(BaseModel):
 class SpeakingEvalRequest(BaseModel):
     expected_text: str
     transcribed_text: str
+
+
+class RegisterRequest(BaseModel):
+    email: str
+    password: str
+    name: str
+    language: str = "en"
+    age_band: str = "adult"
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class VerifyOtpRequest(BaseModel):
+    email: str
+    otp: str
+    user_sha_key: Optional[str] = None
+
+
+class VerifySessionRequest(BaseModel):
+    user_id: str
+    user_sha_key: str
 
 
 # ---------------------------------------------------------------------------
@@ -453,3 +483,61 @@ def evaluate_speaking(req: SpeakingEvalRequest):
         expected_text=req.expected_text,
         transcribed_text=req.transcribed_text,
     )
+
+
+# ---------------------------------------------------------------------------
+# Auth & User-ID SHA-256 Security Gate
+# ---------------------------------------------------------------------------
+@app.post("/api/auth/register")
+def api_register(req: RegisterRequest):
+    try:
+        return register_user(
+            email=req.email,
+            password=req.password,
+            name=req.name,
+            language=req.language,
+            age_band=req.age_band,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/auth/login")
+def api_login(req: LoginRequest):
+    try:
+        return login_user(email=req.email, password=req.password)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+
+
+@app.post("/api/auth/verify-otp")
+def api_verify_otp(req: VerifyOtpRequest):
+    try:
+        return verify_otp(email=req.email, otp=req.otp, provided_sha_key=req.user_sha_key)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/auth/verify-session")
+def api_verify_session(req: VerifySessionRequest):
+    try:
+        return verify_user_sha_access(user_id=req.user_id, provided_sha_key=req.user_sha_key)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+@app.get("/api/auth/me")
+def api_auth_me(
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    if not x_user_id or not x_user_sha_key:
+        raise HTTPException(status_code=401, detail="Missing X-User-Id or X-User-Sha-Key header")
+    try:
+        return verify_user_sha_access(user_id=x_user_id, provided_sha_key=x_user_sha_key)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
