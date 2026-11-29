@@ -1,0 +1,58 @@
+# =============================================================================
+# Vidhwan Multi-Purpose AI Coaching Engine — Runtime Configuration
+# Zero-code-change presets for AI models, Code Sandbox, and Speech services
+# =============================================================================
+
+active_profile: dev_local
+
+sandbox:
+  provider: onlinecompiler_io
+  base_url: https://api.onlinecompiler.io
+  sync_endpoint: /api/run-code-sync/
+  api_key_env: ONLINECOMPILER_API_KEY
+  default_time_limit_s: 5
+  default_memory_limit_mb: 512
+  request_timeout_s: 25
+  compilers:
+    python: python-3.14
+    java: openjdk-25
+    cpp: g++-15-cpp20
+    c: gcc-15
+
+llms:
+  ollama_local:
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_API_KEY
+    model_name: qwen2.5:3b
+    temperature: 0.2
+    max_tokens: 1024
+    context_window: 8192
+    timeout_s: 120
+
+  openrouter_free:
+    provider: openai_compatible
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model_name: meta-llama/llama-3.3-70b-instruct:free
+    temperature: 0.2
+    max_tokens: 1024
+    context_window: 16384
+    timeout_s: 60
+
+speech:
+  tts_provider: edge_tts
+  default_voice: indian_female
+  default_rate: "-10%"
+  voices:
+    indian_female: en-IN-NeerjaNeural
+    indian_male: en-IN-PrabhatNeural
+    us_female: en-US-AriaNeural
+    uk_female: en-GB-SoniaNeural
+  stt_default_language: en-IN
+
+profiles:
+  dev_local:
+    llm: ollama_local
+  cloud_free:
+    llm: openrouter_free
