@@ -1,0 +1,149 @@
+{
+  "pack": {
+    "pack_id": "placement_engineering",
+    "display_name": "Placement Preparation for Engineering Students"
+  },
+  "pack_version": {
+    "version": "1.0.0",
+    "status": "published",
+    "manifest": {
+      "pack_id": "placement_engineering",
+      "version": "1.0.0",
+      "display_name": "Placement Preparation",
+      "audience": "adult_student",
+      "safety_profile": "adult_standard",
+      "languages": ["en", "hi", "kn"],
+      "coding_languages": {
+        "python": {
+          "runtime": "Python 3.12+",
+          "stdlib": ["collections", "heapq", "bisect", "itertools", "functools", "math", "typing"]
+        },
+        "java": {
+          "runtime": "Java 21 LTS+",
+          "stdlib": ["java.util.*", "java.io.*", "java.lang.*"]
+        },
+        "cpp": {
+          "runtime": "C++20 / C++23",
+          "stdlib": ["vector", "string", "unordered_map", "unordered_set", "algorithm", "queue", "stack", "climits"]
+        },
+        "c": {
+          "runtime": "C17 / C23",
+          "stdlib": ["stdio.h", "stdlib.h", "string.h", "stdbool.h", "limits.h"]
+        }
+      },
+      "goal_types": ["get_placed", "improve_skill", "target_company"],
+      "taxonomy": {
+        "aptitude": ["quant", "logical", "verbal"],
+        "coding": ["arrays", "strings", "recursion", "trees"],
+        "cs_fundamentals": ["dbms", "os", "cn", "oop"],
+        "interview": ["Python", "Java", "SQL", "DBMS", "Operating Systems", "Computer Networks", "OOP", "Data Structures & Algorithms"]
+      },
+      "scoring": {
+        "weights": {
+          "aptitude": 0.25,
+          "coding": 0.30,
+          "interview": 0.25,
+          "cs_fundamentals": 0.10,
+          "consistency": 0.10
+        }
+      },
+      "plan_templates": ["daily_30", "daily_60", "daily_120"],
+      "ai_limits_per_day": {
+        "hints": 10,
+        "interview_sessions": 3,
+        "error_explanations": 5,
+        "resume_analysis": 1
+      },
+      "labels": {
+        "score_name": "Readiness Score",
+        "coach_name": "Placement Coordinator"
+      }
+    }
+  },
+  "taxonomy_nodes": [
+    {
+      "id": "aptitude",
+      "parent_id": null,
+      "name": "General Aptitude",
+      "translations": {"hi": "सामान्य योग्यता", "kn": "ಸಾಮಾನ್ಯ ಸಾಮರ್ಥ್ಯ"}
+    },
+    {
+      "id": "aptitude_quant",
+      "parent_id": "aptitude",
+      "name": "Quantitative Aptitude",
+      "translations": {"hi": "मात्रात्मक योग्यता", "kn": "ಸಂಖ್ಯಾತ್ಮಕ ಸಾಮರ್ಥ್ಯ"}
+    },
+    {
+      "id": "aptitude_logical",
+      "parent_id": "aptitude",
+      "name": "Logical Reasoning",
+      "translations": {"hi": "तार्किक क्षमता", "kn": "ತಾರ್ಕಿಕ ತರ್ಕ"}
+    },
+    {
+      "id": "aptitude_verbal",
+      "parent_id": "aptitude",
+      "name": "Verbal Ability",
+      "translations": {"hi": "मौखिक क्षमता", "kn": "ಮೌಖಿಕ ಸಾಮರ್ಥ್ಯ"}
+    },
+    {
+      "id": "coding",
+      "parent_id": null,
+      "name": "Data Structures & Algorithms",
+      "translations": {"hi": "डेटा संरचनाएं और एल्गोरिदम", "kn": "ಡೇಟಾ ರಚನೆಗಳು ಮತ್ತು ಅಲ್ಗಾರಿದಮ್‌ಗಳು"}
+    },
+    {
+      "id": "coding_arrays",
+      "parent_id": "coding",
+      "name": "Arrays & Hashing",
+      "translations": {"hi": "ऐरे और हैशिंग", "kn": "ಅರೇಗಳು ಮತ್ತು ಹ್ಯಾಶಿಂಗ್"}
+    },
+    {
+      "id": "coding_strings",
+      "parent_id": "coding",
+      "name": "Strings & Two Pointers",
+      "translations": {"hi": "स्ट्रिंग्स और टू पॉइंटर्स", "kn": "ಸ್ಟ್ರಿಂಗ್ಗಳು ಮತ್ತು ಟೂ ಪಾಯಿಂಟರ್ಸ್"}
+    },
+    {
+      "id": "coding_recursion",
+      "parent_id": "coding",
+      "name": "Recursion & Dynamic Programming",
+      "translations": {"hi": "पुनरावृत्ति और डीपी", "kn": "ಪುನರಾವರ್ತನೆ ಮತ್ತು ಡಿಪಿ"}
+    },
+    {
+      "id": "coding_trees",
+      "parent_id": "coding",
+      "name": "Trees & Graphs",
+      "translations": {"hi": "पेड़ और रेखांकन", "kn": "ಟ್ರೀಗಳು ಮತ್ತು ಗ್ರಾಫ್ಗಳು"}
+    },
+    {
+      "id": "cs_fundamentals",
+      "parent_id": null,
+      "name": "Computer Science Fundamentals",
+      "translations": {"hi": "कंप्यूटर विज्ञान की बुनियादी बातें", "kn": "ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಮೂಲಗಳು"}
+    },
+    {
+      "id": "cs_dbms",
+      "parent_id": "cs_fundamentals",
+      "name": "Database Management Systems",
+      "translations": {"hi": "डेटाबेस प्रबंधन", "kn": "ಡೇಟಾಬೇಸ್ ಮ್ಯಾನೇಜ್ಮೆಂಟ್"}
+    },
+    {
+      "id": "cs_os",
+      "parent_id": "cs_fundamentals",
+      "name": "Operating Systems",
+      "translations": {"hi": "ऑपरेटिंग सिस्टम", "kn": "ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್ಸ್"}
+    },
+    {
+      "id": "cs_cn",
+      "parent_id": "cs_fundamentals",
+      "name": "Computer Networks",
+      "translations": {"hi": "कंप्यूटर नेटवर्क", "kn": "ಕಂಪ್ಯೂಟರ್ ನೆಟ್ವರ್ಕ್ಸ್"}
+    },
+    {
+      "id": "cs_oop",
+      "parent_id": "cs_fundamentals",
+      "name": "Object-Oriented Programming",
+      "translations": {"hi": "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग", "kn": "ಆಬ್ಜೆಕ್ಟ್-ಓರಿಯೆಂಟೆಡ್ ಪ್ರೋಗ್ರಾಮಿಂಗ್"}
+    }
+  ]
+}

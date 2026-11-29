@@ -1,0 +1,843 @@
+[
+  {
+    "id": "33333333-0000-0000-0000-000000000001",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "question_text": "Explain how B-Tree indexes work internally in PostgreSQL and when the cost-based query planner chooses a Sequential Scan instead. Also compare B-Tree with GIN/GiST indexes for JSONB or text search.",
+    "key_points": [
+      "B-Tree balanced structure with O(log N) lookups and sorted leaf page links",
+      "Query planner chooses Seq Scan for small tables, low selectivity (>10-20% rows), or functions on indexed columns",
+      "GIN (Generalized Inverted Index) indexes composite keys/elements inside JSONB or arrays for fast @> containment queries"
+    ],
+    "common_mistakes": [
+      "Confusing B-Tree with Binary Search Tree",
+      "Assuming standard B-Tree accelerates JSONB key containment without a GIN index"
+    ],
+    "rubric": {
+      "correctness": "Accurately explains B-Tree traversal, planner heuristics, and GIN use cases (0-5)",
+      "completeness": "Covers standard index bypass cases plus modern JSONB/GIN indexing (0-5)",
+      "clarity": "Structured explanation (0-5)",
+      "depth": "Mentions selectivity, I/O cost, and write amplification (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000102",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "question_text": "Explain ACID properties and how PostgreSQL implements Durability (WAL) and Isolation (MVCC) without blocking concurrent readers.",
+    "key_points": [
+      "Atomicity, Consistency, Isolation, Durability",
+      "Write-Ahead Logging (WAL) persists log records before dirty pages hit disk",
+      "MVCC (Multi-Version Concurrency Control) keeps row versions (xmin/xmax) so readers never block writers and writers never block readers"
+    ],
+    "common_mistakes": [
+      "Confusing ACID Consistency with CAP theorem Consistency",
+      "Assuming reads always acquire shared locks that block concurrent updates"
+    ],
+    "rubric": {
+      "correctness": "Accurate ACID, WAL, and MVCC mechanics (0-5)",
+      "completeness": "Explains reader/writer non-blocking behavior (0-5)",
+      "clarity": "Clear definitions with examples (0-5)",
+      "depth": "Mentions vacuuming / dead tuples in MVCC (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000103",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "question_text": "Compare B-Tree storage engines (like PostgreSQL/InnoDB) with LSM-Tree storage engines (like RocksDB/Cassandra). When is each preferable?",
+    "key_points": [
+      "B-Tree updates pages in-place -> fast point/range reads, random write I/O",
+      "LSM-Tree appends writes to MemTable + WAL and flushes immutable SSTables -> very high write throughput",
+      "LSM trades background compaction and read amplification (mitigated by Bloom filters) for fast sequential writes"
+    ],
+    "common_mistakes": [
+      "Thinking LSM-Trees are faster for every read-heavy OLTP workload",
+      "Forgetting Bloom filters and compaction overhead in LSM engines"
+    ],
+    "rubric": {
+      "correctness": "Accurate read/write/space amplification trade-offs (0-5)",
+      "completeness": "Covers MemTable, SSTables, compaction, and Bloom filters (0-5)",
+      "clarity": "Clear architectural contrast (0-5)",
+      "depth": "Connects workload profile (write-heavy telemetry vs read-heavy OLTP) to engine choice (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000104",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "question_text": "Compare SQL transaction isolation levels (Read Committed, Repeatable Read, Serializable) and explain what replication lag means in read-replica architectures.",
+    "key_points": [
+      "Anomalies: Dirty Read, Non-Repeatable Read, Phantom Read, Write Skew",
+      "PostgreSQL Repeatable Read uses Snapshot Isolation (prevents phantoms too); Serializable uses SSI",
+      "Async read replicas can serve stale reads right after a primary write (fixed via read-your-writes routing or sync replication)"
+    ],
+    "common_mistakes": [
+      "Assuming Repeatable Read prevents write skew anomalies",
+      "Routing critical post-write reads to an async replica without lag handling"
+    ],
+    "rubric": {
+      "correctness": "Accurate isolation anomalies and replication lag mechanics (0-5)",
+      "completeness": "Covers isolation levels + practical read-your-writes consistency (0-5)",
+      "clarity": "Clear scenarios (0-5)",
+      "depth": "Mentions Write Skew / SSI or primary-pinning strategies (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000105",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "question_text": "Explain database normalization (up to BCNF) versus intentional denormalization, and how Row-Level Security (RLS) isolates multi-tenant SaaS data in PostgreSQL.",
+    "key_points": [
+      "1NF, 2NF, 3NF, BCNF eliminate update/delete anomalies",
+      "Denormalization pre-computes joins/aggregates for read-heavy dashboards",
+      "RLS policies attach tenant_id checks directly inside Postgres so queries cannot leak cross-tenant rows even if app filters are missed"
+    ],
+    "common_mistakes": [
+      "Relying only on application-layer WHERE clauses without DB-level isolation checks",
+      "Over-normalizing analytics/reporting tables"
+    ],
+    "rubric": {
+      "correctness": "Accurate normal forms and RLS enforcement mechanism (0-5)",
+      "completeness": "Covers both schema design and multi-tenant isolation (0-5)",
+      "clarity": "Clear examples (0-5)",
+      "depth": "Mentions session context (`current_setting`) or composite tenant_id indexes (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000002",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "question_text": "Compare Processes vs Threads, and explain what happens at the CPU/kernel level during a context switch (including TLB and cache effects).",
+    "key_points": [
+      "Process owns isolated virtual address space, file descriptors, and heap; threads share address space/heap with private stacks and registers",
+      "Process context switch changes CR3/page-table base and flushes/invalidates TLB entries (unless ASID/PCID used)",
+      "Thread switch within the same process keeps memory mappings intact and avoids TLB flush"
+    ],
+    "common_mistakes": [
+      "Claiming threads share stacks",
+      "Ignoring TLB and L1/L2 cache warm-up penalty"
+    ],
+    "rubric": {
+      "correctness": "Accurate OS/hardware distinction (0-5)",
+      "completeness": "Covers address space, stacks, registers, and TLB impact (0-5)",
+      "clarity": "Structured comparison (0-5)",
+      "depth": "Mentions PCID/ASID or user-space coroutines/green threads (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000202",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "question_text": "How do Linux Containers (Docker) differ from Virtual Machines under the hood? Explain Namespaces, cgroups, and Copy-on-Write image layers.",
+    "key_points": [
+      "VMs virtualize hardware via a hypervisor and run separate guest OS kernels",
+      "Containers share the host Linux kernel; Namespaces isolate visibility (PID, NET, MNT, USER) and cgroups enforce CPU/memory/I/O quotas",
+      "OverlayFS uses Copy-on-Write so containers share read-only image layers cleanly"
+    ],
+    "common_mistakes": [
+      "Calling Docker a lightweight VM with its own kernel",
+      "Confusing namespaces (isolation) with cgroups (resource limits)"
+    ],
+    "rubric": {
+      "correctness": "Accurately distinguishes namespaces, cgroups, and hypervisors (0-5)",
+      "completeness": "Covers kernel sharing, isolation primitives, and CoW layers (0-5)",
+      "clarity": "Clear architectural comparison (0-5)",
+      "depth": "Mentions seccomp/capabilities or sandbox security boundaries (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000203",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "question_text": "How does non-blocking I/O multiplexing (`epoll` on Linux / `kqueue`) enable a single-threaded event loop (Node.js, FastAPI uvicorn, Nginx) to handle 10k+ concurrent connections?",
+    "key_points": [
+      "Blocking I/O ties up 1 OS thread per socket (high stack RAM + context-switch overhead)",
+      "epoll registers file descriptors in kernel interest list and returns only ready FDs in O(1) per ready event",
+      "Event loop processes callbacks sequentially without lock contention on shared memory"
+    ],
+    "common_mistakes": [
+      "Thinking epoll scales well for CPU-bound math loops (it stalls the event loop)",
+      "Confusing O(N) select/poll scanning with epoll event readiness"
+    ],
+    "rubric": {
+      "correctness": "Accurate blocking vs epoll readiness model (0-5)",
+      "completeness": "Explains C10K scalability and CPU-bound blocking pitfall (0-5)",
+      "clarity": "Clear mental model (0-5)",
+      "depth": "Mentions edge-triggered vs level-triggered or io_uring (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000204",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "question_text": "Explain Virtual Memory, Demand Paging, Copy-on-Write during `fork()`, and what causes Thrashing.",
+    "key_points": [
+      "MMU + Page Tables translate virtual pages to physical frames",
+      "Copy-on-Write marks shared parent/child pages read-only after fork() and duplicates only modified pages on write fault",
+      "Thrashing happens when active working set exceeds RAM, causing constant page faults and swap I/O"
+    ],
+    "common_mistakes": [
+      "Thinking fork() immediately copies all parent RAM",
+      "Confusing a minor/major page fault with a segmentation fault"
+    ],
+    "rubric": {
+      "correctness": "Accurate MMU, CoW, and thrashing mechanics (0-5)",
+      "completeness": "Covers all four concepts coherently (0-5)",
+      "clarity": "Clear step-by-step flow (0-5)",
+      "depth": "Mentions Redis snapshot fork() CoW behavior or LRU replacement (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000205",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "question_text": "What are the four Coffman conditions for a Deadlock, and how do Mutexes differ from Semaphores in concurrent programming?",
+    "key_points": [
+      "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait",
+      "Mutex enforces strict thread ownership (locker must unlock); Semaphore is a signaling counter without ownership",
+      "Preventing circular wait via consistent lock acquisition ordering"
+    ],
+    "common_mistakes": [
+      "Saying 'Preemption' instead of 'No Preemption'",
+      "Treating binary semaphore and mutex as identical in ownership"
+    ],
+    "rubric": {
+      "correctness": "Lists all 4 conditions and ownership distinction accurately (0-5)",
+      "completeness": "Includes practical deadlock prevention strategy (0-5)",
+      "clarity": "Concise explanation (0-5)",
+      "depth": "Mentions priority inversion or RAII/lock guards (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000003",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "question_text": "Trace everything that happens when a user hits an HTTPS API (`https://api.example.com`)—from DNS and TCP/TLS 1.3 handshake to CDN/Reverse Proxy routing.",
+    "key_points": [
+      "DNS lookup chain (Browser/OS cache -> Recursive Resolver -> Root/TLD/Authoritative)",
+      "TCP 3-Way Handshake (SYN, SYN-ACK, ACK)",
+      "TLS 1.3 Handshake (1-RTT ECDHE key exchange + certificate verification, 0-RTT session resumption)",
+      "CDN / L7 Reverse Proxy (TLS termination, routing, HTTP response)"
+    ],
+    "common_mistakes": [
+      "Describing old TLS 1.2 2-RTT flow when asked about modern TLS 1.3",
+      "Confusing asymmetric handshake encryption with symmetric AES-GCM/ChaCha20 bulk data encryption"
+    ],
+    "rubric": {
+      "correctness": "Accurate DNS, TCP, TLS 1.3, and HTTP flow (0-5)",
+      "completeness": "Covers reverse proxy/CDN termination and encryption handoff (0-5)",
+      "clarity": "Logical chronological sequence (0-5)",
+      "depth": "Mentions TLS 1.3 1-RTT/0-RTT or connection pooling (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000302",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "question_text": "Compare HTTP/1.1, HTTP/2, and HTTP/3 (QUIC). Why does HTTP/3 run on UDP instead of TCP?",
+    "key_points": [
+      "HTTP/1.1 suffers application-level head-of-line blocking and needs multiple connections",
+      "HTTP/2 adds binary framing, stream multiplexing, and HPACK header compression over 1 TCP connection",
+      "TCP still suffers transport head-of-line blocking on packet loss; HTTP/3 uses QUIC over UDP for independent stream recovery + built-in TLS 1.3 + connection migration"
+    ],
+    "common_mistakes": [
+      "Claiming HTTP/2 completely fixes head-of-line blocking",
+      "Thinking UDP means HTTP/3 is unreliable (QUIC implements per-stream reliability)"
+    ],
+    "rubric": {
+      "correctness": "Accurate evolution across HTTP/1.1, 2, and 3 (0-5)",
+      "completeness": "Explains multiplexing, TCP HoL blocking, and QUIC benefits (0-5)",
+      "clarity": "Clear technical comparison (0-5)",
+      "depth": "Mentions mobile network Wi-Fi-to-5G connection migration via QUIC Connection IDs (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000303",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "question_text": "Compare REST over HTTP, Server-Sent Events (SSE), WebSockets, and gRPC. Which would you choose for streaming AI LLM tokens to a web client?",
+    "key_points": [
+      "SSE: unidirectional server-to-client streaming over standard HTTP, auto-reconnects, ideal for LLM token streaming",
+      "WebSockets: full-duplex persistent TCP connection for bidirectional chat/collab/gaming",
+      "gRPC: HTTP/2 + Protobuf binary RPC, best for low-latency internal microservice-to-microservice calls"
+    ],
+    "common_mistakes": [
+      "Using heavy WebSockets when simple unidirectional SSE works over standard HTTP proxies",
+      "Exposing raw internal gRPC directly to browsers without gRPC-Web"
+    ],
+    "rubric": {
+      "correctness": "Accurate protocol trade-offs (0-5)",
+      "completeness": "Clearly recommends SSE for LLM token streaming and explains why (0-5)",
+      "clarity": "Practical comparison (0-5)",
+      "depth": "Mentions HTTP/2 multiplexing or backpressure/reconnection (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000304",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "question_text": "Contrast Layer 4 (Transport) and Layer 7 (Application) Load Balancers. How do rate limiting and CORS preflight (`OPTIONS`) behave in web APIs?",
+    "key_points": [
+      "L4 routes by IP/Port (TCP/UDP packet forwarding, ultra-fast, no TLS termination needed)",
+      "L7 inspects HTTP headers, paths, cookies, JWTs for smart routing and canary releases",
+      "CORS preflight OPTIONS checks Access-Control-Allow-* headers before unsafe cross-origin requests"
+    ],
+    "common_mistakes": [
+      "Thinking CORS is a server security firewall against curl/Postman (it's a browser same-origin enforcement)",
+      "Expecting L4 LB to route based on URL path `/api/v1`"
+    ],
+    "rubric": {
+      "correctness": "Accurate L4 vs L7 and CORS mechanics (0-5)",
+      "completeness": "Covers both load balancing and browser preflight behavior (0-5)",
+      "clarity": "Clear examples (0-5)",
+      "depth": "Mentions consistent hashing or token-bucket rate limiting at L7 gateway (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000305",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "question_text": "Compare TCP and UDP, and explain Subnetting / CIDR notation (e.g., how many usable host IPs are in `10.0.1.0/26`?).",
+    "key_points": [
+      "TCP: reliable, ordered, congestion-controlled; UDP: connectionless, low-overhead",
+      "CIDR /26 leaves 32 - 26 = 6 host bits -> 2^6 = 64 addresses -> 62 usable hosts (excluding network & broadcast)",
+      "Subnet mask = 255.255.255.192"
+    ],
+    "common_mistakes": [
+      "Forgetting to subtract 2 for network and broadcast addresses",
+      "Computing 2^26 instead of 2^(32-26)"
+    ],
+    "rubric": {
+      "correctness": "Accurate TCP/UDP contrast and exact answer 62 (0-5)",
+      "completeness": "Shows CIDR math and subnet mask (0-5)",
+      "clarity": "Concise breakdown (0-5)",
+      "depth": "Mentions cloud VPC subnet reservation (AWS/GCP reserve 4–5 IPs) (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000004",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "question_text": "Explain the Dependency Inversion Principle (SOLID 'D') and how Dependency Injection lets you swap AI providers or databases with zero business-logic changes.",
+    "key_points": [
+      "High-level policy modules must not depend on low-level implementation details; both depend on abstractions/interfaces",
+      "Dependency Injection supplies concrete implementations at runtime (constructor/FastAPI `Depends`)",
+      "Enables mocking in unit tests and swapping providers (e.g., Ollama vs OpenRouter, Postgres vs In-Memory repo)"
+    ],
+    "common_mistakes": [
+      "Equating Dependency Inversion (principle) with Dependency Injection (pattern)",
+      "Instantiating concrete DB/HTTP clients directly inside domain service methods"
+    ],
+    "rubric": {
+      "correctness": "Accurate DIP definition and DI distinction (0-5)",
+      "completeness": "Gives concrete decoupling & unit testing examples (0-5)",
+      "clarity": "Clear architecture reasoning (0-5)",
+      "depth": "Connects DIP to Ports & Adapters / Hexagonal Architecture (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000402",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "question_text": "Why do modern codebases prefer Composition over Inheritance? Illustrate with the Strategy pattern or Liskov Substitution Principle (LSP).",
+    "key_points": [
+      "Deep inheritance creates tight coupling and the fragile base class problem",
+      "LSP requires subtypes to honor base behavioral contracts without surprises (e.g., Square vs Rectangle)",
+      "Composition ('has-a') + Strategy pattern lets behaviors be swapped cleanly at runtime"
+    ],
+    "common_mistakes": [
+      "Using inheritance solely for code reuse when there is no true behavioral 'is-a' relationship",
+      "Violating LSP by throwing UnsupportedOperationException in subclass overrides"
+    ],
+    "rubric": {
+      "correctness": "Accurate LSP and composition vs inheritance analysis (0-5)",
+      "completeness": "Includes concrete violation and Strategy fix (0-5)",
+      "clarity": "Practical design reasoning (0-5)",
+      "depth": "Mentions mixins/traits/interfaces in Python, Java, C++ (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000403",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "question_text": "Compare Abstract Classes vs Interfaces (including modern Java default methods / Python ABC & Protocols). How do structural typing (`Protocol`) and nominal typing differ?",
+    "key_points": [
+      "Abstract class shares state/fields and partial implementation; Interface/Protocol defines capability contracts",
+      "Nominal typing requires explicit `implements` / inheritance; Structural typing (Python `Protocol` / TypeScript interfaces) checks method shape at type-check time",
+      "Multiple interface implementation avoids diamond inheritance ambiguity"
+    ],
+    "common_mistakes": [
+      "Claiming interfaces can never contain default method implementations in modern Java",
+      "Ignoring Python `typing.Protocol` for clean duck-typed contracts"
+    ],
+    "rubric": {
+      "correctness": "Accurate comparison across modern languages (0-5)",
+      "completeness": "Covers state sharing, multiple inheritance, and structural vs nominal typing (0-5)",
+      "clarity": "Clear examples (0-5)",
+      "depth": "Mentions diamond problem or static type-checkers (mypy/pyright) (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000404",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "question_text": "Explain Immutability and Value Objects in OOP. Why are immutable DTOs / Records / Frozen dataclasses preferred in concurrent and API-driven systems?",
+    "key_points": [
+      "Immutable objects cannot mutate state after construction -> inherently thread-safe with zero locking",
+      "Safe to use as hash-map/set keys and cache entries without hash corruption",
+      "Modern constructs: Java `record`, Python `@dataclass(frozen=True)` / Pydantic frozen models"
+    ],
+    "common_mistakes": [
+      "Making only the reference `final`/`const` while leaving internal mutable collections exposed (defensive copying needed)",
+      "Overusing setters everywhere (anemic mutable state)"
+    ],
+    "rubric": {
+      "correctness": "Accurate thread-safety and hash-stability rationale (0-5)",
+      "completeness": "Cites modern language features and defensive copy caveats (0-5)",
+      "clarity": "Clear benefits (0-5)",
+      "depth": "Mentions defensive copying of nested lists/maps (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000405",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "question_text": "Explain Factory, Observer (Pub/Sub), and Circuit Breaker / Retry Wrapper patterns in modern backend systems.",
+    "key_points": [
+      "Factory encapsulates creation logic (e.g., creating activity plugins or LLM adapters from config)",
+      "Observer decouples event emitters from subscribers",
+      "Circuit Breaker / Decorator wraps external API calls (LLM/DB) to fail fast and return fallbacks when downstream degrades"
+    ],
+    "common_mistakes": [
+      "Turning every pattern into over-engineered boilerplate without clear change axes",
+      "Forgetting half-open recovery state in Circuit Breaker"
+    ],
+    "rubric": {
+      "correctness": "Accurate mechanics for all patterns (0-5)",
+      "completeness": "Connects patterns to real backend resilience/extensibility (0-5)",
+      "clarity": "Practical scenarios (0-5)",
+      "depth": "Mentions closed/open/half-open states or jittered exponential backoff (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000501",
+    "subject": "Python",
+    "difficulty": "medium",
+    "question_text": "Explain CPython's GIL, `asyncio` vs `threading` vs `multiprocessing`, and what Python 3.13+ Free-Threading (PEP 703) changes.",
+    "key_points": [
+      "GIL serializes Python bytecode execution in standard CPython due to reference counting",
+      "asyncio (single-thread cooperative multitasking) excels for high-concurrency I/O (FastAPI, DB, LLM calls); threading also releases GIL on I/O",
+      "CPU-bound parallelism uses multiprocessing or C-extensions; Python 3.13+ introduces experimental free-threaded (`--disable-gil`) builds"
+    ],
+    "common_mistakes": [
+      "Calling blocking `requests.get()` or `time.sleep()` inside an `async def` FastAPI endpoint (freezes the event loop)",
+      "Claiming Python cannot do any concurrent work"
+    ],
+    "rubric": {
+      "correctness": "Accurate GIL, asyncio, and PEP 703 facts (0-5)",
+      "completeness": "Distinguishes I/O-bound vs CPU-bound and mentions blocking-in-async pitfall (0-5)",
+      "clarity": "Clear guidance on choosing each model (0-5)",
+      "depth": "Mentions biased reference counting or `asyncio.to_thread()` (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000502",
+    "subject": "Python",
+    "difficulty": "medium",
+    "question_text": "Why does FastAPI pair type hints with Pydantic v2? Explain how Pydantic v2 achieves fast validation and how `ConfigDict` / `model_validator` enforce strict contracts.",
+    "key_points": [
+      "Pydantic v2 core is written in Rust (`pydantic-core`), making validation ~5–50x faster than v1",
+      "Generates OpenAPI / JSON Schema automatically from Python type annotations",
+      "ConfigDict(extra='forbid') rejects unknown keys; field/model validators enforce cross-field invariants before business logic runs"
+    ],
+    "common_mistakes": [
+      "Confusing Python static type hints (ignored at runtime) with Pydantic runtime validation",
+      "Using mutable default arguments instead of `Field(default_factory=list)`"
+    ],
+    "rubric": {
+      "correctness": "Accurate Pydantic v2 Rust core and runtime validation facts (0-5)",
+      "completeness": "Covers schema validation, extra='forbid', and FastAPI OpenAPI integration (0-5)",
+      "clarity": "Clear practical explanation (0-5)",
+      "depth": "Mentions `TypeAdapter` or strict mode vs coercion (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000503",
+    "subject": "Python",
+    "difficulty": "medium",
+    "question_text": "How do Generators (`yield`), Async Generators (`async for`), and Context Managers (`with` / `async with`) manage memory and resource lifetimes in Python?",
+    "key_points": [
+      "Generators suspend frame state lazily -> O(1) memory for streaming huge files or LLM SSE chunks",
+      "`with` / `async with` guarantee `__exit__` / `__aexit__` cleanup (DB connections, file handles) even on exceptions",
+      "`contextlib.contextmanager` and `asynccontextmanager` build managers cleanly via yield"
+    ],
+    "common_mistakes": [
+      "Trying to iterate an exhausted generator twice",
+      "Allocating full lists in memory when streaming large datasets"
+    ],
+    "rubric": {
+      "correctness": "Accurate generator and context-manager protocols (0-5)",
+      "completeness": "Includes async streaming and exception-safe cleanup (0-5)",
+      "clarity": "Clear code intuition (0-5)",
+      "depth": "Mentions `yield from` or FastAPI dependency yield cleanup (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000504",
+    "subject": "Python",
+    "difficulty": "easy",
+    "question_text": "Compare Lists, Tuples, Sets, and Dictionaries in Python, including internal hash-table collision handling and why mutable default arguments (`def f(x=[])`) are a bug.",
+    "key_points": [
+      "Lists are dynamic arrays (O(1) amortized append); Sets/Dicts are open-addressed compact hash tables (O(1) average, insertion-ordered since 3.7)",
+      "Default function argument objects are evaluated ONCE at function definition time (`def`), not per call",
+      "Fix mutable default with `x: list | None = None` and `if x is None: x = []`"
+    ],
+    "common_mistakes": [
+      "Claiming dicts are unordered in modern Python",
+      "Falling for mutable default argument state sharing across calls"
+    ],
+    "rubric": {
+      "correctness": "Accurate structures, Big-O, and default-arg evaluation timing (0-5)",
+      "completeness": "Covers hashability and the None sentinel fix (0-5)",
+      "clarity": "Clear examples (0-5)",
+      "depth": "Mentions compact dict memory layout or `__hash__`/`__eq__` contract (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000505",
+    "subject": "Python",
+    "difficulty": "medium",
+    "question_text": "Explain Python Decorators (`@wraps`), `is` vs `==`, and shallow vs deep copy. When does Python's garbage collector rely on cycle detection beyond reference counting?",
+    "key_points": [
+      "`@functools.wraps` preserves `__name__`, `__doc__`, and `__wrapped__` metadata on decorated functions",
+      "`is` checks identity (`id()`), `==` calls `__eq__()`; shallow copy shares nested mutable references",
+      "Reference counting frees immediately at 0, while generational cyclic GC detects reference cycles (e.g., self-referencing objects)"
+    ],
+    "common_mistakes": [
+      "Using `is` for string/integer equality comparisons",
+      "Thinking reference counting alone can free circular references"
+    ],
+    "rubric": {
+      "correctness": "Accurate answers across decorators, copies, and cyclic GC (0-5)",
+      "completeness": "Covers refcounting + cyclic GC generations (0-5)",
+      "clarity": "Concise breakdown (0-5)",
+      "depth": "Mentions `__slots__` memory optimization or weakref (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000601",
+    "subject": "Java",
+    "difficulty": "medium",
+    "question_text": "What are Java 21 Virtual Threads (Project Loom), and how do they compare to traditional Platform Threads and `CompletableFuture` reactive code?",
+    "key_points": [
+      "Platform threads map 1:1 to OS kernel threads (~1MB stack, expensive context switches)",
+      "Virtual threads (`Thread.startVirtualThread` / `Executors.newVirtualThreadPerTaskExecutor`) are lightweight M:N JVM-managed threads mounted on carrier threads",
+      "Blocking I/O unmounts the virtual thread without blocking the OS carrier thread, giving imperative code reactive-level scalability"
+    ],
+    "common_mistakes": [
+      "Thinking Virtual Threads speed up CPU-bound computation",
+      "Using heavy `synchronized` blocks around blocking I/O in Java 21 (carrier pinning, mitigated in Java 24)"
+    ],
+    "rubric": {
+      "correctness": "Accurate M:N mounting/unmounting model (0-5)",
+      "completeness": "Contrasts platform threads, async CompletableFuture, and virtual threads (0-5)",
+      "clarity": "Clear explanation (0-5)",
+      "depth": "Mentions carrier thread pinning (`ReentrantLock` over `synchronized` in Java 21) (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000602",
+    "subject": "Java",
+    "difficulty": "medium",
+    "question_text": "Explain Modern Java features (Java 17/21 LTS): Records, Sealed Classes, Pattern Matching for `switch`, and `Optional` best practices.",
+    "key_points": [
+      "`record` generates immutable fields, canonical constructor, equals, hashCode, and toString automatically",
+      "`sealed` classes/interfaces restrict which subclasses may extend/implement them, enabling exhaustive pattern matching in `switch`",
+      "`Optional` is meant for return types to express possible absence—avoid using it as class fields or method parameters"
+    ],
+    "common_mistakes": [
+      "Calling `.get()` on Optional without checking or using `orElseThrow()`/`map()`",
+      "Trying to extend a `record` (records are implicitly final)"
+    ],
+    "rubric": {
+      "correctness": "Accurate Java 17/21 syntax and semantics (0-5)",
+      "completeness": "Covers algebraic data types (`sealed` + `record` + exhaustive `switch`) (0-5)",
+      "clarity": "Clear examples (0-5)",
+      "depth": "Explains `orElse` vs `orElseGet` lazy evaluation difference (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000603",
+    "subject": "Java",
+    "difficulty": "medium",
+    "question_text": "How do `HashMap` and `ConcurrentHashMap` work internally in modern Java? Explain Red-Black treeification and bucket-level locking.",
+    "key_points": [
+      "HashMap uses key.hashCode() spread + bucket array; Java 8+ converts linked list buckets >= 8 (and capacity >= 64) to Red-Black Trees (O(log N) worst case)",
+      "hashCode()/equals() contract ensures equal keys land in the same bucket",
+      "ConcurrentHashMap uses CAS + per-bin synchronized locks on writes and volatile reads instead of locking the entire table"
+    ],
+    "common_mistakes": [
+      "Using mutable objects as HashMap keys",
+      "Confusing Java 7 Segment locking with Java 8+ CAS + per-node locking in ConcurrentHashMap"
+    ],
+    "rubric": {
+      "correctness": "Accurate HashMap treeification and ConcurrentHashMap concurrency (0-5)",
+      "completeness": "Covers hashCode/equals contract and load factor resizing (0-5)",
+      "clarity": "Step-by-step explanation (0-5)",
+      "depth": "Mentions `null` key ban in ConcurrentHashMap to avoid ambiguity (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000604",
+    "subject": "Java",
+    "difficulty": "medium",
+    "question_text": "Explain JVM Memory Areas (Heap, Stack, Metaspace) and compare modern Garbage Collectors (G1GC vs ZGC).",
+    "key_points": [
+      "Thread Stacks store call frames and local primitives/references; Heap stores objects; Metaspace (native memory) holds class metadata",
+      "G1GC divides heap into regions, prioritizes collecting garbage-dense regions to meet pause-time goals",
+      "ZGC (and Generational ZGC in Java 21+) achieves sub-millisecond pause times regardless of heap size via colored pointers and load barriers"
+    ],
+    "common_mistakes": [
+      "Referring to PermGen as active in modern Java",
+      "Assuming GC pause time is identical across all collectors"
+    ],
+    "rubric": {
+      "correctness": "Accurate JVM memory and G1/ZGC mechanics (0-5)",
+      "completeness": "Covers Stack/Heap/Metaspace and generational hypothesis (0-5)",
+      "clarity": "Structured comparison (0-5)",
+      "depth": "Mentions colored pointers / low-latency SLA trade-offs (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000605",
+    "subject": "Java",
+    "difficulty": "easy",
+    "question_text": "Compare `String` immutability (`StringBuilder` vs `StringBuffer`), `try-with-resources`, and what `volatile` vs `AtomicInteger` guarantee.",
+    "key_points": [
+      "String is immutable for String Pool caching, security, and thread safety; StringBuilder is fast single-thread mutable",
+      "try-with-resources auto-closes `AutoCloseable` resources deterministically",
+      "`volatile` guarantees cross-thread memory visibility and ordering, NOT atomicity of `count++` (use `AtomicInteger` CAS)"
+    ],
+    "common_mistakes": [
+      "Claiming `volatile int count` makes `count++` thread-safe",
+      "Concatenating strings in large loops with `+` inside non-constant expressions"
+    ],
+    "rubric": {
+      "correctness": "Accurate visibility vs atomicity and String details (0-5)",
+      "completeness": "Covers all three topics cleanly (0-5)",
+      "clarity": "Concise breakdown (0-5)",
+      "depth": "Mentions Java Memory Model happens-before or CAS loop (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000701",
+    "subject": "SQL",
+    "difficulty": "medium",
+    "question_text": "Explain the logical execution order of a SQL query, and compare `OFFSET/LIMIT` pagination with Keyset (Cursor) pagination on large tables.",
+    "key_points": [
+      "Order: FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> DISTINCT -> ORDER BY -> LIMIT",
+      "OFFSET 100000 still scans and discards 100,000 rows, degrading linearly O(N)",
+      "Keyset pagination (`WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20`) uses B-Tree index seek in O(log N)"
+    ],
+    "common_mistakes": [
+      "Assuming SQL executes SELECT first",
+      "Using large OFFSET for infinite-scroll feeds in production"
+    ],
+    "rubric": {
+      "correctness": "Exact logical order and keyset pagination SQL (0-5)",
+      "completeness": "Explains why OFFSET degrades and how tie-breaker `id` prevents skipped rows (0-5)",
+      "clarity": "Practical explanation (0-5)",
+      "depth": "Mentions composite index `(created_at DESC, id DESC)` (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000702",
+    "subject": "SQL",
+    "difficulty": "medium",
+    "question_text": "Compare `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` window functions with CTEs, and solve how to find the top 2 highest-paid employees per department.",
+    "key_points": [
+      "Window functions compute rankings over `PARTITION BY` without collapsing rows",
+      "ROW_NUMBER: 1,2,3; RANK: 1,1,3; DENSE_RANK: 1,1,2",
+      "Use a CTE (`WITH ranked AS (SELECT ..., DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk ...)`) and filter `WHERE rnk <= 2`"
+    ],
+    "common_mistakes": [
+      "Filtering window function directly inside WHERE without a CTE/subquery",
+      "Using ROW_NUMBER when tied salaries should both qualify"
+    ],
+    "rubric": {
+      "correctness": "Accurate window function behavior and valid CTE query (0-5)",
+      "completeness": "Handles salary ties properly (0-5)",
+      "clarity": "Clean SQL structure (0-5)",
+      "depth": "Mentions `LAG`/`LEAD` or rolling window frames (`ROWS BETWEEN`) (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000703",
+    "subject": "SQL",
+    "difficulty": "hard",
+    "question_text": "What is the N+1 query problem, and how do you use PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)` to diagnose and optimize a slow query?",
+    "key_points": [
+      "N+1 fires 1 parent query + N child queries inside a loop; fixed via JOINs, `WHERE id = ANY(...)`, or DataLoader batching",
+      "EXPLAIN ANALYZE executes the query and reveals actual time, row estimate mismatches, Seq Scan vs Index Scan, and Join types (Hash/Nested Loop/Merge)",
+      "BUFFERS shows shared cache hits vs disk reads"
+    ],
+    "common_mistakes": [
+      "Running EXPLAIN without ANALYZE (seeing only stale cost estimates)",
+      "Ignoring massive row-estimate errors caused by stale `ANALYZE` statistics"
+    ],
+    "rubric": {
+      "correctness": "Accurate N+1 and EXPLAIN ANALYZE interpretation (0-5)",
+      "completeness": "Covers diagnosis metrics and concrete fixes (0-5)",
+      "clarity": "Practical debugging workflow (0-5)",
+      "depth": "Mentions Hash vs Nested Loop Join or partial/covering indexes (`INCLUDE`) (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000704",
+    "subject": "SQL",
+    "difficulty": "easy",
+    "question_text": "Explain `INNER`, `LEFT`, `RIGHT`, and `FULL OUTER JOIN`, how `NULL` behaves in joins/filters (`IS NULL` vs `= NULL`), and why `WHERE` on a right-joined column breaks a `LEFT JOIN`.",
+    "key_points": [
+      "Filtering the right table inside `WHERE` discards NULL-padded rows, silently converting LEFT JOIN to INNER JOIN",
+      "Place right-table filters inside the `ON` clause to keep unmatched left rows",
+      "SQL uses three-valued logic (`TRUE`, `FALSE`, `UNKNOWN`): `NULL = NULL` evaluates to `UNKNOWN`, so use `IS NULL` / `IS NOT DISTINCT FROM`"
+    ],
+    "common_mistakes": [
+      "Writing `col = NULL` instead of `col IS NULL`",
+      "Putting right-table predicates in `WHERE` on a `LEFT JOIN`"
+    ],
+    "rubric": {
+      "correctness": "Accurate join semantics and 3-valued NULL logic (0-5)",
+      "completeness": "Explains the `ON` vs `WHERE` trap clearly (0-5)",
+      "clarity": "Clear examples (0-5)",
+      "depth": "Mentions `COALESCE` or `IS NOT DISTINCT FROM` (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000705",
+    "subject": "SQL",
+    "difficulty": "medium",
+    "question_text": "Compare `INSERT ... ON CONFLICT DO UPDATE` (Upsert) vs separate SELECT-then-INSERT, and compare `UNION` vs `UNION ALL` and `DELETE` vs `TRUNCATE`.",
+    "key_points": [
+      "Separate SELECT + INSERT suffers race conditions under concurrency; `ON CONFLICT` performs atomic upsert",
+      "UNION deduplicates via sort/hash; UNION ALL appends directly in O(N)",
+      "DELETE is row-level DML (fires triggers, uses WHERE); TRUNCATE is fast page-deallocating DDL"
+    ],
+    "common_mistakes": [
+      "Using SELECT-then-INSERT without handling unique constraint race conditions",
+      "Using UNION when duplicates aren't possible or desired to keep"
+    ],
+    "rubric": {
+      "correctness": "Accurate race-condition fix and SQL command distinctions (0-5)",
+      "completeness": "Covers atomic upsert, UNION ALL, and DELETE vs TRUNCATE (0-5)",
+      "clarity": "Concise practical comparison (0-5)",
+      "depth": "Mentions idempotency keys using ON CONFLICT DO NOTHING (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000801",
+    "subject": "Data Structures & Algorithms",
+    "difficulty": "hard",
+    "question_text": "Design an O(1) LRU Cache (`get` and `put`), and explain how you would adapt it for thread-safe multi-core access or an AI response cache with TTL.",
+    "key_points": [
+      "Hash Map (key -> node) + Doubly Linked List (O(1) move-to-head and tail eviction) using sentinel head/tail nodes",
+      "TTL eviction checks expiry timestamp on read or via min-heap/timing wheel",
+      "Concurrency: sharded/striped locks (e.g., 16-64 segments hashed by key) reduce lock contention compared to one global mutex"
+    ],
+    "common_mistakes": [
+      "Using a Singly Linked List where removing an interior node is O(N)",
+      "Using one global lock across all cache keys in high-throughput services"
+    ],
+    "rubric": {
+      "correctness": "Exact O(1) Hash Map + Doubly Linked List design (0-5)",
+      "completeness": "Covers capacity eviction, TTL, and lock striping (0-5)",
+      "clarity": "Clear pointer updates (0-5)",
+      "depth": "Mentions cache stampede / singleflight or LFU/W-TinyLFU (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000802",
+    "subject": "Data Structures & Algorithms",
+    "difficulty": "medium",
+    "question_text": "How do you design an API Rate Limiter (Token Bucket vs Sliding Window Log/Counter) and which data structures back each algorithm?",
+    "key_points": [
+      "Token Bucket: stores `(tokens, last_refill_ts)` per tenant/user; allows controlled bursts while enforcing sustained rate",
+      "Sliding Window Log: sorted set/deque of timestamps (exact but O(R) memory per user); Sliding Window Counter blends current & previous bucket counts in O(1) memory",
+      "Distributed implementation via atomic Redis Lua scripts"
+    ],
+    "common_mistakes": [
+      "Using Fixed Window counters without noticing 2x burst boundary spikes",
+      "Performing read-then-write in app code without atomic Redis/DB execution (race condition)"
+    ],
+    "rubric": {
+      "correctness": "Accurate Token Bucket and Sliding Window mechanics (0-5)",
+      "completeness": "Covers memory complexity and race-free distributed enforcement (0-5)",
+      "clarity": "Clear trade-off comparison (0-5)",
+      "depth": "Mentions Fixed Window boundary burst problem and atomic Lua/INCR (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000803",
+    "subject": "Data Structures & Algorithms",
+    "difficulty": "medium",
+    "question_text": "Explain Tries (Prefix Trees) and Heaps (Priority Queues). How would you build an autocomplete engine returning top-K frequent queries?",
+    "key_points": [
+      "Trie stores characters along edges for O(L) prefix lookup independent of dictionary size N",
+      "Augment each Trie node with top-K cached suggestions or DFS + Min-Heap of size K",
+      "Min-Heap tracks top-K items in O(N log K) time and O(K) space"
+    ],
+    "common_mistakes": [
+      "Running full DFS over the entire subtree on every keystroke in large dictionaries without precomputed top-K at nodes",
+      "Using a Max-Heap of size N instead of a Min-Heap of size K"
+    ],
+    "rubric": {
+      "correctness": "Accurate Trie and Top-K Heap mechanics (0-5)",
+      "completeness": "Addresses latency optimization by caching top-K per prefix node (0-5)",
+      "clarity": "Structured design (0-5)",
+      "depth": "Mentions memory compression (Radix/Patricia Trie) (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000804",
+    "subject": "Data Structures & Algorithms",
+    "difficulty": "medium",
+    "question_text": "Explain Topological Sort (Kahn's BFS vs DFS) and Union-Find (Disjoint Set Union). Give real-world engineering applications of each.",
+    "key_points": [
+      "Topological Sort orders a DAG (Dependency resolution in build systems, Airflow/task pipelines, package managers); Kahn's BFS detects cycles when visited < V",
+      "Union-Find with Path Compression + Union by Rank achieves near-O(1) amortized O(α(N)) connectivity queries",
+      "Used in Kruskal's MST, network connectivity, and duplicate account clustering"
+    ],
+    "common_mistakes": [
+      "Applying topological sort to graphs with cycles without cycle checks",
+      "Implementing Union-Find without path compression or rank/size balancing"
+    ],
+    "rubric": {
+      "correctness": "Accurate algorithms, cycle detection, and α(N) complexity (0-5)",
+      "completeness": "Gives authentic systems engineering use cases (0-5)",
+      "clarity": "Clear explanation (0-5)",
+      "depth": "Compares BFS Kahn's vs DFS post-order reversal (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000805",
+    "subject": "Data Structures & Algorithms",
+    "difficulty": "medium",
+    "question_text": "Compare Hash Tables, Balanced BSTs, and Monotonic Stacks/Deques. When does a Monotonic Stack/Deque turn an O(N^2) problem into O(N)?",
+    "key_points": [
+      "Hash Table: O(1) avg lookup, unordered; Balanced BST: O(log N) sorted/range queries",
+      "Monotonic Stack maintains increasing/decreasing order by popping dominated elements -> solves Next Greater Element, Daily Temperatures, Largest Rectangle in Histogram in O(N)",
+      "Monotonic Deque solves Sliding Window Maximum in O(N) because each element is pushed and popped at most once"
+    ],
+    "common_mistakes": [
+      "Thinking nested `while` loop inside `for` loop makes monotonic stack O(N^2) (amortized O(N) total operations)",
+      "Confusing Stack (LIFO) with Deque (both-ends eviction for sliding windows)"
+    ],
+    "rubric": {
+      "correctness": "Accurate amortized O(N) proof and data-structure trade-offs (0-5)",
+      "completeness": "Gives concrete sliding window / next-greater examples (0-5)",
+      "clarity": "Clear intuition (0-5)",
+      "depth": "Proves each index enters and leaves the structure at most once (0-5)"
+    }
+  }
+]
