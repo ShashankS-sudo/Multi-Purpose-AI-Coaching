@@ -25,6 +25,10 @@ CREATE TABLE IF NOT EXISTS users (
     language VARCHAR(10) DEFAULT 'en',
     age_band VARCHAR(20),
     pin_hash TEXT,
+    user_sha_key VARCHAR(128) NOT NULL,
+    is_verified BOOLEAN DEFAULT FALSE,
+    otp_hash VARCHAR(128),
+    otp_expires_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

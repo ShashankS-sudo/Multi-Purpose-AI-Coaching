@@ -91,6 +91,10 @@ def run_migration_and_seed():
         with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
             cur.execute(f.read())
         cur.execute("ALTER TABLE coding_problems ADD COLUMN IF NOT EXISTS solution_code JSONB DEFAULT '{}';")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS user_sha_key VARCHAR(128) NOT NULL DEFAULT '';")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(128);")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ;")
 
         # 2. Default Initial Tenant
         default_tenant_id = "00000000-0000-0000-0000-000000000001"

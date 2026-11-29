@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useA11y } from "./components/AccessibilityProvider";
+import AuthGate from "./components/AuthGate";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8000";
 
@@ -12,9 +14,11 @@ const LANG_LABELS = {
 };
 
 export default function Home() {
+  const { announce } = useA11y();
   const [activeTab, setActiveTab] = useState("coding");
   const [health, setHealth] = useState(null);
   const [healthError, setHealthError] = useState("");
+  const [session, setSession] = useState(null);
 
   useEffect(() => {
     fetch(`${API_BASE}/api/health`)
@@ -23,52 +27,63 @@ export default function Home() {
       .catch((e) => setHealthError(e.message || "Backend unreachable"));
   }, []);
 
+  const switchTab = (key, label) => {
+    setActiveTab(key);
+    announce(`Switched to ${label} tab.`);
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
-        <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-lg font-semibold tracking-tight text-white">
-              Vidhwan Coaching Engine — Live Test Workbench
-            </h1>
-            <p className="text-xs text-slate-400">
-              {health ? (
-                <span>
-                  Neon Connected · Sandbox: <strong className="text-emerald-400">{health.sandbox_provider}</strong> ·{" "}
-                  {health.counts?.questions} Aptitude · {health.counts?.coding_problems} Coding ·{" "}
-                  {health.counts?.interview_questions} Interview · {health.counts?.english_questions} English MCQs
-                </span>
-              ) : healthError ? (
-                <span className="text-rose-400">Backend offline ({healthError}) — start FastAPI on :8000</span>
-              ) : (
-                "Connecting to backend..."
-              )}
-            </p>
+        <div className="mx-auto max-w-6xl px-4 py-3 space-y-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="text-lg font-semibold tracking-tight text-white">
+                Vidhwan Coaching Engine — Live Test Workbench
+              </h1>
+              <p className="text-xs text-slate-400">
+                {health ? (
+                  <span>
+                    Neon Connected · Sandbox: <strong className="text-emerald-400">{health.sandbox_provider}</strong> ·{" "}
+                    {health.counts?.questions} Aptitude · {health.counts?.coding_problems} Coding ·{" "}
+                    {health.counts?.interview_questions} Interview · {health.counts?.english_questions} English MCQs
+                  </span>
+                ) : healthError ? (
+                  <span className="text-rose-400">Backend offline ({healthError}) — start FastAPI on :8000</span>
+                ) : (
+                  "Connecting to backend..."
+                )}
+              </p>
+            </div>
+            <nav role="tablist" aria-label="Coaching Modules" className="flex flex-wrap gap-1.5">
+              {[
+                ["coding", "Coding Sandbox"],
+                ["aptitude", "Aptitude (300)"],
+                ["interview", "Interview (8 Sets)"],
+                ["english", "English & TTS/STT"],
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  role="tab"
+                  aria-selected={activeTab === key}
+                  onClick={() => switchTab(key, label)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                    activeTab === key
+                      ? "bg-indigo-500 text-white shadow"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
           </div>
-          <nav className="flex flex-wrap gap-1.5">
-            {[
-              ["coding", "Coding Sandbox"],
-              ["aptitude", "Aptitude (300)"],
-              ["interview", "Interview (8 Sets)"],
-              ["english", "English & TTS/STT"],
-            ].map(([key, label]) => (
-              <button
-                key={key}
-                onClick={() => setActiveTab(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                  activeTab === key
-                    ? "bg-indigo-500 text-white shadow"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
+
+          <AuthGate session={session} onSessionChange={setSession} />
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6">
         {activeTab === "coding" && <CodingTab />}
         {activeTab === "aptitude" && <AptitudeTab />}
         {activeTab === "interview" && <InterviewTab />}
@@ -82,6 +97,7 @@ export default function Home() {
 /* 1. CODING SANDBOX TAB                                                     */
 /* ========================================================================= */
 function CodingTab() {
+  const { speak, announce } = useA11y();
   const [problems, setProblems] = useState([]);
   const [selectedId, setSelectedId] = useState("");
   const [language, setLanguage] = useState("python");
@@ -117,6 +133,7 @@ function CodingTab() {
       setCustomInput(p.sample_tests?.[0]?.input || "");
       setResult(null);
       setError("");
+      announce(`Loaded problem: ${p.title}`);
     }
   };
 
@@ -125,6 +142,7 @@ function CodingTab() {
     if (current) {
       setCode(current.starter_code?.[newLang] || "");
       setResult(null);
+      announce(`Selected language: ${LANG_LABELS[newLang]}`);
     }
   };
 
@@ -133,6 +151,7 @@ function CodingTab() {
     setRunning(true);
     setError("");
     setResult(null);
+    announce("Executing code in isolated sandbox...");
     try {
       const body = {
         problem_id: current.id,
@@ -149,8 +168,14 @@ function CodingTab() {
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.detail || "Execution failed");
       setResult(data);
+      if ("tests_passed" in data) {
+        announce(`${data.status}: ${data.tests_passed} of ${data.tests_total} tests passed.`);
+      } else {
+        announce(`Execution finished: ${data.status}`);
+      }
     } catch (e) {
       setError(e.message);
+      announce(`Execution error: ${e.message}`);
     } finally {
       setRunning(false);
     }
@@ -160,10 +185,22 @@ function CodingTab() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div className="lg:col-span-5 space-y-4">
         <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
-          <label className="block text-xs font-medium text-slate-400">
-            Select Problem ({problems.length} available)
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="coding-problem-select" className="block text-xs font-medium text-slate-400">
+              Select Problem ({problems.length} available)
+            </label>
+            {current && (
+              <button
+                type="button"
+                onClick={() => speak(`${current.title}. ${current.statement}`)}
+                className="rounded bg-sky-700 hover:bg-sky-600 px-2 py-1 text-[11px] font-medium text-white"
+              >
+                Read Aloud
+              </button>
+            )}
+          </div>
           <select
+            id="coding-problem-select"
             value={selectedId}
             onChange={(e) => handleProblemChange(e.target.value)}
             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
@@ -215,11 +252,12 @@ function CodingTab() {
       <div className="lg:col-span-7 space-y-4">
         <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Programming Language">
               {Object.entries(LANG_LABELS).map(([k, lbl]) => (
                 <button
                   key={k}
                   onClick={() => handleLangChange(k)}
+                  aria-pressed={language === k}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium ${
                     language === k ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
                   }`}
@@ -240,6 +278,7 @@ function CodingTab() {
           </div>
 
           <textarea
+            aria-label="Code editor"
             value={code}
             onChange={(e) => setCode(e.target.value)}
             rows={16}
@@ -249,8 +288,9 @@ function CodingTab() {
 
           {useCustom && (
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Custom Stdin Input</label>
+              <label htmlFor="custom-stdin" className="block text-xs text-slate-400 mb-1">Custom Stdin Input</label>
               <textarea
+                id="custom-stdin"
                 value={customInput}
                 onChange={(e) => setCustomInput(e.target.value)}
                 rows={3}
@@ -290,13 +330,13 @@ function CodingTab() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-rose-800 bg-rose-950/60 p-3 text-xs text-rose-200">
+          <div role="alert" className="rounded-xl border border-rose-800 bg-rose-950/60 p-3 text-xs text-rose-200">
             Error: {error}
           </div>
         )}
 
         {result && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3 text-xs">
+          <div role="status" aria-live="polite" className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3 text-xs">
             {"tests_passed" in result ? (
               <>
                 <div className="flex items-center justify-between">
@@ -305,6 +345,7 @@ function CodingTab() {
                       result.status === "Accepted" ? "text-emerald-400" : "text-rose-400"
                     }`}
                   >
+                    {result.status === "Accepted" ? "✓ " : "✕ "}
                     {result.status} ({result.tests_passed}/{result.tests_total} tests passed)
                   </span>
                   <span className="text-slate-400">
@@ -321,7 +362,7 @@ function CodingTab() {
                     >
                       <div className="flex justify-between font-medium">
                         <span>
-                          Test #{r.test_order} ({r.kind}) — {r.status}
+                          {r.passed ? "✓" : "✕"} Test #{r.test_order} ({r.kind}) — {r.status}
                         </span>
                         <span className="text-slate-400">
                           {r.runtime_ms} ms · {r.memory_kb} KB
@@ -366,6 +407,7 @@ function CodingTab() {
 /* 2. APTITUDE QUIZ TAB (300 QUESTIONS)                                      */
 /* ========================================================================= */
 function AptitudeTab() {
+  const { speak, announce } = useA11y();
   const [nodeId, setNodeId] = useState("aptitude_quant");
   const [questions, setQuestions] = useState([]);
   const [selectedOpts, setSelectedOpts] = useState({});
@@ -390,11 +432,16 @@ function AptitudeTab() {
     });
     const data = await resp.json();
     setFeedback((prev) => ({ ...prev, [qid]: data }));
+    announce(
+      data.is_correct
+        ? `Correct! ${data.explanation}`
+        : `Incorrect. Correct option is ${data.correct_option}. ${data.explanation}`
+    );
   };
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Aptitude Area">
         {[
           ["aptitude_quant", "Quantitative Aptitude (100)"],
           ["aptitude_logical", "Logical Reasoning (100)"],
@@ -402,7 +449,11 @@ function AptitudeTab() {
         ].map(([id, label]) => (
           <button
             key={id}
-            onClick={() => setNodeId(id)}
+            onClick={() => {
+              setNodeId(id);
+              announce(`Loaded ${label}`);
+            }}
+            aria-pressed={nodeId === id}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
               nodeId === id ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
@@ -415,19 +466,32 @@ function AptitudeTab() {
       <div className="grid gap-4">
         {questions.map((q, idx) => {
           const fb = feedback[q.id];
+          const speakText = `Question ${idx + 1}. ${q.stem}. Options: ${q.options
+            .map((o) => `${o.key}: ${o.text}`)
+            .join(". ")}`;
           return (
             <div key={q.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
-              <div className="flex justify-between text-xs text-slate-400">
-                <span>Question #{idx + 1}</span>
-                <span className="uppercase">{q.difficulty}</span>
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span>
+                  Question #{idx + 1} · <span className="uppercase">{q.difficulty}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => speak(speakText)}
+                  className="rounded bg-sky-700 hover:bg-sky-600 px-2 py-1 text-[11px] text-white"
+                >
+                  Read Question Aloud
+                </button>
               </div>
               <p className="text-sm text-white whitespace-pre-wrap">{q.stem}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-label={`Options for question ${idx + 1}`}>
                 {q.options.map((opt) => {
                   const isPicked = selectedOpts[q.id] === opt.key;
                   return (
                     <button
                       key={opt.key}
+                      role="radio"
+                      aria-checked={isPicked}
                       onClick={() => setSelectedOpts((p) => ({ ...p, [q.id]: opt.key }))}
                       className={`text-left rounded-lg border px-3 py-2 text-xs transition ${
                         isPicked
@@ -449,8 +513,8 @@ function AptitudeTab() {
                   Check Answer
                 </button>
                 {fb && (
-                  <span className={`text-xs font-semibold ${fb.is_correct ? "text-emerald-400" : "text-rose-400"}`}>
-                    {fb.is_correct ? "Correct!" : `Incorrect (Answer: ${fb.correct_option})`}
+                  <span role="status" className={`text-xs font-semibold ${fb.is_correct ? "text-emerald-400" : "text-rose-400"}`}>
+                    {fb.is_correct ? "✓ Correct!" : `✕ Incorrect (Answer: ${fb.correct_option})`}
                   </span>
                 )}
               </div>
@@ -472,6 +536,7 @@ function AptitudeTab() {
 /* 3. TECHNICAL INTERVIEW TAB (8 SUBJECT SETS)                               */
 /* ========================================================================= */
 function InterviewTab() {
+  const { speak, announce } = useA11y();
   const [subjects, setSubjects] = useState([]);
   const [activeSubj, setActiveSubj] = useState("");
   const [questions, setQuestions] = useState([]);
@@ -491,11 +556,15 @@ function InterviewTab() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Interview Subjects">
         {subjects.map((s) => (
           <button
             key={s}
-            onClick={() => setActiveSubj(s)}
+            onClick={() => {
+              setActiveSubj(s);
+              announce(`Selected interview subject: ${s}`);
+            }}
+            aria-pressed={activeSubj === s}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
               activeSubj === s ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
@@ -508,14 +577,21 @@ function InterviewTab() {
       <div className="grid gap-4">
         {visible.map((q, idx) => (
           <div key={q.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
-            <div className="flex justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-xs text-slate-400">
               <span>
-                {q.subject} · Q{idx + 1}
+                {q.subject} · Q{idx + 1} · <span className="uppercase">{q.difficulty}</span>
               </span>
-              <span className="uppercase">{q.difficulty}</span>
+              <button
+                type="button"
+                onClick={() => speak(`${q.subject} question ${idx + 1}. ${q.question_text}`)}
+                className="rounded bg-sky-700 hover:bg-sky-600 px-2 py-1 text-[11px] text-white"
+              >
+                Read Aloud
+              </button>
             </div>
             <p className="text-sm font-medium text-white">{q.question_text}</p>
             <button
+              aria-expanded={!!revealed[q.id]}
               onClick={() => setRevealed((p) => ({ ...p, [q.id]: !p[q.id] }))}
               className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs text-indigo-300"
             >
@@ -563,12 +639,12 @@ function InterviewTab() {
 /* 4. ADULT ENGLISH PACK + PROFICIENCY CHECK + MULTI-VOICE TTS + STT MIC     */
 /* ========================================================================= */
 function EnglishTab() {
+  const { speak, announce, captionsEnabled } = useA11y();
   const [data, setData] = useState(null);
   const [subTab, setSubTab] = useState("proficiency");
   const [profAnswers, setProfAnswers] = useState({});
   const [profResult, setProfResult] = useState(null);
 
-  // TTS & STT state
   const [voiceId, setVoiceId] = useState("indian_female");
   const [ttsText, setTtsText] = useState("Could you please explain that one more time slowly?");
   const [ttsLoading, setTtsLoading] = useState(false);
@@ -592,11 +668,14 @@ function EnglishTab() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ answers: profAnswers }),
     });
-    setProfResult(await resp.json());
+    const res = await resp.json();
+    setProfResult(res);
+    announce(`Assigned CEFR Level ${res.cefr_level} with score ${res.score} out of ${res.total}.`);
   };
 
   const playTTS = async (textToSpeak) => {
     setTtsLoading(true);
+    announce(`Reciting caption: ${textToSpeak}`);
     try {
       const resp = await fetch(`${API_BASE}/api/english/tts`, {
         method: "POST",
@@ -615,17 +694,19 @@ function EnglishTab() {
   const startSTT = () => {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-      alert("Browser Web Speech API is not supported here—please type your phrase in the box to test evaluation.");
+      announce("Browser speech recognition unavailable. Please type your phrase in the transcript box.");
       return;
     }
     const rec = new SpeechRec();
     rec.lang = "en-IN";
     rec.interimResults = false;
     setListeningMic(true);
+    announce("Microphone listening... Please speak now.");
     rec.onresult = (ev) => {
       const text = ev.results?.[0]?.[0]?.transcript || "";
       setTranscript(text);
       setListeningMic(false);
+      announce(`Heard: ${text}`);
     };
     rec.onerror = () => setListeningMic(false);
     rec.onend = () => setListeningMic(false);
@@ -638,14 +719,16 @@ function EnglishTab() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ expected_text: expectedPhrase, transcribed_text: transcript }),
     });
-    setSpeakFeedback(await resp.json());
+    const res = await resp.json();
+    setSpeakFeedback(res);
+    announce(res.feedback);
   };
 
   if (!data) return <div className="text-sm text-slate-400">Loading English pack...</div>;
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="English Practice Sections">
         {[
           ["proficiency", `Proficiency Check (${data.proficiency_questions.length})`],
           ["speech", "Multi-Voice TTS & STT Mic"],
@@ -655,7 +738,11 @@ function EnglishTab() {
         ].map(([k, lbl]) => (
           <button
             key={k}
-            onClick={() => setSubTab(k)}
+            onClick={() => {
+              setSubTab(k);
+              announce(`Opened ${lbl}`);
+            }}
+            aria-pressed={subTab === k}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
               subTab === k ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
@@ -681,23 +768,33 @@ function EnglishTab() {
           </div>
 
           {profResult && (
-            <div className="rounded-xl border border-emerald-700 bg-emerald-950/40 p-4 text-sm">
-              <strong className="text-emerald-300">Assigned CEFR Level: {profResult.cefr_level}</strong> · Score:{" "}
+            <div role="status" className="rounded-xl border border-emerald-700 bg-emerald-950/40 p-4 text-sm">
+              <strong className="text-emerald-300">✓ Assigned CEFR Level: {profResult.cefr_level}</strong> · Score:{" "}
               {profResult.score}/{profResult.total}
             </div>
           )}
 
           {data.proficiency_questions.map((q, idx) => (
             <div key={q.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-2">
-              <div className="flex justify-between text-xs text-slate-400">
-                <span>Proficiency Q{idx + 1}</span>
-                <span>CEFR {q.level}</span>
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span>Proficiency Q{idx + 1} · CEFR {q.level}</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    speak(`Proficiency question ${idx + 1}. ${q.stem}. ${q.options.map((o) => `${o.key}: ${o.text}`).join(". ")}`)
+                  }
+                  className="rounded bg-sky-700 hover:bg-sky-600 px-2 py-1 text-[11px] text-white"
+                >
+                  Read Aloud
+                </button>
               </div>
               <p className="text-sm text-white">{q.stem}</p>
-              <div className="grid sm:grid-cols-2 gap-2">
+              <div className="grid sm:grid-cols-2 gap-2" role="radiogroup" aria-label={`Proficiency question ${idx + 1}`}>
                 {q.options.map((opt) => (
                   <button
                     key={opt.key}
+                    role="radio"
+                    aria-checked={profAnswers[q.id] === opt.key}
                     onClick={() => setProfAnswers((p) => ({ ...p, [q.id]: opt.key }))}
                     className={`text-left rounded-lg border px-3 py-2 text-xs ${
                       profAnswers[q.id] === opt.key
@@ -719,6 +816,7 @@ function EnglishTab() {
           <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
             <h2 className="text-sm font-semibold text-white">Text-to-Speech (Multi-Voice Neural Audio)</h2>
             <select
+              aria-label="Select TTS Voice"
               value={voiceId}
               onChange={(e) => setVoiceId(e.target.value)}
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
@@ -730,6 +828,7 @@ function EnglishTab() {
               ))}
             </select>
             <textarea
+              aria-label="Text to recite"
               value={ttsText}
               onChange={(e) => setTtsText(e.target.value)}
               rows={3}
@@ -742,13 +841,23 @@ function EnglishTab() {
             >
               {ttsLoading ? "Synthesizing MP3..." : "Recite with Selected Voice"}
             </button>
-            {audioUrl && <audio ref={audioRef} controls src={audioUrl} className="w-full mt-2" />}
+            {audioUrl && (
+              <div className="space-y-1.5">
+                <audio ref={audioRef} controls src={audioUrl} className="w-full mt-2" />
+                {captionsEnabled && (
+                  <div className="rounded bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] text-amber-200">
+                    [Closed Caption]: {ttsText}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
             <h2 className="text-sm font-semibold text-white">Speech-to-Text (Speaking Practice)</h2>
-            <div className="text-xs text-slate-400">Target sentence to say aloud:</div>
+            <label htmlFor="expected-phrase" className="block text-xs text-slate-400">Target sentence to say aloud:</label>
             <input
+              id="expected-phrase"
               value={expectedPhrase}
               onChange={(e) => setExpectedPhrase(e.target.value)}
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-emerald-200"
@@ -760,7 +869,7 @@ function EnglishTab() {
                   listeningMic ? "bg-rose-600 animate-pulse" : "bg-sky-600 hover:bg-sky-500"
                 }`}
               >
-                {listeningMic ? "Listening..." : "Start Mic (STT)"}
+                {listeningMic ? "● Mic Listening (Visual Indicator)..." : "Start Mic (STT)"}
               </button>
               <button
                 disabled={!transcript.trim()}
@@ -771,6 +880,7 @@ function EnglishTab() {
               </button>
             </div>
             <textarea
+              aria-label="Spoken transcript"
               value={transcript}
               onChange={(e) => setTranscript(e.target.value)}
               placeholder="Your spoken speech-to-text transcript will appear here (or type to test)..."
@@ -778,9 +888,21 @@ function EnglishTab() {
               className="w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-xs text-slate-200"
             />
             {speakFeedback && (
-              <div className="rounded-lg bg-slate-950 p-3 text-xs space-y-1">
+              <div role="status" className="rounded-lg bg-slate-950 p-3 text-xs space-y-2">
                 <div className="text-emerald-300 font-medium">{speakFeedback.feedback}</div>
                 <div className="text-slate-400">Key word match: {Math.round(speakFeedback.matched_ratio * 100)}%</div>
+                <div className="flex flex-wrap gap-1">
+                  {speakFeedback.matched_words?.map((w) => (
+                    <span key={w} className="rounded bg-emerald-900/60 text-emerald-200 px-1.5 py-0.5 text-[10px]">
+                      ✓ {w}
+                    </span>
+                  ))}
+                  {speakFeedback.missed_words?.map((w) => (
+                    <span key={w} className="rounded bg-amber-900/60 text-amber-200 px-1.5 py-0.5 text-[10px]">
+                      ○ {w}
+                    </span>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -789,9 +911,10 @@ function EnglishTab() {
 
       {subTab === "vocab" && (
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-400">Recitation Voice:</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <label htmlFor="vocab-voice-select" className="text-slate-400">Recitation Voice:</label>
             <select
+              id="vocab-voice-select"
               value={voiceId}
               onChange={(e) => setVoiceId(e.target.value)}
               className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-white"
@@ -817,7 +940,7 @@ function EnglishTab() {
                   onClick={() => playTTS(v.meanings?.voice_prompt || v.word)}
                   className="mt-1 rounded bg-indigo-600/80 hover:bg-indigo-500 px-2.5 py-1 text-[11px] text-white"
                 >
-                  Listen
+                  Listen & Show Caption
                 </button>
               </div>
             ))}
@@ -829,9 +952,15 @@ function EnglishTab() {
         <div className="grid md:grid-cols-2 gap-4">
           {data.lessons.map((l) => (
             <div key={l.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-2">
-              <div className="flex justify-between text-xs text-indigo-300">
-                <span>{l.node_id}</span>
-                <span>CEFR {l.level}</span>
+              <div className="flex items-center justify-between text-xs text-indigo-300">
+                <span>{l.node_id} · CEFR {l.level}</span>
+                <button
+                  type="button"
+                  onClick={() => speak(l.content)}
+                  className="rounded bg-sky-700 hover:bg-sky-600 px-2 py-1 text-[11px] text-white"
+                >
+                  Read Lesson Aloud
+                </button>
               </div>
               <pre className="whitespace-pre-wrap font-sans text-xs text-slate-200 leading-relaxed">{l.content}</pre>
             </div>
@@ -842,7 +971,7 @@ function EnglishTab() {
       {subTab === "listening" && (
         <div className="grid md:grid-cols-2 gap-5">
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-white">Pre-Cached Listening Exercises</h3>
+            <h3 className="text-sm font-semibold text-white">Pre-Cached Listening Exercises (With Deaf Captions)</h3>
             {data.listening.map((item, i) => (
               <div key={item.id} className="rounded-xl border border-slate-800 bg-slate-900 p-3 space-y-2 text-xs">
                 <div className="flex justify-between text-indigo-300">
@@ -852,7 +981,11 @@ function EnglishTab() {
                 {item.audio_url && (
                   <audio controls src={`${API_BASE}${item.audio_url}`} className="w-full h-9" />
                 )}
-                <p className="text-slate-300">{item.transcript}</p>
+                {captionsEnabled && (
+                  <div className="rounded bg-slate-950 border border-slate-700 p-2 text-amber-200">
+                    <strong>[Transcript / Caption]:</strong> {item.transcript}
+                  </div>
+                )}
               </div>
             ))}
           </div>
