@@ -1,0 +1,236 @@
+import os
+import json
+import re
+import uuid
+from pathlib import Path
+import psycopg
+from psycopg.types.json import Jsonb
+import dns.resolver
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+ENV_PATH = BASE_DIR / ".env"
+SCHEMA_PATH = BASE_DIR / "schema.sql"
+SEED_DATA_DIR = BASE_DIR / "seed_data"
+TEST_UUID_NS = uuid.UUID("c3d4e5f6-a7b8-4901-cdef-3456789012cd")
+
+load_dotenv(ENV_PATH)
+raw_db_url = os.getenv("DATABASE_URL") or os.getenv("DATABASE_URL_DIRECT")
+
+if not raw_db_url:
+    raise ValueError("DATABASE_URL or DATABASE_URL_DIRECT must be provided in backend/.env")
+
+def get_connection():
+    """Establish connection to Neon DB with DNS resolution fallback."""
+    m = re.match(r"postgresql://([^:]+):([^@]+)@([^:/]+)(?::(\d+))?/([^?]+)(?:\?(.+))?", raw_db_url)
+    if not m:
+        return psycopg.connect(raw_db_url)
+
+    user, password, host, port, dbname, query = m.groups()
+    port = port or "5432"
+
+    try:
+        r = dns.resolver.Resolver()
+        r.nameservers = ["8.8.8.8", "1.1.1.1"]
+        answers = r.resolve(host, "A")
+        ip = str(answers[0])
+        conn_str = f"host={host} hostaddr={ip} port={port} dbname={dbname} user={user} password={password} sslmode=require"
+    except Exception as e:
+        print(f"DNS fallback note: {e}, using direct host string", flush=True)
+        conn_str = f"host={host} port={port} dbname={dbname} user={user} password={password} sslmode=require"
+
+    return psycopg.connect(conn_str)
+
+def run_migration_and_seed():
+    print("Connecting to Neon PostgreSQL...", flush=True)
+    conn = get_connection()
+    with conn:
+        cur = conn.cursor()
+
+        # 1. Execute schema.sql and ensure solution_code column
+        print("Executing schema.sql...", flush=True)
+        with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
+            cur.execute(f.read())
+        cur.execute("ALTER TABLE coding_problems ADD COLUMN IF NOT EXISTS solution_code JSONB DEFAULT '{}';")
+
+        # 2. Default Initial Tenant
+        default_tenant_id = "00000000-0000-0000-0000-000000000001"
+        cur.execute("""
+            INSERT INTO tenants (id, name, type, settings)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (id) DO NOTHING;
+        """, (
+            default_tenant_id,
+            "Vidhwan Labs Demonstration Workspace",
+            "college",
+            Jsonb({"monthly_ai_budget": 50.0, "languages": ["en", "hi", "kn"]})
+        ))
+
+        # 3. Pack & Taxonomy Nodes
+        with open(SEED_DATA_DIR / "placement_pack.json", "r", encoding="utf-8") as f:
+            pack_data = json.load(f)
+
+        pack = pack_data["pack"]
+        cur.execute("""
+            INSERT INTO packs (pack_id, display_name)
+            VALUES (%s, %s)
+            ON CONFLICT (pack_id) DO UPDATE SET display_name = EXCLUDED.display_name;
+        """, (pack["pack_id"], pack["display_name"]))
+
+        pv = pack_data["pack_version"]
+        cur.execute("""
+            INSERT INTO pack_versions (pack_id, version, manifest, status)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (pack_id, version) DO UPDATE SET manifest = EXCLUDED.manifest;
+        """, (pack["pack_id"], pv["version"], Jsonb(pv["manifest"]), pv["status"]))
+
+        cur.execute("""
+            INSERT INTO tenant_packs (tenant_id, pack_id, pinned_version, enabled)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (tenant_id, pack_id) DO NOTHING;
+        """, (default_tenant_id, pack["pack_id"], pv["version"], True))
+
+        node_rows = [
+            (n["id"], pack["pack_id"], n["parent_id"], n["name"], Jsonb(n["translations"]))
+            for n in pack_data["taxonomy_nodes"]
+        ]
+        cur.executemany("""
+            INSERT INTO taxonomy_nodes (id, pack_id, parent_id, name, translations)
+            VALUES (%s, %s, %s, %s, %s)
+            ON CONFLICT (id) DO UPDATE SET
+                name = EXCLUDED.name,
+                translations = EXCLUDED.translations;
+        """, node_rows)
+
+        # 4. Batch Ingest Exact 300 Verified Aptitude MCQs + Answer Keys (100 per area)
+        cur.execute("DELETE FROM questions WHERE id::text LIKE '11111111-0000-0000-0000-%';")
+        q_rows = []
+        k_rows = []
+        with open(SEED_DATA_DIR / "aptitude_300.json", "r", encoding="utf-8") as f:
+            items = json.load(f)
+        for item in items:
+            q_rows.append((
+                item["id"], item["node_id"], item["difficulty"], item["language"],
+                item["stem"], Jsonb(item["options"]), item["verified_by"]
+            ))
+            k_rows.append((item["id"], item["correct_option"], item["explanation"]))
+
+        cur.executemany("""
+            INSERT INTO questions (id, node_id, difficulty, language, stem, options, verified_by)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (id) DO UPDATE SET
+                node_id = EXCLUDED.node_id,
+                difficulty = EXCLUDED.difficulty,
+                stem = EXCLUDED.stem,
+                options = EXCLUDED.options,
+                verified_by = EXCLUDED.verified_by;
+        """, q_rows)
+
+        cur.executemany("""
+            INSERT INTO question_answer_keys (question_id, correct_option, explanation)
+            VALUES (%s, %s, %s)
+            ON CONFLICT (question_id) DO UPDATE SET
+                correct_option = EXCLUDED.correct_option,
+                explanation = EXCLUDED.explanation;
+        """, k_rows)
+        print(f"Batched {len(q_rows)} verified questions and answer keys.", flush=True)
+
+        # 5. Batch Ingest 60 Coding Problems & Verified Test Cases
+        coding_file = SEED_DATA_DIR / "coding_60.json"
+        with open(coding_file, "r", encoding="utf-8") as f:
+            coding_items = json.load(f)
+
+        prob_ids = [p["id"] for p in coding_items]
+        cur.execute("DELETE FROM coding_tests WHERE problem_id = ANY(%s::uuid[]);", (prob_ids,))
+
+        prob_rows = []
+        test_rows = []
+        for prob in coding_items:
+            prob_rows.append((
+                prob["id"], prob["node_id"], prob["difficulty"], prob["statement"], prob["constraints"],
+                prob["time_limit_ms"], prob["memory_limit_mb"], Jsonb(prob["starter_code"]),
+                Jsonb(prob.get("solution_code", {})), prob["comparison_rule"]
+            ))
+            for test in prob["tests"]:
+                test_id = str(uuid.uuid5(TEST_UUID_NS, f"{prob['id']}-test-{test['test_order']}"))
+                test_rows.append((test_id, prob["id"], test["kind"], test["input"], test["expected_output"], test["test_order"]))
+
+        cur.executemany("""
+            INSERT INTO coding_problems (
+                id, node_id, difficulty, statement, constraints,
+                time_limit_ms, memory_limit_mb, starter_code, solution_code, comparison_rule
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (id) DO UPDATE SET
+                node_id = EXCLUDED.node_id,
+                difficulty = EXCLUDED.difficulty,
+                statement = EXCLUDED.statement,
+                constraints = EXCLUDED.constraints,
+                starter_code = EXCLUDED.starter_code,
+                solution_code = EXCLUDED.solution_code;
+        """, prob_rows)
+
+        cur.executemany("""
+            INSERT INTO coding_tests (id, problem_id, kind, input, expected_output, test_order)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            ON CONFLICT (id) DO UPDATE SET
+                kind = EXCLUDED.kind,
+                input = EXCLUDED.input,
+                expected_output = EXCLUDED.expected_output,
+                test_order = EXCLUDED.test_order;
+        """, test_rows)
+        print(f"Batched {len(prob_rows)} coding problems and {len(test_rows)} test cases.", flush=True)
+
+        # 6. Batch Ingest 8 Interview Subject Sets
+        with open(SEED_DATA_DIR / "interview_8_subjects.json", "r", encoding="utf-8") as f:
+            interview_items = json.load(f)
+
+        int_rows = [
+            (
+                q["id"], q["subject"], q["difficulty"], q["question_text"],
+                Jsonb(q["key_points"]), Jsonb(q["common_mistakes"]), Jsonb(q["rubric"])
+            )
+            for q in interview_items
+        ]
+        cur.executemany("""
+            INSERT INTO interview_questions (id, subject, difficulty, question_text, key_points, common_mistakes, rubric)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (id) DO UPDATE SET
+                subject = EXCLUDED.subject,
+                difficulty = EXCLUDED.difficulty,
+                question_text = EXCLUDED.question_text,
+                key_points = EXCLUDED.key_points,
+                common_mistakes = EXCLUDED.common_mistakes,
+                rubric = EXCLUDED.rubric;
+        """, int_rows)
+        print(f"Batched {len(int_rows)} technical interview questions.", flush=True)
+
+        # 7. Verification queries
+        print("\n--- Neon Database Verification ---", flush=True)
+        cur.execute("SELECT node_id, COUNT(*) FROM questions GROUP BY node_id ORDER BY node_id;")
+        for node_id, cnt in cur.fetchall():
+            print(f"  questions[{node_id}]: {cnt}")
+
+        cur.execute("SELECT COUNT(*) FROM questions;")
+        q_total = cur.fetchone()[0]
+        cur.execute("SELECT COUNT(*) FROM question_answer_keys;")
+        k_total = cur.fetchone()[0]
+        print(f"Total Questions: {q_total} | Answer Keys: {k_total}")
+
+        cur.execute("SELECT node_id, COUNT(*) FROM coding_problems GROUP BY node_id ORDER BY node_id;")
+        for node_id, cnt in cur.fetchall():
+            print(f"  coding_problems[{node_id}]: {cnt}")
+
+        cur.execute("SELECT kind, COUNT(*) FROM coding_tests GROUP BY kind ORDER BY kind;")
+        for kind, cnt in cur.fetchall():
+            print(f"  coding_tests[{kind}]: {cnt}")
+
+        cur.execute("SELECT subject, COUNT(*) FROM interview_questions GROUP BY subject ORDER BY subject;")
+        for subj, cnt in cur.fetchall():
+            print(f"  interview_questions[{subj}]: {cnt}")
+
+    conn.close()
+    print("\nAll data pushed and verified successfully!", flush=True)
+
+if __name__ == "__main__":
+    run_migration_and_seed()

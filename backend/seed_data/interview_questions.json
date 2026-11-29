@@ -1,0 +1,95 @@
+[
+  {
+    "id": "33333333-0000-0000-0000-000000000001",
+    "subject": "DBMS & SQL",
+    "difficulty": "medium",
+    "question_text": "Explain how database indexing works internally (specifically B-Tree indexes) and explain a scenario where the database query planner might choose a full table scan instead of using an existing index.",
+    "key_points": [
+      "B-Tree balanced tree structure (root, branch, leaf nodes with pointers)",
+      "Logarithmic search complexity O(log N)",
+      "Clustered vs Non-clustered indexing",
+      "Planner decides on cost-based analysis: small tables, high selectivity/returning majority of rows, functions applied to indexed columns"
+    ],
+    "common_mistakes": [
+      "Confusing B-Tree with Binary Search Tree",
+      "Believing indexes always speed up every query including high-volume writes",
+      "Forgetting that wrapping a column in a function (e.g. UPPER(name)) prevents standard index usage"
+    ],
+    "rubric": {
+      "correctness": "Accurately describes B-Tree structure and pointer traversal (0-5)",
+      "completeness": "Covers both the internal mechanics and query planner heuristics (0-5)",
+      "clarity": "Structured and coherent technical explanation (0-5)",
+      "depth": "Mentions cost-based optimizer, selectivity, and I/O implications (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000002",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "question_text": "What is the fundamental difference between a Process and a Thread? How does Context Switching differ between them, and what are the overhead implications?",
+    "key_points": [
+      "Process has independent address space (code, data, heap, file descriptors)",
+      "Threads share the process address space and heap, but each has its own stack and registers",
+      "Process context switch requires flushing TLB (Translation Lookaside Buffer) and changing memory mapping",
+      "Thread context switch within same process does not flush TLB and is much lighter/cheaper"
+    ],
+    "common_mistakes": [
+      "Claiming threads share stacks (each thread must have its own call stack)",
+      "Failing to mention memory page table / TLB invalidation in process context switching",
+      "Ignoring concurrency hazards like race conditions in multi-threaded programs"
+    ],
+    "rubric": {
+      "correctness": "Correct distinction between memory spaces and CPU scheduling units (0-5)",
+      "completeness": "Covers address space, resource ownership, context switch steps, and TLB impact (0-5)",
+      "clarity": "Clear, concise delivery without confusion between process/thread attributes (0-5)",
+      "depth": "Explains hardware/OS architectural overhead (registers, cache locality, TLB) (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000003",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "question_text": "Walk me through what happens under the hood when a user types 'https://google.com' into a web browser and hits Enter, from DNS resolution to the first byte rendered.",
+    "key_points": [
+      "Browser cache -> OS cache -> Resolver -> Root, TLD, Authoritative DNS lookup",
+      "TCP 3-Way Handshake (SYN, SYN-ACK, ACK)",
+      "TLS Handshake (Client Hello, Server Hello, Certificate verification, Key exchange / ECDHE, Symmetric session key)",
+      "HTTP GET request and server response (200 OK)",
+      "DOM parsing, CSSOM construction, Render tree, and layout/paint"
+    ],
+    "common_mistakes": [
+      "Skipping DNS resolution levels or jumping directly to HTTP without TCP/TLS",
+      "Not distinguishing between asymmetric encryption (handshake) and symmetric encryption (data transmission)",
+      "Ignoring rendering pipeline steps"
+    ],
+    "rubric": {
+      "correctness": "Technically precise sequencing of protocols (DNS, TCP, TLS, HTTP) (0-5)",
+      "completeness": "Follows the journey from input to rendering comprehensively (0-5)",
+      "clarity": "Logical chronological narrative (0-5)",
+      "depth": "Touches upon cryptographic exchange, port numbers, and caching at each layer (0-5)"
+    }
+  },
+  {
+    "id": "33333333-0000-0000-0000-000000000004",
+    "subject": "OOP & System Design",
+    "difficulty": "medium",
+    "question_text": "Explain the Dependency Inversion Principle (the 'D' in SOLID). How does it promote loose coupling, and how would you implement it using an interface or dependency injection?",
+    "key_points": [
+      "High-level modules should not depend on low-level modules; both should depend on abstractions",
+      "Abstractions should not depend on details; details should depend on abstractions",
+      "Inverting traditional top-down flow of control",
+      "Enables unit testing via mocking and decouples business logic from external drivers (DB, payment gateways, APIs)"
+    ],
+    "common_mistakes": [
+      "Confusing Dependency Inversion with Dependency Injection (DI is an implementation technique for DIP)",
+      "Thinking DIP means creating interfaces for every single class even with single implementations without need",
+      "Failing to explain how DIP simplifies unit testing"
+    ],
+    "rubric": {
+      "correctness": "Accurately quotes and interprets the two clauses of DIP (0-5)",
+      "completeness": "Provides clear example contrasting tightly coupled code vs interface-driven code (0-5)",
+      "clarity": "Easy to follow architectural justification (0-5)",
+      "depth": "Understands architectural boundary protection and dependency injection mechanisms (0-5)"
+    }
+  }
+]
