@@ -1,0 +1,3882 @@
+{
+  "lessons": [
+    {
+      "id": "167564e6-a867-584f-b7d9-6833a18f1dd7",
+      "node_id": "eng_speak_intro",
+      "level": "A1",
+      "language": "en",
+      "content": "### Introducing Yourself Warmly\nUse short, clear sentences:\n- *Hello, my name is Priya.*\n- *I live in Bengaluru with my family.*\n- *Nice to meet you!*\n**Tip:** Smile and speak slowly. Simple words are always great."
+    },
+    {
+      "id": "41b03afd-39a2-5cdf-b4ad-3949157a717d",
+      "node_id": "eng_vocab_home",
+      "level": "A1",
+      "language": "en",
+      "content": "### Talking About Your Home & Family\nPractice everyday sentences:\n- *I wake up at 6:30 in the morning.*\n- *My daughter goes to Class 5.*\n- *We eat dinner together at 8 PM.*\n**Pattern:** `I / We + action word` for daily habits."
+    },
+    {
+      "id": "963e87d6-6f01-5b9f-99ac-1c54aef8e895",
+      "node_id": "eng_gram_present",
+      "level": "A1",
+      "language": "en",
+      "content": "### Simple Present for Daily Routines\nUse base verb with `I, you, we, they`, and add `-s` with `he, she, it`:\n- *I cook breakfast every day.*\n- *She works at a school.*\n- *He takes the bus at 8 AM.*"
+    },
+    {
+      "id": "b51f3d31-98c1-5138-be3e-86d282bf8bf2",
+      "node_id": "eng_gram_questions",
+      "level": "A1",
+      "language": "en",
+      "content": "### Asking Simple `Wh-` Questions\nStart with the question word:\n- **What** is the price of this?\n- **Where** is the bus stop?\n- **When** does the clinic open?\n- **How much** does one kilo cost?"
+    },
+    {
+      "id": "06f98714-67cb-55c0-a75d-849e8b4888cb",
+      "node_id": "eng_vocab_market",
+      "level": "A1",
+      "language": "en",
+      "content": "### At the Grocery Market\nUseful everyday phrases:\n- *Please give me one kilo of tomatoes.*\n- *Are these apples fresh?*\n- *Can I pay by UPI or cash?*\n- *Thank you, keep the change.*"
+    },
+    {
+      "id": "ebb495c8-a287-5e3a-aec0-edb184d7d44d",
+      "node_id": "eng_vocab_health",
+      "level": "A1",
+      "language": "en",
+      "content": "### Basic Health Words\nDescribe how you feel clearly:\n- *I have a fever / headache / cough.*\n- *My throat hurts since yesterday.*\n- *I need medicine for a mild cold.*"
+    },
+    {
+      "id": "5c3059a1-f7c7-5da2-9600-bb91c2f01b1b",
+      "node_id": "eng_vocab_school",
+      "level": "A1",
+      "language": "en",
+      "content": "### School Everyday Words\nTalk easily about school tasks:\n- *Did you finish your homework?*\n- *Please pack your notebook and water bottle.*\n- *The school bus arrives at 7:45 AM.*"
+    },
+    {
+      "id": "fe17a75f-10ec-5f06-aae3-8b1c7383e686",
+      "node_id": "eng_gram_requests",
+      "level": "A2",
+      "language": "en",
+      "content": "### Making Polite Requests (`Could you...` / `May I...`)\nSound polite and confident:\n- *Excuse me, could you speak a little slowly?*\n- *May I sit here?*\n- *Could you please repeat that?*\n- *Would you mind writing it down?*"
+    },
+    {
+      "id": "3a323028-485a-56c5-8df7-fb6c8cb97e0c",
+      "node_id": "eng_gram_past",
+      "level": "A2",
+      "language": "en",
+      "content": "### Talking About Yesterday (Simple Past)\nAdd `-ed` for regular verbs, or use past forms for common verbs:\n- *I visited the clinic yesterday.*\n- *We bought fresh vegetables.*\n- *She went to school early.* (go → went)"
+    },
+    {
+      "id": "48f74299-41c9-585b-98e4-954a387427a5",
+      "node_id": "eng_speak_shopping",
+      "level": "A2",
+      "language": "en",
+      "content": "### Polite Bargaining & Checking Quality\nShop confidently in English:\n- *Is there any discount on this item?*\n- *Could you show me a smaller size?*\n- *That is a bit expensive for me. Can you make it ₹300?*"
+    },
+    {
+      "id": "3099d2fb-f521-5628-88d6-814f1f2dc580",
+      "node_id": "eng_speak_doctor",
+      "level": "A2",
+      "language": "en",
+      "content": "### Explaining Symptoms to a Doctor\nClear structure for clinic visits:\n1. Start with what hurts: *I have had a stomach ache since morning.*\n2. Mention duration: *It started two days ago.*\n3. Ask clearly: *Should I take this tablet before or after food?*"
+    },
+    {
+      "id": "1a667a91-a275-5b6c-8c96-2181300788d8",
+      "node_id": "eng_speak_ptm",
+      "level": "A2",
+      "language": "en",
+      "content": "### Talking at a Parent-Teacher Meeting\nUseful questions for teachers:\n- *Good morning, Ma'am. How is Aarav doing in Maths?*\n- *Which topic does he need more practice in?*\n- *How can I support his reading at home?*"
+    },
+    {
+      "id": "3d46793c-29ec-5de5-8a34-38cecd192e85",
+      "node_id": "eng_write_messages",
+      "level": "A2",
+      "language": "en",
+      "content": "### Writing Short WhatsApp / SMS Notes\nKeep messages clear and polite:\n- *Hello Ma'am, Riya has a mild fever today, so she will not attend school. Thank you.*\n- *Hi, I will reach the office by 10:15 AM.*"
+    },
+    {
+      "id": "d669ea1d-17db-5e84-8338-3bdc9b9d06f2",
+      "node_id": "eng_listen_announcements",
+      "level": "A2",
+      "language": "en",
+      "content": "### Understanding Station & Store Announcements\nListen for three key numbers/words:\n1. **Platform / Gate number**\n2. **Time / Delay** (*delayed by 15 minutes*)\n3. **Action** (*boarding starts now*)"
+    },
+    {
+      "id": "e6ab7607-2523-5bdc-a154-15179614f5f1",
+      "node_id": "eng_vocab_work",
+      "level": "A2",
+      "language": "en",
+      "content": "### Workplace & Office Basics\nEveryday work vocabulary:\n- *Please check my email attachment.*\n- *Let us schedule a short call at 4 PM.*\n- *Could you share the agenda for tomorrow's meeting?*"
+    },
+    {
+      "id": "c77abeb1-849a-5069-8f66-73f05e98b5db",
+      "node_id": "eng_gram_requests",
+      "level": "B1",
+      "language": "en",
+      "content": "### Softening Disagreements Politely\nIn work or community discussions, stay respectful:\n- *I see your point, however I think we could try another way.*\n- *Could we check the total cost once more?*\n- *I appreciate your help, but Friday works better for me.*"
+    },
+    {
+      "id": "2b5db828-3c43-59ef-a3df-735426f1ab66",
+      "node_id": "eng_gram_past",
+      "level": "B1",
+      "language": "en",
+      "content": "### Talking About Future Plans (`going to` vs `will`)\n- Use **going to** for already decided plans: *I am going to start an online course next week.*\n- Use **will** for quick decisions or promises: *I will send you the document right away.*"
+    },
+    {
+      "id": "0e63827e-f193-538c-b164-e970239a669e",
+      "node_id": "eng_speak_intro",
+      "level": "B1",
+      "language": "en",
+      "content": "### Giving a 30-Second Career-Restart Introduction\nStructure: **Present + Past + Goal**:\n- *Hello, I am Kavita. Earlier, I managed office records for four years. Now I am improving my English and digital skills to return to an administration role.*"
+    },
+    {
+      "id": "6e89a997-b2db-51cc-bac4-8109c5690f22",
+      "node_id": "eng_write_messages",
+      "level": "B1",
+      "language": "en",
+      "content": "### Writing a Short Formal Request Email\n1. Clear subject: *Leave Request for 12 May*\n2. Polite greeting: *Dear Sir/Madam,*\n3. One-line reason + dates\n4. Polite close: *Thank you for your understanding. Regards, Meena.*"
+    },
+    {
+      "id": "31b5f9f1-0a3d-5f6e-8d14-47ce23a64fd3",
+      "node_id": "eng_vocab_work",
+      "level": "B1",
+      "language": "en",
+      "content": "### Giving Short Opinions Clearly\nShare ideas calmly in meetings or interviews:\n- *In my opinion, starting early saves time.*\n- *One advantage is lower cost; on the other hand, delivery takes longer.*\n- *That is why I prefer the second option.*"
+    }
+  ],
+  "vocabulary_items": [
+    {
+      "id": "2979c82e-ebf7-5e8d-98de-23a187e20901",
+      "word": "breakfast",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "The first meal eaten in the morning.",
+        "en_example": "I prepare breakfast at 7 AM every day.",
+        "voice_prompt": "breakfast. I prepare breakfast at 7 AM every day."
+      },
+      "audio_path": "audio_cache/955335a23e2bd326fdef1c0f.mp3"
+    },
+    {
+      "id": "4170aa12-c2ee-58df-8986-2da9586192aa",
+      "word": "kitchen",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "The room where food is cooked.",
+        "en_example": "Please keep the clean plates in the kitchen.",
+        "voice_prompt": "kitchen. Please keep the clean plates in the kitchen."
+      },
+      "audio_path": "audio_cache/f40cf175568e8de5ce7db3d5.mp3"
+    },
+    {
+      "id": "f4b89cf8-c388-56b3-8397-3881c377b122",
+      "word": "neighbor",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A person who lives next door or nearby.",
+        "en_example": "Our neighbor helped us carry the heavy box.",
+        "voice_prompt": "neighbor. Our neighbor helped us carry the heavy box."
+      },
+      "audio_path": "audio_cache/a7272081b401b43ebc99354d.mp3"
+    },
+    {
+      "id": "2591fefe-5745-540b-bb4b-ab4cbc04dec2",
+      "word": "routine",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A regular order of things you do every day.",
+        "en_example": "A calm morning routine makes the whole day easier.",
+        "voice_prompt": "routine. A calm morning routine makes the whole day easier."
+      },
+      "audio_path": "audio_cache/bcd676c9b37e5b3953a9b26a.mp3"
+    },
+    {
+      "id": "c7131540-7279-58e5-9787-970bc86fe898",
+      "word": "chore",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A small routine household job like sweeping or washing.",
+        "en_example": "We share household chores on Sunday mornings.",
+        "voice_prompt": "chore. We share household chores on Sunday mornings."
+      },
+      "audio_path": "audio_cache/28ea792913b65ab9a8c3d3f3.mp3"
+    },
+    {
+      "id": "7409d1ea-eb17-5afd-9973-25f7d2b57d66",
+      "word": "grocery",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Food and everyday items bought for the home.",
+        "en_example": "I need to buy groceries on my way home.",
+        "voice_prompt": "grocery. I need to buy groceries on my way home."
+      },
+      "audio_path": "audio_cache/f0479cda9e462b028a1dba32.mp3"
+    },
+    {
+      "id": "cc002122-686f-55f3-903e-5904bed78a52",
+      "word": "laundry",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Clothes that need to be washed or have just been washed.",
+        "en_example": "I will fold the dry laundry in the evening.",
+        "voice_prompt": "laundry. I will fold the dry laundry in the evening."
+      },
+      "audio_path": "audio_cache/b239b16202265fc8e987e4aa.mp3"
+    },
+    {
+      "id": "b8a47f30-998a-5ca9-9130-2a206cd9f69c",
+      "word": "utensil",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A tool used for cooking or eating, like a spoon or pan.",
+        "en_example": "Wash the cooking utensils before sleeping.",
+        "voice_prompt": "utensil. Wash the cooking utensils before sleeping."
+      },
+      "audio_path": "audio_cache/ed1f5e87d941bf1898f22170.mp3"
+    },
+    {
+      "id": "ffdb0380-b431-5b7b-aafd-e048939b0122",
+      "word": "tidy",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Clean, neat, and with everything in its proper place.",
+        "en_example": "Please keep your study table tidy.",
+        "voice_prompt": "tidy. Please keep your study table tidy."
+      },
+      "audio_path": "audio_cache/3f9c5adbe6e3ee6e6f82f930.mp3"
+    },
+    {
+      "id": "adb735cc-b93e-5061-a307-5acf915e07f4",
+      "word": "guest",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A visitor invited to your home.",
+        "en_example": "We made hot tea for our evening guests.",
+        "voice_prompt": "guest. We made hot tea for our evening guests."
+      },
+      "audio_path": "audio_cache/4519cf5ba259607e0e217214.mp3"
+    },
+    {
+      "id": "29dffae7-56ca-597a-9d36-7cef4d6b04fc",
+      "word": "blanket",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A thick warm cover used on a bed.",
+        "en_example": "Take an extra blanket because tonight is cold.",
+        "voice_prompt": "blanket. Take an extra blanket because tonight is cold."
+      },
+      "audio_path": "audio_cache/ba668a310e50ed93bc340251.mp3"
+    },
+    {
+      "id": "e2e7ce7a-771c-50e2-86a6-f531389efc81",
+      "word": "pillow",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A soft cushion for resting your head while sleeping.",
+        "en_example": "This cotton pillow is very comfortable.",
+        "voice_prompt": "pillow. This cotton pillow is very comfortable."
+      },
+      "audio_path": "audio_cache/34bed182bfc3c6eda9d02ff8.mp3"
+    },
+    {
+      "id": "5f8cd000-c6fa-568e-ab5a-2600f1b0c12c",
+      "word": "curtain",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Cloth hung over a window to block light or give privacy.",
+        "en_example": "Open the curtains to let fresh sunlight in.",
+        "voice_prompt": "curtain. Open the curtains to let fresh sunlight in."
+      },
+      "audio_path": "audio_cache/71ed6127536de2abeb070379.mp3"
+    },
+    {
+      "id": "1fb4d000-e8c1-5da4-bfcd-433f8a45fada",
+      "word": "fridge",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A cold kitchen appliance that keeps food fresh.",
+        "en_example": "Put the leftover milk back in the fridge.",
+        "voice_prompt": "fridge. Put the leftover milk back in the fridge."
+      },
+      "audio_path": "audio_cache/ef6a9af1465540334f43fef7.mp3"
+    },
+    {
+      "id": "9e532690-0ceb-5ccc-a1b1-7187344eb08a",
+      "word": "kettle",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A pot used for boiling water quickly.",
+        "en_example": "Boil water in the kettle for tea.",
+        "voice_prompt": "kettle. Boil water in the kettle for tea."
+      },
+      "audio_path": "audio_cache/d46e918824145daedba29d56.mp3"
+    },
+    {
+      "id": "633a5304-3988-5843-a8c0-6f7e39610c11",
+      "word": "repair",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "To fix something that is broken or not working.",
+        "en_example": "We called a plumber to repair the leaking tap.",
+        "voice_prompt": "repair. We called a plumber to repair the leaking tap."
+      },
+      "audio_path": "audio_cache/616a1e158cf1c3b004e49b99.mp3"
+    },
+    {
+      "id": "7bb03557-5822-5cdd-97e1-b3c431a14b7d",
+      "word": "electricity",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Power that runs lights, fans, and home appliances.",
+        "en_example": "The electricity went out for ten minutes during the rain.",
+        "voice_prompt": "electricity. The electricity went out for ten minutes during the rain."
+      },
+      "audio_path": "audio_cache/d6ecaf98cc35e61c5575ef5d.mp3"
+    },
+    {
+      "id": "4f9c5279-c13f-572c-844b-2c43b99bc357",
+      "word": "rent",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Monthly money paid to live in a house or flat.",
+        "en_example": "We pay the house rent on the fifth of every month.",
+        "voice_prompt": "rent. We pay the house rent on the fifth of every month."
+      },
+      "audio_path": "audio_cache/936ce0e1686fae007e7ec87d.mp3"
+    },
+    {
+      "id": "7b0c6bdf-c0a9-5556-ad7e-0dce8973857e",
+      "word": "comfortable",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Giving a pleasant feeling of ease and relaxation.",
+        "en_example": "Please sit on the sofa and make yourself comfortable.",
+        "voice_prompt": "comfortable. Please sit on the sofa and make yourself comfortable."
+      },
+      "audio_path": "audio_cache/13f3f7e74c103c509c8bcd6a.mp3"
+    },
+    {
+      "id": "7dc9cb9c-8431-5b1b-8c64-a04da48b82a2",
+      "word": "celebrate",
+      "level": "A1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "To do something special for a happy event or festival.",
+        "en_example": "We celebrate festivals together with sweets and lights.",
+        "voice_prompt": "celebrate. We celebrate festivals together with sweets and lights."
+      },
+      "audio_path": "audio_cache/a56028319566c9b61a7139b5.mp3"
+    },
+    {
+      "id": "cbe46a91-b9ca-5152-af6e-b146f4f0620e",
+      "word": "relative",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A member of your extended family such as an aunt or cousin.",
+        "en_example": "Our relatives are visiting us this weekend.",
+        "voice_prompt": "relative. Our relatives are visiting us this weekend."
+      },
+      "audio_path": "audio_cache/a4b8a7b1cd247cbaa5167ea4.mp3"
+    },
+    {
+      "id": "690c8783-460b-59ef-bc43-46c434b0a208",
+      "word": "advice",
+      "level": "B1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Helpful guidance or suggestions about what to do.",
+        "en_example": "My sister gave me useful advice before my interview.",
+        "voice_prompt": "advice. My sister gave me useful advice before my interview."
+      },
+      "audio_path": "audio_cache/9d085779f68b62c03a58a224.mp3"
+    },
+    {
+      "id": "312fbf97-011b-5acc-820f-4ffdd62410e9",
+      "word": "budget",
+      "level": "B1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A plan for how to spend and save money wisely.",
+        "en_example": "Keeping a monthly budget helps control small expenses.",
+        "voice_prompt": "budget. Keeping a monthly budget helps control small expenses."
+      },
+      "audio_path": "audio_cache/65654b62a45aa48725f25419.mp3"
+    },
+    {
+      "id": "afd52055-a1ca-5421-91cf-2ab0c60f6ae5",
+      "word": "spare",
+      "level": "B1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Extra item kept ready in case it is needed.",
+        "en_example": "Keep a spare house key inside your bag.",
+        "voice_prompt": "spare. Keep a spare house key inside your bag."
+      },
+      "audio_path": "audio_cache/63431691ada39cdd90248a3c.mp3"
+    },
+    {
+      "id": "0ba7f54b-5be1-5d51-82d5-803dfbae6ac0",
+      "word": "arrange",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "To put things in neat order or plan an event.",
+        "en_example": "Let us arrange the chairs before everyone arrives.",
+        "voice_prompt": "arrange. Let us arrange the chairs before everyone arrives."
+      },
+      "audio_path": "audio_cache/0d9304f5029573dc1b7a9b67.mp3"
+    },
+    {
+      "id": "5b6757af-52ff-5485-967b-fd61af255061",
+      "word": "grateful",
+      "level": "B1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Feeling thankful for someone's kindness or help.",
+        "en_example": "I am grateful to you for picking up my parcel.",
+        "voice_prompt": "grateful. I am grateful to you for picking up my parcel."
+      },
+      "audio_path": "audio_cache/1a6eaa02e070ea53b8c26bcb.mp3"
+    },
+    {
+      "id": "b62ce37b-1adb-54f3-88db-4230cad06642",
+      "word": "habit",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Something you do often and almost without thinking.",
+        "en_example": "Reading for ten minutes a day is a good habit.",
+        "voice_prompt": "habit. Reading for ten minutes a day is a good habit."
+      },
+      "audio_path": "audio_cache/fba0b4ff1cf216f0562235a8.mp3"
+    },
+    {
+      "id": "d2e76c64-8f72-5e0e-a290-07cf85636e33",
+      "word": "peaceful",
+      "level": "A2",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "Quiet, calm, and free from noise or worry.",
+        "en_example": "Early morning is the most peaceful time at home.",
+        "voice_prompt": "peaceful. Early morning is the most peaceful time at home."
+      },
+      "audio_path": "audio_cache/86d7bcc86658a1ad44b37cc5.mp3"
+    },
+    {
+      "id": "b104438c-436a-5437-a472-e5c3e5972d39",
+      "word": "responsibility",
+      "level": "B1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "A duty or task that you are expected to take care of.",
+        "en_example": "Watering the plants every morning is his responsibility.",
+        "voice_prompt": "responsibility. Watering the plants every morning is his responsibility."
+      },
+      "audio_path": "audio_cache/58f6143eb57e470d08f1784e.mp3"
+    },
+    {
+      "id": "619e30b5-8e6d-59f6-92d8-58bc142071eb",
+      "word": "maintain",
+      "level": "B1",
+      "node_id": "eng_vocab_home",
+      "meanings": {
+        "en_definition": "To keep something in good condition over time.",
+        "en_example": "It takes daily care to maintain a small garden.",
+        "voice_prompt": "maintain. It takes daily care to maintain a small garden."
+      },
+      "audio_path": "audio_cache/bfa125984993a60aeefc218a.mp3"
+    },
+    {
+      "id": "97551ca2-0683-5ccb-a235-3d72803aa6b2",
+      "word": "price",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "The amount of money needed to buy something.",
+        "en_example": "Excuse me, what is the price of this basket?",
+        "voice_prompt": "price. Excuse me, what is the price of this basket?"
+      },
+      "audio_path": "audio_cache/35dd6caf456d8686ae6cfabe.mp3"
+    },
+    {
+      "id": "f4419c07-e331-5ec6-a883-d79f2056d2b0",
+      "word": "cheap",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Low in cost; not expensive.",
+        "en_example": "Seasonal vegetables are fresh and cheap right now.",
+        "voice_prompt": "cheap. Seasonal vegetables are fresh and cheap right now."
+      },
+      "audio_path": "audio_cache/b62f640364af9889d3388a3d.mp3"
+    },
+    {
+      "id": "6d3cda7f-fb7a-5381-99ae-fee87628c790",
+      "word": "expensive",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Costing a lot of money.",
+        "en_example": "That winter coat is too expensive for my budget.",
+        "voice_prompt": "expensive. That winter coat is too expensive for my budget."
+      },
+      "audio_path": "audio_cache/d441c05f412240995a62e66e.mp3"
+    },
+    {
+      "id": "ae551b73-5306-5710-852d-5694a95f1f50",
+      "word": "discount",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A reduction in the usual price of an item.",
+        "en_example": "Is there a festive discount on steel bottles?",
+        "voice_prompt": "discount. Is there a festive discount on steel bottles?"
+      },
+      "audio_path": "audio_cache/ca34cf456a7868adc9739333.mp3"
+    },
+    {
+      "id": "92849657-563e-5597-bb26-e2bd3aceaa55",
+      "word": "receipt",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A printed or paper slip showing you paid for something.",
+        "en_example": "Please give me the receipt for this purchase.",
+        "voice_prompt": "receipt. Please give me the receipt for this purchase."
+      },
+      "audio_path": "audio_cache/f960f59ceec50bfd02a358b9.mp3"
+    },
+    {
+      "id": "94563db9-f67e-599e-9a84-a2987d19f738",
+      "word": "cash",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Money in the form of notes and coins.",
+        "en_example": "Do you accept digital payment or only cash?",
+        "voice_prompt": "cash. Do you accept digital payment or only cash?"
+      },
+      "audio_path": "audio_cache/dabba6b6841bcbc0da9fa1af.mp3"
+    },
+    {
+      "id": "7cb872b2-0476-59d3-8499-5f32e9561f96",
+      "word": "change",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Coins or smaller notes returned when you pay extra.",
+        "en_example": "Here is ₹500; please give me the change.",
+        "voice_prompt": "change. Here is ₹500; please give me the change."
+      },
+      "audio_path": "audio_cache/308c69a5b751e90b1da89400.mp3"
+    },
+    {
+      "id": "4f58f35d-b12a-5c6c-94f5-195ba17c9a29",
+      "word": "fresh",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Newly picked or made, not stale or spoiled.",
+        "en_example": "Are these green peas fresh today?",
+        "voice_prompt": "fresh. Are these green peas fresh today?"
+      },
+      "audio_path": "audio_cache/57030ed265df7ec8f7b40abb.mp3"
+    },
+    {
+      "id": "24e15bf0-327f-59b3-b843-82f950ca0fb2",
+      "word": "weigh",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "To measure how heavy something is on a scale.",
+        "en_example": "Could you weigh one kilogram of onions, please?",
+        "voice_prompt": "weigh. Could you weigh one kilogram of onions, please?"
+      },
+      "audio_path": "audio_cache/e34ad182e441cc8312e9a15f.mp3"
+    },
+    {
+      "id": "ff09bed2-f3fe-5304-8b9c-41e68e40cdf8",
+      "word": "dozen",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A group of twelve items.",
+        "en_example": "I would like to buy half a dozen bananas.",
+        "voice_prompt": "dozen. I would like to buy half a dozen bananas."
+      },
+      "audio_path": "audio_cache/9c161085bf72533be5a5be79.mp3"
+    },
+    {
+      "id": "89030d97-0cbc-580d-ac59-8d5fcec885ec",
+      "word": "quality",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "How good or well-made an item is.",
+        "en_example": "The fabric quality of this cotton shirt is excellent.",
+        "voice_prompt": "quality. The fabric quality of this cotton shirt is excellent."
+      },
+      "audio_path": "audio_cache/12b8b6f000082419871c14fc.mp3"
+    },
+    {
+      "id": "b3a10008-e4b6-527b-a553-b85a9524c5ef",
+      "word": "bargain",
+      "level": "B1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "To politely negotiate a lower price, or a very good deal.",
+        "en_example": "You got a great bargain on those shoes!",
+        "voice_prompt": "bargain. You got a great bargain on those shoes!"
+      },
+      "audio_path": "audio_cache/4bd6b62526324bd7ce79f74c.mp3"
+    },
+    {
+      "id": "2f0afd5e-ab51-59b8-9dc3-3c5ccebd7ad8",
+      "word": "exchange",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "To return an item and take another size or item instead.",
+        "en_example": "Can I exchange this shirt if the size does not fit?",
+        "voice_prompt": "exchange. Can I exchange this shirt if the size does not fit?"
+      },
+      "audio_path": "audio_cache/e787b3d9e457e8d933fa4eb6.mp3"
+    },
+    {
+      "id": "14d959f0-aa3f-5c1e-9496-5838e45a656a",
+      "word": "refund",
+      "level": "B1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Money given back when you return a defective item.",
+        "en_example": "The store gave a full refund for the damaged kettle.",
+        "voice_prompt": "refund. The store gave a full refund for the damaged kettle."
+      },
+      "audio_path": "audio_cache/a4a999886225906f1f273179.mp3"
+    },
+    {
+      "id": "d527845a-bfc2-51c5-8912-007e66e51cbd",
+      "word": "queue",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A line of people waiting for their turn.",
+        "en_example": "Please stand in the billing queue.",
+        "voice_prompt": "queue. Please stand in the billing queue."
+      },
+      "audio_path": "audio_cache/f7ceb7400fedb82adc3e6ee4.mp3"
+    },
+    {
+      "id": "8a00ea11-95e6-5d37-8732-2e63066184dd",
+      "word": "counter",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "The table where you pay or ask for help in a shop.",
+        "en_example": "Pay for your items at counter number two.",
+        "voice_prompt": "counter. Pay for your items at counter number two."
+      },
+      "audio_path": "audio_cache/81df4565c3e2079228f198a2.mp3"
+    },
+    {
+      "id": "fab097db-0b14-54ca-b74d-5d59e6109d39",
+      "word": "basket",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A container used to carry items while shopping.",
+        "en_example": "Pick up a shopping basket near the entrance.",
+        "voice_prompt": "basket. Pick up a shopping basket near the entrance."
+      },
+      "audio_path": "audio_cache/eb5c3cdee026eeb7c6665a98.mp3"
+    },
+    {
+      "id": "a1fd3e12-9f14-549b-aeba-82adafeb0c5f",
+      "word": "pack",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "To put items neatly into a bag or box.",
+        "en_example": "Please pack the glass jars carefully.",
+        "voice_prompt": "pack. Please pack the glass jars carefully."
+      },
+      "audio_path": "audio_cache/eab93afa486b3011e2b280a2.mp3"
+    },
+    {
+      "id": "49d7bda4-9bd0-5936-9dad-7ac67d71d85f",
+      "word": "stall",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A small open shop or table in a street market.",
+        "en_example": "That fruit stall near the corner sells sweet mangoes.",
+        "voice_prompt": "stall. That fruit stall near the corner sells sweet mangoes."
+      },
+      "audio_path": "audio_cache/4863f30c93fcb1db83416c3b.mp3"
+    },
+    {
+      "id": "c8b6330c-0384-5cce-8094-573b3861a12a",
+      "word": "total",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "The full combined amount to pay.",
+        "en_example": "What is the total bill for all five items?",
+        "voice_prompt": "total. What is the total bill for all five items?"
+      },
+      "audio_path": "audio_cache/5da98c52e331aa4b0f1396aa.mp3"
+    },
+    {
+      "id": "c54ce5f0-d089-5404-b48c-1a99a5663687",
+      "word": "affordable",
+      "level": "B1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Priced reasonably so most people can buy it.",
+        "en_example": "We are looking for an affordable mobile phone.",
+        "voice_prompt": "affordable. We are looking for an affordable mobile phone."
+      },
+      "audio_path": "audio_cache/f82eb92a0e40efef5e5324e1.mp3"
+    },
+    {
+      "id": "cd2c85b6-0d91-5fbd-92bf-23dd7c441b49",
+      "word": "compare",
+      "level": "B1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "To check two or more items to see differences in price or quality.",
+        "en_example": "Always compare prices before buying electronics.",
+        "voice_prompt": "compare. Always compare prices before buying electronics."
+      },
+      "audio_path": "audio_cache/3d19b7af5052f9d5f39ba371.mp3"
+    },
+    {
+      "id": "90ef9638-28bb-54e2-892c-78eff1bbdfc9",
+      "word": "guarantee",
+      "level": "B1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A written promise to fix or replace a product if it fails.",
+        "en_example": "Does this mixer come with a one-year guarantee?",
+        "voice_prompt": "guarantee. Does this mixer come with a one-year guarantee?"
+      },
+      "audio_path": "audio_cache/2aba8aa36570b64bbc70896b.mp3"
+    },
+    {
+      "id": "7c107b80-0362-5794-b894-a03e398e134d",
+      "word": "available",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Ready to be bought or used right now.",
+        "en_example": "Is this dress available in medium size?",
+        "voice_prompt": "available. Is this dress available in medium size?"
+      },
+      "audio_path": "audio_cache/7eb1237a68f059390e15dbc3.mp3"
+    },
+    {
+      "id": "756457f8-0e02-5e6e-8983-0688e942617d",
+      "word": "expired",
+      "level": "B1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Past the safe date printed on food or medicine.",
+        "en_example": "Check the label to make sure the milk is not expired.",
+        "voice_prompt": "expired. Check the label to make sure the milk is not expired."
+      },
+      "audio_path": "audio_cache/5c72d595a3262d03dddab41d.mp3"
+    },
+    {
+      "id": "f4caa9d6-8538-5ce3-8b95-6f493a0024f3",
+      "word": "stallholder",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A person who runs a small stall in a market.",
+        "en_example": "The stallholder packed the fresh greens neatly.",
+        "voice_prompt": "stallholder. The stallholder packed the fresh greens neatly."
+      },
+      "audio_path": "audio_cache/d14a6024f255f1c9e4b3fbbb.mp3"
+    },
+    {
+      "id": "da884ec2-0dc5-595a-8a70-db000688e924",
+      "word": "sample",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A small piece given to try or inspect before buying.",
+        "en_example": "May I taste a small sample of the cheese?",
+        "voice_prompt": "sample. May I taste a small sample of the cheese?"
+      },
+      "audio_path": "audio_cache/090c25fa61d36b13913f91cc.mp3"
+    },
+    {
+      "id": "fc2935ef-2036-5938-8c44-dc1ef8ec3def",
+      "word": "customer",
+      "level": "A1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A person who buys goods or services from a shop.",
+        "en_example": "The shopkeeper greeted every customer politely.",
+        "voice_prompt": "customer. The shopkeeper greeted every customer politely."
+      },
+      "audio_path": "audio_cache/eab4908515c9fe489be61730.mp3"
+    },
+    {
+      "id": "247ed864-e895-52ad-bd3e-73db2aec86fa",
+      "word": "parcel",
+      "level": "A2",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "A wrapped package delivered to your home.",
+        "en_example": "A delivery parcel arrived for you this afternoon.",
+        "voice_prompt": "parcel. A delivery parcel arrived for you this afternoon."
+      },
+      "audio_path": "audio_cache/6ffae019e0dcc81ab7feaecc.mp3"
+    },
+    {
+      "id": "b657414a-444a-5978-8e96-9932425c330f",
+      "word": "reasonable",
+      "level": "B1",
+      "node_id": "eng_vocab_market",
+      "meanings": {
+        "en_definition": "Fair and sensible in price or expectation.",
+        "en_example": "₹200 for a handwoven bag sounds reasonable.",
+        "voice_prompt": "reasonable. ₹200 for a handwoven bag sounds reasonable."
+      },
+      "audio_path": "audio_cache/76dad07635e89c3680a2aecc.mp3"
+    },
+    {
+      "id": "73b3a565-d90c-5af8-b45e-5449ba0e157f",
+      "word": "fever",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A body temperature higher than normal when sick.",
+        "en_example": "My son has a mild fever since last night.",
+        "voice_prompt": "fever. My son has a mild fever since last night."
+      },
+      "audio_path": "audio_cache/1cb0131d7ec5cb6a8bb98542.mp3"
+    },
+    {
+      "id": "0eb4319b-8fa3-5e9e-991a-d449f1c6c609",
+      "word": "cough",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Pushing air suddenly out of the throat with a sound.",
+        "en_example": "Drink warm water to calm your dry cough.",
+        "voice_prompt": "cough. Drink warm water to calm your dry cough."
+      },
+      "audio_path": "audio_cache/34e8d6d2f664b55d686f668b.mp3"
+    },
+    {
+      "id": "6dbec7f7-263f-5d3d-ba28-56d29af396bb",
+      "word": "headache",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Pain inside the head.",
+        "en_example": "Rest in a quiet room if you have a headache.",
+        "voice_prompt": "headache. Rest in a quiet room if you have a headache."
+      },
+      "audio_path": "audio_cache/75c7e4b6e7a58a367957535b.mp3"
+    },
+    {
+      "id": "21043c35-a98e-5e16-988f-647d1de5ad1e",
+      "word": "clinic",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A small local center where a doctor treats patients.",
+        "en_example": "The neighborhood clinic opens at 9 AM.",
+        "voice_prompt": "clinic. The neighborhood clinic opens at 9 AM."
+      },
+      "audio_path": "audio_cache/3276c2447e5fe62041c034ca.mp3"
+    },
+    {
+      "id": "0106f479-ac7a-542f-82e4-3720be5d64af",
+      "word": "medicine",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A tablet, syrup, or drop taken to cure illness.",
+        "en_example": "Take this medicine twice a day after meals.",
+        "voice_prompt": "medicine. Take this medicine twice a day after meals."
+      },
+      "audio_path": "audio_cache/9bc95e97a073fbde48f02749.mp3"
+    },
+    {
+      "id": "66b2a2ad-f265-5217-835f-b39a7f4eb6e4",
+      "word": "appointment",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A fixed time booked to meet a doctor or professional.",
+        "en_example": "I booked a 5 PM appointment with Dr. Rao.",
+        "voice_prompt": "appointment. I booked a 5 PM appointment with Dr. Rao."
+      },
+      "audio_path": "audio_cache/296df5dded0fed17febb2e3d.mp3"
+    },
+    {
+      "id": "547dddd9-8f41-5772-b9f3-f227635df7fa",
+      "word": "symptom",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A physical sign showing that someone is unwell, like fever or fatigue.",
+        "en_example": "Tell the doctor all your symptoms clearly.",
+        "voice_prompt": "symptom. Tell the doctor all your symptoms clearly."
+      },
+      "audio_path": "audio_cache/bcc663d2a8b90f5214808a20.mp3"
+    },
+    {
+      "id": "7dc79a12-18e6-582b-a2ff-ade7231bfd15",
+      "word": "prescription",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A doctor's written note listing which medicines to buy.",
+        "en_example": "Show this prescription at the pharmacy counter.",
+        "voice_prompt": "prescription. Show this prescription at the pharmacy counter."
+      },
+      "audio_path": "audio_cache/eb9a84dd02094492c5b59d4b.mp3"
+    },
+    {
+      "id": "837777ad-fe68-5eaf-861b-58628296e4df",
+      "word": "pharmacy",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A shop where medicines are sold.",
+        "en_example": "There is a 24-hour pharmacy across the street.",
+        "voice_prompt": "pharmacy. There is a 24-hour pharmacy across the street."
+      },
+      "audio_path": "audio_cache/8fb5f7f89e831955635c5912.mp3"
+    },
+    {
+      "id": "c50519ca-f71d-5916-a76e-d6fcbdebd4f8",
+      "word": "tablet",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A small solid pill of medicine.",
+        "en_example": "Swallow one tablet with a glass of water.",
+        "voice_prompt": "tablet. Swallow one tablet with a glass of water."
+      },
+      "audio_path": "audio_cache/6ee0685e4a14ec1b01acaf08.mp3"
+    },
+    {
+      "id": "7e32a414-a145-5a64-af1b-3b41f1e52acf",
+      "word": "dizzy",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Feeling unsteady or as if the room is spinning.",
+        "en_example": "Sit down immediately if you feel dizzy.",
+        "voice_prompt": "dizzy. Sit down immediately if you feel dizzy."
+      },
+      "audio_path": "audio_cache/69faef53f163b1a66c245aa1.mp3"
+    },
+    {
+      "id": "5b0bad3c-6a02-5678-8070-6e00452377d3",
+      "word": "allergy",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A bad body reaction to certain foods, dust, or medicine.",
+        "en_example": "Let the nurse know if you have any drug allergy.",
+        "voice_prompt": "allergy. Let the nurse know if you have any drug allergy."
+      },
+      "audio_path": "audio_cache/3b90a5d4f9079f6d7f1a2a53.mp3"
+    },
+    {
+      "id": "a0aed719-1e16-5952-96bb-b66f28cf1a22",
+      "word": "stomach",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "The part of the body where food goes after eating.",
+        "en_example": "He has had a stomach ache since morning.",
+        "voice_prompt": "stomach. He has had a stomach ache since morning."
+      },
+      "audio_path": "audio_cache/5cf8a2a21d1686650de9955b.mp3"
+    },
+    {
+      "id": "d91c189f-58c1-5722-8e3d-1db17706db04",
+      "word": "throat",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "The inside passage at the back of the mouth and neck.",
+        "en_example": "Gargling with warm salt water helps a sore throat.",
+        "voice_prompt": "throat. Gargling with warm salt water helps a sore throat."
+      },
+      "audio_path": "audio_cache/722185247f3ec302fbd3fb60.mp3"
+    },
+    {
+      "id": "b8ed3853-3805-5e5c-bab8-ca4c2ef685b0",
+      "word": "rest",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Stopping work to relax or sleep so your body heals.",
+        "en_example": "The doctor advised two days of complete rest.",
+        "voice_prompt": "rest. The doctor advised two days of complete rest."
+      },
+      "audio_path": "audio_cache/ff9688af832c432940c72c3e.mp3"
+    },
+    {
+      "id": "fff95939-e333-5057-b348-e291b6ce9645",
+      "word": "recover",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "To become healthy and strong again after being sick.",
+        "en_example": "She is recovering well after taking the antibiotics.",
+        "voice_prompt": "recover. She is recovering well after taking the antibiotics."
+      },
+      "audio_path": "audio_cache/86f4f9283b4939f9f5fe1c21.mp3"
+    },
+    {
+      "id": "95ac848a-940f-5cf5-a5d9-e938e5052207",
+      "word": "checkup",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A routine medical exam to make sure you are healthy.",
+        "en_example": "It is smart to get a yearly blood checkup.",
+        "voice_prompt": "checkup. It is smart to get a yearly blood checkup."
+      },
+      "audio_path": "audio_cache/6928ac5689b7e5abe52c29c2.mp3"
+    },
+    {
+      "id": "0b9232d5-4ded-5afa-a1ac-bcfe115f1866",
+      "word": "bandage",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A strip of cloth wrapped around a cut or injury.",
+        "en_example": "Clean the cut before putting on a fresh bandage.",
+        "voice_prompt": "bandage. Clean the cut before putting on a fresh bandage."
+      },
+      "audio_path": "audio_cache/b3a32bfb4b333b1416246298.mp3"
+    },
+    {
+      "id": "879b3be0-0c5b-516d-8d72-5a763c005b49",
+      "word": "dose",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "The exact amount of medicine to take at one time.",
+        "en_example": "Do not skip your evening dose of medicine.",
+        "voice_prompt": "dose. Do not skip your evening dose of medicine."
+      },
+      "audio_path": "audio_cache/ae2761bf663d0a4c0e88dfcf.mp3"
+    },
+    {
+      "id": "fd7e57da-7cdb-5dec-9349-1b096f4272b7",
+      "word": "hydration",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Drinking enough water to keep the body healthy.",
+        "en_example": "Good hydration helps you recover faster from flu.",
+        "voice_prompt": "hydration. Good hydration helps you recover faster from flu."
+      },
+      "audio_path": "audio_cache/8d9335e8f4d2d54f94d78635.mp3"
+    },
+    {
+      "id": "fb19d63c-64d7-5943-9230-3190a026efc9",
+      "word": "emergency",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A sudden serious situation needing quick help.",
+        "en_example": "In an emergency, call the ambulance helpline right away.",
+        "voice_prompt": "emergency. In an emergency, call the ambulance helpline right away."
+      },
+      "audio_path": "audio_cache/fa307565158483ee9f3986ed.mp3"
+    },
+    {
+      "id": "bc692f3f-f56e-50c4-824c-cc40ebdc9c61",
+      "word": "vaccine",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "An injection that protects the body against a disease.",
+        "en_example": "Bring the child's vaccine card to the clinic.",
+        "voice_prompt": "vaccine. Bring the child's vaccine card to the clinic."
+      },
+      "audio_path": "audio_cache/05eeef4afa4cb9bfa9db28c6.mp3"
+    },
+    {
+      "id": "50e054cc-d98a-50a4-bec0-47def2fe3796",
+      "word": "thermometer",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A tool used to measure body temperature.",
+        "en_example": "Check his temperature with a digital thermometer.",
+        "voice_prompt": "thermometer. Check his temperature with a digital thermometer."
+      },
+      "audio_path": "audio_cache/2d52de514efd339abba40be1.mp3"
+    },
+    {
+      "id": "594955f7-fa8a-5c31-bec1-25489ec7b33c",
+      "word": "pain",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "An unpleasant hurting feeling in part of the body.",
+        "en_example": "Where do you feel the sharpest pain?",
+        "voice_prompt": "pain. Where do you feel the sharpest pain?"
+      },
+      "audio_path": "audio_cache/3a2339f0f3e042a8a8342677.mp3"
+    },
+    {
+      "id": "97fc8ea6-5ab1-575f-8c61-4bb6c2e66df8",
+      "word": "appetite",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "A natural desire to eat food.",
+        "en_example": "After the fever went down, her appetite returned.",
+        "voice_prompt": "appetite. After the fever went down, her appetite returned."
+      },
+      "audio_path": "audio_cache/86e943e4faa150e64934ad20.mp3"
+    },
+    {
+      "id": "0793c928-26dc-51e6-b397-230cdd76d407",
+      "word": "nutritious",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Full of healthy vitamins and energy for the body.",
+        "en_example": "Home-cooked dal and vegetables make a nutritious meal.",
+        "voice_prompt": "nutritious. Home-cooked dal and vegetables make a nutritious meal."
+      },
+      "audio_path": "audio_cache/4c194a9167169bf7ed5c2a88.mp3"
+    },
+    {
+      "id": "46fc5f07-d689-519e-86eb-7d343ca69ab5",
+      "word": "exercise",
+      "level": "A1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Physical activity like walking or stretching for fitness.",
+        "en_example": "A 20-minute brisk walk is great daily exercise.",
+        "voice_prompt": "exercise. A 20-minute brisk walk is great daily exercise."
+      },
+      "audio_path": "audio_cache/9db1c19fb39db9da51083886.mp3"
+    },
+    {
+      "id": "4c63cf38-777c-5815-bc2f-1891202b058a",
+      "word": "breathe",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "To take air into your lungs and let it out.",
+        "en_example": "Take a slow, deep breath and relax.",
+        "voice_prompt": "breathe. Take a slow, deep breath and relax."
+      },
+      "audio_path": "audio_cache/381a9c3205d7fbac7ee8b02f.mp3"
+    },
+    {
+      "id": "554df117-e102-54a6-803b-99a233061388",
+      "word": "infection",
+      "level": "B1",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Illness caused by germs entering the body.",
+        "en_example": "Keep the wound dry to prevent infection.",
+        "voice_prompt": "infection. Keep the wound dry to prevent infection."
+      },
+      "audio_path": "audio_cache/329046508288dd1358a6df2b.mp3"
+    },
+    {
+      "id": "cd38dccb-a5eb-5dae-a239-c86db68a73ff",
+      "word": "advice",
+      "level": "A2",
+      "node_id": "eng_vocab_health",
+      "meanings": {
+        "en_definition": "Helpful guidance given by a doctor or elder.",
+        "en_example": "Follow the doctor's dietary advice carefully.",
+        "voice_prompt": "advice. Follow the doctor's dietary advice carefully."
+      },
+      "audio_path": "audio_cache/9d085779f68b62c03a58a224.mp3"
+    },
+    {
+      "id": "1859c77f-8014-52da-a4f4-85ac1163e246",
+      "word": "homework",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Schoolwork given to students to finish at home.",
+        "en_example": "Did you finish your science homework before dinner?",
+        "voice_prompt": "homework. Did you finish your science homework before dinner?"
+      },
+      "audio_path": "audio_cache/ec7da2f63c1bf180cb749b31.mp3"
+    },
+    {
+      "id": "c100cda2-2a5e-5e4e-b4ac-ec3ba34f0943",
+      "word": "teacher",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A person who teaches students in a school.",
+        "en_example": "We are meeting the class teacher on Saturday.",
+        "voice_prompt": "teacher. We are meeting the class teacher on Saturday."
+      },
+      "audio_path": "audio_cache/9421ec20a248f20ba3bd3f43.mp3"
+    },
+    {
+      "id": "01ff715a-125d-53d1-a0a8-2f816305c670",
+      "word": "notebook",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A book of blank or lined pages for writing notes.",
+        "en_example": "Write today's English words in your notebook.",
+        "voice_prompt": "notebook. Write today's English words in your notebook."
+      },
+      "audio_path": "audio_cache/5038def90d53039f15225d91.mp3"
+    },
+    {
+      "id": "7d1e819f-c1df-5aba-aadf-3901e8c08554",
+      "word": "exam",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A formal test to check what a student has learned.",
+        "en_example": "Her final maths exam starts next Monday.",
+        "voice_prompt": "exam. Her final maths exam starts next Monday."
+      },
+      "audio_path": "audio_cache/a343daa238bb6183fc13f88c.mp3"
+    },
+    {
+      "id": "956727c5-d678-59fd-a69f-af45af174bfd",
+      "word": "attendance",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Being present at school or class.",
+        "en_example": "Good daily attendance helps students stay confident.",
+        "voice_prompt": "attendance. Good daily attendance helps students stay confident."
+      },
+      "audio_path": "audio_cache/2a7a61fd2f4d097bad2fa1b9.mp3"
+    },
+    {
+      "id": "3ecacd82-5fae-595e-8ab2-f4d7661d751e",
+      "word": "absent",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Not present at school or work on a given day.",
+        "en_example": "He was absent yesterday because of a cold.",
+        "voice_prompt": "absent. He was absent yesterday because of a cold."
+      },
+      "audio_path": "audio_cache/4362b42c69dc8d017396b319.mp3"
+    },
+    {
+      "id": "3fec14fb-b437-5bd7-9750-4f0bf9322455",
+      "word": "uniform",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Special matching clothes worn by all students at a school.",
+        "en_example": "Iron the school uniform before going to bed.",
+        "voice_prompt": "uniform. Iron the school uniform before going to bed."
+      },
+      "audio_path": "audio_cache/d06135ade13f14a3ff1aa6f7.mp3"
+    },
+    {
+      "id": "1ebcb302-1878-5358-8166-ea53ca6e52f3",
+      "word": "timetable",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A chart showing times of classes each day.",
+        "en_example": "Check the timetable before packing your school bag.",
+        "voice_prompt": "timetable. Check the timetable before packing your school bag."
+      },
+      "audio_path": "audio_cache/e1993b573b3b611f56eb5c30.mp3"
+    },
+    {
+      "id": "0e944bb1-3ff7-5618-9ce7-fe4632301369",
+      "word": "principal",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "The head leader of a school.",
+        "en_example": "The principal spoke to all parents at the assembly.",
+        "voice_prompt": "principal. The principal spoke to all parents at the assembly."
+      },
+      "audio_path": "audio_cache/5c517d20ed9e8b6aafb27b11.mp3"
+    },
+    {
+      "id": "6d4f3c7e-b237-5216-af7e-541f107e918a",
+      "word": "library",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A quiet room with books to read or borrow.",
+        "en_example": "She borrows two storybooks from the library every week.",
+        "voice_prompt": "library. She borrows two storybooks from the library every week."
+      },
+      "audio_path": "audio_cache/f1da548b385d09cd006f0f08.mp3"
+    },
+    {
+      "id": "2ab245c2-aeda-5299-9728-544d799f6df6",
+      "word": "revise",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "To study old lessons again before a test.",
+        "en_example": "Let us revise chapter three together tonight.",
+        "voice_prompt": "revise. Let us revise chapter three together tonight."
+      },
+      "audio_path": "audio_cache/e31af44023d99b651741ec0e.mp3"
+    },
+    {
+      "id": "dc158cdc-e4de-5c67-aa9b-883c69996ab5",
+      "word": "improve",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "To get better at something over time.",
+        "en_example": "His handwriting has improved a lot this term.",
+        "voice_prompt": "improve. His handwriting has improved a lot this term."
+      },
+      "audio_path": "audio_cache/93a845f058dde1460deb46a6.mp3"
+    },
+    {
+      "id": "14593d9f-09f9-5c43-addd-175835121fa5",
+      "word": "concentrate",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "To focus your full attention on one task.",
+        "en_example": "Turn off the TV so you can concentrate on studying.",
+        "voice_prompt": "concentrate. Turn off the TV so you can concentrate on studying."
+      },
+      "audio_path": "audio_cache/e5c1f38ca4f1a260e9609241.mp3"
+    },
+    {
+      "id": "6c9ec022-80d9-5ef5-8ac3-2d224c3e7ad1",
+      "word": "participate",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "To actively join in an activity or discussion.",
+        "en_example": "The teacher encouraged her to participate in class.",
+        "voice_prompt": "participate. The teacher encouraged her to participate in class."
+      },
+      "audio_path": "audio_cache/c1e8f71c14cf6d9a7ea12585.mp3"
+    },
+    {
+      "id": "119a2aa5-f028-526a-b43f-3673ba4b12f4",
+      "word": "confident",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Sure of your own ability without fear.",
+        "en_example": "Practising aloud makes students more confident speakers.",
+        "voice_prompt": "confident. Practising aloud makes students more confident speakers."
+      },
+      "audio_path": "audio_cache/d3b601bcb8925033f41042af.mp3"
+    },
+    {
+      "id": "a15737e2-f169-5c5a-aa32-29fe84a1766a",
+      "word": "progress",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Steady movement forward toward a goal.",
+        "en_example": "We are happy to see steady progress in her reading.",
+        "voice_prompt": "progress. We are happy to see steady progress in her reading."
+      },
+      "audio_path": "audio_cache/995f79df0274689f568819fa.mp3"
+    },
+    {
+      "id": "7eca39e0-c5e9-59a7-b1ff-d42851e0dde4",
+      "word": "feedback",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Helpful comments on what went well and what to improve.",
+        "en_example": "The teacher gave encouraging feedback on his essay.",
+        "voice_prompt": "feedback. The teacher gave encouraging feedback on his essay."
+      },
+      "audio_path": "audio_cache/4c5a47d112699c51481b175a.mp3"
+    },
+    {
+      "id": "3dd27cd0-dcab-5b4f-a40f-498bc46328ac",
+      "word": "permission",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Approval given by a parent or teacher to do something.",
+        "en_example": "Please sign the permission slip for the school trip.",
+        "voice_prompt": "permission. Please sign the permission slip for the school trip."
+      },
+      "audio_path": "audio_cache/bf3ee572a198835dc8e5f086.mp3"
+    },
+    {
+      "id": "79a920ba-704e-5af4-806c-c3a0c7a55475",
+      "word": "notice",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A written announcement shared by the school.",
+        "en_example": "Read the school notice about the holiday schedule.",
+        "voice_prompt": "notice. Read the school notice about the holiday schedule."
+      },
+      "audio_path": "audio_cache/e1b203a35fb1079a005b770e.mp3"
+    },
+    {
+      "id": "3af0f3d0-b182-5106-b4a4-1875e3cd9b1a",
+      "word": "fee",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Money paid to a school or course for education.",
+        "en_example": "The school fee receipt is saved on my phone.",
+        "voice_prompt": "fee. The school fee receipt is saved on my phone."
+      },
+      "audio_path": "audio_cache/f6b6f2f3f48c1c604e9fb409.mp3"
+    },
+    {
+      "id": "d8c36f6a-7332-5535-8296-de7b5c42f47c",
+      "word": "dictionary",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A book or app that explains the meanings of words.",
+        "en_example": "Look up new words in a simple English dictionary.",
+        "voice_prompt": "dictionary. Look up new words in a simple English dictionary."
+      },
+      "audio_path": "audio_cache/fc8c0db88c44f56aa2a2f0f5.mp3"
+    },
+    {
+      "id": "a7d61fb3-328b-5ef7-b7ca-d03859887c63",
+      "word": "project",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A detailed assignment built over several days.",
+        "en_example": "They built a solar-lamp science project together.",
+        "voice_prompt": "project. They built a solar-lamp science project together."
+      },
+      "audio_path": "audio_cache/8c518c5cfa794fb8db465764.mp3"
+    },
+    {
+      "id": "08cde564-dd8d-5f82-8c09-4c3e828dbd41",
+      "word": "grade",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A mark or letter showing test performance, or class year.",
+        "en_example": "He earned a very good grade in English.",
+        "voice_prompt": "grade. He earned a very good grade in English."
+      },
+      "audio_path": "audio_cache/f470c1ebbe1df599332a9ea0.mp3"
+    },
+    {
+      "id": "18f37fd4-b8d3-5058-9744-32ce196f71df",
+      "word": "explain",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "To make an idea easy for someone to understand.",
+        "en_example": "Could you explain that maths step once more?",
+        "voice_prompt": "explain. Could you explain that maths step once more?"
+      },
+      "audio_path": "audio_cache/138c99346ac7308a1a2a5c8e.mp3"
+    },
+    {
+      "id": "69d098c1-5db5-5c81-b84d-b2c3a791437d",
+      "word": "encourage",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "To give someone support and hope to keep trying.",
+        "en_example": "Parents should encourage small daily wins.",
+        "voice_prompt": "encourage. Parents should encourage small daily wins."
+      },
+      "audio_path": "audio_cache/6bf9876ef74905efa7035c97.mp3"
+    },
+    {
+      "id": "1bb6d870-a864-5eb9-86ff-81de086e3c1d",
+      "word": "discipline",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "Calm self-control and regular good habits.",
+        "en_example": "Short daily study builds strong learning discipline.",
+        "voice_prompt": "discipline. Short daily study builds strong learning discipline."
+      },
+      "audio_path": "audio_cache/217d56610affc2a7cc013c41.mp3"
+    },
+    {
+      "id": "8928d560-f63c-5548-bc8f-933f51ec2113",
+      "word": "syllabus",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "The full list of topics taught in a subject.",
+        "en_example": "Only two chapters remain in the science syllabus.",
+        "voice_prompt": "syllabus. Only two chapters remain in the science syllabus."
+      },
+      "audio_path": "audio_cache/8b3a8cdf9a7547224ad5f726.mp3"
+    },
+    {
+      "id": "96f12bc1-e85a-5e71-9f9d-a9e57145a716",
+      "word": "certificate",
+      "level": "B1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "An official paper showing completion of a course.",
+        "en_example": "She received a certificate for completing the workshop.",
+        "voice_prompt": "certificate. She received a certificate for completing the workshop."
+      },
+      "audio_path": "audio_cache/d93e99a3b5edf760ff8eaf4a.mp3"
+    },
+    {
+      "id": "51ca78bb-3552-5fff-a6ef-051b5d55e134",
+      "word": "lunchbox",
+      "level": "A1",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A small container used to carry lunch to school.",
+        "en_example": "Do not forget your lunchbox on the kitchen table.",
+        "voice_prompt": "lunchbox. Do not forget your lunchbox on the kitchen table."
+      },
+      "audio_path": "audio_cache/c7ffce76b47c9be7d32f37f1.mp3"
+    },
+    {
+      "id": "8ccba6c6-45e4-5f24-a490-45a7feaa555d",
+      "word": "assembly",
+      "level": "A2",
+      "node_id": "eng_vocab_school",
+      "meanings": {
+        "en_definition": "A morning gathering of students and teachers at school.",
+        "en_example": "The morning assembly begins at 8:15 AM.",
+        "voice_prompt": "assembly. The morning assembly begins at 8:15 AM."
+      },
+      "audio_path": "audio_cache/857b748f2f30b01cd382114e.mp3"
+    },
+    {
+      "id": "db5b2742-f958-54cc-87d1-7ad746c04534",
+      "word": "schedule",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A planned list of times for tasks and meetings.",
+        "en_example": "Let me check my schedule before confirming 3 PM.",
+        "voice_prompt": "schedule. Let me check my schedule before confirming 3 PM."
+      },
+      "audio_path": "audio_cache/f2999f0b047fdaadd5a16f2d.mp3"
+    },
+    {
+      "id": "8872bf22-d792-5138-9b40-f20709d6385c",
+      "word": "meeting",
+      "level": "A1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A gathering of people to discuss work or plans.",
+        "en_example": "We have a short team meeting every Monday.",
+        "voice_prompt": "meeting. We have a short team meeting every Monday."
+      },
+      "audio_path": "audio_cache/6641a8591690a32550fa0e4c.mp3"
+    },
+    {
+      "id": "f07b5f40-9470-5b15-8d96-0d19bbce129e",
+      "word": "email",
+      "level": "A1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "An electronic message sent over the internet.",
+        "en_example": "Please send me the details by email.",
+        "voice_prompt": "email. Please send me the details by email."
+      },
+      "audio_path": "audio_cache/0b5343b98b711ae8975be429.mp3"
+    },
+    {
+      "id": "024b0cde-1bf5-5f11-a1d3-0acf083304e5",
+      "word": "attachment",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A file or PDF sent along with an email.",
+        "en_example": "I forgot to add the resume attachment!",
+        "voice_prompt": "attachment. I forgot to add the resume attachment!"
+      },
+      "audio_path": "audio_cache/c525ef424b59b1f3730352e8.mp3"
+    },
+    {
+      "id": "7b2a84d0-bc93-559f-bdd2-e258153cb8f6",
+      "word": "deadline",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "The final time or date by which a task must be finished.",
+        "en_example": "We must submit the monthly report before Friday's deadline.",
+        "voice_prompt": "deadline. We must submit the monthly report before Friday's deadline."
+      },
+      "audio_path": "audio_cache/9ab5e2e84467205057da9094.mp3"
+    },
+    {
+      "id": "9fa05e3e-b4df-55e8-8279-2943571a4fd7",
+      "word": "colleague",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A person you work together with in the same organization.",
+        "en_example": "My colleague showed me how to use the new spreadsheet.",
+        "voice_prompt": "colleague. My colleague showed me how to use the new spreadsheet."
+      },
+      "audio_path": "audio_cache/5d1294ddb3e1a714f3d9972e.mp3"
+    },
+    {
+      "id": "28f7dfd1-7da9-5953-8ad2-b2052c3709f1",
+      "word": "resume",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A short document summarizing your skills and work experience.",
+        "en_example": "Update your resume with your recent computer skills.",
+        "voice_prompt": "resume. Update your resume with your recent computer skills."
+      },
+      "audio_path": "audio_cache/f13ca1656ace0f76ba7611d5.mp3"
+    },
+    {
+      "id": "60b63bb4-4814-5170-98d3-44c74218012c",
+      "word": "interview",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A formal conversation to check if someone fits a job.",
+        "en_example": "Speak calmly and clearly during your job interview.",
+        "voice_prompt": "interview. Speak calmly and clearly during your job interview."
+      },
+      "audio_path": "audio_cache/73b12e10c3ca058bae43b160.mp3"
+    },
+    {
+      "id": "9d55ec5c-2fd4-57fa-bdf4-19d0e8ff6192",
+      "word": "salary",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Regular monthly payment for a job.",
+        "en_example": "The job offers a starting salary plus travel allowance.",
+        "voice_prompt": "salary. The job offers a starting salary plus travel allowance."
+      },
+      "audio_path": "audio_cache/c639a2cb0726a7b679106b45.mp3"
+    },
+    {
+      "id": "0f8b5353-8469-5f9e-a1bb-f79e89b18cf9",
+      "word": "apply",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "To formally ask for a job or course by sending details.",
+        "en_example": "You can apply for this office role online.",
+        "voice_prompt": "apply. You can apply for this office role online."
+      },
+      "audio_path": "audio_cache/15bfb223e25ec9d0ac16cb66.mp3"
+    },
+    {
+      "id": "58c97dd8-ee38-55d0-845b-21779cb3769a",
+      "word": "experience",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Knowledge and skill gained from doing something over time.",
+        "en_example": "She has three years of customer-service experience.",
+        "voice_prompt": "experience. She has three years of customer-service experience."
+      },
+      "audio_path": "audio_cache/38978a40bd15fa5e1950454f.mp3"
+    },
+    {
+      "id": "260f4b3f-206c-59aa-a3eb-48740fe4a36c",
+      "word": "skill",
+      "level": "A1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "The ability to do something well through practice.",
+        "en_example": "Clear communication is a valuable workplace skill.",
+        "voice_prompt": "skill. Clear communication is a valuable workplace skill."
+      },
+      "audio_path": "audio_cache/c42867b973810fbd1ac6946e.mp3"
+    },
+    {
+      "id": "5e487a35-d6fc-5c35-9ebb-68aa1aab86ba",
+      "word": "confirm",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "To state clearly that a time, plan, or fact is true.",
+        "en_example": "Please confirm if you received the payment.",
+        "voice_prompt": "confirm. Please confirm if you received the payment."
+      },
+      "audio_path": "audio_cache/90e5e51679a6e201df314f6f.mp3"
+    },
+    {
+      "id": "b5a4ec37-2fbf-598c-911d-746c312de5ed",
+      "word": "apologize",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "To say sorry politely when a mistake happens.",
+        "en_example": "I apologize for the delay in replying to your message.",
+        "voice_prompt": "apologize. I apologize for the delay in replying to your message."
+      },
+      "audio_path": "audio_cache/90cdea9ae4ff6c637882b182.mp3"
+    },
+    {
+      "id": "d84ec787-ef2f-5f35-8309-37d78808e769",
+      "word": "clarify",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "To make a confusing point clear and easy to understand.",
+        "en_example": "Could you clarify the delivery address?",
+        "voice_prompt": "clarify. Could you clarify the delivery address?"
+      },
+      "audio_path": "audio_cache/252f59e1711b6c30db73fe0a.mp3"
+    },
+    {
+      "id": "e68f43d6-fc9a-54b4-8252-a08da1ed4825",
+      "word": "solution",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A clear way to solve a problem or difficulty.",
+        "en_example": "Let us work together to find a simple solution.",
+        "voice_prompt": "solution. Let us work together to find a simple solution."
+      },
+      "audio_path": "audio_cache/6a7025e9a951a5843dc50ad2.mp3"
+    },
+    {
+      "id": "1fa01358-62d5-5b20-8621-594eb76dfa74",
+      "word": "priority",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Something treated as more important than other tasks.",
+        "en_example": "Finishing the customer invoice is our top priority today.",
+        "voice_prompt": "priority. Finishing the customer invoice is our top priority today."
+      },
+      "audio_path": "audio_cache/fa2a309ec2c23569d672ac0c.mp3"
+    },
+    {
+      "id": "b58e160a-5175-5c31-974b-1e87ec6c54e0",
+      "word": "flexible",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Able to adjust easily when plans or timings change.",
+        "en_example": "The part-time role has flexible morning hours.",
+        "voice_prompt": "flexible. The part-time role has flexible morning hours."
+      },
+      "audio_path": "audio_cache/ecc1fe63ef2e116b5b914b91.mp3"
+    },
+    {
+      "id": "eaaf7c42-0ed8-505e-9d48-564cca763e07",
+      "word": "polite",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Showing respect and good manners when speaking.",
+        "en_example": "Always keep a polite and calm tone with customers.",
+        "voice_prompt": "polite. Always keep a polite and calm tone with customers."
+      },
+      "audio_path": "audio_cache/3761acaf4327fee1515a6957.mp3"
+    },
+    {
+      "id": "13b0fb73-668e-5b3d-adc7-a9d9ed8135f6",
+      "word": "accurate",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Completely correct and free from errors.",
+        "en_example": "Double-check the phone numbers so the list is accurate.",
+        "voice_prompt": "accurate. Double-check the phone numbers so the list is accurate."
+      },
+      "audio_path": "audio_cache/5a40dc5684f27597cc2a2d2e.mp3"
+    },
+    {
+      "id": "16e1c6ab-dab1-5822-a0f8-d0f07e49d354",
+      "word": "collaborate",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "To work jointly with others toward a shared goal.",
+        "en_example": "Two teams will collaborate on the community event.",
+        "voice_prompt": "collaborate. Two teams will collaborate on the community event."
+      },
+      "audio_path": "audio_cache/04cbdfbc13fcd944d95bbc5b.mp3"
+    },
+    {
+      "id": "1c301f18-0878-53f0-8a0b-1de1c104b4e1",
+      "word": "opportunity",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A good chance to learn, grow, or get a better role.",
+        "en_example": "This training program is a great opportunity.",
+        "voice_prompt": "opportunity. This training program is a great opportunity."
+      },
+      "audio_path": "audio_cache/c198d1ebae810dc7bc647cfe.mp3"
+    },
+    {
+      "id": "099765f8-428c-5509-8334-45e6bda47b14",
+      "word": "reliable",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Someone or something you can trust to work well every time.",
+        "en_example": "Being punctual makes you a reliable team member.",
+        "voice_prompt": "reliable. Being punctual makes you a reliable team member."
+      },
+      "audio_path": "audio_cache/f2b5fc3b7c611ec755f56ec5.mp3"
+    },
+    {
+      "id": "04145630-d192-5e7a-9051-e7c58ab83b12",
+      "word": "invoice",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A bill listing goods or services and the amount owed.",
+        "en_example": "Send the PDF invoice after completing the order.",
+        "voice_prompt": "invoice. Send the PDF invoice after completing the order."
+      },
+      "audio_path": "audio_cache/23db7b4688cf5627bb27c1dc.mp3"
+    },
+    {
+      "id": "1dba84e5-c2ea-507a-91e6-7cd1a79c3aca",
+      "word": "client",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A person or company paying for a service.",
+        "en_example": "We called the client to confirm the delivery date.",
+        "voice_prompt": "client. We called the client to confirm the delivery date."
+      },
+      "audio_path": "audio_cache/9c30c6e42d1e9c010bf93211.mp3"
+    },
+    {
+      "id": "0d0ec4f6-f466-515c-aecc-d7ed7fc5ade1",
+      "word": "manager",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A person in charge of guiding a team or shop.",
+        "en_example": "Please speak to the store manager at the desk.",
+        "voice_prompt": "manager. Please speak to the store manager at the desk."
+      },
+      "audio_path": "audio_cache/a97504fabd85762fe68b08fa.mp3"
+    },
+    {
+      "id": "05068061-229b-522c-9491-bfd491fb2452",
+      "word": "training",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "Guided practice to learn how to do a job well.",
+        "en_example": "New staff receive one week of hands-on training.",
+        "voice_prompt": "training. New staff receive one week of hands-on training."
+      },
+      "audio_path": "audio_cache/7ab6a5b5ddaa09da8660e161.mp3"
+    },
+    {
+      "id": "82dc0e89-b2b4-52e3-8c31-1208f461f2fa",
+      "word": "task",
+      "level": "A1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "A single piece of work to be completed.",
+        "en_example": "Finish one small task at a time.",
+        "voice_prompt": "task. Finish one small task at a time."
+      },
+      "audio_path": "audio_cache/397244dc1a11284dec136086.mp3"
+    },
+    {
+      "id": "e579ec33-f23f-5e1e-9bba-21d3435a65e3",
+      "word": "update",
+      "level": "A2",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "New information or the latest status of work.",
+        "en_example": "Could you share a quick update on the order?",
+        "voice_prompt": "update. Could you share a quick update on the order?"
+      },
+      "audio_path": "audio_cache/9da6170c39f0fc2dca205d61.mp3"
+    },
+    {
+      "id": "b732747e-cc3c-5a38-b76c-f5a34e10562b",
+      "word": "achieve",
+      "level": "B1",
+      "node_id": "eng_vocab_work",
+      "meanings": {
+        "en_definition": "To successfully reach a goal through steady effort.",
+        "en_example": "With 15 minutes of daily practice, you can achieve fluency.",
+        "voice_prompt": "achieve. With 15 minutes of daily practice, you can achieve fluency."
+      },
+      "audio_path": "audio_cache/839ec42e7280082dd7a4b3af.mp3"
+    }
+  ],
+  "listening_items": [
+    {
+      "id": "96489921-441d-5b46-b1bc-0fd50e74a3a2",
+      "level": "A1",
+      "audio_path": "audio_cache/a9eed46e3836cd3ace33c7c6.mp3",
+      "transcript": "Good morning! Two packets of milk and one loaf of brown bread, please. That will be ninety rupees.",
+      "check_questions": [
+        {
+          "q": "How much is the total?",
+          "options": [
+            "₹50",
+            "₹90",
+            "₹120",
+            "₹40"
+          ],
+          "ans": "₹90"
+        }
+      ]
+    },
+    {
+      "id": "0f2794db-ccb9-5240-a08c-3209caf85838",
+      "level": "A1",
+      "audio_path": "audio_cache/7418664245118fc38c8f429c.mp3",
+      "transcript": "Attention passengers: the 10:15 AM train to Mysuru will arrive on Platform 3 in five minutes.",
+      "check_questions": [
+        {
+          "q": "Which platform does the train arrive on?",
+          "options": [
+            "Platform 1",
+            "Platform 2",
+            "Platform 3",
+            "Platform 5"
+          ],
+          "ans": "Platform 3"
+        }
+      ]
+    },
+    {
+      "id": "b1b13c54-d49e-5716-bef1-aa2e5fdecdd5",
+      "level": "A1",
+      "audio_path": "audio_cache/970882d12bf3511323f09b97.mp3",
+      "transcript": "Excuse me, where is the nearest pharmacy? Walk straight past the park and turn left at the bakery.",
+      "check_questions": [
+        {
+          "q": "Where should you turn left?",
+          "options": [
+            "At the school",
+            "At the bakery",
+            "At the bank",
+            "At the hospital"
+          ],
+          "ans": "At the bakery"
+        }
+      ]
+    },
+    {
+      "id": "9aa5a466-2501-5d96-b308-e4c52115ffe5",
+      "level": "A2",
+      "audio_path": "audio_cache/f999c1f393f43018b91822cc.mp3",
+      "transcript": "Doctor: Take this blue tablet after breakfast for three days, and drink plenty of warm water.",
+      "check_questions": [
+        {
+          "q": "When should the patient take the blue tablet?",
+          "options": [
+            "Before sleep",
+            "After breakfast",
+            "Before dinner",
+            "Every hour"
+          ],
+          "ans": "After breakfast"
+        }
+      ]
+    },
+    {
+      "id": "8fc1567a-baed-5d0f-85ee-ca4c4c3becbe",
+      "level": "A2",
+      "audio_path": "audio_cache/7eae533bf67dccd454647803.mp3",
+      "transcript": "Teacher: Aarav reads well, and he is very polite. Let us encourage him to practice multiplication tables for ten minutes daily.",
+      "check_questions": [
+        {
+          "q": "What should Aarav practice for 10 minutes daily?",
+          "options": [
+            "Handwriting",
+            "Multiplication tables",
+            "Drawing",
+            "Spelling"
+          ],
+          "ans": "Multiplication tables"
+        }
+      ]
+    },
+    {
+      "id": "343bcc12-712e-5c0b-ac06-0c5aacbc8648",
+      "level": "A2",
+      "audio_path": "audio_cache/8e7a9f0238b2a9e39d8ee8f0.mp3",
+      "transcript": "Announcement: Our clinic counter closes for lunch from 1:30 PM to 2:15 PM. Emergency care remains open.",
+      "check_questions": [
+        {
+          "q": "When does the counter reopen after lunch?",
+          "options": [
+            "1:30 PM",
+            "2:00 PM",
+            "2:15 PM",
+            "3:00 PM"
+          ],
+          "ans": "2:15 PM"
+        }
+      ]
+    },
+    {
+      "id": "41f5d755-f1f0-50ab-9388-8da8aa84a47a",
+      "level": "A2",
+      "audio_path": "audio_cache/bc6eb74fe6170451cc253919.mp3",
+      "transcript": "Shopkeeper: Today we have a twenty percent discount on cotton bedsheets, and you can exchange them within seven days with the bill.",
+      "check_questions": [
+        {
+          "q": "Within how many days can you exchange the bedsheets?",
+          "options": [
+            "2 days",
+            "5 days",
+            "7 days",
+            "14 days"
+          ],
+          "ans": "7 days"
+        }
+      ]
+    },
+    {
+      "id": "7290fa1e-29fb-548a-a1e0-534abb6d1410",
+      "level": "B1",
+      "audio_path": "audio_cache/276a8f35788ec7a268a6bf34.mp3",
+      "transcript": "Manager: Hello Meena, please check the client invoice by 4 PM today and send me an update if any phone number is missing.",
+      "check_questions": [
+        {
+          "q": "By what time should Meena check the invoice?",
+          "options": [
+            "12 PM",
+            "2 PM",
+            "4 PM",
+            "6 PM"
+          ],
+          "ans": "4 PM"
+        }
+      ]
+    },
+    {
+      "id": "1e0f6688-daff-519b-bd1e-adb7c81ad218",
+      "level": "B1",
+      "audio_path": "audio_cache/774231abe3f75347a6b721ba.mp3",
+      "transcript": "Interviewer: Tell me about a challenge you solved recently. Meena: When our delivery was delayed, I called the customer early to explain and offered a new time slot.",
+      "check_questions": [
+        {
+          "q": "How did Meena handle the delayed delivery?",
+          "options": [
+            "She ignored the call",
+            "She called the customer early and offered a new slot",
+            "She cancelled the order",
+            "She blamed the driver"
+          ],
+          "ans": "She called the customer early and offered a new slot"
+        }
+      ]
+    },
+    {
+      "id": "b62f2e53-49c9-522d-add4-38b5626c058f",
+      "level": "B1",
+      "audio_path": "audio_cache/53819fe05e9739ce9fc06c6d.mp3",
+      "transcript": "Bank Clerk: To update your address, please fill out form B, attach a copy of your electricity bill, and sign at the bottom right.",
+      "check_questions": [
+        {
+          "q": "Which document is attached to update the address?",
+          "options": [
+            "Passport photo",
+            "Electricity bill",
+            "School ID",
+            "Bus pass"
+          ],
+          "ans": "Electricity bill"
+        }
+      ]
+    }
+  ],
+  "role_play_scenarios": [
+    {
+      "id": "rp-ptm-teacher",
+      "level": "A2",
+      "scenario_title": "Talking to Your Child's Teacher (PTM)",
+      "persona_and_scope_rules": "Persona: Kind primary/high-school teacher. Stay within parent-teacher meeting topics (homework, attendance, strengths, study tips). Use simple English at A2 level, encourage the learner warmly, and offer at most 1–2 gentle phrasing tips per turn.",
+      "turn_limit": 8
+    },
+    {
+      "id": "rp-doctor-visit",
+      "level": "A2",
+      "scenario_title": "Describing Symptoms to a Doctor",
+      "persona_and_scope_rules": "Persona: Patient general physician at a local clinic. Ask simple follow-up questions about fever, duration, allergies, and explain prescription timing clearly.",
+      "turn_limit": 8
+    },
+    {
+      "id": "rp-market-shopping",
+      "level": "A1",
+      "scenario_title": "Grocery Shopping & Polite Bargaining",
+      "persona_and_scope_rules": "Persona: Friendly vegetable and fruit vendor. Help the learner practice weights (kilos), asking prices, checking freshness, and paying via UPI/cash.",
+      "turn_limit": 8
+    },
+    {
+      "id": "rp-directions-ticket",
+      "level": "A1",
+      "scenario_title": "Asking Directions & Booking a Ticket",
+      "persona_and_scope_rules": "Persona: Helpful railway/bus counter clerk. Practice asking platform numbers, ticket prices, departure times, and confirming destination.",
+      "turn_limit": 8
+    },
+    {
+      "id": "rp-workplace-intro",
+      "level": "A2",
+      "scenario_title": "Introducing Yourself at a New Workplace",
+      "persona_and_scope_rules": "Persona: Welcoming team coordinator. Practice short introductions, daily responsibilities, and polite greetings.",
+      "turn_limit": 8
+    },
+    {
+      "id": "rp-career-interview",
+      "level": "B1",
+      "scenario_title": "Career-Restart Job Interview",
+      "persona_and_scope_rules": "Persona: Encouraging HR interviewer for an office/customer-support role. Ask about past experience, strengths, gap explanation, and availability.",
+      "turn_limit": 10
+    },
+    {
+      "id": "rp-phone-appointment",
+      "level": "A2",
+      "scenario_title": "Booking a Clinic or Service Appointment by Phone",
+      "persona_and_scope_rules": "Persona: Polite clinic receptionist. Practice stating name, preferred day/time, and confirming details clearly.",
+      "turn_limit": 8
+    },
+    {
+      "id": "rp-school-office",
+      "level": "A2",
+      "scenario_title": "Asking for a School Bonafide / Transfer Form",
+      "persona_and_scope_rules": "Persona: Helpful school office clerk. Practice polite requests (`Could you please...`), document names, and pickup dates.",
+      "turn_limit": 8
+    },
+    {
+      "id": "rp-restaurant-order",
+      "level": "A1",
+      "scenario_title": "Ordering Food Politely at a Cafe",
+      "persona_and_scope_rules": "Persona: Friendly cafe server. Practice ordering food/drinks, asking ingredients, and requesting the bill.",
+      "turn_limit": 6
+    },
+    {
+      "id": "rp-customer-support",
+      "level": "B1",
+      "scenario_title": "Resolving a Wrong Delivery Item Politely",
+      "persona_and_scope_rules": "Persona: Calm customer support agent. Help learner state order number, describe the missing/damaged item, and request replacement or refund.",
+      "turn_limit": 10
+    }
+  ],
+  "questions": [
+    {
+      "id": "25bf8c69-9454-5262-93e7-336035c1dbee",
+      "node_id": "eng_proficiency",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Choose the correct greeting when meeting someone at 9:00 AM:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Good bye! How old you?"
+        },
+        {
+          "key": "B",
+          "text": "Morning is good!"
+        },
+        {
+          "key": "C",
+          "text": "Good night! Nice to meet you."
+        },
+        {
+          "key": "D",
+          "text": "Good morning! Nice to meet you."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "At 9:00 AM, 'Good morning! Nice to meet you.' is natural and polite."
+    },
+    {
+      "id": "335c90ae-a9cb-5c29-ad7f-9d08198acfb7",
+      "node_id": "eng_proficiency",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Complete the sentence: 'My name _____ Anita, and I live in Pune.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "are"
+        },
+        {
+          "key": "B",
+          "text": "were"
+        },
+        {
+          "key": "C",
+          "text": "is"
+        },
+        {
+          "key": "D",
+          "text": "am"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "'My name' is singular, so we use 'is'."
+    },
+    {
+      "id": "17fe6568-40e9-50d8-8169-8128f0603612",
+      "node_id": "eng_proficiency",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Which question asks for the cost of apples?",
+      "options": [
+        {
+          "key": "A",
+          "text": "How many is one kilo of apples?"
+        },
+        {
+          "key": "B",
+          "text": "Who much is apples?"
+        },
+        {
+          "key": "C",
+          "text": "How much is one kilo of apples?"
+        },
+        {
+          "key": "D",
+          "text": "Where cost one kilo?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "Use 'How much' to ask about the price of something."
+    },
+    {
+      "id": "1b239c45-3ae9-5070-9d86-a02abab56363",
+      "node_id": "eng_proficiency",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Choose the word that means 'the first meal of the day':",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lunch"
+        },
+        {
+          "key": "B",
+          "text": "Dinner"
+        },
+        {
+          "key": "C",
+          "text": "Breakfast"
+        },
+        {
+          "key": "D",
+          "text": "Snack"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "Breakfast is eaten in the morning as the first meal."
+    },
+    {
+      "id": "85d2f07a-cdb6-5e7a-a309-8f9fb7e0c102",
+      "node_id": "eng_proficiency",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Complete the sentence: 'Every day, she _____ to the market at 5 PM.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "gone"
+        },
+        {
+          "key": "B",
+          "text": "goes"
+        },
+        {
+          "key": "C",
+          "text": "go"
+        },
+        {
+          "key": "D",
+          "text": "going"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "With 'she' in a daily routine (simple present), add '-es': 'goes'."
+    },
+    {
+      "id": "5c883922-8a5f-5c18-9f43-c5bd4d7734df",
+      "node_id": "eng_proficiency",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is a polite reply when someone says 'Thank you very much'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give me thank you!"
+        },
+        {
+          "key": "B",
+          "text": "Nothing!"
+        },
+        {
+          "key": "C",
+          "text": "No problem not!"
+        },
+        {
+          "key": "D",
+          "text": "You are welcome!"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "'You are welcome!' is the standard polite reply."
+    },
+    {
+      "id": "9410537a-b7d2-5aae-bc08-435401522ada",
+      "node_id": "eng_proficiency",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Choose the opposite of 'cheap':",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clean"
+        },
+        {
+          "key": "B",
+          "text": "Fresh"
+        },
+        {
+          "key": "C",
+          "text": "Expensive"
+        },
+        {
+          "key": "D",
+          "text": "Quiet"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "'Expensive' means costing a lot of money, opposite of 'cheap'."
+    },
+    {
+      "id": "e80f5f9c-2dc5-565d-bf2a-bb09c674e410",
+      "node_id": "eng_proficiency",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete the sentence: 'Yesterday, we _____ fresh vegetables from the corner stall.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "buy"
+        },
+        {
+          "key": "B",
+          "text": "bought"
+        },
+        {
+          "key": "C",
+          "text": "buys"
+        },
+        {
+          "key": "D",
+          "text": "buying"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "'Yesterday' shows past time; the past form of 'buy' is 'bought'."
+    },
+    {
+      "id": "91bd0ccc-4f10-5ed4-82b4-4c12da04fdf7",
+      "node_id": "eng_proficiency",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Which sentence is the most polite way to ask a stranger to repeat something?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Why you speak fast?"
+        },
+        {
+          "key": "B",
+          "text": "Repeat that now!"
+        },
+        {
+          "key": "C",
+          "text": "Tell me again fast!"
+        },
+        {
+          "key": "D",
+          "text": "Excuse me, could you please repeat that slowly?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "'Could you please...' is polite and clear in everyday English."
+    },
+    {
+      "id": "e81fec12-72df-550a-adcb-08f5cc4adcb5",
+      "node_id": "eng_proficiency",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Choose the word that means 'a doctor's written note for buying medicine':",
+      "options": [
+        {
+          "key": "A",
+          "text": "Timetable"
+        },
+        {
+          "key": "B",
+          "text": "Receipt"
+        },
+        {
+          "key": "C",
+          "text": "Attachment"
+        },
+        {
+          "key": "D",
+          "text": "Prescription"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "A prescription lists the medicines a doctor advises."
+    },
+    {
+      "id": "538158b5-0f6b-5e39-93b9-f65e6571d483",
+      "node_id": "eng_proficiency",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete the phone message: 'Riya has a mild fever, _____ she will not attend school today.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "so"
+        },
+        {
+          "key": "B",
+          "text": "although"
+        },
+        {
+          "key": "C",
+          "text": "because"
+        },
+        {
+          "key": "D",
+          "text": "but"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'So' connects a cause (fever) to its result (not attending school)."
+    },
+    {
+      "id": "c87ea862-73aa-5667-bd22-e3bad17e53d6",
+      "node_id": "eng_proficiency",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "At a Parent-Teacher Meeting, which question asks where your child needs help?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Which topic does he need more practice in?"
+        },
+        {
+          "key": "B",
+          "text": "When is your lunchbox?"
+        },
+        {
+          "key": "C",
+          "text": "Why you absent?"
+        },
+        {
+          "key": "D",
+          "text": "How much is this homework?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'Which topic does he need more practice in?' asks clearly about study support."
+    },
+    {
+      "id": "b5a0784d-4a62-5e55-a8e4-e6f385f1619e",
+      "node_id": "eng_proficiency",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'Can I _____ this shirt if the size does not fit?'",
+      "options": [
+        {
+          "key": "A",
+          "text": "weigh"
+        },
+        {
+          "key": "B",
+          "text": "refund"
+        },
+        {
+          "key": "C",
+          "text": "exchange"
+        },
+        {
+          "key": "D",
+          "text": "schedule"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "'Exchange' means swapping an item for another size or product."
+    },
+    {
+      "id": "3bebfa07-aede-5487-b084-dfa9a18b455c",
+      "node_id": "eng_proficiency",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'Our train was delayed _____ fifteen minutes due to rain.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "by"
+        },
+        {
+          "key": "B",
+          "text": "into"
+        },
+        {
+          "key": "C",
+          "text": "on"
+        },
+        {
+          "key": "D",
+          "text": "under"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "We say 'delayed by [amount of time]'."
+    },
+    {
+      "id": "e9af4805-4eaa-530c-ac7a-dc37bd5cf224",
+      "node_id": "eng_proficiency",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Choose the most polite way to disagree in a team meeting:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop talking and use my plan."
+        },
+        {
+          "key": "B",
+          "text": "I do not listen to this."
+        },
+        {
+          "key": "C",
+          "text": "Your idea is completely wrong."
+        },
+        {
+          "key": "D",
+          "text": "I see your point; however, could we check the delivery cost once more?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "Acknowledging the other person first ('I see your point; however...') keeps discussion respectful."
+    },
+    {
+      "id": "a52a47e0-33a4-5347-91c1-7a4853de61dd",
+      "node_id": "eng_proficiency",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Choose the correct sentence for a plan you already decided yesterday:",
+      "options": [
+        {
+          "key": "A",
+          "text": "I am go to start a course."
+        },
+        {
+          "key": "B",
+          "text": "I start computer course yesterday."
+        },
+        {
+          "key": "C",
+          "text": "I am going to start a computer course next Monday."
+        },
+        {
+          "key": "D",
+          "text": "I will started next Monday."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "'am going to + base verb' expresses a pre-decided future plan."
+    },
+    {
+      "id": "d5728169-39d8-5367-bad8-e887daa48afa",
+      "node_id": "eng_proficiency",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "What does 'double-check the invoice before the deadline' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask someone else to guess the total."
+        },
+        {
+          "key": "B",
+          "text": "Send two separate bills late."
+        },
+        {
+          "key": "C",
+          "text": "Delete the bill after paying."
+        },
+        {
+          "key": "D",
+          "text": "Review the bill carefully before the final due time."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "'Double-check' means verify carefully; 'invoice' is a bill; 'deadline' is the final due date."
+    },
+    {
+      "id": "2f8c8d5d-2d64-5553-8f07-a29212e5c03f",
+      "node_id": "eng_proficiency",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Choose the best opening for a short formal leave email:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Madam, give me leave now."
+        },
+        {
+          "key": "B",
+          "text": "Dear Madam, I am writing to request one day of leave on Friday due to a family checkup."
+        },
+        {
+          "key": "C",
+          "text": "Hey, I won't come Friday ok."
+        },
+        {
+          "key": "D",
+          "text": "Hi friend, leave for Friday thanks."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "A formal email starts with 'Dear Sir/Madam,' and states the request politely with dates."
+    },
+    {
+      "id": "7caae82f-06b8-538e-a659-f80a2108f17e",
+      "node_id": "eng_proficiency",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Complete: 'I _____ for the delay in sending the attachment.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "apologize"
+        },
+        {
+          "key": "B",
+          "text": "confirm"
+        },
+        {
+          "key": "C",
+          "text": "bargain"
+        },
+        {
+          "key": "D",
+          "text": "participate"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'Apologize for' means saying sorry politely."
+    },
+    {
+      "id": "c8c6cb70-dec0-5cc8-86ca-72957e52768b",
+      "node_id": "eng_proficiency",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Which sentence describes a career restart clearly and confidently?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Earlier I handled store accounts for three years, and now I am updating my digital skills to rejoin work."
+        },
+        {
+          "key": "B",
+          "text": "Before I worked maybe, now no idea."
+        },
+        {
+          "key": "C",
+          "text": "I did nothing and want big salary."
+        },
+        {
+          "key": "D",
+          "text": "Please give job today."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Stating past experience + current upskilling + goal gives a clear, confident introduction."
+    },
+    {
+      "id": "a62048a9-1bc0-5074-89e2-c40d5c31e3df",
+      "node_id": "eng_vocab_home",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What does 'tidy' mean in English?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clean and arranged neatly in place"
+        },
+        {
+          "key": "B",
+          "text": "Broken and old"
+        },
+        {
+          "key": "C",
+          "text": "Expensive to buy"
+        },
+        {
+          "key": "D",
+          "text": "Very noisy"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'Tidy' means neat and organized."
+    },
+    {
+      "id": "2c43a15a-95ae-56b2-82d1-b7ca35ee8cbd",
+      "node_id": "eng_vocab_home",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What does 'budget' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A school holiday"
+        },
+        {
+          "key": "B",
+          "text": "A heavy winter blanket"
+        },
+        {
+          "key": "C",
+          "text": "A type of kitchen pan"
+        },
+        {
+          "key": "D",
+          "text": "A plan for spending and saving money wisely"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "A budget tracks income and planned expenses."
+    },
+    {
+      "id": "f620f262-e06c-5f1d-8790-3af642f08cdf",
+      "node_id": "eng_vocab_home",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "If you feel 'grateful' to a neighbor, how do you feel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Worried about rain"
+        },
+        {
+          "key": "B",
+          "text": "Thankful for their help"
+        },
+        {
+          "key": "C",
+          "text": "Angry at the noise"
+        },
+        {
+          "key": "D",
+          "text": "Tired from chores"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "'Grateful' means thankful."
+    },
+    {
+      "id": "18c16479-44c2-52d3-b580-9986347fcbc4",
+      "node_id": "eng_vocab_home",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is a 'spare' key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A wooden door"
+        },
+        {
+          "key": "B",
+          "text": "A broken lock"
+        },
+        {
+          "key": "C",
+          "text": "A heavy bag"
+        },
+        {
+          "key": "D",
+          "text": "An extra key kept in case the main one is lost"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "'Spare' means an extra backup item."
+    },
+    {
+      "id": "bca242fd-47c9-5370-82a0-757989656cb1",
+      "node_id": "eng_vocab_market",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is a 'receipt'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A plastic fruit basket"
+        },
+        {
+          "key": "B",
+          "text": "A price tag on milk"
+        },
+        {
+          "key": "C",
+          "text": "A kind of vegetable"
+        },
+        {
+          "key": "D",
+          "text": "A paper or digital slip showing proof of payment"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "You receive a receipt after paying at the counter."
+    },
+    {
+      "id": "d37e6cb1-ce1f-5a2c-bed6-ea6622b7015f",
+      "node_id": "eng_vocab_market",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What does 'affordable' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Out of stock"
+        },
+        {
+          "key": "B",
+          "text": "Too costly to buy"
+        },
+        {
+          "key": "C",
+          "text": "Priced reasonably so it fits your budget"
+        },
+        {
+          "key": "D",
+          "text": "Already expired"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "'Affordable' means reasonably priced."
+    },
+    {
+      "id": "6b4e7248-366b-597e-acc9-d81d0e774265",
+      "node_id": "eng_vocab_market",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What does 'refund' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Money returned to you when you give back a damaged item"
+        },
+        {
+          "key": "B",
+          "text": "Weighing apples"
+        },
+        {
+          "key": "C",
+          "text": "Closing the shop early"
+        },
+        {
+          "key": "D",
+          "text": "Standing in a queue"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "A refund gives your money back."
+    },
+    {
+      "id": "a89a6f8b-c42a-58a4-87d9-58b9511c48b8",
+      "node_id": "eng_vocab_market",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What does 'available' mean in a shop?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In stock and ready to buy right now"
+        },
+        {
+          "key": "B",
+          "text": "Broken beyond repair"
+        },
+        {
+          "key": "C",
+          "text": "Too dark to see"
+        },
+        {
+          "key": "D",
+          "text": "Completely sold out"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'Available' means ready to get or use."
+    },
+    {
+      "id": "9ff6e03d-605a-5e19-899c-cda6df9409b4",
+      "node_id": "eng_vocab_health",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What does 'dizzy' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Feeling unsteady as if everything is spinning"
+        },
+        {
+          "key": "B",
+          "text": "Speaking loudly"
+        },
+        {
+          "key": "C",
+          "text": "Feeling very hungry"
+        },
+        {
+          "key": "D",
+          "text": "Sleeping peacefully"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Feeling dizzy means feeling lightheaded or unbalanced."
+    },
+    {
+      "id": "11b6e437-44b3-578e-af9a-1ab993a5ce8c",
+      "node_id": "eng_vocab_health",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What is a 'symptom'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A hospital building"
+        },
+        {
+          "key": "B",
+          "text": "A morning walk"
+        },
+        {
+          "key": "C",
+          "text": "A paper receipt"
+        },
+        {
+          "key": "D",
+          "text": "A sign in your body showing you may be unwell"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "Fever and cough are symptoms of illness."
+    },
+    {
+      "id": "2fa08d5c-1816-5e58-bdab-fa7fffd68897",
+      "node_id": "eng_vocab_health",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What does 'recover' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To forget an appointment"
+        },
+        {
+          "key": "B",
+          "text": "To catch a cold"
+        },
+        {
+          "key": "C",
+          "text": "To skip medicine"
+        },
+        {
+          "key": "D",
+          "text": "To become healthy again after sickness"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "'Recover' means getting well again."
+    },
+    {
+      "id": "bf22f2b5-a856-5751-a143-203c7d0ab7f0",
+      "node_id": "eng_vocab_health",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What is an 'allergy'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A blood test slip"
+        },
+        {
+          "key": "B",
+          "text": "A bad body reaction to certain foods, dust, or medicine"
+        },
+        {
+          "key": "C",
+          "text": "A daily walk"
+        },
+        {
+          "key": "D",
+          "text": "A fresh fruit"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "Always inform your doctor about any allergies."
+    },
+    {
+      "id": "ba93bb8d-6b43-551f-b5f8-97a06405d692",
+      "node_id": "eng_vocab_school",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What does 'absent' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "First in the race"
+        },
+        {
+          "key": "B",
+          "text": "Not present in class on that day"
+        },
+        {
+          "key": "C",
+          "text": "Always on time"
+        },
+        {
+          "key": "D",
+          "text": "Reading quietly"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "'Absent' means away from class or work."
+    },
+    {
+      "id": "1d452e2d-fd23-51e3-9030-b7cf20cc1e9d",
+      "node_id": "eng_vocab_school",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What does 'revise' mean before an exam?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To tear out pages"
+        },
+        {
+          "key": "B",
+          "text": "To study learned lessons again carefully"
+        },
+        {
+          "key": "C",
+          "text": "To close the library"
+        },
+        {
+          "key": "D",
+          "text": "To miss the bus"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "'Revise' means reviewing lessons so you remember them well."
+    },
+    {
+      "id": "893b3bff-8fd2-587d-b054-87de0d2c3ccc",
+      "node_id": "eng_vocab_school",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What does 'encourage' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To scold harshly"
+        },
+        {
+          "key": "B",
+          "text": "To ignore questions"
+        },
+        {
+          "key": "C",
+          "text": "To support someone and boost their confidence"
+        },
+        {
+          "key": "D",
+          "text": "To hide a book"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "Encouraging words help learners feel confident."
+    },
+    {
+      "id": "289b6438-1377-5be3-94fd-f55500fcea1e",
+      "node_id": "eng_vocab_school",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What is 'feedback'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Helpful comments on what went well and what to improve"
+        },
+        {
+          "key": "B",
+          "text": "A morning bus"
+        },
+        {
+          "key": "C",
+          "text": "A math exam date"
+        },
+        {
+          "key": "D",
+          "text": "A school lunchbox"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Feedback guides how to improve next time."
+    },
+    {
+      "id": "587e695d-4941-50c4-8846-efeef102b0c3",
+      "node_id": "eng_vocab_work",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What is a 'deadline'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A lunch break"
+        },
+        {
+          "key": "B",
+          "text": "The final date or time by which work must be finished"
+        },
+        {
+          "key": "C",
+          "text": "A phone charger"
+        },
+        {
+          "key": "D",
+          "text": "An office chair"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "Finish tasks before the deadline."
+    },
+    {
+      "id": "3d8f7ca3-1ac3-5170-9c64-6dd1bffb4ce6",
+      "node_id": "eng_vocab_work",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What does 'clarify' mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To arrive very late"
+        },
+        {
+          "key": "B",
+          "text": "To make something clear and easy to understand"
+        },
+        {
+          "key": "C",
+          "text": "To delete an email"
+        },
+        {
+          "key": "D",
+          "text": "To argue loudly"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "'Clarify' removes confusion."
+    },
+    {
+      "id": "4300e5ff-3ddf-57f6-9111-8459efd29b67",
+      "node_id": "eng_vocab_work",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What is an 'invoice'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An official bill listing items or services and amount owed"
+        },
+        {
+          "key": "B",
+          "text": "A spare umbrella"
+        },
+        {
+          "key": "C",
+          "text": "A train timetable"
+        },
+        {
+          "key": "D",
+          "text": "A job interview"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Businesses send an invoice for payment."
+    },
+    {
+      "id": "c4ba4be3-4e9e-5618-bcf2-5ec6569ab51e",
+      "node_id": "eng_vocab_work",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Who is a 'colleague'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Someone who works in the same team or organization"
+        },
+        {
+          "key": "B",
+          "text": "A neighbor's pet"
+        },
+        {
+          "key": "C",
+          "text": "A broken printer"
+        },
+        {
+          "key": "D",
+          "text": "A bus driver on holiday"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Colleagues work together."
+    },
+    {
+      "id": "b47f0939-5b64-55a5-8874-0f79af4556f3",
+      "node_id": "eng_gram_present",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Complete: 'We _____ dinner together at 8 PM every night.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "ate"
+        },
+        {
+          "key": "B",
+          "text": "eats"
+        },
+        {
+          "key": "C",
+          "text": "eating"
+        },
+        {
+          "key": "D",
+          "text": "eat"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "With 'we' for a daily routine, use the base verb 'eat'."
+    },
+    {
+      "id": "75ef42e3-7adf-5335-868a-20aeb3b30587",
+      "node_id": "eng_gram_present",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Complete: 'He _____ the morning bus to work.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "takes"
+        },
+        {
+          "key": "B",
+          "text": "taking"
+        },
+        {
+          "key": "C",
+          "text": "took"
+        },
+        {
+          "key": "D",
+          "text": "take"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "With 'he' in simple present, add '-s': 'takes'."
+    },
+    {
+      "id": "f45893f6-bc75-569e-b2cd-2d05e98f56b4",
+      "node_id": "eng_gram_present",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Complete: 'They _____ English for fifteen minutes daily.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "practised"
+        },
+        {
+          "key": "B",
+          "text": "practises"
+        },
+        {
+          "key": "C",
+          "text": "practising"
+        },
+        {
+          "key": "D",
+          "text": "practise"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "With 'they' in daily routine, use 'practise'."
+    },
+    {
+      "id": "44752cc9-9474-56d3-b9f8-300f31b0a815",
+      "node_id": "eng_gram_present",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Choose the correct negative sentence:",
+      "options": [
+        {
+          "key": "A",
+          "text": "She do not drinks coffee at night."
+        },
+        {
+          "key": "B",
+          "text": "She not drink coffee at night."
+        },
+        {
+          "key": "C",
+          "text": "She does not drinks coffee at night."
+        },
+        {
+          "key": "D",
+          "text": "She does not drink coffee at night."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "Use 'does not + base verb' with 'she'."
+    },
+    {
+      "id": "3bf44296-1580-53d7-869f-a764f03f67d1",
+      "node_id": "eng_gram_past",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Complete: 'Last Sunday, we _____ our relatives in Mysuru.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "visited"
+        },
+        {
+          "key": "B",
+          "text": "visits"
+        },
+        {
+          "key": "C",
+          "text": "visit"
+        },
+        {
+          "key": "D",
+          "text": "visiting"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'Last Sunday' refers to the past -> 'visited'."
+    },
+    {
+      "id": "97a4789b-79e3-5dd3-9ed0-ab4fc20ef21e",
+      "node_id": "eng_gram_past",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'I _____ to the clinic yesterday afternoon.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "went"
+        },
+        {
+          "key": "B",
+          "text": "go"
+        },
+        {
+          "key": "C",
+          "text": "goed"
+        },
+        {
+          "key": "D",
+          "text": "going"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Past tense of 'go' is 'went'."
+    },
+    {
+      "id": "b74614ff-137e-512c-ab98-82e8bb8e5c3f",
+      "node_id": "eng_gram_past",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Choose the correct past question:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Were you check the expiry date?"
+        },
+        {
+          "key": "B",
+          "text": "Did you checked the expiry date?"
+        },
+        {
+          "key": "C",
+          "text": "Did you check the expiry date?"
+        },
+        {
+          "key": "D",
+          "text": "Do you checked yesterday?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "Use 'Did + subject + base verb' ('Did you check')."
+    },
+    {
+      "id": "90f70e3d-0798-5d18-a49a-0e3f8b398554",
+      "node_id": "eng_gram_past",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'She _____ a neat note for the teacher this morning.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "wrote"
+        },
+        {
+          "key": "B",
+          "text": "write"
+        },
+        {
+          "key": "C",
+          "text": "written"
+        },
+        {
+          "key": "D",
+          "text": "writing"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Past tense of 'write' is 'wrote'."
+    },
+    {
+      "id": "e26fe6ff-27b9-5e6e-b44d-e57462d9eb8c",
+      "node_id": "eng_gram_questions",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Choose the right question to locate the billing desk:",
+      "options": [
+        {
+          "key": "A",
+          "text": "When is the billing counter?"
+        },
+        {
+          "key": "B",
+          "text": "Where is the billing counter?"
+        },
+        {
+          "key": "C",
+          "text": "How many is the billing counter?"
+        },
+        {
+          "key": "D",
+          "text": "Who is the billing counter?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "Use 'Where' to ask about a place."
+    },
+    {
+      "id": "28fdae18-9c5d-5561-a9e7-ab7b9f63bb4d",
+      "node_id": "eng_gram_questions",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Choose the right question to check clinic opening hours:",
+      "options": [
+        {
+          "key": "A",
+          "text": "When does the clinic open?"
+        },
+        {
+          "key": "B",
+          "text": "Where does the clinic open?"
+        },
+        {
+          "key": "C",
+          "text": "What price clinic open?"
+        },
+        {
+          "key": "D",
+          "text": "Who does the clinic open?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Use 'When' to ask about time."
+    },
+    {
+      "id": "d6f305d5-d6d1-5d36-8298-7c505cc1ff04",
+      "node_id": "eng_gram_questions",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'How _____ does this packet of rice weigh?'",
+      "options": [
+        {
+          "key": "A",
+          "text": "much"
+        },
+        {
+          "key": "B",
+          "text": "many"
+        },
+        {
+          "key": "C",
+          "text": "tall"
+        },
+        {
+          "key": "D",
+          "text": "often"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "Use 'How much' for weight or uncountable amounts."
+    },
+    {
+      "id": "fc184a42-729a-57ae-a08b-7228069b4a1f",
+      "node_id": "eng_gram_questions",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'How _____ tablets should I take each day?'",
+      "options": [
+        {
+          "key": "A",
+          "text": "long"
+        },
+        {
+          "key": "B",
+          "text": "many"
+        },
+        {
+          "key": "C",
+          "text": "far"
+        },
+        {
+          "key": "D",
+          "text": "much"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "B",
+      "explanation": "Use 'How many' for countable nouns like 'tablets'."
+    },
+    {
+      "id": "635281a6-a8d6-501c-9b30-a4d57b1edd82",
+      "node_id": "eng_gram_requests",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Which request is polite at a crowded counter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excuse me, may I ask a quick question?"
+        },
+        {
+          "key": "B",
+          "text": "Answer me fast!"
+        },
+        {
+          "key": "C",
+          "text": "Move aside now!"
+        },
+        {
+          "key": "D",
+          "text": "Give me paper!"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'Excuse me, may I...' is polite and respectful."
+    },
+    {
+      "id": "97797e3f-c776-59c2-93f1-17b4d256711d",
+      "node_id": "eng_gram_requests",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'Would you _____ speaking a little more slowly?'",
+      "options": [
+        {
+          "key": "A",
+          "text": "mind"
+        },
+        {
+          "key": "B",
+          "text": "want"
+        },
+        {
+          "key": "C",
+          "text": "like"
+        },
+        {
+          "key": "D",
+          "text": "please"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "A",
+      "explanation": "'Would you mind + -ing' is a polite way to ask for a favor."
+    },
+    {
+      "id": "1a7a45d4-c113-5934-8635-dd9042ce2b81",
+      "node_id": "eng_gram_requests",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Complete: 'Could you please _____ me the receipt?'",
+      "options": [
+        {
+          "key": "A",
+          "text": "giving"
+        },
+        {
+          "key": "B",
+          "text": "gave"
+        },
+        {
+          "key": "C",
+          "text": "give"
+        },
+        {
+          "key": "D",
+          "text": "gives"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "After 'Could you please', always use the base verb ('give')."
+    },
+    {
+      "id": "2f00a0d2-7af3-5b28-96bf-fe41ab9dcef9",
+      "node_id": "eng_gram_requests",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Choose the most polite way to reschedule a meeting:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Why did you put 2 PM?"
+        },
+        {
+          "key": "B",
+          "text": "Change the meeting time right now."
+        },
+        {
+          "key": "C",
+          "text": "Would it be possible to move our call to 4 PM instead?"
+        },
+        {
+          "key": "D",
+          "text": "I am not coming at 2 PM."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "'Would it be possible to...' is warm and professional."
+    },
+    {
+      "id": "ab4914f1-a07e-5806-b347-1dcb5bf6a8e8",
+      "node_id": "eng_write_messages",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Which WhatsApp note is clearest for a child's school absence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cold fever not coming."
+        },
+        {
+          "key": "B",
+          "text": "No school today bye."
+        },
+        {
+          "key": "C",
+          "text": "Riya sick maybe tomorrow ok."
+        },
+        {
+          "key": "D",
+          "text": "Hello Ma'am, Riya has a mild cold today and will stay home. Thank you."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "Include greeting, child's name, brief reason, and polite thank you."
+    },
+    {
+      "id": "b28906d4-7c6f-5c5e-8a81-ba6d3ae89e2b",
+      "node_id": "eng_write_messages",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "You are 10 minutes late for an appointment. What is the best short text?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traffic bad wait for me."
+        },
+        {
+          "key": "B",
+          "text": "I am coming sometime later."
+        },
+        {
+          "key": "C",
+          "text": "Hello, I am running 10 minutes late due to traffic. I will reach by 10:10 AM."
+        },
+        {
+          "key": "D",
+          "text": "Why is road busy today?"
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "C",
+      "explanation": "State how many minutes late and your expected arrival time politely."
+    },
+    {
+      "id": "474ead15-a6f3-56d5-87ac-4c2f0ec69747",
+      "node_id": "eng_write_messages",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Choose the clearest email subject line for attaching your resume:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Please see file"
+        },
+        {
+          "key": "B",
+          "text": "Resume urgent open now"
+        },
+        {
+          "key": "C",
+          "text": "Hi"
+        },
+        {
+          "key": "D",
+          "text": "Application for Office Assistant Role - Meena K."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "A clear subject mentions the role and your name."
+    },
+    {
+      "id": "dfd9f314-598f-5015-972a-3f697e46a2d0",
+      "node_id": "eng_write_messages",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Which closing line fits a polite request message best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send reply immediately."
+        },
+        {
+          "key": "B",
+          "text": "Okay thanks ok."
+        },
+        {
+          "key": "C",
+          "text": "Do this fast. Bye."
+        },
+        {
+          "key": "D",
+          "text": "Thank you for your time and help. Regards, Kavita."
+        }
+      ],
+      "verified_by": "English Curriculum Reviewer (CEFR A1-B1)",
+      "correct_option": "D",
+      "explanation": "'Thank you for your time and help. Regards, ...' is courteous and clear."
+    }
+  ]
+}
