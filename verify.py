@@ -18,21 +18,35 @@ conn = psycopg.connect(f"host={host} hostaddr={ip} port={port} dbname={dbname} u
 cur = conn.cursor()
 
 cur.execute("""
-    SELECT t.pack_id, COUNT(q.id)
-    FROM questions q
-    JOIN taxonomy_nodes t ON q.node_id = t.id
-    GROUP BY t.pack_id
-    ORDER BY t.pack_id;
+    SELECT node_id, COUNT(*)
+    FROM questions
+    GROUP BY node_id
+    ORDER BY node_id;
 """)
-print("MCQ Questions per Pack:")
-for pack_id, cnt in cur.fetchall():
-    print(f"  - {pack_id}: {cnt}")
+print("Aptitude Questions (`questions` table):")
+for node_id, cnt in cur.fetchall():
+    print(f"  - {node_id}: {cnt}")
+cur.execute("SELECT COUNT(*) FROM questions;")
+print("Total Aptitude Questions:", cur.fetchone()[0])
+cur.execute("SELECT COUNT(*) FROM question_answer_keys;")
+print("Total Aptitude Answer Keys:", cur.fetchone()[0])
 
-cur.execute("SELECT COUNT(*) FROM questions WHERE node_id = 'eng_proficiency';")
-print("English Proficiency Placement Check Questions:", cur.fetchone()[0])
+cur.execute("""
+    SELECT question_kind, level, COUNT(*)
+    FROM english_questions
+    GROUP BY question_kind, level
+    ORDER BY question_kind, level;
+""")
+print("\nEnglish Questions (`english_questions` table):")
+for kind, lvl, cnt in cur.fetchall():
+    print(f"  - {kind} ({lvl}): {cnt}")
+cur.execute("SELECT COUNT(*) FROM english_questions;")
+print("Total English Questions:", cur.fetchone()[0])
+cur.execute("SELECT COUNT(*) FROM english_question_answer_keys;")
+print("Total English Answer Keys:", cur.fetchone()[0])
 
 cur.execute("SELECT COUNT(*) FROM coding_problems WHERE starter_code ? 'python' AND starter_code ? 'java' AND starter_code ? 'cpp' AND starter_code ? 'c' AND solution_code ? 'python';")
-print("Coding problems (4-language boilerplate + solution):", cur.fetchone()[0])
+print("\nCoding problems (4-language boilerplate + solution):", cur.fetchone()[0])
 cur.execute("SELECT COUNT(*) FROM coding_tests;")
 print("Coding test cases:", cur.fetchone()[0])
 

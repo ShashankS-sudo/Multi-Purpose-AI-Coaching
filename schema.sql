@@ -242,6 +242,27 @@ CREATE TABLE IF NOT EXISTS role_play_scenarios (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- English Proficiency Placement Check & Practice Quiz Questions (Isolated from Aptitude questions)
+CREATE TABLE IF NOT EXISTS english_questions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    node_id VARCHAR(100) NOT NULL REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
+    level VARCHAR(10) NOT NULL CHECK (level IN ('A1', 'A2', 'B1')),
+    question_kind VARCHAR(30) NOT NULL CHECK (question_kind IN ('proficiency_check', 'practice_quiz')),
+    difficulty VARCHAR(20) NOT NULL CHECK (difficulty IN ('easy', 'medium', 'hard')),
+    language VARCHAR(10) DEFAULT 'en',
+    stem TEXT NOT NULL,
+    options JSONB NOT NULL,
+    verified_by TEXT,
+    verified_at TIMESTAMPTZ DEFAULT NOW(),
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS english_question_answer_keys (
+    question_id UUID PRIMARY KEY REFERENCES english_questions(id) ON DELETE CASCADE,
+    correct_option VARCHAR(10) NOT NULL,
+    explanation TEXT NOT NULL
+);
+
 -- =============================================================================
 -- C. LEARNER PROFILE AND PROGRESS (All T)
 -- =============================================================================
@@ -559,6 +580,8 @@ CREATE TABLE IF NOT EXISTS feedback_responses (
 -- =============================================================================
 
 CREATE INDEX IF NOT EXISTS idx_questions_node ON questions(node_id);
+CREATE INDEX IF NOT EXISTS idx_english_questions_node ON english_questions(node_id);
+CREATE INDEX IF NOT EXISTS idx_english_questions_kind ON english_questions(question_kind, level);
 CREATE INDEX IF NOT EXISTS idx_coding_problems_node ON coding_problems(node_id);
 CREATE INDEX IF NOT EXISTS idx_coding_tests_problem ON coding_tests(problem_id);
 CREATE INDEX IF NOT EXISTS idx_attempts_tenant_user ON attempts(tenant_id, user_id);

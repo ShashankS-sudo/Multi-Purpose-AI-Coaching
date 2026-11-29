@@ -110,8 +110,8 @@ def run_migration_and_seed():
         if (SEED_DATA_DIR / "english_pack.json").exists():
             ingest_pack_and_taxonomy(cur, default_tenant_id, "english_pack.json")
 
-        # 4. Batch Ingest Exact 300 Verified Placement MCQs + 60 English MCQs
-        cur.execute("DELETE FROM questions WHERE id::text LIKE '11111111-0000-0000-0000-%';")
+        # 4. Batch Ingest Exact 300 Verified Placement Aptitude MCQs ONLY into questions
+        cur.execute("DELETE FROM questions WHERE id::text LIKE '11111111-0000-0000-0000-%' OR node_id LIKE 'eng_%';")
         q_rows, k_rows = [], []
 
         with open(SEED_DATA_DIR / "aptitude_300.json", "r", encoding="utf-8") as f:
@@ -127,12 +127,6 @@ def run_migration_and_seed():
         if english_bundle_path.exists():
             with open(english_bundle_path, "r", encoding="utf-8") as f:
                 english_bundle = json.load(f)
-            for item in english_bundle["questions"]:
-                q_rows.append((
-                    item["id"], item["node_id"], item["difficulty"], item["language"],
-                    item["stem"], Jsonb(item["options"]), item["verified_by"]
-                ))
-                k_rows.append((item["id"], item["correct_option"], item["explanation"]))
 
         cur.executemany("""
             INSERT INTO questions (id, node_id, difficulty, language, stem, options, verified_by)
@@ -152,7 +146,7 @@ def run_migration_and_seed():
                 correct_option = EXCLUDED.correct_option,
                 explanation = EXCLUDED.explanation;
         """, k_rows)
-        print(f"Batched {len(q_rows)} verified MCQs and answer keys.", flush=True)
+        print(f"Batched {len(q_rows)} verified aptitude MCQs and answer keys into questions.", flush=True)
 
         # 5. Batch Ingest 60 Coding Problems & Verified Test Cases
         with open(SEED_DATA_DIR / "coding_60.json", "r", encoding="utf-8") as f:
@@ -290,25 +284,53 @@ def run_migration_and_seed():
                     ON CONFLICT (text_hash) DO UPDATE SET storage_path = EXCLUDED.storage_path;
                 """, audio_rows)
 
+            diff_to_cefr = {"easy": "A1", "medium": "A2", "hard": "B1"}
+            eq_rows, ek_rows = [], []
+            for item in english_bundle["questions"]:
+                q_kind = "proficiency_check" if item["node_id"] == "eng_proficiency" else "practice_quiz"
+                cefr = diff_to_cefr.get(item["difficulty"], "A1")
+                eq_rows.append((
+                    item["id"], item["node_id"], cefr, q_kind,
+                    item["difficulty"], item["language"], item["stem"],
+                    Jsonb(item["options"]), item["verified_by"]
+                ))
+                ek_rows.append((item["id"], item["correct_option"], item["explanation"]))
+
+            cur.executemany("""
+                INSERT INTO english_questions (id, node_id, level, question_kind, difficulty, language, stem, options, verified_by)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (id) DO UPDATE SET
+                    node_id = EXCLUDED.node_id,
+                    level = EXCLUDED.level,
+                    question_kind = EXCLUDED.question_kind,
+                    difficulty = EXCLUDED.difficulty,
+                    stem = EXCLUDED.stem,
+                    options = EXCLUDED.options,
+                    verified_by = EXCLUDED.verified_by;
+            """, eq_rows)
+
+            cur.executemany("""
+                INSERT INTO english_question_answer_keys (question_id, correct_option, explanation)
+                VALUES (%s, %s, %s)
+                ON CONFLICT (question_id) DO UPDATE SET
+                    correct_option = EXCLUDED.correct_option,
+                    explanation = EXCLUDED.explanation;
+            """, ek_rows)
+
             print(
                 f"Batched Adult English pack: {len(lesson_rows)} lessons, {len(vocab_rows)} vocab, "
-                f"{len(listen_rows)} listening, {len(rp_rows)} role-plays, {len(audio_rows)} audio assets.",
+                f"{len(listen_rows)} listening, {len(rp_rows)} role-plays, {len(eq_rows)} english_questions, {len(audio_rows)} audio assets.",
                 flush=True
             )
 
         # 8. Final Verification Queries
         print("\n--- Neon Database Verification ---", flush=True)
-        cur.execute("""
-            SELECT t.pack_id, COUNT(q.id)
-            FROM questions q
-            JOIN taxonomy_nodes t ON q.node_id = t.id
-            GROUP BY t.pack_id
-            ORDER BY t.pack_id;
-        """)
-        for pack_id, cnt in cur.fetchall():
-            print(f"  questions[{pack_id}]: {cnt}")
-
-        for tbl in ["lessons", "vocabulary_items", "listening_items", "role_play_scenarios", "audio_assets", "coding_problems", "coding_tests", "interview_questions"]:
+        for tbl in [
+            "questions", "question_answer_keys",
+            "english_questions", "english_question_answer_keys",
+            "lessons", "vocabulary_items", "listening_items", "role_play_scenarios", "audio_assets",
+            "coding_problems", "coding_tests", "interview_questions"
+        ]:
             cur.execute(f"SELECT COUNT(*) FROM {tbl};")
             print(f"  {tbl}: {cur.fetchone()[0]}")
 
