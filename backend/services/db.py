@@ -3,12 +3,23 @@ from __future__ import annotations
 
 import os
 import re
+from functools import lru_cache
 from pathlib import Path
 import dns.resolver
 import psycopg
 from dotenv import load_dotenv
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
+
+
+@lru_cache(maxsize=8)
+def _resolve_ipv4_cached(host: str) -> str | None:
+    try:
+        r = dns.resolver.Resolver()
+        r.nameservers = ["8.8.8.8", "1.1.1.1"]
+        return str(r.resolve(host, "A")[0])
+    except Exception:
+        return None
 
 
 def get_db_connection() -> psycopg.Connection:
@@ -24,12 +35,10 @@ def get_db_connection() -> psycopg.Connection:
     user, password, host, port, dbname, _ = m.groups()
     port = port or "5432"
 
-    try:
-        r = dns.resolver.Resolver()
-        r.nameservers = ["8.8.8.8", "1.1.1.1"]
-        ip = str(r.resolve(host, "A")[0])
+    ip = _resolve_ipv4_cached(host)
+    if ip:
         conn_str = f"host={host} hostaddr={ip} port={port} dbname={dbname} user={user} password={password} sslmode=require"
-    except Exception:
+    else:
         conn_str = f"host={host} port={port} dbname={dbname} user={user} password={password} sslmode=require"
 
     return psycopg.connect(conn_str)

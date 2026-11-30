@@ -8,3 +8,5 @@ requests>=2.34.0
 pyyaml>=6.0.2
 edge-tts>=7.3.0
 SpeechRecognition>=3.18.0
+pypdf>=5.1.0
+python-multipart>=0.0.12

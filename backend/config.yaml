@@ -40,6 +40,16 @@ llms:
     context_window: 16384
     timeout_s: 60
 
+  gemini_free:
+    provider: openai_compatible
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    model_name: gemini-2.0-flash
+    temperature: 0.2
+    max_tokens: 1024
+    context_window: 32768
+    timeout_s: 60
+
 speech:
   tts_provider: edge_tts
   default_voice: indian_female
@@ -56,3 +66,5 @@ profiles:
     llm: ollama_local
   cloud_free:
     llm: openrouter_free
+  gemini_cloud:
+    llm: gemini_free

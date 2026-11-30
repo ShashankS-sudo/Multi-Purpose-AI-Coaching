@@ -13,9 +13,26 @@ const LANG_LABELS = {
   c: "C (gcc 15)",
 };
 
+function authHeaders(session, extra = {}) {
+  const h = { ...extra };
+  if (session?.user_id && session?.user_sha_key) {
+    h["X-User-Id"] = session.user_id;
+    h["X-User-Sha-Key"] = session.user_sha_key;
+  }
+  return h;
+}
+
+function normalizeOptions(options) {
+  if (Array.isArray(options)) return options;
+  if (options && typeof options === "object") {
+    return Object.entries(options).map(([key, text]) => ({ key, text }));
+  }
+  return [];
+}
+
 export default function Home() {
   const { announce } = useA11y();
-  const [activeTab, setActiveTab] = useState("coding");
+  const [activeTab, setActiveTab] = useState("dashboard");
   const [health, setHealth] = useState(null);
   const [healthError, setHealthError] = useState("");
   const [session, setSession] = useState(null);
@@ -39,14 +56,17 @@ export default function Home() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-lg font-semibold tracking-tight text-white">
-                Vidhwan Coaching Engine — Live Test Workbench
+                Vidhwan Coaching Engine — Pack 1 Placement Workbench
               </h1>
               <p className="text-xs text-slate-400">
                 {health ? (
                   <span>
-                    Neon Connected · Sandbox: <strong className="text-emerald-400">{health.sandbox_provider}</strong> ·{" "}
-                    {health.counts?.questions} Aptitude · {health.counts?.coding_problems} Coding ·{" "}
-                    {health.counts?.interview_questions} Interview · {health.counts?.english_questions} English MCQs
+                    Neon Connected · Sandbox: <strong className="text-emerald-400">{health.sandbox_provider}</strong> · LLM:{" "}
+                    <strong className={health.llm?.reachable ? "text-emerald-400" : "text-amber-300"}>
+                      {health.llm?.model_name} ({health.llm?.reachable ? "online" : "fallback mode"})
+                    </strong>{" "}
+                    · {health.counts?.questions} Apt · {health.counts?.cs_fundamentals_questions} CS ·{" "}
+                    {health.counts?.coding_problems} Coding · {health.counts?.interview_questions} Interview
                   </span>
                 ) : healthError ? (
                   <span className="text-rose-400">Backend offline ({healthError}) — start FastAPI on :8000</span>
@@ -57,9 +77,12 @@ export default function Home() {
             </div>
             <nav role="tablist" aria-label="Coaching Modules" className="flex flex-wrap gap-1.5">
               {[
-                ["coding", "Coding Sandbox"],
+                ["dashboard", "Readiness & Plan"],
+                ["coding", "Coding Coach"],
                 ["aptitude", "Aptitude (300)"],
-                ["interview", "Interview (8 Sets)"],
+                ["cs", "CS MCQs (200)"],
+                ["interview", "Interview Coach"],
+                ["resume", "Resume Review"],
                 ["english", "English & TTS/STT"],
               ].map(([key, label]) => (
                 <button
@@ -84,9 +107,12 @@ export default function Home() {
       </header>
 
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6">
-        {activeTab === "coding" && <CodingTab />}
-        {activeTab === "aptitude" && <AptitudeTab />}
-        {activeTab === "interview" && <InterviewTab />}
+        {activeTab === "dashboard" && <DashboardTab session={session} onNavigate={switchTab} />}
+        {activeTab === "coding" && <CodingTab session={session} />}
+        {activeTab === "aptitude" && <McqPracticePanel mode="aptitude" session={session} />}
+        {activeTab === "cs" && <McqPracticePanel mode="cs_fundamentals" session={session} />}
+        {activeTab === "interview" && <InterviewTab session={session} />}
+        {activeTab === "resume" && <ResumeTab session={session} />}
         {activeTab === "english" && <EnglishTab />}
       </main>
     </div>
@@ -94,9 +120,183 @@ export default function Home() {
 }
 
 /* ========================================================================= */
-/* 1. CODING SANDBOX TAB                                                     */
+/* 0. READINESS SCORE & DAILY PLAN DASHBOARD (E5 + E6 + E8)                  */
 /* ========================================================================= */
-function CodingTab() {
+function DashboardTab({ session, onNavigate }) {
+  const { announce } = useA11y();
+  const [readiness, setReadiness] = useState(null);
+  const [plan, setPlan] = useState(null);
+  const [dailyMins, setDailyMins] = useState(60);
+  const [err, setErr] = useState("");
+
+  const loadAll = async (mins = dailyMins) => {
+    if (!session?.authorized) return;
+    setErr("");
+    try {
+      const [rResp, pResp] = await Promise.all([
+        fetch(`${API_BASE}/api/dashboard/readiness`, { headers: authHeaders(session) }),
+        fetch(`${API_BASE}/api/plan/today?daily_minutes=${mins}`, { headers: authHeaders(session) }),
+      ]);
+      const rData = await rResp.json();
+      const pData = await pResp.json();
+      if (!rResp.ok) throw new Error(rData.detail || "Failed to load readiness");
+      if (!pResp.ok) throw new Error(pData.detail || "Failed to load daily plan");
+      setReadiness(rData);
+      setPlan(pData);
+    } catch (e) {
+      setErr(e.message);
+    }
+  };
+
+  useEffect(() => {
+    if (session?.authorized) loadAll(dailyMins);
+  }, [session?.user_id, session?.user_sha_key, session?.authorized]);
+
+  const setItemStatus = async (itemId, status) => {
+    const resp = await fetch(`${API_BASE}/api/plan/item/${itemId}/status`, {
+      method: "POST",
+      headers: authHeaders(session, { "Content-Type": "application/json" }),
+      body: JSON.stringify({ status }),
+    });
+    if (resp.ok) {
+      announce(`Marked plan task ${status}`);
+      loadAll(dailyMins);
+    }
+  };
+
+  if (!session?.authorized) {
+    return (
+      <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-300 space-y-2">
+        <h2 className="text-base font-semibold text-white">Placement Readiness Dashboard & Daily Plan</h2>
+        <p className="text-xs text-slate-400">
+          Sign in & verify your OTP / User SHA-256 key above to unlock your personalized Readiness Score, node mastery
+          confidence badges, daily study plan, AI Socratic coach, mock interviews, and Resume Review.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-5">
+      {err && <div className="rounded-lg border border-rose-800 bg-rose-950/60 p-3 text-xs text-rose-200">{err}</div>}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-6 rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-white">Pack 1 Readiness Score</h2>
+            <button onClick={() => loadAll(dailyMins)} className="rounded bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs">
+              Refresh
+            </button>
+          </div>
+          {readiness ? (
+            <>
+              <div className="flex items-baseline gap-3">
+                <span className="text-3xl font-bold text-emerald-400">{readiness.readiness_score}%</span>
+                <span className="text-xs text-slate-400">{readiness.explanation}</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                {Object.entries(readiness.components || {}).map(([k, v]) => (
+                  <div key={k} className="rounded-lg bg-slate-950 border border-slate-800 p-2.5">
+                    <div className="text-slate-400 capitalize">{k.replace("_", " ")}</div>
+                    <div className="text-base font-semibold text-white">{v}%</div>
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-1.5 pt-2">
+                <div className="text-xs font-medium text-slate-400">Topic Mastery & Confidence:</div>
+                {Object.keys(readiness.node_mastery || {}).length === 0 ? (
+                  <p className="text-xs text-slate-500">Complete an Aptitude, CS MCQ, or Coding session to populate node mastery.</p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                    {Object.entries(readiness.node_mastery).map(([nid, m]) => (
+                      <div key={nid} className="flex items-center justify-between rounded bg-slate-950 px-2.5 py-1.5">
+                        <span className="text-slate-200">{nid}</span>
+                        <span>
+                          <strong className="text-indigo-300">{m.mastery}%</strong>{" "}
+                          <span className="text-[10px] text-slate-400">({m.confidence} · {m.attempts})</span>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <p className="text-xs text-slate-400">Loading readiness telemetry...</p>
+          )}
+        </div>
+
+        <div className="lg:col-span-6 rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-white">Today’s Adaptive Study Plan</h2>
+            <div className="flex items-center gap-1.5 text-xs">
+              {[30, 60, 120].map((m) => (
+                <button
+                  key={m}
+                  onClick={() => { setDailyMins(m); loadAll(m); }}
+                  className={`rounded px-2 py-1 ${dailyMins === m ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-300"}`}
+                >
+                  {m}m
+                </button>
+              ))}
+            </div>
+          </div>
+          {plan?.items?.length ? (
+            <div className="space-y-2 text-xs">
+              {plan.items.map((it) => (
+                <div key={it.id} className="rounded-lg border border-slate-800 bg-slate-950 p-3 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="font-semibold text-white">
+                      {it.activity_type.replaceAll("_", " ")} {it.node_id ? `(${it.node_id})` : ""} · {it.estimated_minutes} min
+                    </div>
+                    <div className="text-slate-400">{it.reason}</div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {it.status === "completed" ? (
+                      <span className="rounded bg-emerald-900/60 text-emerald-300 px-2 py-1">Completed</span>
+                    ) : (
+                      <>
+                        <button
+                          onClick={() => setItemStatus(it.id, "completed")}
+                          className="rounded bg-emerald-700 hover:bg-emerald-600 px-2 py-1 text-white"
+                        >
+                          Done
+                        </button>
+                        <button
+                          onClick={() =>
+                            onNavigate(
+                              it.activity_type.includes("cs_")
+                                ? "cs"
+                                : it.activity_type.includes("coding")
+                                ? "coding"
+                                : it.activity_type.includes("interview")
+                                ? "interview"
+                                : "aptitude",
+                              it.activity_type
+                            )
+                          }
+                          className="rounded bg-indigo-700 hover:bg-indigo-600 px-2 py-1 text-white"
+                        >
+                          Open
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-slate-400">Loading study plan...</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ========================================================================= */
+/* 1. CODING SANDBOX + SOCRATIC COACH TAB                                    */
+/* ========================================================================= */
+function CodingTab({ session }) {
   const { speak, announce } = useA11y();
   const [problems, setProblems] = useState([]);
   const [selectedId, setSelectedId] = useState("");
@@ -107,6 +307,10 @@ function CodingTab() {
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [hintQuestion, setHintQuestion] = useState("");
+  const [hintReply, setHintReply] = useState(null);
+  const [reviewData, setReviewData] = useState(null);
+  const [unlockedSol, setUnlockedSol] = useState(null);
 
   useEffect(() => {
     fetch(`${API_BASE}/api/coding/problems`)
@@ -132,6 +336,9 @@ function CodingTab() {
       setCode(p.starter_code?.[language] || "");
       setCustomInput(p.sample_tests?.[0]?.input || "");
       setResult(null);
+      setHintReply(null);
+      setReviewData(null);
+      setUnlockedSol(null);
       setError("");
       announce(`Loaded problem: ${p.title}`);
     }
@@ -162,7 +369,7 @@ function CodingTab() {
       };
       const resp = await fetch(`${API_BASE}/api/coding/run`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(session, { "Content-Type": "application/json" }),
         body: JSON.stringify(body),
       });
       const data = await resp.json();
@@ -179,6 +386,60 @@ function CodingTab() {
     } finally {
       setRunning(false);
     }
+  };
+
+  const askHint = async (hintLevel) => {
+    if (!current || !session?.authorized) {
+      setError("Please verify login / SHA-256 above to use the AI Socratic Coach.");
+      return;
+    }
+    setError("");
+    const resp = await fetch(`${API_BASE}/api/coding/hint`, {
+      method: "POST",
+      headers: authHeaders(session, { "Content-Type": "application/json" }),
+      body: JSON.stringify({
+        problem_id: current.id,
+        language,
+        user_code: code,
+        message: hintQuestion,
+        hint_level: hintLevel,
+      }),
+    });
+    const d = await resp.json();
+    if (!resp.ok) return setError(d.detail || "Hint failed");
+    setHintReply(d);
+    announce(`Hint level ${hintLevel}: ${d.hint}`);
+  };
+
+  const requestReview = async () => {
+    if (!current || !result || !session?.authorized) return;
+    const resp = await fetch(`${API_BASE}/api/coding/review`, {
+      method: "POST",
+      headers: authHeaders(session, { "Content-Type": "application/json" }),
+      body: JSON.stringify({
+        problem_id: current.id,
+        language,
+        code,
+        status: result.status || "Executed",
+        tests_passed: result.tests_passed || 0,
+        tests_total: result.tests_total || 0,
+      }),
+    });
+    const d = await resp.json();
+    if (resp.ok) setReviewData(d);
+    else setError(d.detail || "Review failed");
+  };
+
+  const unlockSolution = async () => {
+    if (!current || !session?.authorized) return;
+    const resp = await fetch(`${API_BASE}/api/coding/unlock-solution`, {
+      method: "POST",
+      headers: authHeaders(session, { "Content-Type": "application/json" }),
+      body: JSON.stringify({ problem_id: current.id }),
+    });
+    const d = await resp.json();
+    if (resp.ok) setUnlockedSol(d.solution_code);
+    else setError(d.detail || "Unlock denied");
   };
 
   return (
@@ -396,84 +657,254 @@ function CodingTab() {
                 )}
               </div>
             )}
+            <div className="pt-2 border-t border-slate-800 flex flex-wrap gap-2">
+              <button
+                onClick={requestReview}
+                className="rounded-lg bg-indigo-700 hover:bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white"
+              >
+                AI Complexity & Bug Review
+              </button>
+              <button
+                onClick={unlockSolution}
+                className="rounded-lg bg-amber-700 hover:bg-amber-600 px-3 py-1.5 text-xs font-medium text-white"
+              >
+                Unlock Reference Solution
+              </button>
+            </div>
           </div>
         )}
+
+        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <strong className="text-indigo-300">Socratic AI Coding Coach (No spoilers until solved)</strong>
+            <div className="flex gap-1.5">
+              {[1, 2, 3].map((lvl) => (
+                <button
+                  key={lvl}
+                  onClick={() => askHint(lvl)}
+                  className="rounded bg-indigo-600 hover:bg-indigo-500 px-2.5 py-1 text-[11px] font-medium text-white"
+                >
+                  Hint L{lvl}
+                </button>
+              ))}
+            </div>
+          </div>
+          <input
+            type="text"
+            value={hintQuestion}
+            onChange={(e) => setHintQuestion(e.target.value)}
+            placeholder="Optional question (e.g. 'Why is my two-pointer loop timing out?')"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200"
+          />
+          {hintReply && (
+            <div className="rounded-lg bg-slate-950 p-3 text-slate-200 space-y-1">
+              <div className="text-[11px] text-slate-400">
+                Level {hintReply.hint_level} · {hintReply.source} ({hintReply.model})
+                {hintReply.solution_unlockable ? " · Solution unlock available" : ""}
+              </div>
+              <p className="whitespace-pre-wrap leading-relaxed">{hintReply.hint}</p>
+            </div>
+          )}
+          {reviewData && (
+            <div className="rounded-lg bg-slate-950 border border-indigo-900/60 p-3 space-y-1">
+              <div className="font-semibold text-indigo-300">
+                Time: {reviewData.time_complexity} · Space: {reviewData.space_complexity}
+              </div>
+              <p className="text-slate-300">{reviewData.diagnosis}</p>
+              <p className="text-emerald-300">Next step: {reviewData.next_step}</p>
+            </div>
+          )}
+          {unlockedSol && (
+            <div className="rounded-lg bg-slate-950 border border-amber-800/60 p-3">
+              <div className="text-amber-300 font-semibold mb-1">Unlocked Solution ({language}):</div>
+              <pre className="whitespace-pre-wrap font-mono text-[11px] text-emerald-200">
+                {unlockedSol[language] || unlockedSol.python || JSON.stringify(unlockedSol, null, 2)}
+              </pre>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
 }
 
 /* ========================================================================= */
-/* 2. APTITUDE QUIZ TAB (300 QUESTIONS)                                      */
+/* 2. SHARED MCQ PRACTICE PANEL (APTITUDE 300 + CS FUNDAMENTALS 200)         */
 /* ========================================================================= */
-function AptitudeTab() {
+const QUIZ_AREAS = {
+  aptitude: [
+    ["aptitude_quant", "Quantitative Aptitude (100)"],
+    ["aptitude_logical", "Logical Reasoning (100)"],
+    ["aptitude_verbal", "Verbal Ability (100)"],
+  ],
+  cs_fundamentals: [
+    ["cs_dbms", "DBMS (50)"],
+    ["cs_os", "Operating Systems (50)"],
+    ["cs_cn", "Computer Networks (50)"],
+    ["cs_oop", "OOP (50)"],
+  ],
+};
+
+function McqPracticePanel({ mode, session }) {
   const { speak, announce } = useA11y();
-  const [nodeId, setNodeId] = useState("aptitude_quant");
+  const areas = QUIZ_AREAS[mode];
+  const [nodeId, setNodeId] = useState(areas[0][0]);
   const [questions, setQuestions] = useState([]);
   const [selectedOpts, setSelectedOpts] = useState({});
   const [feedback, setFeedback] = useState({});
+  const [aiExplanations, setAiExplanations] = useState({});
+  const [practiceSessionId, setPracticeSessionId] = useState(null);
+  const [sessionReport, setSessionReport] = useState(null);
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/aptitude/questions?node_id=${nodeId}&limit=15`)
+    const endpoint =
+      mode === "aptitude"
+        ? `${API_BASE}/api/aptitude/questions?node_id=${nodeId}&limit=15`
+        : `${API_BASE}/api/cs/questions?node_id=${nodeId}&limit=15`;
+    fetch(endpoint)
       .then((r) => r.json())
       .then((d) => {
         setQuestions(d.questions || []);
         setFeedback({});
+        setAiExplanations({});
+        setPracticeSessionId(null);
+        setSessionReport(null);
       });
-  }, [nodeId]);
+  }, [mode, nodeId]);
+
+  const startTimedQuiz = async () => {
+    if (!session?.authorized) return;
+    const resp = await fetch(`${API_BASE}/api/practice/start`, {
+      method: "POST",
+      headers: authHeaders(session, { "Content-Type": "application/json" }),
+      body: JSON.stringify({ source: mode, node_id: nodeId, mode: "practice", count: 10 }),
+    });
+    const d = await resp.json();
+    if (resp.ok) {
+      setQuestions(d.questions || []);
+      setPracticeSessionId(d.session_id);
+      setFeedback({});
+      setSessionReport(null);
+      announce(`Started timed 10-question ${nodeId} session.`);
+    }
+  };
 
   const checkAnswer = async (qid) => {
     const chosen = selectedOpts[qid];
     if (!chosen) return;
-    const resp = await fetch(`${API_BASE}/api/aptitude/check`, {
+    if (practiceSessionId && session?.authorized) {
+      const resp = await fetch(`${API_BASE}/api/practice/answer`, {
+        method: "POST",
+        headers: authHeaders(session, { "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          session_id: practiceSessionId,
+          source: mode,
+          question_id: qid,
+          chosen_option: chosen,
+        }),
+      });
+      const data = await resp.json();
+      setFeedback((prev) => ({ ...prev, [qid]: data }));
+      announce(data.is_correct ? `Correct! ${data.explanation}` : `Incorrect. Answer ${data.correct_option}. ${data.explanation}`);
+      return;
+    }
+
+    const url = mode === "aptitude" ? `${API_BASE}/api/aptitude/check` : `${API_BASE}/api/cs/check`;
+    const resp = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question_id: qid, chosen_option: chosen }),
     });
     const data = await resp.json();
     setFeedback((prev) => ({ ...prev, [qid]: data }));
-    announce(
-      data.is_correct
-        ? `Correct! ${data.explanation}`
-        : `Incorrect. Correct option is ${data.correct_option}. ${data.explanation}`
-    );
+    announce(data.is_correct ? `Correct! ${data.explanation}` : `Incorrect. Answer ${data.correct_option}. ${data.explanation}`);
+  };
+
+  const finishTimedQuiz = async () => {
+    if (!practiceSessionId || !session?.authorized) return;
+    const resp = await fetch(`${API_BASE}/api/practice/finish`, {
+      method: "POST",
+      headers: authHeaders(session, { "Content-Type": "application/json" }),
+      body: JSON.stringify({ session_id: practiceSessionId, source: mode }),
+    });
+    const d = await resp.json();
+    if (resp.ok) setSessionReport(d);
+  };
+
+  const fetchAiExplanation = async (qid) => {
+    const resp = await fetch(`${API_BASE}/api/practice/explain`, {
+      method: "POST",
+      headers: authHeaders(session, { "Content-Type": "application/json" }),
+      body: JSON.stringify({ source: mode, question_id: qid }),
+    });
+    const d = await resp.json();
+    if (resp.ok) setAiExplanations((p) => ({ ...p, [qid]: d }));
   };
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Aptitude Area">
-        {[
-          ["aptitude_quant", "Quantitative Aptitude (100)"],
-          ["aptitude_logical", "Logical Reasoning (100)"],
-          ["aptitude_verbal", "Verbal Ability (100)"],
-        ].map(([id, label]) => (
-          <button
-            key={id}
-            onClick={() => {
-              setNodeId(id);
-              announce(`Loaded ${label}`);
-            }}
-            aria-pressed={nodeId === id}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-              nodeId === id ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Topic Filter">
+          {areas.map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => {
+                setNodeId(id);
+                announce(`Loaded ${label}`);
+              }}
+              aria-pressed={nodeId === id}
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                nodeId === id ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {session?.authorized && (
+          <div className="flex gap-2">
+            <button
+              onClick={startTimedQuiz}
+              className="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white"
+            >
+              Start Tracked 10-Q Quiz
+            </button>
+            {practiceSessionId && (
+              <button
+                onClick={finishTimedQuiz}
+                className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-medium text-white"
+              >
+                Finish & Score
+              </button>
+            )}
+          </div>
+        )}
       </div>
+
+      {sessionReport && (
+        <div className="rounded-xl border border-emerald-800 bg-emerald-950/30 p-4 text-xs space-y-1">
+          <div className="font-semibold text-emerald-300">
+            Session Complete: {sessionReport.correct}/{sessionReport.total} ({sessionReport.accuracy_pct}%) · Updated Readiness:{" "}
+            {sessionReport.readiness_score}%
+          </div>
+          <div className="text-slate-300">
+            Strong: {sessionReport.strong_areas?.join(", ") || "—"} · Needs focus: {sessionReport.weak_areas?.join(", ") || "—"}
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-4">
         {questions.map((q, idx) => {
           const fb = feedback[q.id];
-          const speakText = `Question ${idx + 1}. ${q.stem}. Options: ${q.options
-            .map((o) => `${o.key}: ${o.text}`)
-            .join(". ")}`;
+          const aiExp = aiExplanations[q.id];
+          const opts = normalizeOptions(q.options);
+          const speakText = `Question ${idx + 1}. ${q.stem}. Options: ${opts.map((o) => `${o.key}: ${o.text}`).join(". ")}`;
           return (
             <div key={q.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>
                   Question #{idx + 1} · <span className="uppercase">{q.difficulty}</span>
+                  {q.subject ? ` · ${q.subject}` : ""}
                 </span>
                 <button
                   type="button"
@@ -485,7 +916,7 @@ function AptitudeTab() {
               </div>
               <p className="text-sm text-white whitespace-pre-wrap">{q.stem}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-label={`Options for question ${idx + 1}`}>
-                {q.options.map((opt) => {
+                {opts.map((opt) => {
                   const isPicked = selectedOpts[q.id] === opt.key;
                   return (
                     <button
@@ -504,7 +935,7 @@ function AptitudeTab() {
                   );
                 })}
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   disabled={!selectedOpts[q.id]}
                   onClick={() => checkAnswer(q.id)}
@@ -513,15 +944,42 @@ function AptitudeTab() {
                   Check Answer
                 </button>
                 {fb && (
-                  <span role="status" className={`text-xs font-semibold ${fb.is_correct ? "text-emerald-400" : "text-rose-400"}`}>
-                    {fb.is_correct ? "✓ Correct!" : `✕ Incorrect (Answer: ${fb.correct_option})`}
-                  </span>
+                  <>
+                    <button
+                      onClick={() => fetchAiExplanation(q.id)}
+                      className="rounded-lg bg-indigo-700 hover:bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white"
+                    >
+                      AI Step-by-Step Breakdown
+                    </button>
+                    <span role="status" className={`text-xs font-semibold ${fb.is_correct ? "text-emerald-400" : "text-rose-400"}`}>
+                      {fb.is_correct ? "✓ Correct!" : `✕ Incorrect (Answer: ${fb.correct_option})`}
+                    </span>
+                  </>
                 )}
               </div>
               {fb && (
-                <div className="rounded-lg bg-slate-950 p-3 text-xs text-slate-300 whitespace-pre-wrap">
-                  <strong className="text-indigo-300">Explanation: </strong>
-                  {fb.explanation}
+                <div className="rounded-lg bg-slate-950 p-3 text-xs text-slate-300 whitespace-pre-wrap space-y-2">
+                  <div>
+                    <strong className="text-indigo-300">Explanation: </strong>
+                    {fb.explanation}
+                    {fb.mastery && (
+                      <span className="ml-2 text-emerald-300">
+                        (Mastery: {fb.mastery.mastery}% · {fb.mastery.confidence})
+                      </span>
+                    )}
+                  </div>
+                  {aiExp && (
+                    <div className="border-t border-slate-800 pt-2 space-y-1">
+                      <div className="font-semibold text-sky-300">
+                        AI Breakdown ({aiExp._meta?.source}): {aiExp.summary}
+                      </div>
+                      <ul className="list-disc pl-4 space-y-0.5 text-slate-300">
+                        {aiExp.steps?.map((st, i) => (
+                          <li key={i}>{st}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -533,14 +991,19 @@ function AptitudeTab() {
 }
 
 /* ========================================================================= */
-/* 3. TECHNICAL INTERVIEW TAB (8 SUBJECT SETS)                               */
+/* 3. TECHNICAL INTERVIEW COACH TAB (LIVE AI MOCK + 8 SUBJECT BANK)          */
 /* ========================================================================= */
-function InterviewTab() {
+function InterviewTab({ session }) {
   const { speak, announce } = useA11y();
   const [subjects, setSubjects] = useState([]);
   const [activeSubj, setActiveSubj] = useState("");
   const [questions, setQuestions] = useState([]);
   const [revealed, setRevealed] = useState({});
+  const [mockSess, setMockSess] = useState(null);
+  const [answerText, setAnswerText] = useState("");
+  const [lastTurnEval, setLastTurnEval] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [mockErr, setMockErr] = useState("");
 
   useEffect(() => {
     fetch(`${API_BASE}/api/interview/questions`)
@@ -552,27 +1015,161 @@ function InterviewTab() {
       });
   }, []);
 
+  const startMock = async () => {
+    if (!session?.authorized || !activeSubj) {
+      setMockErr("Verify login & SHA-256 above before starting a scored mock interview.");
+      return;
+    }
+    setBusy(true);
+    setMockErr("");
+    setLastTurnEval(null);
+    try {
+      const resp = await fetch(`${API_BASE}/api/interview/session/start`, {
+        method: "POST",
+        headers: authHeaders(session, { "Content-Type": "application/json" }),
+        body: JSON.stringify({ subject: activeSubj, num_questions: 5 }),
+      });
+      const d = await resp.json();
+      if (!resp.ok) throw new Error(d.detail || "Could not start mock session");
+      setMockSess(d);
+      announce(`Started ${activeSubj} interview: ${d.current_question?.question_text}`);
+    } catch (e) {
+      setMockErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submitAnswer = async () => {
+    if (!mockSess?.session_id || !answerText.trim()) return;
+    setBusy(true);
+    setMockErr("");
+    try {
+      const resp = await fetch(`${API_BASE}/api/interview/session/${mockSess.session_id}/answer`, {
+        method: "POST",
+        headers: authHeaders(session, { "Content-Type": "application/json" }),
+        body: JSON.stringify({ learner_text: answerText }),
+      });
+      const d = await resp.json();
+      if (!resp.ok) throw new Error(d.detail || "Answer evaluation failed");
+      setLastTurnEval(d.evaluation);
+      setMockSess((prev) => ({
+        ...prev,
+        state: d.state,
+        current_index: d.current_index,
+        follow_up_used: d.follow_up_used,
+        current_question: d.next_question,
+        session_report: d.session_report,
+      }));
+      setAnswerText("");
+      announce(`Score ${d.evaluation?.score_0_5}/5. ${d.evaluation?.feedback}`);
+    } catch (e) {
+      setMockErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const visible = activeSubj ? questions.filter((q) => q.subject === activeSubj) : questions;
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Interview Subjects">
-        {subjects.map((s) => (
-          <button
-            key={s}
-            onClick={() => {
-              setActiveSubj(s);
-              announce(`Selected interview subject: ${s}`);
-            }}
-            aria-pressed={activeSubj === s}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-              activeSubj === s ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-            }`}
-          >
-            {s}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Interview Subjects">
+          {subjects.map((s) => (
+            <button
+              key={s}
+              onClick={() => {
+                setActiveSubj(s);
+                announce(`Selected interview subject: ${s}`);
+              }}
+              aria-pressed={activeSubj === s}
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                activeSubj === s ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <button
+          disabled={busy || !activeSubj}
+          onClick={startMock}
+          className="rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-3 py-1.5 text-xs font-semibold text-white"
+        >
+          Start 5-Q Live Mock ({activeSubj || "..."})
+        </button>
       </div>
+
+      {mockErr && <div className="rounded-lg border border-rose-800 bg-rose-950/60 p-3 text-xs text-rose-200">{mockErr}</div>}
+
+      {mockSess && (
+        <div className="rounded-xl border border-indigo-800 bg-slate-900 p-4 space-y-3 text-xs">
+          <div className="flex items-center justify-between">
+            <strong className="text-indigo-300">
+              Live Interview ({mockSess.subject}) ·{" "}
+              {mockSess.state === "completed"
+                ? "Completed"
+                : `Question ${mockSess.current_index + 1}/${mockSess.total_questions}${
+                    mockSess.current_question?.is_followup ? " (Follow-up)" : ""
+                  }`}
+            </strong>
+            {mockSess.current_question && (
+              <button
+                onClick={() => speak(mockSess.current_question.question_text)}
+                className="rounded bg-sky-700 hover:bg-sky-600 px-2 py-1 text-[11px] text-white"
+              >
+                Read Aloud
+              </button>
+            )}
+          </div>
+
+          {mockSess.current_question && (
+            <>
+              <p className="text-sm text-white font-medium">{mockSess.current_question.question_text}</p>
+              <textarea
+                rows={4}
+                value={answerText}
+                onChange={(e) => setAnswerText(e.target.value)}
+                placeholder="Type your structured interview answer here..."
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-xs text-slate-100"
+              />
+              <button
+                disabled={busy || !answerText.trim()}
+                onClick={submitAnswer}
+                className="rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 px-4 py-2 text-xs font-semibold text-white"
+              >
+                {busy ? "Evaluating..." : "Submit Answer for Rubric Grading"}
+              </button>
+            </>
+          )}
+
+          {lastTurnEval && (
+            <div className="rounded-lg bg-slate-950 p-3 space-y-1.5 border border-slate-800">
+              <div className="font-semibold text-emerald-300">
+                Rubric Score: {lastTurnEval.score_0_5}/5 · Feedback: {lastTurnEval.feedback}
+              </div>
+              <div className="text-slate-300">
+                Matched: {lastTurnEval.correct_concepts?.join(", ") || "—"} | Missing:{" "}
+                {lastTurnEval.missing_concepts?.join(", ") || "—"}
+              </div>
+            </div>
+          )}
+
+          {mockSess.session_report && (
+            <div className="rounded-lg bg-emerald-950/30 border border-emerald-800 p-3 space-y-1">
+              <div className="font-semibold text-emerald-300">
+                Final Session Report (Avg {mockSess.session_report.average_score_0_5}/5)
+              </div>
+              <p className="text-slate-200">{mockSess.session_report.summary}</p>
+              <p className="text-slate-400">
+                Strengths: {mockSess.session_report.strengths?.join(", ") || "—"} · Revision topics:{" "}
+                {mockSess.session_report.gaps?.join(", ") || "—"}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="grid gap-4">
         {visible.map((q, idx) => (
@@ -631,6 +1228,151 @@ function InterviewTab() {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* ========================================================================= */
+/* 3B. P1-D RESUME REVIEW TAB (PDF UPLOAD + ATS + AI CRITIQUE)               */
+/* ========================================================================= */
+function ResumeTab({ session }) {
+  const { announce } = useA11y();
+  const [file, setFile] = useState(null);
+  const [jd, setJd] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [reviewRes, setReviewRes] = useState(null);
+  const [err, setErr] = useState("");
+
+  const handleAnalyze = async () => {
+    if (!session?.authorized) return setErr("Please verify login & SHA-256 above before uploading a resume.");
+    if (!file) return setErr("Please select a text-selectable PDF resume.");
+    setUploading(true);
+    setErr("");
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("job_description", jd);
+      const resp = await fetch(`${API_BASE}/api/resume/review`, {
+        method: "POST",
+        headers: authHeaders(session),
+        body: fd,
+      });
+      const d = await resp.json();
+      if (!resp.ok) throw new Error(d.detail || "Resume analysis failed");
+      setReviewRes(d);
+      announce("Resume analysis complete.");
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!reviewRes?.document_id || !session?.authorized) return;
+    const resp = await fetch(`${API_BASE}/api/resume/${reviewRes.document_id}`, {
+      method: "DELETE",
+      headers: authHeaders(session),
+    });
+    if (resp.ok) {
+      setReviewRes(null);
+      announce("Resume deleted from private storage.");
+    }
+  };
+
+  const a = reviewRes?.analysis;
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3 text-xs">
+        <h2 className="text-sm font-semibold text-white">P1-D Placement Resume Review (Private PDF + JD Match)</h2>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label htmlFor="resume-pdf-input" className="block text-slate-400 mb-1">
+              Upload Resume PDF (max 5 MB)
+            </label>
+            <input
+              id="resume-pdf-input"
+              type="file"
+              accept=".pdf,application/pdf"
+              onChange={(e) => setFile(e.target.files?.[0] || null)}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-xs text-slate-200"
+            />
+          </div>
+          <div>
+            <label htmlFor="resume-jd-input" className="block text-slate-400 mb-1">
+              Optional Target Job Description (JD)
+            </label>
+            <textarea
+              id="resume-jd-input"
+              rows={3}
+              value={jd}
+              onChange={(e) => setJd(e.target.value)}
+              placeholder="Paste target SDE / Data / Backend JD keywords..."
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-xs text-slate-200"
+            />
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            disabled={uploading}
+            onClick={handleAnalyze}
+            className="rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-2 text-xs font-semibold text-white"
+          >
+            {uploading ? "Analyzing PDF..." : "Upload & Analyze Resume"}
+          </button>
+          {reviewRes?.download_url && (
+            <a
+              href={`${API_BASE}${reviewRes.download_url}`}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs text-sky-300"
+            >
+              Download Saved PDF (Signed URL)
+            </a>
+          )}
+          {reviewRes?.document_id && (
+            <button
+              onClick={handleDelete}
+              className="rounded-lg bg-rose-800 hover:bg-rose-700 px-3 py-2 text-xs text-white"
+            >
+              Delete Resume
+            </button>
+          )}
+        </div>
+        {err && <div className="rounded bg-rose-950/60 border border-rose-800 p-2.5 text-rose-200">{err}</div>}
+      </div>
+
+      {a && (
+        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3 text-xs">
+          <div className="font-semibold text-emerald-300">{a.summary}</div>
+          <div className="grid sm:grid-cols-3 gap-3">
+            <div className="rounded-lg bg-slate-950 p-3">
+              <strong className="text-indigo-300 block mb-1">ATS Telemetry</strong>
+              <p>Pages: {a.ats_checks?.page_count} · Words: {a.ats_checks?.word_count}</p>
+              <p>Quantified metrics: {a.ats_checks?.quantified_metrics_count}</p>
+              {a.ats_checks?.jd_alignment_pct !== null && a.ats_checks?.jd_alignment_pct !== undefined && (
+                <p className="text-emerald-300 font-semibold mt-1">JD Keyword Match: {a.ats_checks.jd_alignment_pct}%</p>
+              )}
+              {a.ats_checks?.jd_missing_keywords?.length > 0 && (
+                <p className="text-amber-300 mt-1">Missing JD: {a.ats_checks.jd_missing_keywords.join(", ")}</p>
+              )}
+            </div>
+            <div className="rounded-lg bg-slate-950 p-3">
+              <strong className="text-emerald-400 block mb-1">Strengths & Skills</strong>
+              <p className="text-slate-300 mb-1">Skills: {(a.extracted_skills || []).join(", ") || "—"}</p>
+              <ul className="list-disc pl-4 space-y-0.5 text-slate-300">
+                {(a.strengths || []).map((s, i) => <li key={i}>{s}</li>)}
+              </ul>
+            </div>
+            <div className="rounded-lg bg-slate-950 p-3">
+              <strong className="text-amber-300 block mb-1">Priority Fixes</strong>
+              <ul className="list-disc pl-4 space-y-0.5 text-slate-300">
+                {(a.priority_fixes || []).map((f, i) => <li key={i}>{f}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

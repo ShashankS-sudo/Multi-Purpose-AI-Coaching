@@ -53,6 +53,20 @@ print("Coding test cases:", cur.fetchone()[0])
 cur.execute("SELECT COUNT(*) FROM interview_questions;")
 print("Technical interview questions:", cur.fetchone()[0])
 
+cur.execute("""
+    SELECT subject, COUNT(*)
+    FROM cs_fundamentals_questions
+    GROUP BY subject
+    ORDER BY subject;
+""")
+print("\nCS Fundamentals Questions (`cs_fundamentals_questions` table):")
+for subj, cnt in cur.fetchall():
+    print(f"  - {subj}: {cnt}")
+cur.execute("SELECT COUNT(*) FROM cs_fundamentals_questions;")
+print("Total CS Questions:", cur.fetchone()[0])
+cur.execute("SELECT COUNT(*) FROM cs_fundamentals_answer_keys;")
+print("Total CS Answer Keys:", cur.fetchone()[0])
+
 for tbl in ["lessons", "vocabulary_items", "listening_items", "role_play_scenarios", "audio_assets"]:
     cur.execute(f"SELECT COUNT(*) FROM {tbl};")
     print(f"  {tbl}: {cur.fetchone()[0]}")

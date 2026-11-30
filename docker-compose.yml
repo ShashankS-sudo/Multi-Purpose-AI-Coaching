@@ -1,0 +1,45 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: vidwan-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: vidwan-ollama-init
+    restart: "no"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: "http://ollama:11434"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen2.5:3b}"
+      OLLAMA_AUTO_PULL: "${OLLAMA_AUTO_PULL:-true}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        if [ "$$OLLAMA_AUTO_PULL" != "true" ]; then
+          echo "[ollama-init] OLLAMA_AUTO_PULL=$$OLLAMA_AUTO_PULL; skipping automatic model pull."
+          exit 0
+        fi
+        if ollama show "$$OLLAMA_MODEL" >/dev/null 2>&1; then
+          echo "[ollama-init] Model '$$OLLAMA_MODEL' already present."
+        else
+          echo "[ollama-init] Pulling Ollama model '$$OLLAMA_MODEL'..."
+          ollama pull "$$OLLAMA_MODEL"
+          echo "[ollama-init] Model '$$OLLAMA_MODEL' is ready."
+        fi
+
+volumes:
+  ollama_data:
