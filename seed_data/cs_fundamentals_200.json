@@ -1,0 +1,3402 @@
+[
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which ACID property guarantees that a transaction either executes completely or leaves the database unchanged?",
+    "options": {
+      "A": "Consistency",
+      "B": "Isolation",
+      "C": "Atomicity",
+      "D": "Durability"
+    },
+    "correct_option": "C",
+    "explanation": "Atomicity ensures all-or-nothing execution via commit and rollback recovery.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "14472cf8-9dd7-5382-8fcf-68fa0a35a490"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In relational databases, what does a PRIMARY KEY constraint enforce on a column?",
+    "options": {
+      "A": "Allows NULLs and duplicates",
+      "B": "Unique values and NOT NULL",
+      "C": "Auto-increment only",
+      "D": "Foreign reference only"
+    },
+    "correct_option": "B",
+    "explanation": "A primary key uniquely identifies each tuple and cannot contain NULL values.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e72c4d23-0488-53f0-9fa3-ba4b389c88d8"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which SQL clause is used to filter grouped rows produced by GROUP BY?",
+    "options": {
+      "A": "WHERE",
+      "B": "HAVING",
+      "C": "ORDER BY",
+      "D": "DISTINCT"
+    },
+    "correct_option": "B",
+    "explanation": "WHERE filters individual rows before grouping, whereas HAVING filters groups after aggregation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "bacf8591-31a3-5f2a-ab03-ab71b33af554"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What normal form eliminates repeating groups and ensures every attribute holds atomic values?",
+    "options": {
+      "A": "1NF",
+      "B": "2NF",
+      "C": "3NF",
+      "D": "BCNF"
+    },
+    "correct_option": "A",
+    "explanation": "First Normal Form (1NF) requires atomic, single-valued attributes without repeating groups.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "339e09a9-770c-5a0e-99df-8a866bc0a639"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which join returns all rows from the left table and matched rows from the right table (or NULLs if unmatched)?",
+    "options": {
+      "A": "INNER JOIN",
+      "B": "LEFT OUTER JOIN",
+      "C": "RIGHT OUTER JOIN",
+      "D": "CROSS JOIN"
+    },
+    "correct_option": "B",
+    "explanation": "LEFT OUTER JOIN preserves every row from the left relation regardless of matches on the right.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "86cd6155-6cc2-58cf-b9f9-9725c7031814"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which SQL command is a Data Definition Language (DDL) statement that removes both rows and table structure?",
+    "options": {
+      "A": "DELETE",
+      "B": "TRUNCATE",
+      "C": "DROP",
+      "D": "UPDATE"
+    },
+    "correct_option": "C",
+    "explanation": "DROP removes the table schema and data; DELETE removes rows (DML), and TRUNCATE clears rows keeping structure.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "c7376a82-0c4a-56ce-be48-96dc2daddc4c"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which key can uniquely identify a row in a table and may contain NULL values in SQL databases supporting unique nulls?",
+    "options": {
+      "A": "Primary key",
+      "B": "Candidate key",
+      "C": "Unique key",
+      "D": "Foreign key"
+    },
+    "correct_option": "C",
+    "explanation": "A UNIQUE constraint enforces uniqueness for non-NULL values and typically permits NULLs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4392075c-0a6d-5d45-8f49-9bbbb756d321"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does the Durability property in ACID ensure?",
+    "options": {
+      "A": "Locks stay until commit",
+      "B": "Committed changes survive crashes",
+      "C": "Transactions never see dirty reads",
+      "D": "Foreign keys stay valid"
+    },
+    "correct_option": "B",
+    "explanation": "Durability persists committed effects to non-volatile storage via write-ahead logs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "21c1e710-dfad-506d-a372-00b504ea4e99"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which aggregate function counts all rows including NULLs in SQL?",
+    "options": {
+      "A": "COUNT(column)",
+      "B": "SUM(*)",
+      "C": "COUNT(*)",
+      "D": "TOTAL(*)"
+    },
+    "correct_option": "C",
+    "explanation": "COUNT(*) counts every row in the group/result set, whereas COUNT(col) skips NULL values.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "fd047136-5022-588d-825a-1ba76e86f7df"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In an ER diagram, what shape commonly represents a weak entity set?",
+    "options": {
+      "A": "Single rectangle",
+      "B": "Double rectangle",
+      "C": "Diamond",
+      "D": "Dashed ellipse"
+    },
+    "correct_option": "B",
+    "explanation": "A double-bordered rectangle represents a weak entity whose existence depends on an identifying strong entity.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d53076c6-4a31-5794-bd54-1610ac31cba3"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is a foreign key in a relational schema?",
+    "options": {
+      "A": "A key used to encrypt records",
+      "B": "An attribute referencing a primary or unique key of another/same table",
+      "C": "Any composite index",
+      "D": "A temporary query alias"
+    },
+    "correct_option": "B",
+    "explanation": "A foreign key enforces referential integrity by referencing a primary/candidate key in a parent relation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "6e6531aa-437e-5c14-b9c2-221219245a02"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which SQL keyword eliminates duplicate rows from a SELECT result set?",
+    "options": {
+      "A": "UNIQUE",
+      "B": "ONLY",
+      "C": "DISTINCT",
+      "D": "GROUP"
+    },
+    "correct_option": "C",
+    "explanation": "SELECT DISTINCT removes duplicate tuples from the query projection.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d91686ab-b689-5d16-bd93-d931ee1afd09"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which level of database architecture describes the physical storage structures and access paths?",
+    "options": {
+      "A": "External schema",
+      "B": "Conceptual schema",
+      "C": "Internal schema",
+      "D": "Logical view"
+    },
+    "correct_option": "C",
+    "explanation": "The internal (physical) level describes how data blocks, files, and indexes are stored on disk.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e76b19d4-ec77-5296-8cdf-e244056a12c0"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What happens when DELETE FROM table is run without a WHERE clause?",
+    "options": {
+      "A": "Table schema is dropped",
+      "B": "All rows are removed while schema remains",
+      "C": "Syntax error occurs",
+      "D": "Only NULL rows are deleted"
+    },
+    "correct_option": "B",
+    "explanation": "DELETE without WHERE deletes every row in the relation and logs the deletions while retaining the table definition.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0288cda2-be9d-5b27-9693-8601deb5ab5f"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which index structure is most commonly used for range queries in relational DBMS engines?",
+    "options": {
+      "A": "Hash index",
+      "B": "B+ Tree",
+      "C": "Stack",
+      "D": "Bloom filter"
+    },
+    "correct_option": "B",
+    "explanation": "B+ Trees store sorted keys in linked leaf pages, making both point lookups and range scans O(log N + K).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0a7d4d43-9225-5797-8567-fe8653ebadc4"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In relational algebra, which operator selects horizontal subsets (rows) satisfying a predicate?",
+    "options": {
+      "A": "Projection (π)",
+      "B": "Selection (σ)",
+      "C": "Cartesian product (×)",
+      "D": "Rename (ρ)"
+    },
+    "correct_option": "B",
+    "explanation": "Selection (σ) filters rows matching a condition; Projection (π) chooses vertical columns.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "3832746c-aa93-56a9-97a5-dec0841c3be4"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the default sorting order of ORDER BY in SQL?",
+    "options": {
+      "A": "DESC",
+      "B": "RANDOM",
+      "C": "ASC",
+      "D": "HASH"
+    },
+    "correct_option": "C",
+    "explanation": "SQL ORDER BY sorts results in ascending (ASC) order unless DESC is explicitly specified.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "42dd017c-1fbd-5b30-a334-576c5371d352"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "A relation already in 1NF has a composite primary key (A, B). When is it in 2NF?",
+    "options": {
+      "A": "No non-prime attribute depends on part of (A, B)",
+      "B": "No transitive dependency exists",
+      "C": "Every determinant is a superkey",
+      "D": "All columns are integers"
+    },
+    "correct_option": "A",
+    "explanation": "2NF eliminates partial functional dependencies where a non-prime attribute depends on a proper subset of a candidate key.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "ed15b7b5-5249-5f5b-bd55-7f27cb51bf8b"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which dependency is eliminated when converting a 2NF table to 3NF?",
+    "options": {
+      "A": "Multivalued dependency",
+      "B": "Join dependency",
+      "C": "Transitive dependency of a non-prime attribute on a candidate key",
+      "D": "Trivial dependency"
+    },
+    "correct_option": "C",
+    "explanation": "3NF removes transitive dependencies X -> Y -> Z for non-prime Z.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "60dbb294-e928-51a2-8d49-a04934993d2e"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does BCNF differ from 3NF?",
+    "options": {
+      "A": "BCNF allows partial dependencies",
+      "B": "In BCNF, every non-trivial FD X -> Y requires X to be a superkey",
+      "C": "3NF forbids prime attributes on the RHS",
+      "D": "BCNF only applies to 2-column tables"
+    },
+    "correct_option": "B",
+    "explanation": "3NF permits X -> A if A is prime, whereas BCNF strictly requires X to be a superkey for all non-trivial FDs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "116c5805-d85e-524a-9994-d61e3433353d"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which concurrency anomaly occurs when Transaction T1 reads uncommitted data written by T2, which later rolls back?",
+    "options": {
+      "A": "Lost update",
+      "B": "Dirty read",
+      "C": "Phantom read",
+      "D": "Non-repeatable read"
+    },
+    "correct_option": "B",
+    "explanation": "Reading data from an uncommitted transaction that subsequently aborts is a dirty read.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8c25c05a-77a1-5690-b092-a13979d2ed90"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which SQL isolation level prevents dirty reads, non-repeatable reads, and phantom reads?",
+    "options": {
+      "A": "READ UNCOMMITTED",
+      "B": "READ COMMITTED",
+      "C": "REPEATABLE READ",
+      "D": "SERIALIZABLE"
+    },
+    "correct_option": "D",
+    "explanation": "SERIALIZABLE ensures execution outcomes match some serial schedule, preventing dirty, non-repeatable, and phantom reads.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "51ebdd59-3259-59fa-b3e4-8c494930c88f"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why does Write-Ahead Logging (WAL) flush log records before writing dirty data pages to disk?",
+    "options": {
+      "A": "To compress tables",
+      "B": "To guarantee undo/redo recovery after a crash",
+      "C": "To bypass locking",
+      "D": "To build hash indexes"
+    },
+    "correct_option": "B",
+    "explanation": "WAL guarantees UNDO info exists on disk before modifying pages and REDO info exists before commit succeeds.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "b6ee1e7e-475a-55c3-8d7d-0cd2fb1461ff"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In B+ Trees vs B-Trees, why are B+ Trees preferred for disk-based database indexes?",
+    "options": {
+      "A": "Internal nodes store full records",
+      "B": "Internal nodes hold only routing keys, maximizing fan-out and linked leaf scans",
+      "C": "B+ Trees never split nodes",
+      "D": "B+ Trees only support equality checks"
+    },
+    "correct_option": "B",
+    "explanation": "Omitting data pointers from internal B+ Tree nodes increases branching factor, reducing tree height and disk I/Os.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "812e87dc-cb14-5662-9be2-fa7312c1f122"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does Two-Phase Locking (2PL) guarantee when followed by all transactions?",
+    "options": {
+      "A": "Deadlock freedom",
+      "B": "Conflict serializability",
+      "C": "Zero waiting time",
+      "D": "Read-only access"
+    },
+    "correct_option": "B",
+    "explanation": "2PL (growing phase then shrinking phase) guarantees conflict serializability, though deadlocks can still occur unless strict/prevention is added.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "69e6cd0a-6541-580d-a567-25f6df229b01"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What additional rule does Strict 2PL add over basic 2PL?",
+    "options": {
+      "A": "Release shared locks immediately",
+      "B": "Hold all exclusive (X) locks until commit or abort",
+      "C": "Never acquire shared locks",
+      "D": "Acquire locks in alphabetical order"
+    },
+    "correct_option": "B",
+    "explanation": "Holding exclusive locks until commit/abort prevents cascading rollbacks and guarantees strict recoverability.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "cc152f2a-a120-5c1f-baea-07a2889feaab"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which normal form addresses Multivalued Dependencies (X ->-> Y)?",
+    "options": {
+      "A": "3NF",
+      "B": "BCNF",
+      "C": "4NF",
+      "D": "5NF"
+    },
+    "correct_option": "C",
+    "explanation": "Fourth Normal Form (4NF) eliminates non-trivial multivalued dependencies where X is not a superkey.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0af0c007-773f-515c-bbc4-4acbc1e06df0"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is a 'Phantom Read' anomaly?",
+    "options": {
+      "A": "Reading a rolled-back integer",
+      "B": "Re-running a range WHERE query returns new rows inserted and committed by another transaction",
+      "C": "Two transactions update the same row",
+      "D": "Index corruption"
+    },
+    "correct_option": "B",
+    "explanation": "Phantom reads happen when predicate range locks are absent and a concurrent transaction inserts new matching rows.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "bd07058d-ab1d-5036-bd03-9fd6e1ee53f5"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In SQL query execution order, which sequence is logically evaluated first?",
+    "options": {
+      "A": "SELECT -> FROM -> WHERE",
+      "B": "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY",
+      "C": "WHERE -> FROM -> SELECT -> HAVING",
+      "D": "ORDER BY -> SELECT -> FROM"
+    },
+    "correct_option": "B",
+    "explanation": "SQL logically builds the Cartesian/joined source (FROM), filters (WHERE), groups (GROUP BY/HAVING), projects (SELECT), and sorts (ORDER BY).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d9c1c728-4190-51db-aa6e-0f810465f54b"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the main advantage of a covering index for a SELECT query?",
+    "options": {
+      "A": "Disables ACID logging",
+      "B": "Satisfies the entire query from index pages without fetching table heap rows",
+      "C": "Converts joins to cross joins",
+      "D": "Prevents all inserts"
+    },
+    "correct_option": "B",
+    "explanation": "A covering index includes all queried columns, enabling an index-only scan.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "2654d920-a819-5c73-a57c-22b14f154fdc"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Under MVCC (Multi-Version Concurrency Control, as used in PostgreSQL), how do readers interact with writers?",
+    "options": {
+      "A": "Readers block writers with table locks",
+      "B": "Readers view a consistent snapshot without blocking concurrent writers",
+      "C": "Writers discard old snapshots immediately",
+      "D": "Readers always see dirty data"
+    },
+    "correct_option": "B",
+    "explanation": "MVCC keeps row versions with transaction IDs so readers never block writers and writers never block readers.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "2383b9e2-6cdf-5872-88b7-e95809c21630"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What distinguishes a Clustered Index from a Non-Clustered Index?",
+    "options": {
+      "A": "A table can have multiple clustered indexes",
+      "B": "Clustered index defines the physical sort order of table rows; non-clustered stores separate pointers",
+      "C": "Clustered indexes never use B+ Trees",
+      "D": "Non-clustered indexes are always faster for scans"
+    },
+    "correct_option": "B",
+    "explanation": "Physical data rows can only be ordered one way on disk, allowing at most one clustered index per table.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d3d4b302-d7f6-587e-9c9d-a02ffd902c5e"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Armstrong's Axioms, which three rules form the sound and complete core for functional dependencies?",
+    "options": {
+      "A": "Union, Decomposition, Join",
+      "B": "Reflexivity, Augmentation, Transitivity",
+      "C": "Commutativity, Associativity, Closure",
+      "D": "Projection, Selection, Division"
+    },
+    "correct_option": "B",
+    "explanation": "Reflexivity, Augmentation, and Transitivity can derive all logically implied functional dependencies (F+).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "cb41e988-edb5-5887-ad91-136c0796176e"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which operator in relational algebra expresses queries like 'Find students enrolled in ALL CS courses'?",
+    "options": {
+      "A": "Natural Join",
+      "B": "Division (÷)",
+      "C": "Set Difference (−)",
+      "D": "Outer Union"
+    },
+    "correct_option": "B",
+    "explanation": "Relational Division (R ÷ S) finds tuples in R associated with every tuple in S.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "83d79bd6-2b50-56e8-8f1b-fa083b6a13a3"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why might adding too many secondary indexes slow down a write-heavy workload?",
+    "options": {
+      "A": "SELECT queries stop using primary keys",
+      "B": "Every INSERT/UPDATE/DELETE must maintain each secondary index structure",
+      "C": "Foreign keys stop working",
+      "D": "Database locks expire"
+    },
+    "correct_option": "B",
+    "explanation": "Each write modifying indexed columns requires updating corresponding B+ tree pages and WAL entries.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "56882d09-f6ea-5a1b-bfae-8dff147eff0c"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the result of comparing NULL = NULL in standard SQL three-valued logic?",
+    "options": {
+      "A": "TRUE",
+      "B": "FALSE",
+      "C": "UNKNOWN (falsy in WHERE)",
+      "D": "Zero"
+    },
+    "correct_option": "C",
+    "explanation": "SQL evaluates NULL comparisons to UNKNOWN; you must use IS NULL or IS DISTINCT FROM.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "c33ff50f-ad5a-5ad6-9ae8-32aa8ffecd5b"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is a correlated subquery in SQL?",
+    "options": {
+      "A": "A subquery cached permanently across sessions",
+      "B": "An inner query referencing columns from the outer query and evaluated per outer row",
+      "C": "A query joining three views",
+      "D": "A query inside DDL"
+    },
+    "correct_option": "B",
+    "explanation": "A correlated subquery depends on values from the current candidate row of the outer query.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "63bac492-b53d-5dbe-8610-0f0369221c75"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which join algorithm is best suited when both inputs are huge, unsorted, and tested on an equality join condition?",
+    "options": {
+      "A": "Nested Loop Join",
+      "B": "Hash Join",
+      "C": "Cross Join",
+      "D": "Index Seek"
+    },
+    "correct_option": "B",
+    "explanation": "Hash Join partitions both relations by hash of join keys, giving roughly O(N + M) I/O for equi-joins.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "fc0c024c-6b30-594f-89d4-69cb831d84c9"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "A relation R(A,B,C,D) has FDs A->B, B->C, C->D, D->A. What is the highest normal form of R?",
+    "options": {
+      "A": "1NF only",
+      "B": "2NF only",
+      "C": "3NF only",
+      "D": "BCNF"
+    },
+    "correct_option": "D",
+    "explanation": "Each of A, B, C, D has closure equal to ABCD, so all determinants are candidate keys (superkeys), satisfying BCNF.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8cedadf0-b5b3-5a6c-a619-f1e84224b774"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Consider R(A,B,C) with FDs AB -> C and C -> B. Which statement is true about BCNF vs 3NF here?",
+    "options": {
+      "A": "R is in BCNF and 3NF",
+      "B": "R is in 3NF but NOT BCNF",
+      "C": "R is in 2NF only",
+      "D": "AB is the only candidate key"
+    },
+    "correct_option": "B",
+    "explanation": "Candidate keys are AB and AC. In C -> B, B is prime (so 3NF holds), but C is not a superkey (so BCNF fails).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5bf0d66f-ebf7-5e00-b1f7-e34a159a0ff4"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In deadlock prevention, how do Wait-Die and Wound-Wait differ when an older transaction Ti requests a lock held by younger Tj?",
+    "options": {
+      "A": "Wait-Die kills Ti; Wound-Wait aborts Tj",
+      "B": "Wait-Die lets Ti wait; Wound-Wait preempts (wounds/aborts) Tj",
+      "C": "Both abort Ti",
+      "D": "Both let Ti wait indefinitely"
+    },
+    "correct_option": "B",
+    "explanation": "Wait-Die is non-preemptive (older waits, younger dies). Wound-Wait is preemptive (older wounds younger, younger waits).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "a5d3fe45-82db-5eb2-800d-033ff8139607"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "When decomposing R into R1 and R2, what condition guarantees a lossless-join decomposition under FDs F?",
+    "options": {
+      "A": "R1 ∩ R2 is empty",
+      "B": "(R1 ∩ R2)+ contains R1 or R2 (i.e., intersection is a superkey of R1 or R2)",
+      "C": "R1 and R2 have equal columns",
+      "D": "All attributes are prime"
+    },
+    "correct_option": "B",
+    "explanation": "Heath's theorem guarantees lossless join iff (R1 ∩ R2) -> R1 or (R1 ∩ R2) -> R2 holds in F+.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "08a2c171-bf3b-5478-9fee-4b5fe9b99b2f"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Is it always possible to decompose any relation into BCNF while preserving BOTH lossless join and all functional dependencies?",
+    "options": {
+      "A": "Yes, for every schema",
+      "B": "No — lossless BCNF always exists, but dependency preservation is not always possible",
+      "C": "No — lossless BCNF itself may fail",
+      "D": "Only if there are <= 3 attributes"
+    },
+    "correct_option": "B",
+    "explanation": "Lossless BCNF decomposition always exists, whereas some schemas (e.g., AB->C, C->B) cannot preserve all FDs in BCNF.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "09701f97-2870-5a39-9b50-fd83675cbf70"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How do you test whether a schedule S is conflict-serializable?",
+    "options": {
+      "A": "Check that no two writes touch the same page",
+      "B": "Build the precedence (serialization) graph of conflicting operations and check it is acyclic",
+      "C": "Count total locks acquired",
+      "D": "Verify timestamps decrease monotonically"
+    },
+    "correct_option": "B",
+    "explanation": "A schedule is conflict-serializable iff its precedence graph (edges Ti -> Tj for RW/WR/WW conflicts) has no cycles.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "92747798-6539-559e-8e43-a2cbfcc6d5b5"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In ARIES crash recovery, what are the three phases executed in exact order after restart?",
+    "options": {
+      "A": "Redo -> Undo -> Analysis",
+      "B": "Analysis -> Redo -> Undo",
+      "C": "Undo -> Analysis -> Redo",
+      "D": "Checkpoint -> Rollback -> Commit"
+    },
+    "correct_option": "B",
+    "explanation": "ARIES runs Analysis (reconstruct dirty pages/active txns), Redo (repeat history forward), then Undo (roll back uncommitted txns backward).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "960b94de-1e29-5a1c-b75a-65ac80cf3023"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why can a schedule be view-serializable without being conflict-serializable?",
+    "options": {
+      "A": "Deadlocks change timestamps",
+      "B": "Blind writes (write without prior read) can mask view equivalence despite conflict cycles",
+      "C": "Read-only transactions cause cycles",
+      "D": "B+ tree splits invert order"
+    },
+    "correct_option": "B",
+    "explanation": "View serializability permits schedules containing blind writes that create cycles in a conflict graph while keeping equivalent final writes/reads.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "81ddb255-b5b8-5520-be9a-ddbf8097a979"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Thomas Write Rule under timestamp ordering, what happens when Ti (older) tries to write Q that already has W-timestamp(Q) > TS(Ti)?",
+    "options": {
+      "A": "Ti is immediately aborted",
+      "B": "If R-timestamp(Q) <= TS(Ti), the obsolete write by Ti is safely ignored without aborting Ti",
+      "C": "All younger transactions abort",
+      "D": "Q is duplicated"
+    },
+    "correct_option": "B",
+    "explanation": "Thomas Write Rule detects obsolete blind writes overwritten by a later timestamp and ignores them to improve concurrency.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "eb9e13e5-e92f-5a02-8697-b9625b2ff626"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is 'Write Skew' in Snapshot Isolation (Repeatable Read in some engines)?",
+    "options": {
+      "A": "Writing out-of-order log blocks",
+      "B": "Two concurrent transactions read overlapping data, update disjoint rows, and violate an invariant together",
+      "C": "Disk sector tearing",
+      "D": "Primary key overflow"
+    },
+    "correct_option": "B",
+    "explanation": "Snapshot isolation prevents dirty/lost updates on the same row, but disjoint-row invariant violations (write skew) require Serializable (SSI) or SELECT FOR UPDATE.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4688945a-7228-5605-a19b-272b2c25e415"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In a B+ Tree of order p (max p pointers per internal node) with block size B, key size K, and pointer size P, what inequality limits p?",
+    "options": {
+      "A": "p*K + (p-1)*P <= B",
+      "B": "p*P + (p-1)*K <= B",
+      "C": "(p+1)*K <= B",
+      "D": "p*(K+P) <= B/2"
+    },
+    "correct_option": "B",
+    "explanation": "An internal B+ Tree node stores p block pointers and (p-1) separator keys within one disk block of size B.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "3a2bb5bd-b215-5484-87d2-dfef903a5114"
+  },
+  {
+    "node_id": "cs_dbms",
+    "subject": "DBMS",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is a 'Cascadeless' schedule in transaction recovery?",
+    "options": {
+      "A": "No transaction reads data written by another uncommitted transaction",
+      "B": "All writes use hash indexes",
+      "C": "Checkpoints occur every statement",
+      "D": "Only one table is modified per transaction"
+    },
+    "correct_option": "A",
+    "explanation": "Reading only committed values avoids cascading aborts when an uncommitted writer later fails.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "b71d5102-7201-5ab4-aed9-8aa73f0bf862"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the primary difference between a process and a thread?",
+    "options": {
+      "A": "Processes share the same heap by default; threads do not",
+      "B": "Processes have isolated address spaces; threads within a process share code, data, and heap",
+      "C": "Threads cannot run on multi-core CPUs",
+      "D": "Processes do not have a program counter"
+    },
+    "correct_option": "B",
+    "explanation": "Each process owns an independent virtual address space, while sibling threads share heap/globals and maintain private stacks and registers.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "776e2c20-7c8d-5d55-9161-144e07009fe6"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which CPU scheduling algorithm selects the process with the smallest next CPU burst first?",
+    "options": {
+      "A": "FCFS",
+      "B": "Round Robin",
+      "C": "Shortest Job First (SJF)",
+      "D": "Priority Aging"
+    },
+    "correct_option": "C",
+    "explanation": "SJF schedules the ready process with the shortest burst estimate, minimizing average waiting time.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4c84a52b-eb27-5911-aba3-52f2d503edc4"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the purpose of a Process Control Block (PCB)?",
+    "options": {
+      "A": "Compile C code into machine code",
+      "B": "Store a process's state, PID, registers, program counter, and memory pointers",
+      "C": "Encrypt virtual pages",
+      "D": "Format disk sectors"
+    },
+    "correct_option": "B",
+    "explanation": "The OS saves and restores a process's execution context in its PCB during context switches.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "a074e241-e2a4-580f-8bcb-eed3de5677d6"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which scheduling algorithm gives every ready process a fixed time quantum in cyclic order?",
+    "options": {
+      "A": "Round Robin",
+      "B": "SJF",
+      "C": "Multilevel Queue without feedback",
+      "D": "LIFO"
+    },
+    "correct_option": "A",
+    "explanation": "Round Robin cycles through the ready queue giving each process at most one time quantum q per turn.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "b93dd56b-9b46-57a4-bc9d-d833c711d331"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What happens when a process accesses a virtual page whose valid/present bit in the page table is 0?",
+    "options": {
+      "A": "Immediate kernel panic",
+      "B": "A Page Fault trap into the OS",
+      "C": "Direct cache bypass",
+      "D": "Stack pointer reset"
+    },
+    "correct_option": "B",
+    "explanation": "The MMU triggers a page fault exception so the OS loads the missing page from backing store or terminates an invalid access.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "f188e023-1873-56d7-a6e9-729463a04331"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which IPC mechanism is typically fastest because data does not need kernel copying on every read/write?",
+    "options": {
+      "A": "Pipes",
+      "B": "Shared Memory",
+      "C": "Message Queues",
+      "D": "TCP Sockets"
+    },
+    "correct_option": "B",
+    "explanation": "Once mapped into both processes' address spaces, shared memory transfers require zero kernel syscalls per read/write.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "f570d516-302e-5c8d-8dba-d0d72ff1f4c8"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is a Zombie process in UNIX/Linux?",
+    "options": {
+      "A": "A process consuming 100% CPU",
+      "B": "A terminated process whose exit status has not yet been reaped via wait() by its parent",
+      "C": "An orphaned daemon without root rights",
+      "D": "A process swapped to disk"
+    },
+    "correct_option": "B",
+    "explanation": "Zombies keep a tiny PCB entry holding their exit code until the parent calls wait()/waitpid().",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4865861e-77b0-58a6-b235-21b792f9d42a"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is an Orphan process?",
+    "options": {
+      "A": "A process with no parent because its parent exited before it finished",
+      "B": "A terminated un-reaped process",
+      "C": "A kernel thread blocked on I/O",
+      "D": "A process without memory"
+    },
+    "correct_option": "A",
+    "explanation": "An orphan is still running after its parent terminated and is adopted by init/PID 1.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e6d39f26-ed79-524c-a1af-71969642020c"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What role does the Translation Lookaside Buffer (TLB) serve?",
+    "options": {
+      "A": "Stores disk directory entries",
+      "B": "Caches recent virtual-to-physical page translations in hardware",
+      "C": "Schedules CPU interrupts",
+      "D": "Replaces RAM during hibernation"
+    },
+    "correct_option": "B",
+    "explanation": "The TLB is a fast associative hardware cache inside the MMU that speeds up address translation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "84a34322-4ff7-536c-82ff-1a4125eeb6e0"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What are the 4 necessary (Coffman) conditions for a deadlock to occur?",
+    "options": {
+      "A": "Preemption, Paging, Caching, Polling",
+      "B": "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait",
+      "C": "Starvation, Swapping, Aging, Locking",
+      "D": "Forking, Execing, Waiting, Signaling"
+    },
+    "correct_option": "B",
+    "explanation": "All four Coffman conditions must hold simultaneously for a resource deadlock.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "cce25702-bc33-5e4e-ab4d-a8ea84e275e5"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "How does a Mutex differ conceptually from a Counting Semaphore?",
+    "options": {
+      "A": "Mutex tracks an arbitrary resource count >= 0",
+      "B": "Mutex enforces ownership so the thread that locked it unlocks it; semaphore is a signaling counter",
+      "C": "Semaphores cannot block threads",
+      "D": "Mutexes work only across networks"
+    },
+    "correct_option": "B",
+    "explanation": "A mutex provides mutually exclusive ownership, whereas semaphores synchronize resource counts or producer-consumer signals.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0a5d9029-3f2a-50f3-9b04-e93038360857"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which component translates logical (virtual) addresses into physical RAM addresses at runtime?",
+    "options": {
+      "A": "ALU",
+      "B": "MMU (Memory Management Unit)",
+      "C": "BIOS",
+      "D": "DMA Controller"
+    },
+    "correct_option": "B",
+    "explanation": "The MMU works with page tables and the TLB to convert virtual addresses to physical frame addresses.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "1650d812-9d65-5a5b-8b8c-539af1211cc6"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which UNIX system call creates a new child process by duplicating the caller?",
+    "options": {
+      "A": "exec()",
+      "B": "wait()",
+      "C": "fork()",
+      "D": "open()"
+    },
+    "correct_option": "C",
+    "explanation": "fork() creates a child process (using copy-on-write on modern OSes) returning 0 to the child and child PID to the parent.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "2dd620d7-9569-5d7d-93b1-b69aac9923c5"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does external fragmentation refer to?",
+    "options": {
+      "A": "Unused bytes inside an allocated fixed page",
+      "B": "Free memory broken into small non-contiguous holes unable to satisfy a large contiguous request",
+      "C": "Corrupted swap files",
+      "D": "Excessive TLB hits"
+    },
+    "correct_option": "B",
+    "explanation": "External fragmentation occurs in variable-partition/segmented schemes when total free RAM suffices, but no single contiguous hole is big enough.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8574be2c-cc29-5d5a-b0eb-6b8845c13277"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which fragmentation type affects fixed-size Paging?",
+    "options": {
+      "A": "External fragmentation",
+      "B": "Internal fragmentation (in the last allocated page)",
+      "C": "Sector fragmentation",
+      "D": "Register fragmentation"
+    },
+    "correct_option": "B",
+    "explanation": "Paging allocates whole frames, so any unused bytes in a process's final page constitute internal fragmentation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d730f4a1-83c2-5a76-9552-906cef514a81"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is Thrashing in virtual memory systems?",
+    "options": {
+      "A": "CPU overheating due to spinlocks",
+      "B": "Processes spending more time paging/swapping than executing useful instructions",
+      "C": "Corrupting the MBR",
+      "D": "Deleting temp files"
+    },
+    "correct_option": "B",
+    "explanation": "When the combined working sets exceed physical RAM, constant page faults collapse CPU utilization.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "32f29bdb-e95d-5312-bdbe-bce0ac448df0"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which CPU mode runs OS kernel code and privileged I/O instructions?",
+    "options": {
+      "A": "User mode",
+      "B": "Kernel (supervisor) mode",
+      "C": "Real mode only",
+      "D": "Sandbox mode"
+    },
+    "correct_option": "B",
+    "explanation": "Dual-mode hardware splits unprivileged User mode from privileged Kernel mode via the mode bit.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "44d9695f-a4fa-5322-8f12-5ab42175f03d"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In CPU scheduling, what is the 'Convoy Effect' associated with FCFS?",
+    "options": {
+      "A": "CPU-bound jobs starve I/O devices",
+      "B": "Short I/O-bound processes wait behind one long CPU-bound process, lowering device utilization",
+      "C": "Context switch time exceeds quantum",
+      "D": "Aging lowers high priority"
+    },
+    "correct_option": "B",
+    "explanation": "Under non-preemptive FCFS, many quick jobs queue behind a single long CPU-bound job.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0d398862-cd35-5e63-b5e0-8ad3b5850ee8"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Priority Scheduling prevent indefinite starvation of low-priority ready processes?",
+    "options": {
+      "A": "By disabling interrupts",
+      "B": "Aging — gradually increasing priority of processes waiting a long time",
+      "C": "Converting to FCFS forever",
+      "D": "Terminating idle threads"
+    },
+    "correct_option": "B",
+    "explanation": "Aging increments waiting processes' priority over time so every ready task eventually runs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5a8b0da0-d836-5363-8fd9-bf9a3adb1cbd"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Belady's Anomaly in page replacement?",
+    "options": {
+      "A": "LRU page faults increase with more frames",
+      "B": "FIFO page faults can unexpectedly increase when allocated more physical frames",
+      "C": "Optimal algorithm uses most memory",
+      "D": "TLB hit ratio drops to 0"
+    },
+    "correct_option": "B",
+    "explanation": "FIFO lacks the stack property, so certain reference strings incur more page faults with 4 frames than with 3 frames.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "eefe96c2-caad-51b2-ab10-2cab7dc6d7b8"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which page replacement algorithm achieves the lowest theoretically possible page fault rate (requiring future knowledge)?",
+    "options": {
+      "A": "FIFO",
+      "B": "Clock (Second Chance)",
+      "C": "OPT (Belady's Optimal)",
+      "D": "LFU"
+    },
+    "correct_option": "C",
+    "explanation": "Optimal replacement evicts the page used farthest in the future and serves as the theoretical benchmark.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8f715dea-06b1-5925-aedb-bbd8c0143e6b"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Copy-on-Write (CoW) optimization during fork()?",
+    "options": {
+      "A": "Immediately copying every RAM page for the child",
+      "B": "Parent and child share read-only physical pages until either modifies a page, triggering a copy",
+      "C": "Disabling exec()",
+      "D": "Sharing the stack permanently"
+    },
+    "correct_option": "B",
+    "explanation": "CoW avoids wasteful memory duplication after fork(), especially when exec() immediately replaces the address space.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "f9a83876-88ec-511d-b326-f604226e67a8"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Given TLB lookup time 10 ns, RAM access time 100 ns, and 90% TLB hit rate (single-level page table), what is Effective Access Time (EAT)?",
+    "options": {
+      "A": "100 ns",
+      "B": "110 ns",
+      "C": "120 ns",
+      "D": "200 ns"
+    },
+    "correct_option": "C",
+    "explanation": "Hit = 10 + 100 = 110 ns (0.9); Miss = 10 + 100 + 100 = 210 ns (0.1). EAT = 0.9*110 + 0.1*210 = 120 ns.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "eb71df37-b248-5d78-aecb-16c863994f8c"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why do modern 64-bit systems use Multi-Level (Hierarchical) Page Tables instead of a single flat page table?",
+    "options": {
+      "A": "Single flat tables are too fast",
+      "B": "To avoid storing huge contiguous tables for sparse virtual address spaces",
+      "C": "Multi-level tables fit inside CPU registers",
+      "D": "Flat tables cannot map heap memory"
+    },
+    "correct_option": "B",
+    "explanation": "Multi-level tables only allocate inner page-table pages for actually mapped regions of the vast virtual address space.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "dce67510-7aab-587e-bc10-90dd69e7f343"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does an Inverted Page Table optimize?",
+    "options": {
+      "A": "Eliminates page faults",
+      "B": "Maintains one entry per physical frame instead of per virtual page, saving table RAM",
+      "C": "Removes the need for a kernel",
+      "D": "Makes TLB unnecessary"
+    },
+    "correct_option": "B",
+    "explanation": "Table size scales with physical RAM frames rather than the sum of every process's virtual address space.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "fd58af8c-4d0b-5fe8-baf6-7cc2f1bc6b65"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Banker's Algorithm for deadlock avoidance, what defines a 'Safe State'?",
+    "options": {
+      "A": "Zero locks are currently held",
+      "B": "There exists at least one execution sequence allowing every process to finish with available + released resources",
+      "C": "Every process already holds its max need",
+      "D": "CPU load is below 50%"
+    },
+    "correct_option": "B",
+    "explanation": "A safe state guarantees a safe sequence; an unsafe state does not imply immediate deadlock, only its possibility.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "65c90a9e-3e3b-5af7-844a-9147b982504c"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which condition is broken by imposing a strict global ordering on resource acquisition (e.g., always lock R1 before R2)?",
+    "options": {
+      "A": "Mutual Exclusion",
+      "B": "Hold and Wait",
+      "C": "No Preemption",
+      "D": "Circular Wait"
+    },
+    "correct_option": "D",
+    "explanation": "Acquiring locks in strictly increasing ID order makes cycles in the resource-allocation graph impossible.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e094cc6a-7251-50f7-857a-1a827f191f8e"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In a Reader-Writer lock problem, why might a naive 'readers preference' solution starve writers?",
+    "options": {
+      "A": "Readers modify shared data",
+      "B": "A continuous stream of overlapping readers keeps read_count > 0 indefinitely",
+      "C": "Writers never release mutexes",
+      "D": "Semaphores wrap around"
+    },
+    "correct_option": "B",
+    "explanation": "As long as at least one reader stays active, incoming readers keep entering while waiting writers remain blocked.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e8b6ac0a-dd89-56bb-98dd-7b8edc7c925a"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does a Spinlock differ from a blocking Mutex?",
+    "options": {
+      "A": "A spinlock busy-waits in a loop checking the lock rather than sleeping/context-switching",
+      "B": "A spinlock works only on single-core CPUs",
+      "C": "A spinlock yields memory to swap",
+      "D": "Spinlocks allow multiple writers"
+    },
+    "correct_option": "A",
+    "explanation": "Spinlocks burn CPU cycles waiting, making them efficient only for ultra-short critical sections on multi-core systems.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "6945733f-e3e7-5f76-b1a9-bcf84c4ecd02"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does DMA (Direct Memory Access) offload from the CPU?",
+    "options": {
+      "A": "Arithmetic operations",
+      "B": "Block-level data transfers between I/O devices and RAM without byte-by-byte CPU polling",
+      "C": "Page fault handling",
+      "D": "Process scheduling"
+    },
+    "correct_option": "B",
+    "explanation": "The DMA controller transfers I/O buffers directly to RAM and raises a single interrupt upon completion.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "aa9e4fdd-0657-5304-af9f-2e083e646ad4"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In UNIX inodes, what does the inode store vs. the directory entry?",
+    "options": {
+      "A": "Inode stores filename; directory stores file permissions",
+      "B": "Directory maps filename to inode number; inode stores size, timestamps, permissions, and block pointers",
+      "C": "Both store full file bytes",
+      "D": "Directory stores CPU schedule"
+    },
+    "correct_option": "B",
+    "explanation": "Separating filenames (directory) from metadata (inode) enables hard links pointing to the same file.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e1c89619-f86b-533b-a077-88977f8bba91"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What distinguishes a Hard Link from a Soft (Symbolic) Link in POSIX filesystems?",
+    "options": {
+      "A": "Deleting the original file breaks a hard link immediately",
+      "B": "A hard link shares the same inode number; a symlink stores a path pointer that dangles if target is deleted",
+      "C": "Hard links work across different filesystems",
+      "D": "Symlinks duplicate the data blocks"
+    },
+    "correct_option": "B",
+    "explanation": "Hard links increment the inode link count within one filesystem; data blocks persist until link count reaches 0.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "c287bef8-cd28-5945-80d7-620ac891cf12"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In disk scheduling, how do SCAN and C-SCAN algorithms compare?",
+    "options": {
+      "A": "C-SCAN services requests in both sweep directions; SCAN only one",
+      "B": "SCAN reverses at both ends servicing requests both ways; C-SCAN sweeps one direction and jumps back for uniform wait times",
+      "C": "Both use purely random seek order",
+      "D": "SCAN causes starvation at tracks 0 and max"
+    },
+    "correct_option": "B",
+    "explanation": "C-SCAN treats tracks as a circular list, eliminating the bias against freshly arrived edge requests right after a turn.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "edf4cbe0-5db2-5967-b057-1dc0a42c5e12"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What happens on a Multiprocessor if Thread A on Core 1 and Thread B on Core 2 access unrelated variables sharing the same 64-byte cache line, with writes?",
+    "options": {
+      "A": "Deadlock occurs",
+      "B": "False sharing causes cache-line ping-pong invalidations, hurting performance",
+      "C": "TLB clears all processes",
+      "D": "Page table duplicates"
+    },
+    "correct_option": "B",
+    "explanation": "Coherency protocols (like MESI) invalidate the entire cache line on writes, degrading multi-core throughput.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4205aaf3-6fcd-5a14-97c4-08bb0ab61d63"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In user-level threads (M:1) vs kernel-level threads (1:1), what is a major drawback of pure M:1 user threads?",
+    "options": {
+      "A": "Thread creation requires a syscall",
+      "B": "If one user thread performs a blocking OS syscall, the entire process blocks",
+      "C": "User threads cannot share heap",
+      "D": "Stack switching is slower"
+    },
+    "correct_option": "B",
+    "explanation": "Because the kernel only schedules a single process entity, any blocking kernel syscall stalls all user threads in it.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "30989479-f0f2-5bae-8e1e-092802135850"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Priority Inversion, and how does Priority Inheritance solve it?",
+    "options": {
+      "A": "High-priority job finishes early; fixed by FIFO",
+      "B": "A high-priority task waits on a lock held by a low-priority task preempted by medium-priority tasks; the holder temporarily inherits the waiter's high priority",
+      "C": "Idle task gets highest rank",
+      "D": "Deadlock between equal priorities"
+    },
+    "correct_option": "B",
+    "explanation": "Priority Inheritance prevents medium-priority tasks from preempting a low-priority lock holder blocking a high-priority task.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5ade7aca-4114-5ddc-9d71-0571e91826ee"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "With N processes sharing one Resource Type of R identical instances, where each process needs at most K instances, what minimum R guarantees deadlock freedom?",
+    "options": {
+      "A": "N*(K-1)",
+      "B": "N*(K-1) + 1",
+      "C": "N*K - 1",
+      "D": "K + 1"
+    },
+    "correct_option": "B",
+    "explanation": "Worst-case deadlock holds (K-1) instances per process = N*(K-1); adding 1 more instance guarantees at least one process finishes.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "3ce07c1f-42d9-59c9-aa65-76f328db5671"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why must the Wait() / Signal() checks on a Condition Variable use a `while (!condition)` loop instead of `if (!condition)`?",
+    "options": {
+      "A": "Syntax error in C",
+      "B": "To re-verify the predicate against spurious wakeups and Mesa-semantics thread races before entering",
+      "C": "To double-lock the mutex",
+      "D": "To reset the program counter"
+    },
+    "correct_option": "B",
+    "explanation": "Between signal() and re-acquiring the mutex (Mesa semantics), another thread can consume the condition, or a spurious wakeup can occur.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "ccd6e2e6-4053-5264-b731-f5dbf0fdba77"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "A 32-bit virtual address space has 4 KB (2^12) pages and 4-byte PTEs. How large is a single flat page table for one process?",
+    "options": {
+      "A": "1 MB",
+      "B": "4 MB",
+      "C": "16 MB",
+      "D": "4 KB"
+    },
+    "correct_option": "B",
+    "explanation": "Number of pages = 2^32 / 2^12 = 2^20 (1M entries). 1M × 4 bytes = 4 MB per process.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8180a1cd-c0c1-5664-a452-5c1bb8ed66dd"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In the Producer-Consumer bounded-buffer problem with semaphores `mutex=1`, `empty=N`, `full=0`, what happens if the producer executes `wait(mutex)` BEFORE `wait(empty)`?",
+    "options": {
+      "A": "Higher throughput",
+      "B": "Potential deadlock if the buffer is full (producer holds mutex while blocked on empty, blocking consumer)",
+      "C": "Buffer overflows by 1",
+      "D": "No effect"
+    },
+    "correct_option": "B",
+    "explanation": "Always wait on the resource semaphore (`empty`/`full`) before acquiring the `mutex` lock to avoid circular hold-and-wait deadlock.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5ae276cb-4341-52c9-b1a7-535c7734b199"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Which hardware instruction enables lock-free synchronization and atomic Compare-And-Swap (CAS)?",
+    "options": {
+      "A": "NOP",
+      "B": "Test-and-Set / CMPXCHG atomic read-modify-write instruction",
+      "C": "INT 0x80",
+      "D": "HLT"
+    },
+    "correct_option": "B",
+    "explanation": "Atomic read-modify-write instructions like CMPXCHG ensure bus/cache-coherent atomicity without disabling interrupts in user space.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "04016fe1-4be6-5f55-84ef-5317405d215a"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Linux/POSIX, why is `vfork()` (historical) risky compared to CoW `fork()`, and why is `posix_spawn()` preferred in large processes?",
+    "options": {
+      "A": "`vfork` copies too much RAM",
+      "B": "`vfork` pauses the parent sharing its address space until exec/exit (risking corruption); `posix_spawn` safely creates child processes without full page-table duplication overhead",
+      "C": "CoW fork deletes the parent",
+      "D": "`posix_spawn` skips security checks"
+    },
+    "correct_option": "B",
+    "explanation": "`vfork` shares memory unsafely before exec, whereas `posix_spawn` avoids cloning gigantic parent page tables cleanly.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "56c3ae96-9e29-5976-ad83-c80b52224ed1"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In a system using Clock (Second-Chance) replacement, what happens when the clock hand inspects a frame whose reference (R) bit is 1?",
+    "options": {
+      "A": "It immediately evicts that frame",
+      "B": "It clears R = 0, leaves the frame in memory, and advances the hand",
+      "C": "It marks the frame dirty",
+      "D": "It flushes the entire TLB"
+    },
+    "correct_option": "B",
+    "explanation": "Clearing R=0 grants a second chance; only a page reached again with R=0 gets evicted.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d847ff50-bb2d-5d9d-b760-b712762b4c23"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does Working-Set model page management avoid Thrashing?",
+    "options": {
+      "A": "Gives every process 1 frame",
+      "B": "Monitors distinct pages referenced in window Δ and suspends/swaps out processes if ∑WSS_i > total physical frames",
+      "C": "Uses FIFO globally",
+      "D": "Pins all pages permanently"
+    },
+    "correct_option": "B",
+    "explanation": "Tracking the sum of active working-set sizes (D) against available frames prevents over-committing RAM.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "44492055-3ea3-5059-af8f-e354ea541f36"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What happens to open file descriptors across `fork()` and `exec()` by default (without `FD_CLOEXEC`)?",
+    "options": {
+      "A": "Closed on fork, kept on exec",
+      "B": "Inherited by child across both fork() and exec() unless FD_CLOEXEC is set",
+      "C": "Closed on both",
+      "D": "Duplicated with new permissions only"
+    },
+    "correct_option": "B",
+    "explanation": "Open file descriptions remain shared across fork() and persist across exec() unless close-on-exec is flagged.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "13b04081-0192-55fb-9612-a5daab6232a8"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In an OS microkernel (vs monolithic kernel), where do filesystem drivers and network stacks typically run?",
+    "options": {
+      "A": "Directly in hardware",
+      "B": "As isolated user-space servers communicating via IPC",
+      "C": "Inside BIOS ROM",
+      "D": "Inside the TLB"
+    },
+    "correct_option": "B",
+    "explanation": "Microkernels keep only minimal IPC, scheduling, and address-space primitives in kernel mode while drivers run in user space for fault isolation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "460c946c-c4c8-5f50-93f8-c0f900b26bc9"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why does a context switch between two processes usually cost more than switching between two threads of the SAME process?",
+    "options": {
+      "A": "Threads skip saving registers",
+      "B": "Switching processes invalidates/switches address spaces (CR3/ASID and potentially TLB entries), whereas sibling threads share page tables",
+      "C": "Processes run at lower clock speed",
+      "D": "Threads do not use stacks"
+    },
+    "correct_option": "B",
+    "explanation": "Changing memory address spaces triggers page-table base updates and TLB misses/flushes.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8b22af2b-6b0e-5488-88ec-d6a8df0a251d"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "A 3-frame memory starts empty. Reference string: `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`. How many page faults occur under FIFO?",
+    "options": {
+      "A": "6",
+      "B": "9",
+      "C": "10",
+      "D": "12"
+    },
+    "correct_option": "B",
+    "explanation": "Tracing FIFO on 3 frames gives 9 faults: misses on 1, 2, 3, 4, 1, 2, 5, then hits on 1, 2, misses on 3, 4, and hit on 5.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "adc787c7-774f-5abd-858a-ce5b854c4941"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why are kernel-level spinlocks prohibited while holding code paths that might sleep or incur a page fault on the SAME core?",
+    "options": {
+      "A": "They waste power",
+      "B": "If the lock holder sleeps, another thread scheduled on that single core spinning for the lock would deadlock forever",
+      "C": "Spinlocks corrupt user stacks",
+      "D": "Hardware traps turn off spinlocks"
+    },
+    "correct_option": "B",
+    "explanation": "Spinning threads never yield voluntarily on non-preemptive paths, causing instant self-deadlock if the holder blocks.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "b54af118-d6ba-5ab6-8fcd-7f24644a03a5"
+  },
+  {
+    "node_id": "cs_os",
+    "subject": "Operating Systems",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In a multi-core Linux-style scheduler (CFS), what metric governs which runnable task runs next?",
+    "options": {
+      "A": "Fixed Round Robin counter",
+      "B": "Virtual runtime (vruntime), picking the task that has received the least fair CPU time so far",
+      "C": "Shortest remaining swap space",
+      "D": "Alphabetical process name"
+    },
+    "correct_option": "B",
+    "explanation": "CFS orders runnable tasks in a red-black tree keyed by vruntime (weighted by nice priority) to distribute CPU fairly.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "b74040f0-b504-505d-857a-3a046ce291d7"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "How many layers does the classic OSI reference model have?",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "7",
+      "D": "8"
+    },
+    "correct_option": "C",
+    "explanation": "The OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "9e8a58f2-343d-53ce-bf05-1b48b6382cb7"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which layer of the OSI model handles logical IP addressing and packet routing across networks?",
+    "options": {
+      "A": "Data Link Layer",
+      "B": "Network Layer",
+      "C": "Transport Layer",
+      "D": "Session Layer"
+    },
+    "correct_option": "B",
+    "explanation": "Layer 3 (Network Layer) handles IP addresses and routing between autonomous networks.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "f9053e39-9b3c-5eb1-b9f1-d3f91c848536"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which device operates primarily at Layer 2 (Data Link) forwarding frames based on MAC addresses?",
+    "options": {
+      "A": "Repeater",
+      "B": "Ethernet Switch",
+      "C": "Application Firewall",
+      "D": "DNS Resolver"
+    },
+    "correct_option": "B",
+    "explanation": "A Layer-2 switch maintains a MAC address table to forward frames selectively to destination ports.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e0819775-ee5d-5f54-9408-22316addde69"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the standard default port number for HTTPS?",
+    "options": {
+      "A": "22",
+      "B": "80",
+      "C": "443",
+      "D": "8080"
+    },
+    "correct_option": "C",
+    "explanation": "HTTPS runs HTTP over TLS/SSL on TCP port 443 (plain HTTP uses 80, SSH uses 22).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "045dc0b9-7c74-5212-9444-d36cc0352e29"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which protocol translates human-readable domain names (like example.com) into IP addresses?",
+    "options": {
+      "A": "ARP",
+      "B": "DNS",
+      "C": "DHCP",
+      "D": "ICMP"
+    },
+    "correct_option": "B",
+    "explanation": "DNS resolves hostnames to IP records (A/AAAA/CNAME).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "7a25c28e-fcb1-5e16-974b-285051787f58"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which protocol dynamically assigns IP addresses, subnet masks, and default gateways to hosts joining a network?",
+    "options": {
+      "A": "DNS",
+      "B": "ARP",
+      "C": "DHCP",
+      "D": "SNMP"
+    },
+    "correct_option": "C",
+    "explanation": "DHCP automates IP lease configuration via Discover, Offer, Request, and Acknowledge (DORA).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "f97f3d57-77f2-5423-81ea-bea1e1369e4a"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the main difference between TCP and UDP?",
+    "options": {
+      "A": "UDP is connection-oriented and reliable; TCP is connectionless",
+      "B": "TCP provides reliable, ordered, connection-oriented byte streams; UDP is lightweight, connectionless, best-effort datagrams",
+      "C": "TCP works at Layer 2",
+      "D": "UDP encrypts all traffic automatically"
+    },
+    "correct_option": "B",
+    "explanation": "TCP uses handshakes, ACKs, and retransmissions; UDP prioritizes low latency without delivery guarantees.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "58bbed3a-77aa-53d3-8f3c-2a0fc3b88737"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "How long is an IPv4 address in bits vs an IPv6 address?",
+    "options": {
+      "A": "16 bits vs 64 bits",
+      "B": "32 bits vs 128 bits",
+      "C": "48 bits vs 64 bits",
+      "D": "64 bits vs 256 bits"
+    },
+    "correct_option": "B",
+    "explanation": "IPv4 uses 32-bit addresses (4 octets), while IPv6 expands to 128 bits.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "2d56ce7c-2241-5878-a372-028bb3f58986"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the length of a standard IEEE 802 MAC address?",
+    "options": {
+      "A": "32 bits",
+      "B": "48 bits (6 bytes)",
+      "C": "64 bits",
+      "D": "128 bits"
+    },
+    "correct_option": "B",
+    "explanation": "Ethernet/Wi-Fi MAC addresses are 48 bits, commonly written as 6 hex pairs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "93cf2d3f-f349-5cf3-b0aa-9f3e7fdbb5b4"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which protocol resolves an IPv4 address on a local LAN to its corresponding MAC address?",
+    "options": {
+      "A": "RARP",
+      "B": "ARP",
+      "C": "BGP",
+      "D": "OSPF"
+    },
+    "correct_option": "B",
+    "explanation": "ARP broadcasts a request asking which host owns a local IPv4 address and caches its MAC reply.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0e786b7e-9e2f-55e9-84b0-4a9b67412e58"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which protocol is used by diagnostic tools like `ping` and `traceroute` (error/echo messages)?",
+    "options": {
+      "A": "IGMP",
+      "B": "ICMP",
+      "C": "SMTP",
+      "D": "FTP"
+    },
+    "correct_option": "B",
+    "explanation": "ICMP sends Echo Request/Reply and control/error messages like Time Exceeded and Destination Unreachable.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "f43e55b7-1665-5395-9640-f0cdcde533f8"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What are the three packets of a TCP connection establishment (3-way handshake)?",
+    "options": {
+      "A": "SYN -> ACK -> FIN",
+      "B": "SYN -> SYN-ACK -> ACK",
+      "C": "HELLO -> OK -> DATA",
+      "D": "FIN -> ACK -> RST"
+    },
+    "correct_option": "B",
+    "explanation": "Client sends SYN, server replies SYN-ACK, and client confirms with ACK to synchronize initial sequence numbers.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4a5df2d6-e955-5254-91d4-73c4417aeb53"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which HTTP method is defined as BOTH safe (no server state mutation) and idempotent?",
+    "options": {
+      "A": "POST",
+      "B": "GET",
+      "C": "PATCH",
+      "D": "CONNECT"
+    },
+    "correct_option": "B",
+    "explanation": "GET retrieves a representation without changing server state and can be repeated safely.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e9967521-0fce-55b1-ac5e-a021086598bd"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which HTTP status code range indicates a client-side request error (such as 401 Unauthorized or 404 Not Found)?",
+    "options": {
+      "A": "2xx",
+      "B": "3xx",
+      "C": "4xx",
+      "D": "5xx"
+    },
+    "correct_option": "C",
+    "explanation": "2xx = success, 3xx = redirection, 4xx = client error, 5xx = server error.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "026eedf7-80a3-59b1-a677-fbb15aad3546"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does NAT (Network Address Translation) primarily solve?",
+    "options": {
+      "A": "Encrypts Wi-Fi passwords",
+      "B": "Translates private LAN IPs to public IPv4 address(es), conserving limited IPv4 space",
+      "C": "Eliminates MAC addresses",
+      "D": "Replaces DNS servers"
+    },
+    "correct_option": "B",
+    "explanation": "NAT/PAT maps many private RFC 1918 addresses behind a smaller set of public IPs using port translation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "bdd5dff6-50c8-5f87-bf1d-2371b6d2aeb4"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which application-layer protocol is used to send outgoing email between mail servers?",
+    "options": {
+      "A": "POP3",
+      "B": "IMAP",
+      "C": "SMTP",
+      "D": "HTTP"
+    },
+    "correct_option": "C",
+    "explanation": "SMTP pushes/relays outgoing emails (ports 25/465/587), while IMAP/POP3 retrieve mail.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "472e2503-12b2-554d-a74f-3842e53d6a1f"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Given the IPv4 CIDR block `192.168.10.0/26`, how many usable host addresses exist in this subnet?",
+    "options": {
+      "A": "30",
+      "B": "62",
+      "C": "64",
+      "D": "126"
+    },
+    "correct_option": "B",
+    "explanation": "A /26 subnet leaves 32 - 26 = 6 host bits -> 2^6 = 64 addresses minus network and broadcast = 62 usable hosts.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4c9c16b9-4b6f-54ad-a9c8-fded4d630006"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the dotted-decimal subnet mask for a `/28` prefix?",
+    "options": {
+      "A": "255.255.255.224",
+      "B": "255.255.255.240",
+      "C": "255.255.255.248",
+      "D": "255.255.255.192"
+    },
+    "correct_option": "B",
+    "explanation": "28 leading 1-bits means 4 ones in the last octet: 128+64+32+16 = 240 -> 255.255.255.240.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8f6b6b89-3094-5877-abe7-214887d7387b"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In TCP, what is the difference between Flow Control and Congestion Control?",
+    "options": {
+      "A": "They are identical algorithms",
+      "B": "Flow control prevents overwhelming the receiver buffer (rwnd); congestion control prevents overwhelming the network (cwnd)",
+      "C": "Congestion control uses UDP",
+      "D": "Flow control drops packets intentionally"
+    },
+    "correct_option": "B",
+    "explanation": "Receiver advertises rwnd for flow control; sender adapts cwnd via Slow Start / AIMD for network congestion.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "56c35eeb-d6b7-5146-be43-38d34d824b4e"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "During TCP congestion control, how does `cwnd` grow during the Slow Start phase upon receiving ACKs?",
+    "options": {
+      "A": "Linearly (+1 MSS per RTT)",
+      "B": "Exponentially (roughly doubles every RTT until ssthresh or loss)",
+      "C": "Decreases by half",
+      "D": "Stays constant at 1"
+    },
+    "correct_option": "B",
+    "explanation": "Each ACK in Slow Start increases cwnd by 1 MSS, effectively doubling cwnd every round-trip time.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "c1f0f7e6-b660-56ea-a637-adc2e10e0c76"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What triggers TCP Fast Retransmit before the retransmission timer expires?",
+    "options": {
+      "A": "Receiving 1 FIN flag",
+      "B": "Receiving 3 duplicate ACKs for the same sequence number",
+      "C": "Receiving an ICMP ping",
+      "D": "Window size reaching 65535"
+    },
+    "correct_option": "B",
+    "explanation": "Three duplicate ACKs indicate an out-of-order gap likely caused by a dropped segment, triggering immediate retransmission.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0bca111c-de87-514f-97de-5e1ab5885403"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why does a TCP endpoint closing a connection wait in the `TIME_WAIT` state for 2×MSL (Maximum Segment Lifetime)?",
+    "options": {
+      "A": "To charge battery",
+      "B": "To ensure delayed duplicate packets expire from the network and the final ACK can be retransmitted if lost",
+      "C": "To reset DNS cache",
+      "D": "To flush ARP tables"
+    },
+    "correct_option": "B",
+    "explanation": "Waiting 2*MSL protects new connections on the same 4-tuple from stale segments and handles lost final ACKs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "b82c47c0-e1ca-5fcb-ac55-8254e1e76c16"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the purpose of the TTL (Time to Live / Hop Limit) field in an IP packet header?",
+    "options": {
+      "A": "Specifies packet size in bytes",
+      "B": "Prevents packets from looping indefinitely by decrementing at each router hop until 0",
+      "C": "Sets TCP timeout",
+      "D": "Encrypts payload"
+    },
+    "correct_option": "B",
+    "explanation": "Each router decrements TTL by 1; when it reaches 0 the packet is dropped and ICMP Time Exceeded is returned.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "cb4decba-aa11-5c82-9ca3-8929e90cfcd3"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In CSMA/CD (classic wired Ethernet) vs CSMA/CA (Wi-Fi), why does Wi-Fi avoid Collision Detection?",
+    "options": {
+      "A": "Wi-Fi frames have no MAC addresses",
+      "B": "Wireless radios struggle to simultaneously transmit and detect weak collisions (and face the hidden terminal problem)",
+      "C": "Wi-Fi never collides",
+      "D": "CSMA/CA requires fiber cables"
+    },
+    "correct_option": "B",
+    "explanation": "Wireless half-duplex physics and hidden terminals prevent reliable Tx collision detection, so Wi-Fi uses CA + RTS/CTS + ACKs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "2fb4cb17-cee8-5ed2-b380-f07aafd1969f"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the Maximum Transmission Unit (MTU) of standard un-jumboed Ethernet frames?",
+    "options": {
+      "A": "512 bytes",
+      "B": "1500 bytes (payload)",
+      "C": "4096 bytes",
+      "D": "65535 bytes"
+    },
+    "correct_option": "B",
+    "explanation": "Standard Ethernet carries up to 1500 bytes of Layer-3 IP payload per frame.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0fc04f99-2a1b-59c4-baca-13b8cadbc6ef"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How do Distance Vector routing (e.g., RIP) and Link State routing (e.g., OSPF) differ?",
+    "options": {
+      "A": "RIP floods full topology graphs; OSPF sends neighbor tables only",
+      "B": "Distance Vector shares neighbor distance vectors (Bellman-Ford); Link State floods link states to build the full graph (Dijkstra)",
+      "C": "OSPF ignores link cost",
+      "D": "RIP runs inter-AS across the Internet"
+    },
+    "correct_option": "B",
+    "explanation": "OSPF builds a complete link-state map and runs Dijkstra locally, converging faster and avoiding count-to-infinity.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "cefcc9d1-4efb-5570-9fc1-1e52ba8f2642"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which BGP characteristic makes it the routing protocol of the global Internet backbone?",
+    "options": {
+      "A": "Uses shortest hop count with max 15 hops",
+      "B": "Path-vector policy routing between Autonomous Systems (AS) preventing AS loops via AS_PATH",
+      "C": "Floods ARP requests globally",
+      "D": "Requires single organization control"
+    },
+    "correct_option": "B",
+    "explanation": "BGP exchanges AS_PATH routes between independent networks using policy rules and TCP.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "60584d1d-2223-5037-bfa5-5f23eb615b14"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What happens to a host's source MAC and source IP as a packet traverses multiple routers to a remote server?",
+    "options": {
+      "A": "Both MAC and IP stay unchanged",
+      "B": "Source/dest IP remain the original endpoints (barring NAT), while Layer-2 MAC addresses rewrite at every hop",
+      "C": "IP changes at every switch; MAC never changes",
+      "D": "Both reset to 0.0.0.0"
+    },
+    "correct_option": "B",
+    "explanation": "IP addresses are end-to-end across Layer 3; Ethernet MAC addresses are hop-to-hop across each physical link.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "28795803-6ef4-55c4-8abb-58d08203a617"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "During a TLS handshake (HTTPS), what roles do asymmetric cryptography (RSA/ECDHE) and symmetric cryptography (AES-GCM) play?",
+    "options": {
+      "A": "Everything is encrypted with RSA",
+      "B": "Asymmetric crypto authenticates identity and establishes a shared session key; fast symmetric crypto encrypts bulk traffic",
+      "C": "Symmetric keys are sent in plain HTTP",
+      "D": "TLS only hashes URLs"
+    },
+    "correct_option": "B",
+    "explanation": "Asymmetric key exchange (with X.509 certificates) sets up ephemeral symmetric session keys for high-speed bulk encryption.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "6db64cd5-488d-5a06-88d1-993274c66f75"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the 'Count-to-Infinity' problem in Distance Vector routing, and how is it mitigated?",
+    "options": {
+      "A": "IPv4 address exhaustion",
+      "B": "Slow convergence on routing loops; mitigated with Split Horizon, Poison Reverse, and hold-down timers",
+      "C": "TCP window overflow",
+      "D": "MAC table flooding"
+    },
+    "correct_option": "B",
+    "explanation": "Split Horizon prevents advertising a route back out the interface it was learned from, cutting two-node loops.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "a070b2fa-6801-55f7-9e80-1266b9881efb"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In HTTP/1.1 vs HTTP/2, what major performance limitation of HTTP/1.1 does HTTP/2 multiplexing address?",
+    "options": {
+      "A": "Lack of URLs",
+      "B": "Application-level Head-of-Line blocking by multiplexing multiple streams concurrently over one TCP connection",
+      "C": "Missing status codes",
+      "D": "Inability to send JSON"
+    },
+    "correct_option": "B",
+    "explanation": "HTTP/2 splits requests/responses into interleaved binary frames over a single connection instead of stalling a TCP pipe per serial response.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "35fc75a2-c3dd-59a4-b5e0-5682531d2dfa"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why can HTTP/3 (running over QUIC/UDP) eliminate transport-level Head-of-Line blocking that still affects HTTP/2?",
+    "options": {
+      "A": "UDP drops encryption",
+      "B": "QUIC isolates stream recovery so one lost UDP packet stalls only its affected stream, not independent multiplexed streams",
+      "C": "HTTP/3 removes ports",
+      "D": "QUIC disables ACKs"
+    },
+    "correct_option": "B",
+    "explanation": "In HTTP/2 over TCP, one lost TCP packet pauses delivery of all streams on that socket; QUIC manages independent streams in user space over UDP.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d6724d42-5c03-5fae-8ce0-e0caf39519e6"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Stop-and-Wait ARQ, if propagation delay Tp = 20 ms and transmission time Tt = 2 ms, what is link utilization roughly?",
+    "options": {
+      "A": "~95%",
+      "B": "~4.76%",
+      "C": "~50%",
+      "D": "~20%"
+    },
+    "correct_option": "B",
+    "explanation": "U = Tt / (Tt + 2*Tp) = 2 / (2 + 40) = 2/42 ≈ 4.76%, showing why pipelined sliding windows are needed on high BDP links.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8910cba0-876e-5d38-890a-0b91b883a927"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which DNS query pattern has a client's stub resolver ask a local recursive resolver, which in turn queries Root -> TLD -> Authoritative servers?",
+    "options": {
+      "A": "Stub asks root directly",
+      "B": "Stub -> Recursive query; Local resolver -> Iterative queries",
+      "C": "Pure broadcast DNS",
+      "D": "Reverse PTR loop"
+    },
+    "correct_option": "B",
+    "explanation": "The client relies recursively on the ISP/public resolver, which iteratively follows referrals down the DNS tree.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "90b63c60-a864-52fe-b711-dcf1c5cb5151"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What distinguishes HTTP `PUT` from HTTP `PATCH` in REST APIs?",
+    "options": {
+      "A": "Both are non-idempotent",
+      "B": "PUT replaces the entire target resource representation (idempotent); PATCH applies a partial modification",
+      "C": "PATCH creates DNS records",
+      "D": "PUT cannot send bodies"
+    },
+    "correct_option": "B",
+    "explanation": "PUT performs full-resource replacement idempotently; PATCH transmits a partial diff.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "720ab425-7191-5ec5-bde1-44522e5fc04f"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "A router has routes `10.1.0.0/16`, `10.1.4.0/22`, and `10.1.5.0/24`. Which route matches destination `10.1.5.42`?",
+    "options": {
+      "A": "`10.1.0.0/16`",
+      "B": "`10.1.4.0/22`",
+      "C": "`10.1.5.0/24` (Longest Prefix Match)",
+      "D": "Traffic is dropped due to ambiguity"
+    },
+    "correct_option": "C",
+    "explanation": "Routers always select the matching entry with the most specific (longest) network prefix mask (/24 > /22 > /16).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "6596d8ef-7b4e-5ab3-b70d-fc9312648eb0"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "If a 10 Gbps fiber link has RTT = 40 ms, what Bandwidth-Delay Product (minimum TCP window size needed to saturate the pipe) is required?",
+    "options": {
+      "A": "5 MB",
+      "B": "50 MB",
+      "C": "400 MB",
+      "D": "64 KB"
+    },
+    "correct_option": "B",
+    "explanation": "BDP = 10×10^9 bits/s × 0.04 s = 4×10^8 bits = 50 MB (requiring TCP Window Scaling beyond 64 KB).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "104d26b7-ac05-537a-9b99-ab7742d5006c"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Selective Repeat vs Go-Back-N ARQ with N-bit sequence numbers (space = 2^N), what is the max sender window size for Selective Repeat to avoid ambiguity?",
+    "options": {
+      "A": "2^N - 1",
+      "B": "2^(N-1) (half the sequence space)",
+      "C": "2^N",
+      "D": "N"
+    },
+    "correct_option": "B",
+    "explanation": "Selective Repeat needs receiver + sender windows summing to <= 2^N, so each window is capped at 2^(N-1) (vs 2^N - 1 in GBN).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "2e0cc735-04ef-5984-afaf-abca9d045e8b"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does IPv4 Fragment Offset represent in the IP header, and in what units is it measured?",
+    "options": {
+      "A": "Bytes since start of Ethernet frame",
+      "B": "Offset of the fragment payload from original IP datagram start, in 8-byte blocks",
+      "C": "Number of remaining hops",
+      "D": "Milliseconds elapsed"
+    },
+    "correct_option": "B",
+    "explanation": "Because Fragment Offset is 13 bits, payloads except the last fragment must be multiples of 8 bytes.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "26bd625f-9a52-56a8-ab9e-b76c7814eb01"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is a SYN Flood attack, and how do SYN Cookies defend against it?",
+    "options": {
+      "A": "Overloading DNS port 53; blocked by NAT",
+      "B": "Sending endless half-open SYN packets to exhaust server backlog; SYN cookies encode connection state cryptographically in the server's ISN without allocating state until final ACK",
+      "C": "Flooding MAC tables; blocked by VLANs",
+      "D": "Spoofing HTTP cookies"
+    },
+    "correct_option": "B",
+    "explanation": "SYN cookies avoid storing half-open TCB state until the client completes the handshake with a valid ACK number.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5dffb6e4-f2b7-59f6-b1ef-9a18b70b328e"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does TLS 1.3 improve handshake latency and security over TLS 1.2?",
+    "options": {
+      "A": "Removes certificates",
+      "B": "Reduces standard handshake from 2 RTT to 1 RTT (plus 0-RTT resumption) and drops non-PFS RSA key transport & legacy ciphers",
+      "C": "Disables encryption on GET requests",
+      "D": "Uses MD5 signatures"
+    },
+    "correct_option": "B",
+    "explanation": "TLS 1.3 mandates ephemeral forward-secret key exchange (ECDHE/DHE) directly in the first flight, cutting handshake RTT in half.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "9ba18be3-bae2-5348-8807-937679151702"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Head-of-Line (HoL) blocking in TCP specifically (as observed inside a single multiplexed stream)?",
+    "options": {
+      "A": "Router ARP cache full",
+      "B": "Even if later out-of-order TCP segments arrive safely, the kernel holds them until the earlier missing sequence number arrives",
+      "C": "DNS TTL expiry",
+      "D": "NAT timeout"
+    },
+    "correct_option": "B",
+    "explanation": "TCP guarantees an ordered in-order byte stream to user space, forcing later segments to buffer behind any lost packet.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5cda74e4-def9-56ee-88cc-fae09174ebd9"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What happens when a TCP receiver advertises a Zero Window (`rwnd = 0`) and its recovery `Window Update` packet gets dropped?",
+    "options": {
+      "A": "Connection closes instantly",
+      "B": "The sender's Persist Timer periodically sends 1-byte Window Probes to discover reopened buffer space and avoid deadlock",
+      "C": "Sender switches to UDP",
+      "D": "Receiver resets port"
+    },
+    "correct_option": "B",
+    "explanation": "Pure ACKs/Window Updates aren't ACKed, so TCP's Persist Timer prevents permanent silence deadlock after a dropped window-open update.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "9f411e67-9999-50da-b61c-caa966e8c9a9"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Which two mechanisms protect TCP against sequence-number wrapping on multi-gigabit high-speed links (PAWS)?",
+    "options": {
+      "A": "DNSSEC and VLAN tags",
+      "B": "Timestamps option (PAWS) and TCP Window Scaling option",
+      "C": "ICMP redirects and ARP",
+      "D": "NAT and DHCP"
+    },
+    "correct_option": "B",
+    "explanation": "RFC 7323 defines Window Scaling (>64KB windows) and Timestamps/PAWS (Protect Against Wrapped Sequences) + better RTT estimation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "34fa83ac-bf5d-5bee-bb32-b57fcc6cca48"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "When an API client sends CORS preflight (`OPTIONS`) before `POST /api/data` with custom headers, what triggers that preflight?",
+    "options": {
+      "A": "HTTPS certificates",
+      "B": "Cross-origin non-simple requests (custom headers like Authorization/X-User-Sha-Key or JSON content-type) checked by browsers before sending the actual mutation",
+      "C": "Same-origin localhost calls",
+      "D": "DNS lookup failure"
+    },
+    "correct_option": "B",
+    "explanation": "Browsers enforce Same-Origin Policy via CORS preflight OPTIONS checks before forwarding custom-header cross-origin requests.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "aabb73ef-c191-5ab6-870d-00a5707af16d"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Subnetting, can you combine `192.168.4.0/24` and `192.168.5.0/24` into a single CIDR summary route?",
+    "options": {
+      "A": "No, they aren't adjacent",
+      "B": "Yes -> `192.168.4.0/23`",
+      "C": "Yes -> `192.168.0.0/22`",
+      "D": "Only with NAT"
+    },
+    "correct_option": "B",
+    "explanation": "4 in binary is 00000100 and 5 is 00000101; their first 23 bits match, forming valid supernet 192.168.4.0/23.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8ab91a07-f3e3-5597-b192-3d6bd6e8b534"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why does `192.168.5.0/24` + `192.168.6.0/24` NOT summarize cleanly into a `/23` block without leaking `192.168.4.0/24` & `192.168.7.0/24`?",
+    "options": {
+      "A": "Bit 22 boundary alignment — 5 and 6 differ in two bit positions (0101 vs 0110)",
+      "B": "Odd numbers cannot be subnetted",
+      "C": "Routers only allow /24 routes",
+      "D": "IPv4 reserves 192.168.6.x for multicast"
+    },
+    "correct_option": "A",
+    "explanation": "5 (0101) and 6 (0110) differ in bits 23 and 24, so covering both requires /22 (covering .4 through .7).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "fe4b3eb7-5e29-532a-b3e9-2c8091862963"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In BGP vs OSPF, what happens when an internal router needs to pick an exit path to another AS?",
+    "options": {
+      "A": "It inspects MAC tables",
+      "B": "iBGP distributes external AS routes inside the AS, while IGP (OSPF/IS-IS) finds the shortest path to that BGP next-hop router (hot-potato routing)",
+      "C": "DNS chooses the router",
+      "D": "ARP resolves AS numbers"
+    },
+    "correct_option": "B",
+    "explanation": "Autonomous systems combine eBGP/iBGP for inter-domain reachability with an IGP (like OSPF) for intra-domain next-hop metrics.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "80eef224-e905-55bb-b678-b8e1ea8e7926"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does Anycast routing (used by CDNs and root DNS servers like 1.1.1.1 / 8.8.8.8) work?",
+    "options": {
+      "A": "One MAC address broadcasts globally",
+      "B": "Multiple geographically distributed servers announce the exact same IP prefix via BGP, and routing directs each user to the topologically nearest PoP",
+      "C": "Clients randomize server IPs",
+      "D": "DHCP changes DNS per packet"
+    },
+    "correct_option": "B",
+    "explanation": "Anycast leverages standard shortest-AS-path BGP routing so traffic hits the closest healthy replica sharing the IP.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "3f82627e-8f3d-5afd-92d2-2db1755bc904"
+  },
+  {
+    "node_id": "cs_cn",
+    "subject": "Computer Networks",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the subtle vulnerability if a backend validates TLS on HTTPS ONLY by checking encryption, without verifying server hostname/CA trust?",
+    "options": {
+      "A": "Slow compression",
+      "B": "Susceptibility to Man-in-the-Middle (MitM) attacks using an attacker's self-signed or mismatched certificate",
+      "C": "Higher DNS TTL",
+      "D": "Packet fragmentation"
+    },
+    "correct_option": "B",
+    "explanation": "Encryption without peer certificate chain + SAN/hostname verification still lets a MitM terminate TLS with a rogue cert.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0cb98741-100f-52c8-ae6e-c72d67c3d098"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What are the four core pillars of Object-Oriented Programming?",
+    "options": {
+      "A": "Compilation, Linking, Loading, Execution",
+      "B": "Encapsulation, Abstraction, Inheritance, Polymorphism",
+      "C": "Stacks, Queues, Trees, Graphs",
+      "D": "Loops, Conditions, Functions, Pointers"
+    },
+    "correct_option": "B",
+    "explanation": "The four foundational OOP pillars are Encapsulation, Abstraction, Inheritance, and Polymorphism.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "17a56659-3c3f-52b4-af26-5568b573f845"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is Encapsulation in OOP?",
+    "options": {
+      "A": "Inheriting from multiple interfaces",
+      "B": "Bundling data (attributes) and operating methods together while restricting direct external state mutation via access modifiers",
+      "C": "Deleting unused variables",
+      "D": "Converting classes to JSON"
+    },
+    "correct_option": "B",
+    "explanation": "Encapsulation protects object invariants by hiding internal fields behind controlled public methods/properties.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "950009e3-6cc5-5653-b06d-1add6c761f2a"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "How does Abstraction differ from Encapsulation?",
+    "options": {
+      "A": "Abstraction only applies to C structs",
+      "B": "Abstraction exposes essential high-level behavior while hiding implementation complexity; encapsulation bundles and protects internal state",
+      "C": "They are strictly unrelated to classes",
+      "D": "Encapsulation cannot use private fields"
+    },
+    "correct_option": "B",
+    "explanation": "Abstraction focuses on 'what' an object does (interface/contract); encapsulation focuses on 'how' data is shielded/bundled.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "39676c6e-0690-57ba-a5c2-a784136db093"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does Polymorphism mean in OOP?",
+    "options": {
+      "A": "Creating multiple databases",
+      "B": "Allowing objects of different classes to be treated uniformly through a shared interface or base type while executing type-specific behavior",
+      "C": "Hiding private constructors",
+      "D": "Storing global variables"
+    },
+    "correct_option": "B",
+    "explanation": "Polymorphism lets one interface/base reference invoke overridden behaviors according to runtime/compile-time types.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5586f239-1c17-5a61-8435-956c304f976d"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Method Overloading (same name, different parameter signatures in one class) is an example of:",
+    "options": {
+      "A": "Runtime (dynamic) polymorphism",
+      "B": "Compile-time (static) polymorphism",
+      "C": "Multiple inheritance",
+      "D": "Garbage collection"
+    },
+    "correct_option": "B",
+    "explanation": "The compiler resolves which overloaded method to invoke based on static argument types and arity.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4cfaf44e-8f44-540f-a4a7-d4e21a622421"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Method Overriding (subclass redefining a parent method with matching signature) enables:",
+    "options": {
+      "A": "Static binding only",
+      "B": "Runtime (dynamic) polymorphism via dynamic dispatch",
+      "C": "Memory leaks",
+      "D": "Operator deletion"
+    },
+    "correct_option": "B",
+    "explanation": "Dynamic dispatch resolves overridden methods against the actual runtime object type.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "d03488b2-db00-5b4d-9e26-f33eb6d1b8ef"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the role of a Constructor in a class?",
+    "options": {
+      "A": "To free heap memory on scope exit",
+      "B": "To initialize a newly created object's state and enforce invariants at creation time",
+      "C": "To copy static methods",
+      "D": "To compile bytecode"
+    },
+    "correct_option": "B",
+    "explanation": "Constructors execute automatically during object instantiation to set valid initial state.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "7e557960-c604-5871-938c-61a79c3b0fb0"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which relationship does Inheritance represent (`Dog` extends `Animal`), vs Composition (`Car` has an `Engine`)?",
+    "options": {
+      "A": "HAS-A vs IS-A",
+      "B": "IS-A vs HAS-A",
+      "C": "USES-A vs DEPENDS-ON",
+      "D": "STATIC vs DYNAMIC"
+    },
+    "correct_option": "B",
+    "explanation": "Inheritance models an IS-A specialization hierarchy; composition models a HAS-A whole-part relationship.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "0116d81b-0f30-517b-b110-7dc6137402d6"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is a Static (class) variable vs an Instance variable?",
+    "options": {
+      "A": "Static belongs to each instance separately",
+      "B": "One shared static field belongs to the class across all instances; instance fields exist per object",
+      "C": "Instance fields cannot be modified",
+      "D": "Static variables only hold floats"
+    },
+    "correct_option": "B",
+    "explanation": "Class/static fields share a single memory slot across all instances, whereas each object owns its own instance state.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "b414f6a4-205b-50c7-9dac-082abad0eadc"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Can an Abstract Class be directly instantiated with `new` in Java/C++?",
+    "options": {
+      "A": "Yes, always",
+      "B": "No — abstract classes serve as incomplete base blueprints to be subclassed",
+      "C": "Yes, if all methods are private",
+      "D": "Only inside main()"
+    },
+    "correct_option": "B",
+    "explanation": "Abstract classes (with abstract/pure virtual methods or marked abstract) cannot be instantiated directly.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "1a5b6a04-e672-5d7a-a489-e80c21721cbd"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does the `super` (Java/Python) or base constructor call achieve inside a subclass?",
+    "options": {
+      "A": "Destroys the parent class",
+      "B": "Initializes inherited base state or invokes the overridden parent method implementation",
+      "C": "Marks a class final",
+      "D": "Bypasses private fields"
+    },
+    "correct_option": "B",
+    "explanation": "Calling `super` ensures parent initialization completes cleanly or delegates explicitly to superclass behavior.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e9b0a49d-f69d-52a2-af9b-08a760c3bbc6"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which access modifier restricts member visibility strictly to the defining class itself?",
+    "options": {
+      "A": "public",
+      "B": "protected",
+      "C": "private",
+      "D": "package/internal"
+    },
+    "correct_option": "C",
+    "explanation": "`private` hides members from external callers and subclasses (barring C++ friend declarations).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "777c70ac-c083-5702-86fa-48daaa4aa058"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does the `final` (Java) or `sealed` (C#) keyword on a class enforce?",
+    "options": {
+      "A": "The class has zero fields",
+      "B": "The class cannot be inherited/subclassed",
+      "C": "All methods run asynchronously",
+      "D": "Instances are stored on stack"
+    },
+    "correct_option": "B",
+    "explanation": "Marking a class `final` prevents subclassing and enforces immutability/design contracts (like Java `String`).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "823a1b79-588e-51c6-9608-aaf148b6a6cd"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is an Interface in OOP languages like Java/C#/TypeScript?",
+    "options": {
+      "A": "A concrete class with private state",
+      "B": "A behavioral contract defining method signatures without holding instance state (barring constants/defaults)",
+      "C": "A database driver",
+      "D": "A CPU register"
+    },
+    "correct_option": "B",
+    "explanation": "Interfaces decouple callers from concrete implementations and allow classes to implement multiple contracts safely.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "a1ac0493-bca8-53b6-bbfc-52ec98adcb3d"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In C++, what is the default access specifier for members of a `class` vs a `struct`?",
+    "options": {
+      "A": "Both private",
+      "B": "Class defaults to private; Struct defaults to public",
+      "C": "Class defaults to public; Struct defaults to private",
+      "D": "Both protected"
+    },
+    "correct_option": "B",
+    "explanation": "In C++, `class` defaults members/inheritance to `private`, whereas `struct` defaults them to `public`.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "7acb1c62-f50f-5ef1-8d2d-903f1e3732d0"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is Association vs Aggregation vs Composition in UML/OOP?",
+    "options": {
+      "A": "Identical runtime pointers",
+      "B": "Composition implies strict lifecycle ownership (part dies with whole); Aggregation implies weak shared ownership; Association is general usage",
+      "C": "Association forbids objects",
+      "D": "Aggregation copies by value always"
+    },
+    "correct_option": "B",
+    "explanation": "In composition (e.g. House owns Rooms), child objects have no independent lifecycle outside the parent.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "e16463f2-6d49-5be2-a017-5316324e5ab8"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why do design guidelines like Clean Code & Gang of Four recommend 'Favor Composition over Inheritance'?",
+    "options": {
+      "A": "Inheritance is slower to compile by 100x",
+      "B": "Composition keeps coupling loose, allows swapping behavior dynamically at runtime, and avoids fragile deep hierarchies",
+      "C": "Inheritance cannot access methods",
+      "D": "Composition eliminates constructors"
+    },
+    "correct_option": "B",
+    "explanation": "Deep inheritance couples subclasses tightly to parent internals (fragile base class), whereas composition delegates cleanly via interfaces.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8bef39c1-939d-5da1-a9b4-5a5d7d35fc8f"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does the Single Responsibility Principle (S in SOLID) state?",
+    "options": {
+      "A": "A class may only contain one method",
+      "B": "A class or module should have one cohesive reason to change",
+      "C": "Every variable must be static",
+      "D": "Only one object may exist"
+    },
+    "correct_option": "B",
+    "explanation": "Grouping unrelated concerns (e.g., SQL persistence + tax rules + email formatting) into one class makes changes risky.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "a9fddfe4-87fb-590d-91fa-70e409538d2a"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does the Open/Closed Principle (O in SOLID) advocate?",
+    "options": {
+      "A": "Keep all fields public",
+      "B": "Software entities should be open for extension (via abstractions/new implementations) but closed for modifying tested core code",
+      "C": "Close files after writing",
+      "D": "Never refactor code"
+    },
+    "correct_option": "B",
+    "explanation": "Using polymorphism/interfaces lets you add new payment providers or strategies without editing existing switch/if-else branches.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "a437c430-5ccc-5847-889c-65e020ad69fb"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What violates the Liskov Substitution Principle (L in SOLID)?",
+    "options": {
+      "A": "Using interfaces instead of concrete classes",
+      "B": "A subclass breaking behavioral expectations/invariants when substituted for its parent (e.g., Square inheriting mutable Rectangle and breaking width/height independence)",
+      "C": "Having protected methods",
+      "D": "Overloading constructors"
+    },
+    "correct_option": "B",
+    "explanation": "LSP requires every subtype to honor the base type's preconditions, postconditions, and invariants without surprising callers.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "90afc2f7-8ed6-5552-9290-1349ade01698"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What problem does the Interface Segregation Principle (I in SOLID) prevent?",
+    "options": {
+      "A": "Duplicate variable names",
+      "B": "Forcing implementing classes to depend on bloated 'fat' interfaces containing unused methods",
+      "C": "Excessive memory allocation",
+      "D": "Slow garbage collection"
+    },
+    "correct_option": "B",
+    "explanation": "Splitting large interfaces into small role-specific ones avoids empty stub or `UnsupportedOperationException` methods.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "c6f0cb3e-c285-5ab8-8889-83b7c3c98066"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does the Dependency Inversion Principle (D in SOLID) state?",
+    "options": {
+      "A": "Low-level DB code should call UI widgets",
+      "B": "High-level business modules should depend on abstractions (interfaces), not concrete low-level implementations",
+      "C": "Always allocate dependencies on the stack",
+      "D": "Never use constructors"
+    },
+    "correct_option": "B",
+    "explanation": "Depending on interfaces (injected via constructor/DI) decouples domain logic from concrete DB/email/HTTP libraries.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "599fbc20-3f0f-5781-971d-0c3c19b5ec80"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the 'Diamond Problem' in multiple inheritance?",
+    "options": {
+      "A": "Slow matrix multiplication",
+      "B": "When class D inherits from both B and C, which share base A, creating ambiguity over which inherited A state/method D receives",
+      "C": "Circular constructors in interfaces",
+      "D": "Exceeding 4 levels of inheritance"
+    },
+    "correct_option": "B",
+    "explanation": "Ambiguity arises over whether A's fields/methods are duplicated or shared across paths B and C.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "6ba7f54a-1c6b-53cd-8c29-49c1ae8b3378"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does C++ resolve the Diamond Problem when sharing a single base subobject A?",
+    "options": {
+      "A": "By banning inheritance",
+      "B": "Virtual inheritance (`class B : virtual public A`) ensuring D contains one shared A instance",
+      "C": "Using static variables",
+      "D": "Adding extra destructors"
+    },
+    "correct_option": "B",
+    "explanation": "Virtual base classes share a single A subobject across the inheritance diamond; Python instead uses C3 MRO linearization.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "99ff41cf-72e6-5ab5-82e3-26197b3cc3da"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Python resolve method lookup order cleanly across multiple inheritance (including diamonds)?",
+    "options": {
+      "A": "Alphabetical class order",
+      "B": "C3 Linearization Method Resolution Order (`Class.__mro__`)",
+      "C": "Random selection",
+      "D": "Depth-first without deduplication"
+    },
+    "correct_option": "B",
+    "explanation": "C3 MRO builds a monotonic deterministic linearization visiting subclasses before shared ancestors exactly once.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "c0407384-67c5-5311-9a9d-b3967d8c4a0a"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Java/C++, why do we use `@Override` (Java) or `override` (C++) on subclass methods?",
+    "options": {
+      "A": "Makes code run 2x faster",
+      "B": "Asks the compiler to verify a matching signature really exists in the parent, catching silent typo bugs",
+      "C": "Disables polymorphism",
+      "D": "Turns private methods public"
+    },
+    "correct_option": "B",
+    "explanation": "Without `override`, misspelling a parameter type silently creates a brand-new overload instead of overriding the base method.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "730a84bd-d732-5d11-9527-84f8754cc872"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which Design Pattern guarantees a class has only one shared instance while providing a global access point?",
+    "options": {
+      "A": "Factory Method",
+      "B": "Observer",
+      "C": "Singleton",
+      "D": "Decorator"
+    },
+    "correct_option": "C",
+    "explanation": "Singleton restricts instantiation (private constructor + controlled accessor), though DI containers are often preferred for testability.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "49d1cad8-a6bf-53fa-a69e-0f95d4101ca8"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which behavioral Design Pattern encapsulates interchangeable algorithms (e.g., sorting/pricing rules) behind one interface so callers swap them at runtime?",
+    "options": {
+      "A": "Strategy",
+      "B": "Singleton",
+      "C": "Adapter",
+      "D": "Builder"
+    },
+    "correct_option": "A",
+    "explanation": "Strategy delegates work to an injected behavior interface, cleanly implementing Open/Closed without massive conditionals.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "21f3aae3-682e-514d-ade9-76182db2e672"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which structural Design Pattern converts the interface of an existing class into another interface expected by clients (e.g., wrapping a third-party SDK)?",
+    "options": {
+      "A": "Facade",
+      "B": "Adapter",
+      "C": "Decorator",
+      "D": "Proxy"
+    },
+    "correct_option": "B",
+    "explanation": "Adapter bridges two incompatible interfaces without modifying either's original source code.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "7c0fe9e9-7373-5dc8-9130-863e34f4c171"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does the Decorator pattern differ from Subclassing when adding features like compression/encryption to a stream?",
+    "options": {
+      "A": "Decorators cannot implement interfaces",
+      "B": "Decorators wrap objects dynamically at runtime and stack combinations cleanly without an explosion of subclasses",
+      "C": "Subclasses don't support constructors",
+      "D": "Decorators require multiple inheritance"
+    },
+    "correct_option": "B",
+    "explanation": "Wrapping objects layer-by-layer (e.g., Buffered + Gzip + EncryptedStream) avoids combinatorial class proliferation.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4a319152-9910-56d2-8f62-deaac78596e4"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which pattern notifies multiple dependent subscribers automatically whenever a subject's state changes?",
+    "options": {
+      "A": "Builder",
+      "B": "Observer",
+      "C": "Prototype",
+      "D": "Flyweight"
+    },
+    "correct_option": "B",
+    "explanation": "Observer establishes a one-to-many publish/subscribe dependency keeping state publishers decoupled from listeners.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "352dfede-d153-588e-9a53-c70c25a438eb"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "When is the Builder Pattern especially useful?",
+    "options": {
+      "A": "For classes with zero fields",
+      "B": "Constructing complex immutable objects step-by-step with many optional parameters cleanly",
+      "C": "For sorting arrays",
+      "D": "For catching exceptions"
+    },
+    "correct_option": "B",
+    "explanation": "Builder avoids telescoping constructor anti-patterns and lets objects validate and freeze before returning.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "11540172-09a6-5ee4-ac93-928fc9a2390b"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is a Copy Constructor's shallow copy vs deep copy issue when an object holds raw heap pointers?",
+    "options": {
+      "A": "Shallow copy crashes on integers",
+      "B": "Shallow copy duplicates only the pointer address, causing double-free or unintended shared mutation; deep copy clones referenced heap data",
+      "C": "Deep copy ignores primitive fields",
+      "D": "Shallow copy runs destructors early"
+    },
+    "correct_option": "B",
+    "explanation": "In C++ especially, copying pointers without cloning owned heap memory leads to aliasing bugs and double-free corruption (Rule of Three/Five).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "4bbad3a6-9113-5b01-b803-698e6d9fa737"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Object Slicing in C++?",
+    "options": {
+      "A": "Dividing memory into pages",
+      "B": "Assigning a Derived object by value to a Base variable, discarding Derived's extra fields and overriding vptr",
+      "C": "Splitting strings",
+      "D": "Deleting an array without brackets"
+    },
+    "correct_option": "B",
+    "explanation": "Passing or assigning polymorphic types by value truncates derived state; pass by pointer or reference (`Base&`) to preserve polymorphism.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "dff48848-d24d-5b2b-b4d3-0352352cf709"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why should constructors usually NOT call virtual (overridable) methods directly during object construction?",
+    "options": {
+      "A": "Syntax error in all languages",
+      "B": "Subclass fields are not initialized yet when the base constructor runs, risking null/uninitialized state bugs",
+      "C": "Virtual methods return void",
+      "D": "Static methods take priority"
+    },
+    "correct_option": "B",
+    "explanation": "Calling overridden hooks before the subclass constructor executes can read uninitialized subclass invariants.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "7233e714-21fe-5c76-8a35-3301b2da4ae0"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does C++ implement Runtime Polymorphism under the hood when calling `basePtr->draw()`?",
+    "options": {
+      "A": "Recompiles on every call",
+      "B": "Through a per-class Virtual Table (`vtable`) of function pointers pointed to by each object's hidden `vptr`",
+      "C": "Text search over source files",
+      "D": "OS syscall dispatch"
+    },
+    "correct_option": "B",
+    "explanation": "Each polymorphic object carries a `vptr` set by constructors to its concrete class's `vtable`, enabling O(1) indirect dispatch.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "103cafa6-5494-5d64-a30b-71ccd58b064c"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why must a C++ base class with virtual methods declare a `virtual` destructor?",
+    "options": {
+      "A": "To allow multiple constructors",
+      "B": "Without a virtual destructor, `delete basePtr;` calls only ~Base(), leaking Derived resources (undefined behavior)",
+      "C": "To speed up stack allocation",
+      "D": "Otherwise static variables leak"
+    },
+    "correct_option": "B",
+    "explanation": "Deleting a derived object through a base pointer requires virtual dispatch on the destructor so `~Derived()` executes first.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "04d88127-d5d6-5c2f-803a-947bc2f5ce54"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Java, what happens if a class overrides `equals(Object)` correctly for logical equality, but fails to override `hashCode()`?",
+    "options": {
+      "A": "Compilation error",
+      "B": "Equal objects produce different hashes, breaking HashMap/HashSet lookups and uniqueness contracts",
+      "C": "Garbage collector skips the object",
+      "D": "Private fields become public"
+    },
+    "correct_option": "B",
+    "explanation": "Java requires equal objects (`a.equals(b) == true`) to return identical `hashCode()` integers for hash-based collections.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5e4cc8e4-fa05-5db5-a4e0-40d202cf5a0e"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Covariance vs Contravariance in OOP method overriding return/parameter types?",
+    "options": {
+      "A": "Both reject inheritance",
+      "B": "Return types can safely narrow (covariant — returning Dog where Animal is expected); parameter types safely widen (contravariant)",
+      "C": "Return types must be primitives",
+      "D": "Subclasses can delete arguments"
+    },
+    "correct_option": "B",
+    "explanation": "By substitutability (LSP), a specialized subclass may return a more specific type without breaking callers expecting the base type.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "059b525b-6ead-5551-a302-d157909cd4b2"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the RAII (Resource Acquisition Is Initialization) idiom in C++?",
+    "options": {
+      "A": "Allocating everything as globals",
+      "B": "Binding resource lifecycles (files, mutex locks, heap memory) to stack-allocated object constructors and deterministic destructors",
+      "C": "Using garbage collection threads",
+      "D": "Avoiding exceptions altogether"
+    },
+    "correct_option": "B",
+    "explanation": "RAII (`std::lock_guard`, `std::unique_ptr`) guarantees exception-safe cleanup as objects leave scope.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "52bc6695-9d78-5a3a-9d6c-7e2921071b8d"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does the C++ 'Rule of Five' dictate when a class manually manages a raw resource?",
+    "options": {
+      "A": "Limit classes to 5 methods",
+      "B": "If you define any of destructor, copy constructor, copy assignment, move constructor, or move assignment, explicitly handle all five (or `= default`/`= delete`)",
+      "C": "Use 5 inheritance levels",
+      "D": "Always allocate 5 bytes extra"
+    },
+    "correct_option": "B",
+    "explanation": "Custom resource ownership breaks compiler-generated copy/move semantics; `= default` or `= delete` prevents silent leaks or double-frees.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "469108d6-5291-5a50-aabc-3c63d390ca73"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How do `unique_ptr` and `shared_ptr` differ in ownership and overhead?",
+    "options": {
+      "A": "`shared_ptr` has zero overhead",
+      "B": "`unique_ptr` enforces exclusive ownership with zero runtime ref-count overhead; `shared_ptr` shares ownership via atomic control-block reference counting",
+      "C": "`unique_ptr` allows circular cycles",
+      "D": "`shared_ptr` allocates on stack only"
+    },
+    "correct_option": "B",
+    "explanation": "Prefer `unique_ptr` by default; `shared_ptr` adds atomic ref-count updates and risks cycles without `weak_ptr`.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "30066b32-a667-5988-9df5-7ec4de7f1202"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What happens in OOP/Java/Python when `A` holds a strong reference to `B` and `B` holds a strong reference to `A` under pure Reference Counting vs Tracing GC?",
+    "options": {
+      "A": "Pure ref-counting frees both immediately",
+      "B": "Pure ref-counting leaks cyclic pairs (count stays >= 1); Tracing GC (mark-and-sweep) detects unreachable cycles and collects them",
+      "C": "Tracing GC leaks cycles",
+      "D": "Compiler rejects mutual references"
+    },
+    "correct_option": "B",
+    "explanation": "Cycle detectors (like Python's cyclic GC alongside refcounts, or JVM tracing GC) are needed to reclaim unreachable reference cycles.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "9949e491-8b96-5309-8e28-ca468ed72670"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What problem does the Flyweight Pattern solve in memory-heavy OO systems?",
+    "options": {
+      "A": "Speeds up SQL joins",
+      "B": "Shares immutable intrinsic state across millions of fine-grained objects (e.g., text glyph metrics) while passing extrinsic state dynamically",
+      "C": "Encrypts strings",
+      "D": "Creates threads per object"
+    },
+    "correct_option": "B",
+    "explanation": "Separating shared intrinsic state from per-context extrinsic state slashes RAM usage when spawning huge object counts.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "7213fce1-2f1e-5814-9be1-475e43c2b973"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Dependency Injection (DI), why is Constructor Injection generally preferred over Field/Setter Injection for mandatory dependencies?",
+    "options": {
+      "A": "Field injection cannot use interfaces",
+      "B": "Constructor injection ensures objects start fully initialized (valid invariants), enables `final`/readonly immutability, and surfaces missing dependencies immediately",
+      "C": "Setter injection forbids testing",
+      "D": "Constructors don't run in unit tests"
+    },
+    "correct_option": "B",
+    "explanation": "Mandatory collaborators passed via constructors guarantee non-null immutable references and easy mock substitution in tests.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "a6300541-9b25-505d-afe0-c9325e1e6379"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why should Value Objects (like `Money`, `DateRange`, `Coordinate`) in Domain-Driven OOP be designed as Immutable?",
+    "options": {
+      "A": "Mutable classes cannot have methods",
+      "B": "Immutability guarantees thread safety, safe use as Map keys/Sets, zero aliasing side effects, and consistent invariants",
+      "C": "Immutable objects avoid RAM entirely",
+      "D": "Compilers disallow mutable constructors"
+    },
+    "correct_option": "B",
+    "explanation": "An immutable value object's state never changes after construction, eliminating defensive copying and hash-mutation bugs.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "34a9d546-67ba-54cd-a01a-3e7c7e081d2d"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the key behavioral difference between a `Proxy` and a `Decorator` even though both wrap an object sharing the same interface?",
+    "options": {
+      "A": "Proxies cannot be interfaces",
+      "B": "A Proxy controls access/lifecycle/laziness/security to a real subject; a Decorator composes extra responsibilities onto the target behavior",
+      "C": "Decorators block network calls",
+      "D": "Proxies require static methods"
+    },
+    "correct_option": "B",
+    "explanation": "Structurally similar, they differ in intent: Decorator stacks enhancements; Proxy governs access (remote, virtual lazy-load, protection).",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "5caaa76c-e37d-56e7-9738-ed5b50aff376"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is an Anemic Domain Model anti-pattern in OOP architecture?",
+    "options": {
+      "A": "Classes with too many static helpers",
+      "B": "Putting all business rules into external service scripts while domain classes act only as dumb getter/setter data bags",
+      "C": "Using private constructors",
+      "D": "Applying 3NF to databases"
+    },
+    "correct_option": "B",
+    "explanation": "Anemic models violate encapsulation by separating state from invariant-enforcing behavior.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "41890254-4a44-583a-a6cc-fe5f4a36ce2d"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "When overriding `hashCode()` and `equals()` or Python `__eq__`/`__hash__`, why is relying on mutable fields dangerous inside a `HashSet`/`dict`?",
+    "options": {
+      "A": "Sorting becomes O(N^2)",
+      "B": "Mutating a field after insertion changes its hash bucket while staying stored under the old bucket, making the object unfindable",
+      "C": "Keys turn into strings",
+      "D": "Python raises SyntaxError"
+    },
+    "correct_option": "B",
+    "explanation": "Altering hash-contributing fields corrupts bucket lookup integrity for already-inserted set/map entries.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "8a662b17-0efc-5f26-9905-03ef745199f0"
+  },
+  {
+    "node_id": "cs_oop",
+    "subject": "OOP",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Python dataclasses or Java Records, what do `@dataclass(frozen=True)` and `record` enforce automatically?",
+    "options": {
+      "A": "Database persistence",
+      "B": "Concise immutable data carriers with structural value equality, hashing, and read-only fields",
+      "C": "Singletons",
+      "D": "Asynchronous execution"
+    },
+    "correct_option": "B",
+    "explanation": "Java Records and Python frozen dataclasses auto-generate constructor, equals/hashCode, and read-only value semantics concisely.",
+    "verified_by": "vidhwan_cs_validator_v1",
+    "id": "552ce853-3772-51b1-be62-1a0538318c72"
+  }
+]

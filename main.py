@@ -5,8 +5,9 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -15,13 +16,37 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from config.loader import get_settings
+from services.ai_gateway import DEFAULT_TENANT_ID, RateLimitExceededError, check_llm_health
+from services.assessment_service import (
+    compute_readiness_snapshot,
+    explain_mcq_question,
+    finish_practice_session,
+    get_or_create_daily_plan,
+    start_practice_session,
+    submit_practice_answer,
+    update_node_mastery,
+    update_plan_item_status,
+)
 from services.auth_service import (
     login_user,
     register_user,
     verify_otp,
     verify_user_sha_access,
 )
+from services.coaching_service import (
+    request_coding_hint,
+    review_coding_submission,
+    start_interview_session,
+    submit_interview_answer,
+    unlock_coding_solution,
+)
 from services.db import get_db_connection
+from services.resume_service import (
+    BACKEND_DIR as RESUME_BASE_DIR,
+    delete_resume_document,
+    upload_and_review_resume,
+    verify_signed_download_token,
+)
 from services.sandbox_service import evaluate_problem, execute_code
 from services.speech_service import (
     TTS_VOICES,
@@ -100,6 +125,86 @@ class VerifySessionRequest(BaseModel):
     user_sha_key: str
 
 
+class PracticeStartRequest(BaseModel):
+    source: str = "aptitude"
+    node_id: Optional[str] = None
+    mode: str = "practice"
+    count: int = 10
+    duration_minutes: int = 20
+
+
+class PracticeAnswerRequest(BaseModel):
+    session_id: Optional[str] = None
+    source: str = "aptitude"
+    question_id: str
+    chosen_option: str
+    time_taken_seconds: float = 0.0
+    idempotency_key: Optional[str] = None
+
+
+class PracticeFinishRequest(BaseModel):
+    session_id: str
+    source: str = "aptitude"
+
+
+class ExplainQuestionRequest(BaseModel):
+    source: str = "aptitude"
+    question_id: str
+
+
+class CodingHintRequest(BaseModel):
+    problem_id: str
+    language: str = "python"
+    user_code: str = ""
+    message: str = ""
+    hint_level: int = 1
+
+
+class CodingUnlockRequest(BaseModel):
+    problem_id: str
+
+
+class CodingReviewRequest(BaseModel):
+    problem_id: str
+    language: str = "python"
+    code: str
+    status: str
+    tests_passed: int = 0
+    tests_total: int = 0
+
+
+class InterviewStartRequest(BaseModel):
+    subject: str
+    difficulty: Optional[str] = None
+    num_questions: int = 5
+
+
+class InterviewAnswerRequest(BaseModel):
+    learner_text: str
+
+
+class PlanItemStatusRequest(BaseModel):
+    status: str
+
+
+def _require_auth(x_user_id: Optional[str], x_user_sha_key: Optional[str]) -> dict:
+    if not x_user_id or not x_user_sha_key:
+        raise HTTPException(status_code=401, detail="Missing X-User-Id or X-User-Sha-Key header")
+    try:
+        return verify_user_sha_access(user_id=x_user_id, provided_sha_key=x_user_sha_key)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+def _optional_auth(x_user_id: Optional[str], x_user_sha_key: Optional[str]) -> dict | None:
+    if not x_user_id or not x_user_sha_key:
+        return None
+    try:
+        return verify_user_sha_access(user_id=x_user_id, provided_sha_key=x_user_sha_key)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
 # ---------------------------------------------------------------------------
 # Health & Stats
 # ---------------------------------------------------------------------------
@@ -111,6 +216,7 @@ def health():
         counts = {}
         for tbl in [
             "questions",
+            "cs_fundamentals_questions",
             "coding_problems",
             "coding_tests",
             "interview_questions",
@@ -126,6 +232,7 @@ def health():
         "status": "ok",
         "sandbox_provider": settings.sandbox.provider,
         "compilers": settings.sandbox.compilers,
+        "llm": check_llm_health(),
         "tts_voices": TTS_VOICES,
         "counts": counts,
     }
@@ -248,7 +355,12 @@ def list_coding_problems():
 
 
 @app.post("/api/coding/run")
-def run_coding_submission(req: CodingRunRequest):
+def run_coding_submission(
+    req: CodingRunRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
     try:
         if req.custom_input is not None and not req.problem_id:
             return execute_code(language=req.language, code=req.code, stdin_input=req.custom_input)
@@ -256,12 +368,25 @@ def run_coding_submission(req: CodingRunRequest):
             raise HTTPException(status_code=400, detail="problem_id is required when evaluating problem tests")
         if req.custom_input is not None and req.run_type == "custom":
             return execute_code(language=req.language, code=req.code, stdin_input=req.custom_input)
-        return evaluate_problem(
+        res = evaluate_problem(
             problem_id=req.problem_id,
             language=req.language,
             code=req.code,
             run_type=req.run_type,
+            user_id=auth["user_id"] if auth else None,
+            tenant_id=auth["tenant_id"] if auth else None,
         )
+        if auth and req.run_type == "submit":
+            with get_db_connection() as conn:
+                cur = conn.cursor()
+                cur.execute("SELECT node_id FROM coding_problems WHERE id = %s::uuid;", (req.problem_id,))
+                row = cur.fetchone()
+                if row:
+                    res["mastery"] = update_node_mastery(
+                        cur, user_id=auth["user_id"], tenant_id=auth["tenant_id"], node_id=row[0]
+                    )
+                    conn.commit()
+        return res
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
@@ -535,9 +660,398 @@ def api_auth_me(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    if not x_user_id or not x_user_sha_key:
-        raise HTTPException(status_code=401, detail="Missing X-User-Id or X-User-Sha-Key header")
+    return _require_auth(x_user_id, x_user_sha_key)
+
+
+# ---------------------------------------------------------------------------
+# Placement Pack: CS Fundamentals MCQs (Dedicated Isolated Tables)
+# ---------------------------------------------------------------------------
+@app.get("/api/cs/questions")
+def list_cs_questions(
+    subject: Optional[str] = Query(default=None),
+    node_id: Optional[str] = Query(default=None),
+    limit: int = Query(default=20, ge=1, le=200),
+):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT DISTINCT node_id, subject FROM cs_fundamentals_questions ORDER BY subject;")
+        subjects = [{"node_id": r[0], "subject": r[1]} for r in cur.fetchall()]
+
+        if node_id:
+            cur.execute(
+                "SELECT id, node_id, subject, difficulty, stem, options FROM cs_fundamentals_questions WHERE node_id = %s ORDER BY id LIMIT %s;",
+                (node_id, limit),
+            )
+        elif subject:
+            cur.execute(
+                "SELECT id, node_id, subject, difficulty, stem, options FROM cs_fundamentals_questions WHERE subject = %s ORDER BY id LIMIT %s;",
+                (subject, limit),
+            )
+        else:
+            cur.execute(
+                "SELECT id, node_id, subject, difficulty, stem, options FROM cs_fundamentals_questions ORDER BY subject, id LIMIT %s;",
+                (limit,),
+            )
+        rows = cur.fetchall()
+    return {
+        "subjects": subjects,
+        "questions": [
+            {
+                "id": str(r[0]),
+                "node_id": r[1],
+                "subject": r[2],
+                "difficulty": r[3],
+                "stem": r[4],
+                "options": r[5],
+            }
+            for r in rows
+        ],
+    }
+
+
+@app.post("/api/cs/check")
+def check_cs_answer(req: AptitudeCheckRequest):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT correct_option, explanation FROM cs_fundamentals_answer_keys WHERE question_id = %s::uuid;",
+            (req.question_id,),
+        )
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="CS question answer key not found")
+    correct_opt, explanation = row
+    return {
+        "question_id": req.question_id,
+        "chosen_option": req.chosen_option,
+        "correct_option": correct_opt,
+        "is_correct": req.chosen_option.upper() == correct_opt.upper(),
+        "explanation": explanation,
+    }
+
+
+# ---------------------------------------------------------------------------
+# E4 Assessment Engine, E5 Mastery & AI MCQ Explanations
+# ---------------------------------------------------------------------------
+@app.post("/api/practice/start")
+def api_practice_start(
+    req: PracticeStartRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
     try:
-        return verify_user_sha_access(user_id=x_user_id, provided_sha_key=x_user_sha_key)
+        return start_practice_session(
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            source=req.source,
+            node_id=req.node_id,
+            mode=req.mode,
+            count=req.count,
+            duration_minutes=req.duration_minutes,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/practice/answer")
+def api_practice_answer(
+    req: PracticeAnswerRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return submit_practice_answer(
+            session_id=req.session_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            source=req.source,
+            question_id=req.question_id,
+            chosen_option=req.chosen_option,
+            time_taken_seconds=req.time_taken_seconds,
+            idempotency_key=req.idempotency_key,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/practice/finish")
+def api_practice_finish(
+    req: PracticeFinishRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return finish_practice_session(
+            session_id=req.session_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            source=req.source,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/practice/explain")
+def api_practice_explain(
+    req: ExplainQuestionRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    try:
+        return explain_mcq_question(
+            source=req.source,
+            question_id=req.question_id,
+            user_id=auth["user_id"] if auth else None,
+            tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# P1-B Socratic Coding Coach (Levelled Hints, Spoiler Guard, Review)
+# ---------------------------------------------------------------------------
+@app.post("/api/coding/hint")
+def api_coding_hint(
+    req: CodingHintRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return request_coding_hint(
+            problem_id=req.problem_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            language=req.language,
+            user_code=req.user_code,
+            message=req.message,
+            hint_level=req.hint_level,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/coding/unlock-solution")
+def api_coding_unlock_solution(
+    req: CodingUnlockRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return unlock_coding_solution(
+            problem_id=req.problem_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+        )
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/coding/review")
+def api_coding_review(
+    req: CodingReviewRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return review_coding_submission(
+            problem_id=req.problem_id,
+            language=req.language,
+            code=req.code,
+            status=req.status,
+            tests_passed=req.tests_passed,
+            tests_total=req.tests_total,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# P1-C Technical Interview Coach (Stateful Multi-Turn + 0-5 Rubric)
+# ---------------------------------------------------------------------------
+@app.post("/api/interview/session/start")
+def api_interview_session_start(
+    req: InterviewStartRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return start_interview_session(
+            subject=req.subject,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            difficulty=req.difficulty,
+            num_questions=req.num_questions,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/interview/session/{session_id}/answer")
+def api_interview_session_answer(
+    session_id: str,
+    req: InterviewAnswerRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return submit_interview_answer(
+            session_id=session_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            learner_text=req.learner_text,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# E5 Readiness Dashboard & E6 Daily Plan
+# ---------------------------------------------------------------------------
+@app.get("/api/dashboard/readiness")
+def api_dashboard_readiness(
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    snap = compute_readiness_snapshot(user_id=auth["user_id"], tenant_id=auth["tenant_id"])
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            SELECT feature, model, cached, status, latency_ms, created_at
+            FROM ai_usage_logs
+            WHERE tenant_id = %s::uuid
+            ORDER BY created_at DESC
+            LIMIT 10;
+            """,
+            (auth["tenant_id"],),
+        )
+        recent_ai = [
+            {
+                "feature": r[0],
+                "model": r[1],
+                "cached": r[2],
+                "status": r[3],
+                "latency_ms": r[4],
+                "created_at": r[5].isoformat(),
+            }
+            for r in cur.fetchall()
+        ]
+    return {**snap, "recent_ai_logs": recent_ai, "llm_health": check_llm_health()}
+
+
+@app.get("/api/plan/today")
+def api_plan_today(
+    daily_minutes: int = Query(default=60, ge=20, le=180),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    return get_or_create_daily_plan(
+        user_id=auth["user_id"],
+        tenant_id=auth["tenant_id"],
+        daily_minutes=daily_minutes,
+    )
+
+
+@app.post("/api/plan/item/{item_id}/status")
+def api_plan_item_status(
+    item_id: str,
+    req: PlanItemStatusRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return update_plan_item_status(
+            item_id=item_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            status=req.status,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# P1-D Resume Review (PDF Upload, Signed Download, Delete)
+# ---------------------------------------------------------------------------
+@app.post("/api/resume/review")
+async def api_resume_review(
+    file: UploadFile = File(...),
+    job_description: str = Form(default=""),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    pdf_bytes = await file.read()
+    try:
+        return upload_and_review_resume(
+            filename=file.filename or "resume.pdf",
+            pdf_bytes=pdf_bytes,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            job_description=job_description,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/resume/{document_id}/download")
+def api_resume_download(document_id: str, token: str = Query(...), user_id: str = Query(...)):
+    if not verify_signed_download_token(document_id, user_id, token):
+        raise HTTPException(status_code=403, detail="Invalid or expired signed URL token")
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT storage_path FROM documents WHERE id = %s::uuid AND user_id = %s::uuid AND deleted_at IS NULL;",
+            (document_id, user_id),
+        )
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Document not found")
+    pdf_path = RESUME_BASE_DIR / row[0]
+    if not pdf_path.is_file():
+        raise HTTPException(status_code=404, detail="Stored PDF file missing")
+    return Response(content=pdf_path.read_bytes(), media_type="application/pdf")
+
+
+@app.delete("/api/resume/{document_id}")
+def api_resume_delete(
+    document_id: str,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return delete_resume_document(
+            document_id=document_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

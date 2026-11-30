@@ -282,9 +282,25 @@ def verify_user_sha_access(user_id: str, provided_sha_key: str) -> dict:
             conn.commit()
             raise PermissionError("SHA key mismatch or unverified account — access denied.")
 
+        cur.execute(
+            "SELECT tenant_id FROM memberships WHERE user_id = %s::uuid ORDER BY created_at ASC LIMIT 1;",
+            (user_id,),
+        )
+        m_row = cur.fetchone()
+        if m_row:
+            tenant_id = str(m_row[0])
+        else:
+            tenant_id = "00000000-0000-0000-0000-000000000001"
+            cur.execute(
+                "INSERT INTO memberships (user_id, tenant_id, role) VALUES (%s::uuid, %s::uuid, 'learner') ON CONFLICT DO NOTHING;",
+                (user_id, tenant_id),
+            )
+            conn.commit()
+
     return {
         "authorized": True,
         "user_id": user_id,
+        "tenant_id": tenant_id,
         "email": email,
         "name": name,
         "user_sha_key": stored_sha,

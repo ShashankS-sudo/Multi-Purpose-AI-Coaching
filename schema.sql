@@ -267,6 +267,26 @@ CREATE TABLE IF NOT EXISTS english_question_answer_keys (
     explanation TEXT NOT NULL
 );
 
+-- Computer Science Fundamentals Questions (Separate from Aptitude questions)
+CREATE TABLE IF NOT EXISTS cs_fundamentals_questions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    node_id VARCHAR(100) NOT NULL REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
+    subject VARCHAR(50) NOT NULL CHECK (subject IN ('DBMS', 'Operating Systems', 'Computer Networks', 'OOP')),
+    difficulty VARCHAR(20) NOT NULL CHECK (difficulty IN ('easy', 'medium', 'hard')),
+    language VARCHAR(10) DEFAULT 'en',
+    stem TEXT NOT NULL,
+    options JSONB NOT NULL,
+    verified_by TEXT,
+    verified_at TIMESTAMPTZ DEFAULT NOW(),
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS cs_fundamentals_answer_keys (
+    question_id UUID PRIMARY KEY REFERENCES cs_fundamentals_questions(id) ON DELETE CASCADE,
+    correct_option VARCHAR(10) NOT NULL,
+    explanation TEXT NOT NULL
+);
+
 -- =============================================================================
 -- C. LEARNER PROFILE AND PROGRESS (All T)
 -- =============================================================================
@@ -306,6 +326,21 @@ CREATE TABLE IF NOT EXISTS attempts (
     session_id UUID REFERENCES practice_sessions(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     question_id UUID NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+    node_id VARCHAR(100) REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
+    chosen_option VARCHAR(10),
+    is_correct BOOLEAN NOT NULL,
+    difficulty VARCHAR(20),
+    time_taken_seconds NUMERIC(8,2),
+    idempotency_key VARCHAR(100) UNIQUE,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS cs_attempts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    session_id UUID REFERENCES practice_sessions(id) ON DELETE CASCADE,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    question_id UUID NOT NULL REFERENCES cs_fundamentals_questions(id) ON DELETE CASCADE,
     node_id VARCHAR(100) REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
     chosen_option VARCHAR(10),
     is_correct BOOLEAN NOT NULL,
@@ -586,6 +621,8 @@ CREATE TABLE IF NOT EXISTS feedback_responses (
 CREATE INDEX IF NOT EXISTS idx_questions_node ON questions(node_id);
 CREATE INDEX IF NOT EXISTS idx_english_questions_node ON english_questions(node_id);
 CREATE INDEX IF NOT EXISTS idx_english_questions_kind ON english_questions(question_kind, level);
+CREATE INDEX IF NOT EXISTS idx_cs_questions_node ON cs_fundamentals_questions(node_id);
+CREATE INDEX IF NOT EXISTS idx_cs_attempts_tenant_user ON cs_attempts(tenant_id, user_id);
 CREATE INDEX IF NOT EXISTS idx_coding_problems_node ON coding_problems(node_id);
 CREATE INDEX IF NOT EXISTS idx_coding_tests_problem ON coding_tests(problem_id);
 CREATE INDEX IF NOT EXISTS idx_attempts_tenant_user ON attempts(tenant_id, user_id);

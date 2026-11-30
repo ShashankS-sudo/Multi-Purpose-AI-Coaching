@@ -152,6 +152,40 @@ def run_migration_and_seed():
         """, k_rows)
         print(f"Batched {len(q_rows)} verified aptitude MCQs and answer keys into questions.", flush=True)
 
+        # 4b. Batch Ingest 200 CS Fundamentals MCQs into dedicated tables
+        cs_path = SEED_DATA_DIR / "cs_fundamentals_200.json"
+        if cs_path.exists():
+            with open(cs_path, "r", encoding="utf-8") as f:
+                cs_items = json.load(f)
+            cs_rows, cs_k_rows = [], []
+            for item in cs_items:
+                cs_rows.append((
+                    item["id"], item["node_id"], item["subject"], item["difficulty"],
+                    item["language"], item["stem"], Jsonb(item["options"]), item["verified_by"],
+                ))
+                cs_k_rows.append((item["id"], item["correct_option"], item["explanation"]))
+
+            cur.executemany("""
+                INSERT INTO cs_fundamentals_questions (id, node_id, subject, difficulty, language, stem, options, verified_by)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (id) DO UPDATE SET
+                    node_id = EXCLUDED.node_id,
+                    subject = EXCLUDED.subject,
+                    difficulty = EXCLUDED.difficulty,
+                    stem = EXCLUDED.stem,
+                    options = EXCLUDED.options,
+                    verified_by = EXCLUDED.verified_by;
+            """, cs_rows)
+
+            cur.executemany("""
+                INSERT INTO cs_fundamentals_answer_keys (question_id, correct_option, explanation)
+                VALUES (%s, %s, %s)
+                ON CONFLICT (question_id) DO UPDATE SET
+                    correct_option = EXCLUDED.correct_option,
+                    explanation = EXCLUDED.explanation;
+            """, cs_k_rows)
+            print(f"Batched {len(cs_rows)} verified CS Fundamentals MCQs and answer keys.", flush=True)
+
         # 5. Batch Ingest 60 Coding Problems & Verified Test Cases
         with open(SEED_DATA_DIR / "coding_60.json", "r", encoding="utf-8") as f:
             coding_items = json.load(f)
