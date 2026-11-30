@@ -7,6 +7,7 @@ export default function AuthGate({ session, onSessionChange }) {
   const { announce } = useA11y();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState("register"); // register | login | otp
+  const [authOrigin, setAuthOrigin] = useState("register");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,10 +39,37 @@ export default function AuthGate({ session, onSessionChange }) {
       if (!resp.ok) throw new Error(data.detail || "Authentication failed");
 
       setPendingUser(data);
+      setAuthOrigin(mode);
       setMode("otp");
       setPreviewUrl(data.mail_preview_url || "");
       setDevOtpHint(data.dev_otp_hint || "");
-      const msg = `Nodemailer sent a verification code to ${data.email} (${data.mail_mode}).`;
+      const msg = `Nodemailer bot sent a personalized ${mode} code to ${data.name} (${data.email}) via ${data.mail_mode}.`;
+      setStatusMsg(msg);
+      announce(msg);
+    } catch (err) {
+      setErrMsg(err.message);
+      announce(`Error: ${err.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (!pendingUser?.email) return;
+    setBusy(true);
+    setErrMsg("");
+    try {
+      const resp = await fetch("/api/auth/resend-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: pendingUser.email }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.detail || "Resend failed");
+      setPendingUser(data);
+      setPreviewUrl(data.mail_preview_url || "");
+      setDevOtpHint(data.dev_otp_hint || "");
+      const msg = `Resent OTP to ${data.name} (${data.email}) via ${data.mail_mode}.`;
       setStatusMsg(msg);
       announce(msg);
     } catch (err) {
@@ -65,6 +93,7 @@ export default function AuthGate({ session, onSessionChange }) {
           email: pendingUser.email,
           otp,
           user_sha_key: pendingUser.user_sha_key,
+          send_welcome: authOrigin === "register",
         }),
       });
       const data = await resp.json();
@@ -75,8 +104,12 @@ export default function AuthGate({ session, onSessionChange }) {
         email: data.email,
         name: data.name,
         user_sha_key: data.user_sha_key,
+        authorized: true,
       });
-      setStatusMsg(`Verified! Logged in as ${data.name} with SHA-256 protected user ID.`);
+      const welcomeNote = data.welcome_mail_mode
+        ? ` Welcome email sent (${data.welcome_mail_mode}).`
+        : "";
+      setStatusMsg(`Verified! Logged in as ${data.name} with SHA-256 protected user ID.${welcomeNote}`);
       announce(`Account verified and logged in as ${data.name}.`);
       setOpen(false);
       setOtp("");
@@ -286,13 +319,23 @@ export default function AuthGate({ session, onSessionChange }) {
                 placeholder="Enter 6-digit OTP"
                 className="w-full rounded border border-slate-700 bg-slate-950 px-3 py-2 text-white tracking-widest"
               />
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 py-2 font-semibold text-white"
-              >
-                {busy ? "Verifying SHA & OTP..." : "Verify OTP & Unlock"}
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="flex-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 py-2 font-semibold text-white"
+                >
+                  {busy ? "Verifying SHA & OTP..." : "Verify OTP & Unlock"}
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleResendOtp}
+                  className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 font-medium text-slate-200"
+                >
+                  Resend OTP
+                </button>
+              </div>
             </form>
           )}
 

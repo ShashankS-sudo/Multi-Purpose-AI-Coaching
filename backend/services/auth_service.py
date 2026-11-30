@@ -247,6 +247,48 @@ def verify_otp(email: str, otp: str, provided_sha_key: str | None = None) -> dic
     }
 
 
+def resend_otp(email: str) -> dict:
+    """Refresh and issue a fresh 6-digit OTP for an existing account after SHA integrity verification."""
+    clean_email = email.strip().lower()
+    ensure_auth_columns()
+
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT id, name, user_sha_key, is_verified FROM users WHERE email = %s;",
+            (clean_email,),
+        )
+        row = cur.fetchone()
+        if not row:
+            raise ValueError("Account not found.")
+
+        user_id, name, stored_sha, is_verified = str(row[0]), row[1], row[2], bool(row[3])
+        expected_sha = compute_user_sha_key(user_id, clean_email)
+        if not stored_sha or not hmac.compare_digest(stored_sha, expected_sha):
+            raise PermissionError("User SHA key mismatch in database.")
+
+        otp_code = f"{secrets.randbelow(900000) + 100000}"
+        expires_at = datetime.now(timezone.utc) + timedelta(minutes=10)
+        cur.execute(
+            "UPDATE users SET otp_hash = %s, otp_expires_at = %s WHERE id = %s;",
+            (_hash_otp(user_id, otp_code), expires_at, user_id),
+        )
+        cur.execute(
+            "INSERT INTO audit_logs (actor_id, action, target) VALUES (%s, %s, %s);",
+            (user_id, "user.otp_resent", clean_email),
+        )
+        conn.commit()
+
+    return {
+        "user_id": user_id,
+        "email": clean_email,
+        "name": name,
+        "user_sha_key": stored_sha,
+        "is_verified": is_verified,
+        "otp_code": otp_code,
+    }
+
+
 def verify_user_sha_access(user_id: str, provided_sha_key: str) -> dict:
     """Strictly verify that `user_id` exists, is verified, and matches `provided_sha_key` in Neon."""
     if not user_id or not provided_sha_key:
