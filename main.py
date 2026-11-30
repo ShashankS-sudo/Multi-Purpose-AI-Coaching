@@ -30,6 +30,7 @@ from services.assessment_service import (
 from services.auth_service import (
     login_user,
     register_user,
+    resend_otp,
     verify_otp,
     verify_user_sha_access,
 )
@@ -123,6 +124,10 @@ class VerifyOtpRequest(BaseModel):
 class VerifySessionRequest(BaseModel):
     user_id: str
     user_sha_key: str
+
+
+class ResendOtpRequest(BaseModel):
+    email: str
 
 
 class PracticeStartRequest(BaseModel):
@@ -645,6 +650,16 @@ def api_verify_otp(req: VerifyOtpRequest):
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/auth/resend-otp")
+def api_resend_otp(req: ResendOtpRequest):
+    try:
+        return resend_otp(email=req.email)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.post("/api/auth/verify-session")
