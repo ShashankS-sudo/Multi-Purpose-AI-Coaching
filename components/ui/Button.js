@@ -4,23 +4,23 @@ import { Loader2 } from "lucide-react";
 
 const VARIANTS = {
   primary:
-    "bg-[var(--accent)] text-white hover:brightness-95 border border-transparent shadow-xs",
+    "btn-wipe bg-[var(--ink)] text-white border border-[var(--ink)]",
   brand:
-    "bg-[var(--accent)] text-white hover:brightness-95 border border-transparent shadow-xs",
+    "btn-wipe bg-[var(--accent)] text-white border border-[var(--accent)]",
   secondary:
-    "bg-[var(--paper-raised)] text-[var(--ink)] border border-[var(--line)] hover:bg-[var(--paper)]",
+    "bg-[var(--paper-raised)] text-[var(--ink)] border border-[var(--ink)] hover:bg-[var(--accent-soft)]",
   tertiary:
-    "bg-transparent text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--paper)] border border-transparent",
+    "bg-transparent text-[var(--ink-soft)] hover:text-[var(--ink)] hover:underline border border-transparent",
   destructive:
-    "bg-[var(--danger)] text-white hover:brightness-95 border border-transparent",
+    "bg-[var(--danger)] text-white hover:brightness-95 border border-[var(--danger)]",
   subtle:
-    "bg-[var(--accent-soft)] text-[var(--accent)] border border-transparent hover:brightness-95",
+    "bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)] hover:brightness-95",
 };
 
 const SIZES = {
   sm: "h-8 px-3 text-xs gap-1.5",
-  md: "h-9 px-4 text-sm gap-2",
-  lg: "h-11 px-5 text-sm gap-2",
+  md: "h-10 px-4 text-sm gap-2",
+  lg: "h-12 px-5 text-sm gap-2",
 };
 
 export function Button({
@@ -37,11 +37,13 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`tap-target focus-ring inline-flex items-center justify-center font-medium rounded-[var(--radius-md)] transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`}
+      className={`tap-target focus-ring inline-flex items-center justify-center font-semibold rounded-none transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:translate-y-px ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`}
       {...props}
     >
-      {loading && <Loader2 className="w-4 h-4 animate-spin shrink-0" />}
-      {children}
+      <span className="inline-flex items-center justify-center gap-2">
+        {loading && <Loader2 className="w-4 h-4 animate-spin shrink-0" />}
+        {children}
+      </span>
     </button>
   );
 }

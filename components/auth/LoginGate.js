@@ -14,16 +14,16 @@ const UNLOCKED_MODULES = [
 export default function LoginGate({ featureName = "this workspace" }) {
   return (
     <div className="min-h-[68vh] flex items-center justify-center py-8">
-      <div className="surface max-w-lg w-full p-6 sm:p-8 space-y-6">
+      <div className="surface-strong max-w-lg w-full p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between gap-3">
           <VidhwanLogo size={28} />
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-            <Lock className="w-3 h-3" /> Sign in required
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]">
+            <Lock className="w-3 h-3" /> (Sign in required)
           </span>
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)]">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink)]">
             Sign in to access {featureName}
           </h1>
           <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
@@ -31,11 +31,11 @@ export default function LoginGate({ featureName = "this workspace" }) {
           </p>
         </div>
 
-        <ul className="space-y-2.5 pt-1 border-t border-[var(--line)]">
+        <ul className="space-y-2.5 pt-2 border-t border-[var(--ink)]">
           {UNLOCKED_MODULES.map((item) => {
             const Icon = item.icon;
             return (
-              <li key={item.label} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ink-soft)] pt-2">
+              <li key={item.label} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ink-soft)] pt-1.5">
                 <Icon className="w-4 h-4 shrink-0 text-[var(--accent)] mt-0.5" />
                 <span>{item.label}</span>
               </li>
@@ -46,13 +46,13 @@ export default function LoginGate({ featureName = "this workspace" }) {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-[8px] bg-[var(--accent)] hover:brightness-95 text-white text-sm font-semibold transition-all"
+            className="btn-wipe inline-flex items-center justify-center gap-2 h-10 px-5 bg-[var(--ink)] text-white text-sm font-semibold"
           >
-            Sign in <ArrowRight className="w-4 h-4" />
+            <span className="inline-flex items-center gap-2">Sign in <ArrowRight className="w-4 h-4" /></span>
           </Link>
           <Link
             href="/register"
-            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-[8px] border border-[var(--line)] bg-white hover:bg-[var(--paper)] text-[var(--ink)] text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-10 px-4 border border-[var(--ink)] bg-white hover:bg-[var(--accent-soft)] text-[var(--ink)] text-sm font-semibold transition-colors"
           >
             <UserPlus className="w-4 h-4" /> Create account
           </Link>
