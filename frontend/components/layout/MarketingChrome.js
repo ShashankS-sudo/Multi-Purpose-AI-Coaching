@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { VidhwanLogo } from "@/components/brand/VidhwanLogo";
 import { useApp } from "./AppProvider";
 import { Button } from "@/components/ui/Button";
@@ -19,7 +18,6 @@ const PUBLIC_LINKS = [
 export function MarketingNav({ darkHero = false }) {
   const pathname = usePathname();
   const { isAuthenticated, user } = useApp();
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <>
@@ -66,11 +64,12 @@ export function MarketingNav({ darkHero = false }) {
           </Link>
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           {isAuthenticated ? (
             <Link href="/dashboard">
-              <Button variant="brand" size="sm">
-                Open Workspace ({user?.name?.split(" ")[0] || "Learner"})
+              <Button variant="primary" size="sm">
+                <span className="hidden sm:inline">Open Workspace ({user?.name?.split(" ")[0] || "Learner"})</span>
+                <span className="sm:hidden">Workspace</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Button>
             </Link>
@@ -78,75 +77,53 @@ export function MarketingNav({ darkHero = false }) {
             <>
               <Link
                 href="/login"
-                className={`text-sm font-medium px-3 py-1.5 rounded-[var(--radius-md)] transition-colors ${
+                className={`text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 rounded-[var(--radius-md)] transition-colors ${
                   darkHero ? "text-slate-200 hover:bg-white/10" : "text-[var(--ink)] hover:bg-[var(--paper)]"
                 }`}
               >
                 Sign in
               </Link>
               <Link href="/register">
-                <Button variant="brand" size="sm">
+                <Button variant="primary" size="sm">
                   Get Started <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
               </Link>
             </>
           )}
         </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((o) => !o)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-          className={`md:hidden p-2 rounded-md cursor-pointer ${
-            darkHero ? "text-white hover:bg-white/10" : "text-[var(--ink)] hover:bg-[var(--paper)]"
-          }`}
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
       </div>
 
-      {mobileOpen && (
-        <div
-          className="md:hidden border-t px-4 py-4 space-y-2"
-          style={{
-            backgroundColor: darkHero ? "#142D43" : "#FFFFFF",
-            borderColor: darkHero ? "rgba(255,255,255,0.12)" : "var(--line)",
-          }}
-        >
-          {PUBLIC_LINKS.map((item) => (
+      {/* Always-visible compact scrollable nav row on mobile viewports */}
+      <nav
+        aria-label="Mobile public navigation"
+        className="md:hidden border-t px-3 h-10 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+        style={{
+          borderColor: darkHero ? "rgba(255,255,255,0.10)" : "rgba(219, 227, 234, 0.65)",
+        }}
+      >
+        {[...PUBLIC_LINKS, { href: "/dashboard", label: "Workspace" }].map((item) => {
+          const active = pathname === item.href;
+          return (
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                darkHero ? "text-slate-200 hover:bg-white/10" : "text-[var(--ink)] hover:bg-[var(--paper)]"
+              className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                darkHero
+                  ? active
+                    ? "bg-white/15 text-[#82B7B2]"
+                    : "text-slate-200 hover:bg-white/10"
+                  : active
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--ink-soft)] hover:bg-white/70"
               }`}
             >
               {item.label}
             </Link>
-          ))}
-          <Link
-            href="/dashboard"
-            onClick={() => setMobileOpen(false)}
-            className={`block px-3 py-2 rounded-md text-sm font-medium ${
-              darkHero ? "text-slate-200 hover:bg-white/10" : "text-[var(--ink)] hover:bg-[var(--paper)]"
-            }`}
-          >
-            Student Workspace
-          </Link>
-          <div className="pt-2 flex gap-2">
-            <Link href="/login" onClick={() => setMobileOpen(false)} className="flex-1">
-              <Button variant="secondary" className="w-full">Sign in</Button>
-            </Link>
-            <Link href="/register" onClick={() => setMobileOpen(false)} className="flex-1">
-              <Button variant="brand" className="w-full">Get Started</Button>
-            </Link>
-          </div>
-        </div>
-      )}
+          );
+        })}
+      </nav>
       </header>
-      {!darkHero && <div className="h-14 shrink-0" aria-hidden="true" />}
+      {!darkHero && <div className="h-24 md:h-14 shrink-0" aria-hidden="true" />}
     </>
   );
 }

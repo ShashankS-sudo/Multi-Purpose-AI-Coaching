@@ -249,3 +249,11 @@ html.mode-low-bandwidth *::after {
   background: var(--accent-soft);
   color: var(--ink);
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

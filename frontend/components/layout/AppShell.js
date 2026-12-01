@@ -19,10 +19,8 @@ import {
   Search,
   Bell,
   Languages,
-  Menu,
   X,
   LogOut,
-  LogIn,
   WifiOff,
 } from "lucide-react";
 import { VidhwanLogo } from "@/components/brand/VidhwanLogo";
@@ -33,15 +31,18 @@ import { apiRequest } from "@/lib/apiRequest";
 import { UserAvatar } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
-const LEARN_NAV = [
+const WORKSPACE_NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
   { href: "/learning-plan", label: "Learning plan", icon: Clock3 },
   { href: "/practice", label: "Practice", icon: Zap },
   { href: "/aptitude", label: "Aptitude", icon: Compass },
   { href: "/coding", label: "Coding", icon: Code2 },
   { href: "/interview", label: "Interview", icon: MessagesSquare },
-  { href: "/resume", label: "Resume review", icon: FileText },
+  { href: "/resume", label: "Resume", icon: FileText },
   { href: "/assessment", label: "Assessment", icon: Target },
+  { href: "/coach", label: "AI coach", icon: Sparkles, pill: "NEW" },
+  { href: "/profile", label: "Profile", icon: UserCircle2 },
+  { href: "/admin", label: "Admin", icon: ShieldCheck },
 ];
 
 const CRUMB_LABELS = {
@@ -66,7 +67,6 @@ export default function AppShell({ children }) {
     activePack,
     switchPack,
     user,
-    userRole,
     isAuthenticated,
     logoutUser,
     isOffline,
@@ -78,7 +78,6 @@ export default function AppShell({ children }) {
   } = useApp();
 
   const [packMenuOpen, setPackMenuOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [bridgeOpen, setBridgeOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -112,340 +111,226 @@ export default function AppShell({ children }) {
     e.preventDefault();
     const q = searchQuery.trim().toLowerCase();
     if (!q) return;
-    const match = LEARN_NAV.find((n) => n.label.toLowerCase().includes(q));
+    const match = WORKSPACE_NAV.find((n) => n.label.toLowerCase().includes(q));
     if (match) {
       router.push(match.href);
-    } else if (q.includes("coach")) {
-      router.push("/coach");
-    } else if (q.includes("profile") || q.includes("setting")) {
+    } else if (q.includes("resume")) {
+      router.push("/resume");
+    } else if (q.includes("setting")) {
       router.push("/profile");
-    } else if (q.includes("admin")) {
-      router.push("/admin");
     } else {
       router.push("/aptitude");
     }
     setSearchQuery("");
   }
 
-  const sidebarInner = (
-    <div className="flex flex-col h-full bg-white/90 backdrop-blur-md border-r border-[var(--line)] px-4 pt-5 pb-4 relative">
-      {/* Mobile-only Brand Lockup (Desktop brand sits inside top-0 taskbar) */}
-      <div className="px-2 pb-5 md:hidden">
-        <Link href="/" className="focus-ring rounded-md inline-flex" onClick={() => setMobileOpen(false)}>
-          <VidhwanLogo size={28} />
-        </Link>
-      </div>
+  const crumb = CRUMB_LABELS[pathname] || "Workspace";
 
-      {/* Workspace Pack Switcher (Prototype Format) */}
-      <div className="text-[10px] font-bold tracking-[1.2px] text-[#98A4B2] px-2 pb-2">
-        WORKSPACE
-      </div>
-      <div className="relative mb-6">
-        <button
-          type="button"
-          onClick={() => setPackMenuOpen((o) => !o)}
-          className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] border border-[var(--line)] bg-white hover:bg-[var(--paper)] transition-colors text-left cursor-pointer"
-        >
-          <span
-            className="w-7 h-7 rounded-[8px] grid place-items-center font-bold text-xs shrink-0"
-            style={{ background: activePack.accent_soft, color: activePack.accent_color }}
-          >
-            {activePack.display_name.charAt(0)}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="text-xs font-semibold text-[var(--ink)] truncate">
-              {activePack.display_name}
-            </div>
-            <div className="text-[10px] text-[#8793A2]">Learning workspace</div>
-          </div>
-          <ChevronDown className="w-4 h-4 text-[#748195] shrink-0" />
-        </button>
+  return (
+    <div className="min-h-screen bg-[var(--paper)] flex flex-col">
+      {/* Unified Fixed Top Translucent Taskbar (replaces left sidebar across all viewports) */}
+      <header
+        className="fixed top-0 left-0 right-0 z-40 border-b border-[#DBE3EA]/75 backdrop-blur-xl backdrop-saturate-150"
+        style={{ background: "rgba(248, 250, 252, 0.58)" }}
+      >
+        {/* Top Utility Strip: Brand, Pack Switcher, Search, Language Bridge, Account */}
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <Link href="/" className="focus-ring rounded-md inline-flex shrink-0">
+              <VidhwanLogo size={25} />
+            </Link>
 
-        {packMenuOpen && (
-          <div className="absolute left-0 right-0 mt-1.5 p-1.5 bg-white border border-[var(--line)] rounded-[10px] shadow-lg z-30 space-y-0.5">
-            {RUNNABLE_PACKS.map((p) => (
+            <span className="h-4 w-px bg-[var(--line)] shrink-0" />
+
+            {/* Inline Pack Switcher */}
+            <div className="relative min-w-0">
               <button
-                key={p.pack_id}
                 type="button"
-                onClick={() => {
-                  switchPack(p.pack_id);
-                  setPackMenuOpen(false);
-                  notify(`${p.display_name} selected`, "success");
-                }}
-                className="w-full text-left px-2.5 py-2 rounded-[7px] text-xs text-[var(--ink)] hover:bg-[var(--paper)] flex items-center gap-2.5 cursor-pointer"
+                onClick={() => setPackMenuOpen((o) => !o)}
+                className="flex items-center gap-2 h-8 px-2.5 rounded-[8px] border border-[var(--line)]/85 bg-white/70 hover:bg-white transition-colors text-left cursor-pointer max-w-[190px] sm:max-w-[230px]"
               >
-                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: p.accent_color }} />
-                <span className="truncate">{p.display_name}</span>
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ background: activePack.accent_color }}
+                />
+                <span className="text-xs font-semibold text-[var(--ink)] truncate">
+                  {activePack.display_name}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#748195] shrink-0" />
               </button>
-            ))}
-          </div>
-        )}
-      </div>
 
-      {/* LEARN Group */}
-      <div className="flex-1 overflow-y-auto space-y-6 pr-0.5">
-        <div>
-          <div className="text-[10px] font-bold tracking-[1.2px] text-[#98A4B2] px-2 pb-2">
-            LEARN
+              {packMenuOpen && (
+                <div className="absolute left-0 mt-1.5 w-60 p-1.5 bg-white border border-[var(--line)] rounded-[10px] shadow-lg z-50 space-y-0.5">
+                  {RUNNABLE_PACKS.map((p) => (
+                    <button
+                      key={p.pack_id}
+                      type="button"
+                      onClick={() => {
+                        switchPack(p.pack_id);
+                        setPackMenuOpen(false);
+                        notify(`${p.display_name} selected`, "success");
+                      }}
+                      className="w-full text-left px-2.5 py-2 rounded-[7px] text-xs text-[var(--ink)] hover:bg-[var(--paper)] flex items-center gap-2.5 cursor-pointer"
+                    >
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ background: p.accent_color }} />
+                      <span className="truncate">{p.display_name}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-          <nav className="space-y-0.5" aria-label="Learn modules">
-            {LEARN_NAV.map((item) => {
+
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {isAuthenticated && (
+              <>
+                <form
+                  onSubmit={handleSearch}
+                  className="hidden md:flex items-center gap-2 h-8 w-44 lg:w-56 px-2.5 rounded-[7px] border border-[var(--line)]/85 bg-white/70 text-[#748195]"
+                >
+                  <Search className="w-3.5 h-3.5 shrink-0" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Jump to module..."
+                    aria-label="Search"
+                    className="w-full text-xs text-[var(--ink)] bg-transparent focus:outline-none"
+                  />
+                </form>
+
+                {!lowBandwidth && (
+                  <button
+                    type="button"
+                    onClick={() => setBridgeOpen(true)}
+                    className="h-8 px-2.5 rounded-[7px] border border-[var(--line)]/85 bg-white/70 hover:bg-white text-xs font-medium text-[var(--ink-soft)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Languages className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    <span className="hidden sm:inline">Language Bridge</span>
+                  </button>
+                )}
+
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setNotifOpen((o) => !o)}
+                    aria-label="Notifications"
+                    className="w-8 h-8 rounded-[7px] grid place-items-center text-[#526175] hover:bg-white/70 relative cursor-pointer"
+                  >
+                    <Bell className="w-4 h-4" />
+                  </button>
+                  {notifOpen && (
+                    <div className="surface absolute right-0 mt-2 w-72 p-4 shadow-lg z-50 text-xs space-y-1.5">
+                      <div className="font-semibold text-[var(--ink)]">Workspace Status</div>
+                      <p className="text-[var(--ink-soft)]">
+                        Active pack: {activePack.display_name}. Connected to live backend.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <Link href="/profile" title={user?.name || "Profile"}>
+                  <UserAvatar name={user?.name || "Learner"} size={28} />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={logoutUser}
+                  title="Sign out"
+                  aria-label="Sign out"
+                  className="w-8 h-8 rounded-[7px] grid place-items-center text-[#526175] hover:text-[var(--danger)] hover:bg-white/70 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
+
+            {hydrated && !isAuthenticated && (
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/login"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-[7px] border border-[var(--line)] bg-white/75 hover:bg-white text-[var(--ink)]"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/register"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-[7px] bg-[var(--accent)] hover:brightness-95 text-white"
+                >
+                  Get started
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Always-Visible Horizontal Workspace Taskbar Strip */}
+        <div className="border-t border-[#DBE3EA]/60">
+          <nav
+            aria-label="Workspace navigation"
+            className="max-w-[1320px] mx-auto px-3 sm:px-6 h-11 flex items-center gap-1 overflow-x-auto no-scrollbar"
+          >
+            {WORKSPACE_NAV.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-3 h-9 px-3 rounded-[8px] text-[13px] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-[8px] text-xs whitespace-nowrap shrink-0 transition-colors ${
                     active
                       ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
-                      : "text-[#69778A] hover:bg-[#F6F8FA] hover:text-[var(--ink)] font-medium"
+                      : "text-[#425269] hover:bg-white/65 hover:text-[var(--ink)] font-medium"
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
+                  <Icon
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      item.pill && !active ? "text-[var(--signal)]" : ""
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                  {item.pill && (
+                    <span className="text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded bg-[var(--signal-soft)] text-[var(--signal)]">
+                      {item.pill}
+                    </span>
+                  )}
                 </Link>
               );
             })}
           </nav>
         </div>
-
-        {/* PERSONAL Group */}
-        <div>
-          <div className="text-[10px] font-bold tracking-[1.2px] text-[#98A4B2] px-2 pb-2">
-            PERSONAL
-          </div>
-          <nav className="space-y-0.5" aria-label="Personal settings">
-            <Link
-              href="/coach"
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 h-9 px-3 rounded-[8px] text-[13px] transition-colors ${
-                pathname === "/coach"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
-                  : "text-[#69778A] hover:bg-[#F6F8FA] hover:text-[var(--ink)] font-medium"
-              }`}
-            >
-              <Sparkles className="w-4 h-4 shrink-0 text-[var(--signal)]" />
-              <span>AI coach</span>
-              <span className="ml-auto text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded bg-[var(--signal-soft)] text-[var(--signal)]">
-                NEW
-              </span>
-            </Link>
-
-            <Link
-              href="/profile"
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 h-9 px-3 rounded-[8px] text-[13px] transition-colors ${
-                pathname === "/profile"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
-                  : "text-[#69778A] hover:bg-[#F6F8FA] hover:text-[var(--ink)] font-medium"
-              }`}
-            >
-              <UserCircle2 className="w-4 h-4 shrink-0" />
-              <span>Profile &amp; settings</span>
-            </Link>
-
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 h-9 px-3 rounded-[8px] text-[13px] transition-colors ${
-                pathname === "/admin"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
-                  : "text-[#69778A] hover:bg-[#F6F8FA] hover:text-[var(--ink)] font-medium"
-              }`}
-            >
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>Admin</span>
-            </Link>
-          </nav>
-        </div>
-      </div>
-
-      {/* User Session Footer */}
-      <div className="pt-4 mt-auto">
-        <div className="pt-3 border-t border-[var(--line)] flex items-center gap-2.5">
-          <UserAvatar name={isAuthenticated ? (user?.name || "Vidhwan Learner") : "Guest"} size={30} />
-          <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-semibold text-[var(--ink)] truncate">
-              {isAuthenticated ? (user?.name || "Learner") : "Not signed in"}
-            </div>
-            <div className="text-[10px] text-[#8B96A5] capitalize truncate">
-              {isAuthenticated ? `${userRole} account` : "Login required"}
-            </div>
-          </div>
-          {isAuthenticated ? (
-            <button
-              type="button"
-              onClick={logoutUser}
-              title="Sign out"
-              className="p-1.5 rounded-md text-[#748195] hover:text-[var(--danger)] hover:bg-[#F2F5F8] cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-            </button>
-          ) : (
-            <Link
-              href="/login"
-              title="Sign in"
-              className="p-1.5 rounded-md text-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <LogIn className="w-3.5 h-3.5" />
-            </Link>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-
-  const crumb = CRUMB_LABELS[pathname] || "Workspace";
-
-  return (
-    <div className="min-h-screen bg-[var(--paper)] flex flex-col">
-      {/* Pushed-Up Full-Width Translucent Taskbar (56px flush at top: 0) */}
-      <header
-        className="fixed top-0 left-0 right-0 z-30 h-14 border-b border-[#DBE3EA]/70 px-4 sm:px-6 flex items-center justify-between gap-4 backdrop-blur-xl backdrop-saturate-150"
-        style={{ background: "rgba(255, 255, 255, 0.56)" }}
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open navigation"
-            className="md:hidden w-8 h-8 rounded-[7px] grid place-items-center text-[#748195] hover:bg-white/60 cursor-pointer"
-          >
-            <Menu className="w-4 h-4" />
-          </button>
-          <Link href="/" className="focus-ring rounded-md inline-flex shrink-0">
-            <VidhwanLogo size={26} />
-          </Link>
-          <span className="hidden sm:inline-block h-4 w-px bg-[var(--line)] mx-1" />
-          <div className="hidden sm:flex items-center gap-2 text-xs truncate">
-            <span className="text-[#8B97A6]">Workspace</span>
-            <span className="text-[#CBD4DF]">/</span>
-            <strong className="font-semibold text-[var(--ink)]">{crumb}</strong>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {isAuthenticated && (
-            <>
-              <form
-                onSubmit={handleSearch}
-                className="hidden sm:flex items-center gap-2 h-[32px] w-48 lg:w-60 px-3 rounded-[7px] border border-[var(--line)]/80 bg-white/60 text-[#748195]"
-              >
-                <Search className="w-3.5 h-3.5 shrink-0" />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search workspace..."
-                  aria-label="Search"
-                  className="w-full text-xs text-[var(--ink)] bg-transparent focus:outline-none"
-                />
-              </form>
-
-              {!lowBandwidth && (
-                <button
-                  type="button"
-                  onClick={() => setBridgeOpen(true)}
-                  className="h-[32px] px-2.5 rounded-[7px] border border-[var(--line)]/80 bg-white/65 hover:bg-white text-xs font-medium text-[var(--ink-soft)] inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Languages className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span className="hidden lg:inline">Language Bridge</span>
-                </button>
-              )}
-
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setNotifOpen((o) => !o)}
-                  aria-label="Notifications"
-                  className="w-8 h-8 rounded-[7px] grid place-items-center text-[#526175] hover:bg-white/70 relative cursor-pointer"
-                >
-                  <Bell className="w-4 h-4" />
-                </button>
-                {notifOpen && (
-                  <div className="surface absolute right-0 mt-2 w-72 p-4 shadow-lg z-30 text-xs space-y-1.5">
-                    <div className="font-semibold text-[var(--ink)]">Workspace Status</div>
-                    <p className="text-[var(--ink-soft)]">
-                      Active pack: {activePack.display_name}. Connected to live backend.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <Link href="/profile" className="hidden sm:inline-flex">
-                <UserAvatar name={user?.name || "Learner"} size={28} />
-              </Link>
-            </>
-          )}
-
-          {hydrated && !isAuthenticated && (
-            <div className="flex items-center gap-2">
-              <Link
-                href="/login"
-                className="text-xs font-semibold px-3 py-1.5 rounded-[7px] border border-[var(--line)] bg-white/75 hover:bg-white text-[var(--ink)]"
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/register"
-                className="text-xs font-semibold px-3 py-1.5 rounded-[7px] bg-[var(--accent)] hover:brightness-95 text-white"
-              >
-                Get started
-              </Link>
-            </div>
-          )}
-        </div>
       </header>
 
-      <div className="flex flex-1 pt-14">
-        {/* Desktop Fixed 248px Sidebar (anchored below pushed-up topbar) */}
-        <aside className="hidden md:block w-[248px] shrink-0">
-          <div className="fixed top-14 bottom-0 left-0 w-[248px] z-20">{sidebarInner}</div>
-        </aside>
-
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <div className="fixed inset-0 z-50 md:hidden flex">
-            <div className="w-[260px] h-full shadow-xl">{sidebarInner}</div>
-            <div className="flex-1 bg-black/40" onClick={() => setMobileOpen(false)} />
-          </div>
-        )}
-
-        {/* Main Column */}
-        <div className="flex-1 min-w-0 flex flex-col min-h-[calc(100vh-3.5rem)]">
-          {isOffline && (
-            <div className="bg-[var(--danger)] text-white text-xs px-4 py-1.5 flex items-center justify-center gap-2">
-              <WifiOff className="w-3.5 h-3.5" /> Offline mode active — unable to reach live server.
-            </div>
-          )}
-
-          <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10 py-8 flex-1">
-            {!hydrated ? (
-              <div className="space-y-4 py-6">
-                <div className="h-8 w-56 rounded-lg bg-[#E4EAF1] animate-pulse" />
-                <div className="h-44 rounded-xl bg-[#E4EAF1]/70 animate-pulse" />
-              </div>
-            ) : !isAuthenticated ? (
-              <LoginGate featureName={crumb} />
-            ) : (
-              children
-            )}
-          </main>
-
-          {/* Prototype Minimal Footer */}
-          <footer className="border-t border-[var(--line)] px-4 sm:px-8 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9AA5B1]">
-            <span>© 2026 Vidhwan Labs</span>
-            <span>
-              Built for steady progress <strong className="text-[var(--signal)]">✳</strong>
-            </span>
-            <Link href="/profile" className="hover:text-[var(--ink)]">
-              Help &amp; preferences
-            </Link>
-          </footer>
+      {isOffline && (
+        <div className="fixed top-[92px] left-0 right-0 z-30 bg-[var(--danger)] text-white text-xs px-4 py-1.5 flex items-center justify-center gap-2">
+          <WifiOff className="w-3.5 h-3.5" /> Offline mode active — unable to reach live server.
         </div>
-      </div>
+      )}
+
+      {/* Main Content Area (starts clearly below top translucent taskbar; scrolls underneath it) */}
+      <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 pt-28 pb-10 flex-1">
+        {!hydrated ? (
+          <div className="space-y-4 py-6">
+            <div className="h-8 w-56 rounded-lg bg-[#E4EAF1] animate-pulse" />
+            <div className="h-44 rounded-xl bg-[#E4EAF1]/70 animate-pulse" />
+          </div>
+        ) : !isAuthenticated ? (
+          <LoginGate featureName={crumb} />
+        ) : (
+          children
+        )}
+      </main>
+
+      {/* Prototype Minimal Footer */}
+      <footer className="border-t border-[var(--line)] max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9AA5B1]">
+        <span>© 2026 Vidhwan Labs</span>
+        <span>
+          Built for steady progress <strong className="text-[var(--signal)]">✳</strong>
+        </span>
+        <Link href="/profile" className="hover:text-[var(--ink)]">
+          Help &amp; preferences
+        </Link>
+      </footer>
 
       {/* Sarvam AI Slide-Over Drawer */}
       {bridgeOpen && (
