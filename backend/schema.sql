@@ -214,7 +214,10 @@ CREATE TABLE IF NOT EXISTS lessons (
     node_id VARCHAR(100) REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
     level VARCHAR(20),
     language VARCHAR(10) DEFAULT 'en',
+    title TEXT,
     content TEXT NOT NULL,
+    try_it_code JSONB DEFAULT '{}',
+    check_questions JSONB DEFAULT '[]',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

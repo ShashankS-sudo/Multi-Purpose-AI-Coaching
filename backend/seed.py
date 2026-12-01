@@ -95,6 +95,9 @@ def run_migration_and_seed():
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(128);")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ;")
+        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS title TEXT;")
+        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS try_it_code JSONB DEFAULT '{}';")
+        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS check_questions JSONB DEFAULT '[]';")
 
         # 2. Default Initial Tenant
         default_tenant_id = "00000000-0000-0000-0000-000000000001"
@@ -253,6 +256,31 @@ def run_migration_and_seed():
                 rubric = EXCLUDED.rubric;
         """, int_rows)
         print(f"Batched {len(int_rows)} technical interview questions.", flush=True)
+
+        # 6b. Batch Ingest 20 Placement Pack Lesson Cards into lessons
+        placement_lessons_path = SEED_DATA_DIR / "placement_lessons.json"
+        if placement_lessons_path.exists():
+            with open(placement_lessons_path, "r", encoding="utf-8") as f:
+                pl_items = json.load(f)
+            pl_rows = [
+                (
+                    l["id"], l["node_id"], l["level"], l["language"], l["title"],
+                    l["content"], Jsonb(l.get("try_it_code", {})), Jsonb(l.get("check_questions", [])),
+                )
+                for l in pl_items
+            ]
+            cur.executemany("""
+                INSERT INTO lessons (id, node_id, level, language, title, content, try_it_code, check_questions)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (id) DO UPDATE SET
+                    node_id = EXCLUDED.node_id,
+                    level = EXCLUDED.level,
+                    title = EXCLUDED.title,
+                    content = EXCLUDED.content,
+                    try_it_code = EXCLUDED.try_it_code,
+                    check_questions = EXCLUDED.check_questions;
+            """, pl_rows)
+            print(f"Batched {len(pl_rows)} Placement Lesson Cards.", flush=True)
 
         # 7. Batch Ingest Adult English Pack (Lessons, Vocabulary, Listening, Role-Play, Audio Assets)
         if english_bundle:

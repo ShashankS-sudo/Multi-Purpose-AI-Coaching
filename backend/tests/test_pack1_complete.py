@@ -60,13 +60,32 @@ def run_all_tests() -> None:
 
     client = TestClient(app)
 
-    # 2. Health & CS Fundamentals check
+    # 2. Health, Learn Hub & CS Fundamentals check
     h = client.get("/api/health").json()
     assert h["counts"]["questions"] == 300
     assert h["counts"]["cs_fundamentals_questions"] == 200
     assert h["counts"]["coding_problems"] == 60
     assert h["counts"]["interview_questions"] == 40
-    print(f"[PASS] /api/health verified counts (300 Apt, 200 CS, 60 Coding, 40 Interview) · LLM reachable={h['llm']['reachable']}")
+    assert h["counts"]["placement_lessons"] == 44
+    print(f"[PASS] /api/health verified counts (300 Apt, 200 CS, 60 Coding, 40 Interview, 44 Lessons) · LLM reachable={h['llm']['reachable']}")
+
+    learn_data = client.get("/api/learn/lessons").json()
+    assert len(learn_data["nodes"]) == 11 and len(learn_data["lessons"]) == 44
+    assert "hi" in learn_data["nodes"][0]["translations"] and "kn" in learn_data["nodes"][0]["translations"]
+    assert "correct_option" not in learn_data["lessons"][0]["check_questions"][0]
+    eng_ov = client.get("/api/english/overview").json()
+    assert len(eng_ov["lessons"]) == 20
+    chk = client.post(
+        "/api/learn/check",
+        json={"lesson_id": learn_data["lessons"][0]["id"], "question_index": 0, "chosen_option": "B"},
+    ).json()
+    assert "is_correct" in chk and "explanation" in chk
+    ask = client.post(
+        "/api/learn/ask",
+        json={"lesson_id": learn_data["lessons"][0]["id"], "question": "Give a quick tip.", "language": "hi"},
+    ).json()
+    assert ask["language"] == "hi" and len(ask["answer"]) > 10
+    print("[PASS] Pack 1 Learn Hub (22 lessons, hi/kn taxonomy, isolation, check QA, AI ask)")
 
     cs_list = client.get("/api/cs/questions?node_id=cs_dbms&limit=50").json()
     assert len(cs_list["questions"]) == 50
@@ -142,8 +161,10 @@ def run_all_tests() -> None:
     assert h3["solution_unlockable"] is True
 
     unlock = client.post("/api/coding/unlock-solution", headers=headers, json={"problem_id": pid}).json()
-    assert unlock["unlocked"] is True and "python" in unlock["solution_code"]
-    print("[PASS] P1-B Socratic Coding Hints (L1->L3) & gated Solution Unlock")
+    assert unlock["unlocked"] is True
+    for lk in ("python", "java", "cpp", "c"):
+        assert lk in unlock["solution_code"] and len(unlock["solution_code"][lk]) > 20
+    print("[PASS] P1-B Socratic Coding Hints (L1->L3) & gated 4-language Solution Unlock")
 
     # 6. P1-C Technical Interview Session + Rubric + Report
     iv_start = client.post(

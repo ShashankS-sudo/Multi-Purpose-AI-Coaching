@@ -42,6 +42,7 @@ from services.coaching_service import (
     unlock_coding_solution,
 )
 from services.db import get_db_connection
+from services.learn_service import ask_lesson_ai_tutor, check_lesson_question, list_placement_lessons
 from services.resume_service import (
     BACKEND_DIR as RESUME_BASE_DIR,
     delete_resume_document,
@@ -192,6 +193,18 @@ class PlanItemStatusRequest(BaseModel):
     status: str
 
 
+class LessonCheckRequest(BaseModel):
+    lesson_id: str
+    question_index: int
+    chosen_option: str
+
+
+class LessonAskRequest(BaseModel):
+    lesson_id: str
+    question: str
+    language: str = "en"
+
+
 def _require_auth(x_user_id: Optional[str], x_user_sha_key: Optional[str]) -> dict:
     if not x_user_id or not x_user_sha_key:
         raise HTTPException(status_code=401, detail="Missing X-User-Id or X-User-Sha-Key header")
@@ -233,6 +246,8 @@ def health():
         ]:
             cur.execute(f"SELECT COUNT(*) FROM {tbl};")
             counts[tbl] = cur.fetchone()[0]
+        cur.execute("SELECT COUNT(*) FROM lessons WHERE node_id NOT LIKE 'eng_%';")
+        counts["placement_lessons"] = cur.fetchone()[0]
     return {
         "status": "ok",
         "sandbox_provider": settings.sandbox.provider,
@@ -459,7 +474,7 @@ def get_english_overview():
         )
         eq_rows = cur.fetchall()
 
-        cur.execute("SELECT id, node_id, level, content FROM lessons ORDER BY level, id;")
+        cur.execute("SELECT id, node_id, level, content FROM lessons WHERE node_id LIKE 'eng_%' ORDER BY level, id;")
         lesson_rows = cur.fetchall()
 
         cur.execute("SELECT id, word, level, node_id, meanings, audio_path FROM vocabulary_items ORDER BY level, word LIMIT 40;")
@@ -1070,3 +1085,44 @@ def api_resume_delete(
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# Pack 1 Interactive Learning Hub (W3Schools-style Lessons + Try It + AI)
+# ---------------------------------------------------------------------------
+@app.get("/api/learn/lessons")
+def api_list_placement_lessons(node_id: Optional[str] = Query(default=None)):
+    return list_placement_lessons(node_id=node_id)
+
+
+@app.post("/api/learn/check")
+def api_check_lesson_question(req: LessonCheckRequest):
+    try:
+        return check_lesson_question(
+            lesson_id=req.lesson_id,
+            question_index=req.question_index,
+            chosen_option=req.chosen_option,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/learn/ask")
+def api_ask_lesson_tutor(
+    req: LessonAskRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    try:
+        return ask_lesson_ai_tutor(
+            lesson_id=req.lesson_id,
+            question=req.question,
+            language=req.language,
+            user_id=auth["user_id"] if auth else None,
+            tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

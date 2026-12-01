@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useA11y } from "./components/AccessibilityProvider";
 import AuthGate from "./components/AuthGate";
+import { SUPPORTED_LANGUAGES, getLocalizedNodeName, getUiText } from "../lib/i18n";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8000";
 
@@ -33,18 +34,36 @@ function normalizeOptions(options) {
 export default function Home() {
   const { announce } = useA11y();
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [learnFocusNode, setLearnFocusNode] = useState("");
+  const [uiLang, setUiLang] = useState("en");
   const [health, setHealth] = useState(null);
   const [healthError, setHealthError] = useState("");
   const [session, setSession] = useState(null);
 
+  const t = getUiText(uiLang);
+
   useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("vidwan_ui_lang");
+      if (saved && ["en", "hi", "kn"].includes(saved)) setUiLang(saved);
+    } catch {}
     fetch(`${API_BASE}/api/health`)
       .then((r) => r.json())
       .then((d) => setHealth(d))
       .catch((e) => setHealthError(e.message || "Backend unreachable"));
   }, []);
 
-  const switchTab = (key, label) => {
+  const changeUiLang = (code) => {
+    setUiLang(code);
+    try {
+      window.localStorage.setItem("vidwan_ui_lang", code);
+    } catch {}
+    const lbl = SUPPORTED_LANGUAGES.find((l) => l.code === code)?.label || code;
+    announce(`Interface language switched to ${lbl}.`);
+  };
+
+  const switchTab = (key, label, focusNode = "") => {
+    if (focusNode) setLearnFocusNode(focusNode);
     setActiveTab(key);
     announce(`Switched to ${label} tab.`);
   };
@@ -56,7 +75,7 @@ export default function Home() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-lg font-semibold tracking-tight text-white">
-                Vidhwan Coaching Engine — Pack 1 Placement Workbench
+                {t.appTitle}
               </h1>
               <p className="text-xs text-slate-400">
                 {health ? (
@@ -65,8 +84,8 @@ export default function Home() {
                     <strong className={health.llm?.reachable ? "text-emerald-400" : "text-amber-300"}>
                       {health.llm?.model_name} ({health.llm?.reachable ? "online" : "fallback mode"})
                     </strong>{" "}
-                    · {health.counts?.questions} Apt · {health.counts?.cs_fundamentals_questions} CS ·{" "}
-                    {health.counts?.coding_problems} Coding · {health.counts?.interview_questions} Interview
+                    · {health.counts?.placement_lessons ?? 44} Lessons · {health.counts?.questions} Apt ·{" "}
+                    {health.counts?.cs_fundamentals_questions} CS · {health.counts?.coding_problems} Coding
                   </span>
                 ) : healthError ? (
                   <span className="text-rose-400">Backend offline ({healthError}) — start FastAPI on :8000</span>
@@ -75,31 +94,50 @@ export default function Home() {
                 )}
               </p>
             </div>
-            <nav role="tablist" aria-label="Coaching Modules" className="flex flex-wrap gap-1.5">
-              {[
-                ["dashboard", "Readiness & Plan"],
-                ["coding", "Coding Coach"],
-                ["aptitude", "Aptitude (300)"],
-                ["cs", "CS MCQs (200)"],
-                ["interview", "Interview Coach"],
-                ["resume", "Resume Review"],
-                ["english", "English & TTS/STT"],
-              ].map(([key, label]) => (
-                <button
-                  key={key}
-                  role="tab"
-                  aria-selected={activeTab === key}
-                  onClick={() => switchTab(key, label)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                    activeTab === key
-                      ? "bg-indigo-500 text-white shadow"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </nav>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1" role="group" aria-label={t.languageLabel}>
+                <span className="text-[11px] text-slate-400 mr-1">{t.languageLabel}:</span>
+                {SUPPORTED_LANGUAGES.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    aria-pressed={uiLang === l.code}
+                    onClick={() => changeUiLang(l.code)}
+                    className={`rounded px-2 py-0.5 text-[11px] font-medium transition ${
+                      uiLang === l.code ? "bg-emerald-600 text-white" : "text-slate-300 hover:bg-slate-800"
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+              <nav role="tablist" aria-label="Coaching Modules" className="flex flex-wrap gap-1.5">
+                {[
+                  ["dashboard", t.tabs.dashboard],
+                  ["learn", t.tabs.learn],
+                  ["coding", t.tabs.coding],
+                  ["aptitude", t.tabs.aptitude],
+                  ["cs", t.tabs.cs],
+                  ["interview", t.tabs.interview],
+                  ["resume", t.tabs.resume],
+                  ["english", t.tabs.english],
+                ].map(([key, label]) => (
+                  <button
+                    key={key}
+                    role="tab"
+                    aria-selected={activeTab === key}
+                    onClick={() => switchTab(key, label)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                      activeTab === key
+                        ? "bg-indigo-500 text-white shadow"
+                        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </nav>
+            </div>
           </div>
 
           <AuthGate session={session} onSessionChange={setSession} />
@@ -107,7 +145,16 @@ export default function Home() {
       </header>
 
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6">
-        {activeTab === "dashboard" && <DashboardTab session={session} onNavigate={switchTab} />}
+        {activeTab === "dashboard" && <DashboardTab session={session} onNavigate={switchTab} t={t} />}
+        {activeTab === "learn" && (
+          <LearnHubTab
+            session={session}
+            uiLang={uiLang}
+            t={t}
+            focusNode={learnFocusNode}
+            onNavigate={switchTab}
+          />
+        )}
         {activeTab === "coding" && <CodingTab session={session} />}
         {activeTab === "aptitude" && <McqPracticePanel mode="aptitude" session={session} />}
         {activeTab === "cs" && <McqPracticePanel mode="cs_fundamentals" session={session} />}
@@ -122,7 +169,7 @@ export default function Home() {
 /* ========================================================================= */
 /* 0. READINESS SCORE & DAILY PLAN DASHBOARD (E5 + E6 + E8)                  */
 /* ========================================================================= */
-function DashboardTab({ session, onNavigate }) {
+function DashboardTab({ session, onNavigate, t }) {
   const { announce } = useA11y();
   const [readiness, setReadiness] = useState(null);
   const [plan, setPlan] = useState(null);
@@ -130,7 +177,7 @@ function DashboardTab({ session, onNavigate }) {
   const [err, setErr] = useState("");
 
   const loadAll = async (mins = dailyMins) => {
-    if (!session?.authorized) return;
+    if (!session?.authorized && !(session?.user_id && session?.user_sha_key)) return;
     setErr("");
     try {
       const [rResp, pResp] = await Promise.all([
@@ -149,7 +196,7 @@ function DashboardTab({ session, onNavigate }) {
   };
 
   useEffect(() => {
-    if (session?.authorized) loadAll(dailyMins);
+    if (session?.user_id && session?.user_sha_key) loadAll(dailyMins);
   }, [session?.user_id, session?.user_sha_key, session?.authorized]);
 
   const setItemStatus = async (itemId, status) => {
@@ -164,14 +211,11 @@ function DashboardTab({ session, onNavigate }) {
     }
   };
 
-  if (!session?.authorized) {
+  if (!(session?.user_id && session?.user_sha_key)) {
     return (
       <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-300 space-y-2">
-        <h2 className="text-base font-semibold text-white">Placement Readiness Dashboard & Daily Plan</h2>
-        <p className="text-xs text-slate-400">
-          Sign in & verify your OTP / User SHA-256 key above to unlock your personalized Readiness Score, node mastery
-          confidence badges, daily study plan, AI Socratic coach, mock interviews, and Resume Review.
-        </p>
+        <h2 className="text-base font-semibold text-white">{t.dashboard.heading}</h2>
+        <p className="text-xs text-slate-400">{t.dashboard.signInHint}</p>
       </div>
     );
   }
@@ -182,9 +226,9 @@ function DashboardTab({ session, onNavigate }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-6 rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Pack 1 Readiness Score</h2>
+            <h2 className="text-sm font-semibold text-white">{t.dashboard.readinessTitle}</h2>
             <button onClick={() => loadAll(dailyMins)} className="rounded bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs">
-              Refresh
+              {t.dashboard.refresh}
             </button>
           </div>
           {readiness ? (
@@ -227,7 +271,7 @@ function DashboardTab({ session, onNavigate }) {
 
         <div className="lg:col-span-6 rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-white">Today’s Adaptive Study Plan</h2>
+            <h2 className="text-sm font-semibold text-white">{t.dashboard.planTitle}</h2>
             <div className="flex items-center gap-1.5 text-xs">
               {[30, 60, 120].map((m) => (
                 <button
@@ -252,14 +296,22 @@ function DashboardTab({ session, onNavigate }) {
                   </div>
                   <div className="flex items-center gap-1.5">
                     {it.status === "completed" ? (
-                      <span className="rounded bg-emerald-900/60 text-emerald-300 px-2 py-1">Completed</span>
+                      <span className="rounded bg-emerald-900/60 text-emerald-300 px-2 py-1">{t.dashboard.completed}</span>
                     ) : (
                       <>
+                        {it.node_id && (
+                          <button
+                            onClick={() => onNavigate("learn", t.tabs.learn, it.node_id)}
+                            className="rounded bg-sky-700 hover:bg-sky-600 px-2 py-1 text-white"
+                          >
+                            {t.tabs.learn}
+                          </button>
+                        )}
                         <button
                           onClick={() => setItemStatus(it.id, "completed")}
                           className="rounded bg-emerald-700 hover:bg-emerald-600 px-2 py-1 text-white"
                         >
-                          Done
+                          {t.dashboard.done}
                         </button>
                         <button
                           onClick={() =>
@@ -276,7 +328,7 @@ function DashboardTab({ session, onNavigate }) {
                           }
                           className="rounded bg-indigo-700 hover:bg-indigo-600 px-2 py-1 text-white"
                         >
-                          Open
+                          {t.dashboard.open}
                         </button>
                       </>
                     )}
@@ -288,6 +340,404 @@ function DashboardTab({ session, onNavigate }) {
             <p className="text-xs text-slate-400">Loading study plan...</p>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* ========================================================================= */
+/* 0B. PACK 1 INTERACTIVE LEARNING HUB (W3SCHOOLS-STYLE LESSONS + SANDBOX)   */
+/* ========================================================================= */
+function LearnHubTab({ session, uiLang, t, focusNode, onNavigate }) {
+  const { speak, announce } = useA11y();
+  const [nodes, setNodes] = useState([]);
+  const [lessons, setLessons] = useState([]);
+  const [activeNode, setActiveNode] = useState("");
+  const [activeLessonId, setActiveLessonId] = useState("");
+  const [catFilter, setCatFilter] = useState("all");
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const [tryLang, setTryLang] = useState("python");
+  const [tryCode, setTryCode] = useState("");
+  const [tryStdin, setTryStdin] = useState("");
+  const [tryOut, setTryOut] = useState(null);
+  const [tryRunning, setTryRunning] = useState(false);
+
+  const [checkChoices, setCheckChoices] = useState({});
+  const [checkFeedback, setCheckFeedback] = useState({});
+  const [aiQuery, setAiQuery] = useState("");
+  const [aiReply, setAiReply] = useState(null);
+  const [aiBusy, setAiBusy] = useState(false);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/api/learn/lessons`)
+      .then((r) => r.json())
+      .then((d) => {
+        const nodeList = d.nodes || [];
+        const lessonList = d.lessons || [];
+        setNodes(nodeList);
+        setLessons(lessonList);
+        const startNode = focusNode || nodeList[0]?.id || "";
+        setActiveNode(startNode);
+        const firstLesson = lessonList.find((l) => l.node_id === startNode) || lessonList[0];
+        if (firstLesson) setActiveLessonId(firstLesson.id);
+      });
+  }, []);
+
+  useEffect(() => {
+    if (focusNode && lessons.length) {
+      setActiveNode(focusNode);
+      const match = lessons.find((l) => l.node_id === focusNode);
+      if (match) setActiveLessonId(match.id);
+    }
+  }, [focusNode]);
+
+  const filteredNodes = nodes.filter((node) => {
+    const matchesCat = catFilter === "all" || node.parent_id === catFilter;
+    if (!matchesCat) return false;
+    const q = searchTerm.trim().toLowerCase();
+    if (!q) return true;
+    const nodeName = getLocalizedNodeName(node, uiLang).toLowerCase();
+    const hasMatchingLesson = lessons.some(
+      (l) => l.node_id === node.id && (l.title.toLowerCase().includes(q) || l.content.toLowerCase().includes(q))
+    );
+    return nodeName.includes(q) || hasMatchingLesson;
+  });
+
+  const nodeLessons = lessons.filter((l) => l.node_id === activeNode);
+  const currentLesson = nodeLessons.find((l) => l.id === activeLessonId) || nodeLessons[0];
+
+  useEffect(() => {
+    if (!currentLesson) return;
+    const ti = currentLesson.try_it_code || {};
+    const defLang = ti.default_lang || (ti.python ? "python" : ti.cpp ? "cpp" : "python");
+    setTryLang(defLang);
+    setTryCode(ti[defLang] || "");
+    setTryStdin(ti.stdin || "");
+    setTryOut(null);
+    setCheckChoices({});
+    setCheckFeedback({});
+    setAiReply(null);
+  }, [currentLesson?.id]);
+
+  const selectNode = (nid) => {
+    setActiveNode(nid);
+    const first = lessons.find((l) => l.node_id === nid);
+    if (first) setActiveLessonId(first.id);
+  };
+
+  const switchSnippetLang = (langKey) => {
+    setTryLang(langKey);
+    setTryCode(currentLesson?.try_it_code?.[langKey] || "");
+    setTryOut(null);
+  };
+
+  const runTryIt = async () => {
+    if (!tryCode.trim()) return;
+    setTryRunning(true);
+    setTryOut(null);
+    try {
+      const resp = await fetch(`${API_BASE}/api/coding/run`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ language: tryLang, code: tryCode, custom_input: tryStdin }),
+      });
+      const d = await resp.json();
+      setTryOut(d);
+      announce(`Snippet execution finished: ${d.status}`);
+    } finally {
+      setTryRunning(false);
+    }
+  };
+
+  const checkQuickAnswer = async (idx) => {
+    const chosen = checkChoices[idx];
+    if (!chosen || !currentLesson) return;
+    const resp = await fetch(`${API_BASE}/api/learn/check`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lesson_id: currentLesson.id, question_index: idx, chosen_option: chosen }),
+    });
+    const d = await resp.json();
+    setCheckFeedback((p) => ({ ...p, [idx]: d }));
+    announce(d.is_correct ? `Correct! ${d.explanation}` : `Incorrect. Correct option: ${d.correct_option}. ${d.explanation}`);
+  };
+
+  const askLessonAi = async () => {
+    if (!currentLesson || !aiQuery.trim()) return;
+    setAiBusy(true);
+    try {
+      const resp = await fetch(`${API_BASE}/api/learn/ask`, {
+        method: "POST",
+        headers: authHeaders(session, { "Content-Type": "application/json" }),
+        body: JSON.stringify({ lesson_id: currentLesson.id, question: aiQuery, language: uiLang }),
+      });
+      const d = await resp.json();
+      setAiReply(d);
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+  const practiceTarget = (nid) => {
+    if (!nid) return "aptitude";
+    if (nid.startsWith("cs_")) return "cs";
+    if (nid.startsWith("coding_")) return "coding";
+    return "aptitude";
+  };
+
+  const ti = currentLesson?.try_it_code || {};
+  const availableTryLangs = ["python", "cpp", "java", "c"].filter((k) => Boolean(ti[k]));
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="text-base font-semibold text-white">{t.learn.heading}</h2>
+          <p className="text-xs text-slate-400">{t.learn.subtitle}</p>
+        </div>
+        {currentLesson && (
+          <button
+            onClick={() => onNavigate(practiceTarget(currentLesson.node_id), t.tabs[practiceTarget(currentLesson.node_id)])}
+            className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white"
+          >
+            {t.learn.practiseBtn} →
+          </button>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <aside className="lg:col-span-4 rounded-xl border border-slate-800 bg-slate-900 p-3 space-y-2 h-fit">
+          <div className="text-xs font-semibold text-slate-400 px-1">
+            {t.learn.topics} ({nodes.length} · {lessons.length} {t.learn.lessonsCount})
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {[
+              ["all", "All"],
+              ["aptitude", "Aptitude"],
+              ["coding", "DSA"],
+              ["cs_fundamentals", "CS"],
+            ].map(([ck, lbl]) => (
+              <button
+                key={ck}
+                onClick={() => setCatFilter(ck)}
+                className={`rounded px-2 py-1 text-[11px] font-medium ${
+                  catFilter === ck ? "bg-emerald-600 text-white" : "bg-slate-950 text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Filter lessons..."
+            aria-label="Filter Learn Hub topics and lessons"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200"
+          />
+          {filteredNodes.map((node) => (
+            <button
+              key={node.id}
+              onClick={() => selectNode(node.id)}
+              aria-pressed={activeNode === node.id}
+              className={`w-full text-left rounded-lg px-3 py-2 text-xs transition flex items-center justify-between ${
+                activeNode === node.id
+                  ? "bg-indigo-600 text-white font-semibold"
+                  : "bg-slate-950 text-slate-300 hover:bg-slate-800"
+              }`}
+            >
+              <span>{getLocalizedNodeName(node, uiLang)}</span>
+              <span className="text-[10px] opacity-75">
+                {lessons.filter((l) => l.node_id === node.id).length}
+              </span>
+            </button>
+          ))}
+        </aside>
+
+        <section className="lg:col-span-8 space-y-4">
+          {nodeLessons.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {nodeLessons.map((ls, i) => (
+                <button
+                  key={ls.id}
+                  onClick={() => setActiveLessonId(ls.id)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                    currentLesson?.id === ls.id
+                      ? "bg-indigo-500 text-white"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {i + 1}. {ls.title}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {currentLesson && (
+            <div className="space-y-4">
+              <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="rounded bg-indigo-500/20 text-indigo-300 px-2 py-0.5">{currentLesson.level}</span>
+                    <span className="text-slate-400">
+                      {getLocalizedNodeName(
+                        { id: currentLesson.node_id, name: currentLesson.node_name, translations: currentLesson.node_translations },
+                        uiLang
+                      )}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speak(currentLesson.content.replaceAll("#", ""))}
+                    className="rounded bg-sky-700 hover:bg-sky-600 px-2.5 py-1 text-[11px] font-medium text-white"
+                  >
+                    {t.learn.readAloud}
+                  </button>
+                </div>
+                <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-200">
+                  {currentLesson.content}
+                </pre>
+              </div>
+
+              {availableTryLangs.length > 0 && (
+                <div className="rounded-xl border border-emerald-900/60 bg-slate-900 p-4 space-y-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <strong className="text-emerald-400 text-sm">{t.learn.tryItHeading}</strong>
+                    <div className="flex gap-1.5">
+                      {availableTryLangs.map((lk) => (
+                        <button
+                          key={lk}
+                          onClick={() => switchSnippetLang(lk)}
+                          className={`rounded px-2.5 py-1 text-xs ${
+                            tryLang === lk ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300"
+                          }`}
+                        >
+                          {LANG_LABELS[lk] || lk}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <textarea
+                    rows={8}
+                    spellCheck={false}
+                    value={tryCode}
+                    onChange={(e) => setTryCode(e.target.value)}
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-emerald-100"
+                  />
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <div>
+                      <div className="text-slate-400 mb-1">stdin</div>
+                      <textarea
+                        rows={2}
+                        value={tryStdin}
+                        onChange={(e) => setTryStdin(e.target.value)}
+                        className="w-full rounded border border-slate-700 bg-slate-950 p-2 font-mono text-xs text-slate-200"
+                      />
+                    </div>
+                    <div>
+                      <div className="text-slate-400 mb-1">{t.learn.expectedOutput}</div>
+                      <pre className="rounded border border-slate-800 bg-slate-950 p-2 font-mono text-xs text-emerald-300 whitespace-pre-wrap">
+                        {ti.expected_output || "(run to inspect stdout)"}
+                      </pre>
+                    </div>
+                  </div>
+                  <button
+                    disabled={tryRunning}
+                    onClick={runTryIt}
+                    className="rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-4 py-2 font-semibold text-white"
+                  >
+                    {tryRunning ? t.learn.running : t.learn.runSnippet}
+                  </button>
+                  {tryOut && (
+                    <div className="rounded-lg bg-slate-950 border border-slate-800 p-3 font-mono space-y-1">
+                      <div className="text-sky-300">
+                        {tryOut.status} ({tryOut.compiler}) · {tryOut.runtime_ms} ms
+                      </div>
+                      <div className="text-slate-400">{t.learn.actualOutput}:</div>
+                      <pre className="text-emerald-200 whitespace-pre-wrap">{tryOut.stdout || "(empty)"}</pre>
+                      {tryOut.stderr && <pre className="text-rose-300 whitespace-pre-wrap">{tryOut.stderr}</pre>}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {currentLesson.check_questions?.length > 0 && (
+                <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-3 text-xs">
+                  <strong className="text-indigo-300 text-sm block">{t.learn.quickChecks}</strong>
+                  {currentLesson.check_questions.map((ck) => {
+                    const fb = checkFeedback[ck.index];
+                    return (
+                      <div key={ck.index} className="rounded-lg bg-slate-950 p-3 space-y-2 border border-slate-800">
+                        <p className="text-slate-100 font-medium">
+                          {ck.index + 1}. {ck.stem}
+                        </p>
+                        <div className="grid sm:grid-cols-2 gap-1.5">
+                          {Object.entries(ck.options || {}).map(([k, txt]) => (
+                            <button
+                              key={k}
+                              onClick={() => setCheckChoices((p) => ({ ...p, [ck.index]: k }))}
+                              className={`text-left rounded border px-2.5 py-1.5 ${
+                                checkChoices[ck.index] === k
+                                  ? "border-indigo-400 bg-indigo-500/20 text-white"
+                                  : "border-slate-800 bg-slate-900 text-slate-300"
+                              }`}
+                            >
+                              <strong>{k}.</strong> {txt}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <button
+                            disabled={!checkChoices[ck.index]}
+                            onClick={() => checkQuickAnswer(ck.index)}
+                            className="rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 px-3 py-1 text-white"
+                          >
+                            {t.learn.checkAnswer}
+                          </button>
+                          {fb && (
+                            <span className={fb.is_correct ? "text-emerald-400 font-semibold" : "text-rose-400 font-semibold"}>
+                              {fb.is_correct ? "✓ Correct!" : `✕ Answer: ${fb.correct_option}`} — {fb.explanation}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-2 text-xs">
+                <strong className="text-sky-300">{t.learn.askAiHeading}</strong>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={aiQuery}
+                    onChange={(e) => setAiQuery(e.target.value)}
+                    placeholder={t.learn.askAiPlaceholder}
+                    className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                  />
+                  <button
+                    disabled={aiBusy || !aiQuery.trim()}
+                    onClick={askLessonAi}
+                    className="rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-40 px-4 py-2 font-semibold text-white"
+                  >
+                    {aiBusy ? "..." : t.learn.askAiBtn}
+                  </button>
+                </div>
+                {aiReply && (
+                  <div className="rounded-lg bg-slate-950 border border-slate-800 p-3 text-slate-200 space-y-1">
+                    <div className="text-[11px] text-slate-400">
+                      {aiReply.source} · {aiReply.model} ({aiReply.language})
+                    </div>
+                    <p className="whitespace-pre-wrap leading-relaxed">{aiReply.answer}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );
@@ -311,6 +761,7 @@ function CodingTab({ session }) {
   const [hintReply, setHintReply] = useState(null);
   const [reviewData, setReviewData] = useState(null);
   const [unlockedSol, setUnlockedSol] = useState(null);
+  const [solLang, setSolLang] = useState("python");
 
   useEffect(() => {
     fetch(`${API_BASE}/api/coding/problems`)
@@ -438,7 +889,10 @@ function CodingTab({ session }) {
       body: JSON.stringify({ problem_id: current.id }),
     });
     const d = await resp.json();
-    if (resp.ok) setUnlockedSol(d.solution_code);
+    if (resp.ok) {
+      setUnlockedSol(d.solution_code);
+      setSolLang(language);
+    }
     else setError(d.detail || "Unlock denied");
   };
 
@@ -697,10 +1151,20 @@ function CodingTab({ session }) {
             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200"
           />
           {hintReply && (
-            <div className="rounded-lg bg-slate-950 p-3 text-slate-200 space-y-1">
-              <div className="text-[11px] text-slate-400">
-                Level {hintReply.hint_level} · {hintReply.source} ({hintReply.model})
-                {hintReply.solution_unlockable ? " · Solution unlock available" : ""}
+            <div className="rounded-lg bg-slate-950 p-3 text-slate-200 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>
+                  Level {hintReply.hint_level} · {hintReply.source} ({hintReply.model})
+                  {hintReply.solution_unlockable ? " · Solution unlock available" : ""}
+                </span>
+                {hintReply.solution_unlockable && !unlockedSol && (
+                  <button
+                    onClick={unlockSolution}
+                    className="rounded bg-amber-600 hover:bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-white"
+                  >
+                    Unlock Reference Solution
+                  </button>
+                )}
               </div>
               <p className="whitespace-pre-wrap leading-relaxed">{hintReply.hint}</p>
             </div>
@@ -715,10 +1179,27 @@ function CodingTab({ session }) {
             </div>
           )}
           {unlockedSol && (
-            <div className="rounded-lg bg-slate-950 border border-amber-800/60 p-3">
-              <div className="text-amber-300 font-semibold mb-1">Unlocked Solution ({language}):</div>
+            <div className="rounded-lg bg-slate-950 border border-amber-800/60 p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-amber-300 font-semibold">
+                  Unlocked Solution ({LANG_LABELS[solLang] || solLang}):
+                </div>
+                <div className="flex gap-1">
+                  {["python", "java", "cpp", "c"].filter((k) => unlockedSol[k]).map((k) => (
+                    <button
+                      key={k}
+                      onClick={() => setSolLang(k)}
+                      className={`rounded px-2 py-0.5 text-[10px] font-medium ${
+                        solLang === k ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                      }`}
+                    >
+                      {k.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <pre className="whitespace-pre-wrap font-mono text-[11px] text-emerald-200">
-                {unlockedSol[language] || unlockedSol.python || JSON.stringify(unlockedSol, null, 2)}
+                {unlockedSol[solLang] || unlockedSol.python || JSON.stringify(unlockedSol, null, 2)}
               </pre>
             </div>
           )}
