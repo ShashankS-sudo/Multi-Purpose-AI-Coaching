@@ -233,7 +233,7 @@ export function AppProvider({ children }) {
               className="pointer-events-auto surface px-4 py-3 shadow-lg text-xs font-medium flex items-center justify-between gap-2"
               style={{
                 borderLeft: `3px solid ${
-                  t.tone === "error" ? "var(--danger)" : t.tone === "success" ? "var(--signal)" : "var(--brand-orange)"
+                  t.tone === "error" ? "var(--danger)" : t.tone === "success" ? "var(--signal)" : "var(--accent)"
                 }`,
               }}
             >

@@ -73,23 +73,23 @@ export function HeroBanner() {
 
   return (
     <section
-      className="relative overflow-hidden border-b border-slate-800"
-      style={{ backgroundColor: "#0B0E14", color: "#FFFFFF" }}
+      className="relative overflow-hidden border-b border-white/10"
+      style={{ backgroundColor: "#142D43", color: "#FFFFFF" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16 sm:pt-36 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-6 space-y-6 min-w-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#EE7E0E]/35 bg-[#EE7E0E]/10 text-xs font-medium text-[#FDBA74]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EE7E0E]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#69BBA9]/35 bg-[#69BBA9]/10 text-xs font-medium text-[#A9D7CE]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#69BBA9]" />
             Vidhwan Labs Learning &amp; Coaching Platform
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
             Learn with purpose.{" "}
-            <span style={{ color: "#EE7E0E" }}>Practise with intelligence.</span>{" "}
+            <span style={{ color: "#82B7B2" }}>Practise with intelligence.</span>{" "}
             Progress with Vidhwan.
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+          <p className="text-base sm:text-lg text-[#B9C7D2] leading-relaxed max-w-xl">
             Vidhwan brings structured learning, intelligent practice, and personalized AI
             coaching together in one platform designed to help you move forward with
             confidence.
@@ -97,7 +97,7 @@ export function HeroBanner() {
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link href="/register">
-              <Button variant="brand" size="lg">
+              <Button variant="primary" size="lg">
                 Get Started <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
@@ -105,7 +105,7 @@ export function HeroBanner() {
               <Button
                 variant="secondary"
                 size="lg"
-                className="!bg-[#141923] !text-white !border-slate-700 hover:!border-slate-500"
+                className="!bg-[#1B3B56] !text-white !border-white/20 hover:!border-white/40"
               >
                 Explore Platform
               </Button>
@@ -131,10 +131,10 @@ export function HeroBanner() {
         {/* Live Product Preview */}
         <div className="lg:col-span-6 min-w-0">
           <div
-            className="rounded-[var(--radius-lg)] border border-slate-800 p-4 sm:p-6 shadow-2xl min-w-0"
-            style={{ backgroundColor: "#141923" }}
+            className="rounded-[var(--radius-lg)] border border-white/15 p-4 sm:p-6 shadow-2xl min-w-0"
+            style={{ backgroundColor: "#19364E" }}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
               <VidhwanLogo theme="dark" size={26} showProductOnly />
               <div className="flex flex-wrap gap-1.5">
                 {RUNNABLE_PACKS.map((p) => {
@@ -149,7 +149,7 @@ export function HeroBanner() {
                       }}
                       className="px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"
                       style={{
-                        background: active ? p.accent_color : "rgba(255,255,255,0.05)",
+                        background: active ? p.accent_color : "rgba(255,255,255,0.08)",
                         color: active ? "#FFFFFF" : "#CBD5E1",
                       }}
                     >
@@ -161,22 +161,22 @@ export function HeroBanner() {
             </div>
 
             <div className="grid sm:grid-cols-[150px_1fr] gap-5 items-center py-5">
-              <div className="flex flex-col items-center justify-center p-4 rounded-[var(--radius-md)] bg-[#0B0E14] border border-slate-800">
-                <div className="text-[11px] text-slate-400 mb-1">Curriculum Scope</div>
-                <div className="font-display text-3xl font-bold" style={{ color: pack.accent_color }}>
+              <div className="flex flex-col items-center justify-center p-4 rounded-[var(--radius-md)] bg-[#142D43] border border-white/15">
+                <div className="text-[11px] text-[#A4B8C5] mb-1">Curriculum Scope</div>
+                <div className="font-display text-3xl font-bold" style={{ color: "#A9D7CE" }}>
                   {data.scopeMetric}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1 text-center">{data.scopeLabel}</div>
+                <div className="text-[11px] text-[#A4B8C5] mt-1 text-center">{data.scopeLabel}</div>
               </div>
 
               <div className="space-y-2.5 min-w-0">
                 {data.tracks.map((t) => (
                   <div
                     key={t.id}
-                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-[var(--radius-sm)] bg-[#0B0E14] border border-slate-800/80 text-xs min-w-0"
+                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-[var(--radius-sm)] bg-[#142D43] border border-white/10 text-xs min-w-0"
                   >
-                    <span className="text-slate-200 truncate min-w-0">{t.label}</span>
-                    <span className="font-mono text-[11px] shrink-0" style={{ color: pack.accent_color }}>
+                    <span className="text-slate-100 truncate min-w-0">{t.label}</span>
+                    <span className="font-mono text-[11px] shrink-0 text-[#82B7B2]">
                       {t.detail}
                     </span>
                   </div>
@@ -187,20 +187,20 @@ export function HeroBanner() {
             <Link
               href={data.nextHref}
               onClick={() => switchPack(pack.pack_id)}
-              className="flex items-center justify-between gap-3 p-3.5 rounded-[var(--radius-md)] bg-[#0B0E14] border border-slate-800 hover:border-[#EE7E0E]/60 transition-colors"
+              className="flex items-center justify-between gap-3 p-3.5 rounded-[var(--radius-md)] bg-[#142D43] border border-white/15 hover:border-[#69BBA9]/70 transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-8 h-8 rounded-md bg-[#EE7E0E]/15 text-[#EE7E0E] inline-flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-md bg-[#69BBA9]/15 text-[#82B7B2] inline-flex items-center justify-center shrink-0">
                   <Play className="w-3.5 h-3.5" />
                 </span>
                 <div className="min-w-0">
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                  <div className="text-[10px] uppercase tracking-wider text-[#A4B8C5]">
                     Recommended Next Step
                   </div>
                   <div className="text-xs font-medium text-white truncate">{data.nextTitle}</div>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#EE7E0E] shrink-0" />
+              <ArrowRight className="w-4 h-4 text-[#82B7B2] shrink-0" />
             </Link>
           </div>
         </div>
@@ -247,7 +247,7 @@ export function PlatformIntroduction() {
             const Icon = item.icon;
             return (
               <div key={item.title} className="surface p-6">
-                <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] flex items-center justify-center text-[#EE7E0E] mb-4">
+                <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--accent-soft)] border border-[var(--line)] flex items-center justify-center text-[var(--accent)] mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-semibold text-[var(--ink)]">{item.title}</h3>
@@ -361,7 +361,7 @@ export function HowVidhwanWorks() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {steps.map((s) => (
             <div key={s.num} className="surface p-5">
-              <div className="font-mono text-xs font-bold text-[#EE7E0E] mb-3">{s.num}</div>
+              <div className="font-mono text-xs font-bold text-[var(--signal)] mb-3">{s.num}</div>
               <h3 className="text-base font-semibold text-[var(--ink)]">{s.title}</h3>
               <p className="text-xs text-[var(--ink-soft)] mt-2 leading-relaxed">{s.body}</p>
             </div>
@@ -404,9 +404,9 @@ export function KeyCapabilitiesSection() {
               <Link
                 key={c.title}
                 href={c.href}
-                className="surface p-5 hover:border-[#EE7E0E] transition-colors group"
+                className="surface p-5 hover:border-[var(--accent)] transition-colors group"
               >
-                <div className="w-9 h-9 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] flex items-center justify-center text-[var(--accent)] group-hover:text-[#EE7E0E] mb-3.5 transition-colors">
+                <div className="w-9 h-9 rounded-[var(--radius-md)] bg-[var(--accent-soft)] border border-[var(--line)] flex items-center justify-center text-[var(--accent)] group-hover:text-[var(--signal)] mb-3.5 transition-colors">
                   <Icon className="w-4 h-4" />
                 </div>
                 <h3 className="text-sm font-semibold text-[var(--ink)]">{c.title}</h3>
@@ -512,7 +512,7 @@ export function InteractiveInterfacePreview() {
                 onClick={() => setTab(t.id)}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   tab === t.id
-                    ? "bg-[#EE7E0E] text-white"
+                    ? "bg-[var(--accent)] text-white"
                     : "bg-[var(--paper)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
                 }`}
               >
@@ -532,7 +532,7 @@ export function InteractiveInterfacePreview() {
                   Sample Output: PASS (Case 1) · Runtime: 36ms
                 </div>
               </div>
-              <pre className="p-4 rounded-[var(--radius-md)] bg-[#0B0E14] text-slate-200 font-mono overflow-x-auto leading-relaxed">
+              <pre className="p-4 rounded-[var(--radius-md)] bg-[#15283A] text-[#D8E3EB] font-mono overflow-x-auto leading-relaxed">
 {`def two_sum(nums, target):
     seen = {}
     for i, val in enumerate(nums):
@@ -599,7 +599,7 @@ export function TrustAndCTASection() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20" style={{ background: "#0B0E14", color: "#FFFFFF" }}>
+      <section className="py-16 sm:py-20" style={{ background: "#142D43", color: "#FFFFFF" }}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5">
           <div className="inline-flex justify-center">
             <VidhwanLogo theme="dark" size={38} />
@@ -607,17 +607,17 @@ export function TrustAndCTASection() {
           <h2 className="font-display text-3xl sm:text-4xl font-bold">
             Start building measurable skill mastery today.
           </h2>
-          <p className="text-sm sm:text-base text-slate-300">
+          <p className="text-sm sm:text-base text-[#B9C7D2]">
             Onboard in under 3 minutes across Placement Engineering, CBSE School Revision, or Regional-Bridge Spoken English.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link href="/register">
-              <Button variant="brand" size="lg">
+              <Button variant="primary" size="lg">
                 Create Free Account <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
             <Link href="/dashboard">
-              <Button variant="secondary" size="lg" className="!bg-[#141923] !text-white !border-slate-700">
+              <Button variant="secondary" size="lg" className="!bg-[#1B3B56] !text-white !border-white/20">
                 Explore Student Workspace
               </Button>
             </Link>

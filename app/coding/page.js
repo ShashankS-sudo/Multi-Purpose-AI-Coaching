@@ -176,7 +176,7 @@ export default function CodingPage() {
               <div className="p-4 rounded-[var(--radius-md)] bg-[var(--accent-soft)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5">
-                    <Lightbulb className="w-3.5 h-3.5 text-[#EE7E0E]" /> Socratic Hints ({hintLevel}/3)
+                    <Lightbulb className="w-3.5 h-3.5 text-[var(--accent)]" /> Socratic Hints ({hintLevel}/3)
                   </span>
                   <Button size="sm" variant="secondary" disabled={hintLevel >= 3} onClick={requestHint}>
                     {hintLevel >= 3 ? "Max Unlocked" : `Unlock Hint ${hintLevel + 1}`}
@@ -212,7 +212,7 @@ export default function CodingPage() {
                   onChange={(e) => setCode(e.target.value)}
                   rows={15}
                   spellCheck={false}
-                  className="w-full bg-[#0B0E14] text-slate-100 font-mono text-xs sm:text-sm p-4 focus:outline-none leading-relaxed"
+                  className="w-full bg-[#15283A] text-[#D8E3EB] font-mono text-xs sm:text-sm p-4 focus:outline-none leading-relaxed"
                 />
 
                 <div className="px-4 py-3 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2 bg-[var(--paper-raised)]">

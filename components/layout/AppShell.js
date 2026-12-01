@@ -226,7 +226,7 @@ export default function AppShell({ children }) {
                   : "text-[#69778A] hover:bg-[#F6F8FA] hover:text-[var(--ink)] font-medium"
               }`}
             >
-              <Sparkles className="w-4 h-4 shrink-0 text-[#EE7E0E]" />
+              <Sparkles className="w-4 h-4 shrink-0 text-[var(--signal)]" />
               <span>AI coach</span>
               <span className="ml-auto text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded bg-[var(--signal-soft)] text-[var(--signal)]">
                 NEW
@@ -390,7 +390,7 @@ export default function AppShell({ children }) {
               </Link>
               <Link
                 href="/register"
-                className="text-xs font-semibold px-3 py-1.5 rounded-[7px] bg-[#EE7E0E] hover:bg-[#D97009] text-white"
+                className="text-xs font-semibold px-3 py-1.5 rounded-[7px] bg-[var(--accent)] hover:brightness-95 text-white"
               >
                 Get started
               </Link>

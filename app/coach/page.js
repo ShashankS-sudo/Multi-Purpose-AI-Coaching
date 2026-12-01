@@ -170,7 +170,7 @@ export default function CoachPage() {
                     key={p}
                     type="button"
                     onClick={() => sendMessage(p)}
-                    className="w-full text-left p-3 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] hover:border-[#EE7E0E] text-xs text-[var(--ink)] transition-colors cursor-pointer"
+                    className="w-full text-left p-3 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] hover:border-[var(--accent)] text-xs text-[var(--ink)] transition-colors cursor-pointer"
                   >
                     {p}
                   </button>
@@ -194,12 +194,12 @@ export default function CoachPage() {
                   key={idx}
                   className={`p-3.5 rounded-[var(--radius-md)] text-sm whitespace-pre-line max-w-[85%] ${
                     m.role === "user"
-                      ? "ml-auto bg-[#0B0E14] text-white"
+                      ? "ml-auto bg-[#142D43] text-white"
                       : "bg-[var(--paper)] border border-[var(--line)] text-[var(--ink)]"
                   }`}
                 >
                   <div className="text-[10px] font-semibold uppercase tracking-wider opacity-70 mb-1 flex items-center gap-1">
-                    {m.role === "assistant" && <Sparkles className="w-3 h-3 text-[#EE7E0E]" />}
+                    {m.role === "assistant" && <Sparkles className="w-3 h-3 text-[var(--signal)]" />}
                     {m.role === "user" ? "You" : "Vidhwan Coach"}
                   </div>
                   {m.text}

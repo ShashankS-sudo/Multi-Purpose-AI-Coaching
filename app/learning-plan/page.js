@@ -86,7 +86,7 @@ export default function LearningPlanPage() {
                   onClick={() => setMinutes(tpl.minutes)}
                   className={`px-3 py-1.5 rounded-[var(--radius-sm)] text-xs font-medium border cursor-pointer ${
                     minutes === tpl.minutes
-                      ? "bg-[#EE7E0E] text-white border-[#EE7E0E]"
+                      ? "bg-[var(--accent)] text-white border-[var(--accent)]"
                       : "bg-[var(--paper-raised)] text-[var(--ink-soft)] border-[var(--line)]"
                   }`}
                 >

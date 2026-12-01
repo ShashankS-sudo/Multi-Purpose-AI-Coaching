@@ -150,7 +150,7 @@ export default function RegisterPage() {
             <div key={label} className="space-y-1">
               <div
                 className="h-1.5 rounded-full transition-colors"
-                style={{ background: i <= step ? "#EE7E0E" : "var(--line)" }}
+                style={{ background: i <= step ? "var(--accent)" : "var(--line)" }}
               />
               <div className={`text-[11px] font-medium ${i === step ? "text-[var(--ink)]" : "text-[var(--ink-soft)]"}`}>
                 {label}
@@ -333,7 +333,7 @@ export default function RegisterPage() {
                     onClick={() => setLocale({ ...locale, learning_mode: opt.id })}
                     className={`py-2.5 px-3 rounded-[var(--radius-md)] border text-xs font-semibold cursor-pointer ${
                       locale.learning_mode === opt.id
-                        ? "bg-[var(--brand-orange-soft)] border-[#EE7E0E] text-[#B85D05]"
+                        ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]"
                         : "bg-[var(--paper)] border-[var(--line)] text-[var(--ink-soft)]"
                     }`}
                   >
