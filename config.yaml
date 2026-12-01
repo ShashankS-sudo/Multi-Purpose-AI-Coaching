@@ -3,7 +3,7 @@
 # Zero-code-change presets for AI models, Code Sandbox, and Speech services
 # =============================================================================
 
-active_profile: dev_local
+active_profile: gemini_cloud
 
 sandbox:
   provider: onlinecompiler_io
@@ -26,9 +26,9 @@ llms:
     api_key_env: OLLAMA_API_KEY
     model_name: qwen2.5:3b
     temperature: 0.2
-    max_tokens: 1024
+    max_tokens: 450
     context_window: 8192
-    timeout_s: 120
+    timeout_s: 60
 
   openrouter_free:
     provider: openai_compatible
@@ -44,14 +44,14 @@ llms:
     provider: openai_compatible
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
     api_key_env: GEMINI_API_KEY
-    model_name: gemini-2.0-flash
+    model_name: gemini-flash-lite-latest
     temperature: 0.2
     max_tokens: 1024
     context_window: 32768
-    timeout_s: 60
+    timeout_s: 30
 
 speech:
-  tts_provider: edge_tts
+  tts_provider: auto
   default_voice: indian_female
   default_rate: "-10%"
   voices:
@@ -70,6 +70,13 @@ sarvam:
   chat_model: sarvam-m
   default_speaker: anushka
   timeout_s: 30
+
+tutor_engine:
+  enabled: true
+  base_url: http://127.0.0.1:8001
+  api_key_env: TUTOR_ENGINE_API_KEY
+  ai_provider: auto
+  timeout_s: 180
 
 profiles:
   dev_local:

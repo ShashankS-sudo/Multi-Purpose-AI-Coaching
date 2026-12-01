@@ -3,7 +3,13 @@
 -- Supports multi-tenancy (T) and platform-level shared packs/content (P)
 -- =============================================================================
 
-CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+-- gen_random_uuid() is built into PostgreSQL 13+; pgcrypto is optional (skip if contrib is not installed).
+DO $$
+BEGIN
+    CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+EXCEPTION WHEN OTHERS THEN
+    RAISE NOTICE 'pgcrypto extension unavailable, continuing with built-in gen_random_uuid()';
+END $$;
 
 -- =============================================================================
 -- A. ACCOUNTS AND ORGANISATIONS
@@ -216,9 +222,17 @@ CREATE TABLE IF NOT EXISTS lessons (
     node_id VARCHAR(100) REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
     level VARCHAR(20),
     language VARCHAR(10) DEFAULT 'en',
+    title TEXT,
     content TEXT NOT NULL,
+    try_it_code JSONB DEFAULT '{}',
+    check_questions JSONB DEFAULT '[]',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Idempotent upgrades for databases created before Learn Hub columns existed
+ALTER TABLE lessons ADD COLUMN IF NOT EXISTS title TEXT;
+ALTER TABLE lessons ADD COLUMN IF NOT EXISTS try_it_code JSONB DEFAULT '{}';
+ALTER TABLE lessons ADD COLUMN IF NOT EXISTS check_questions JSONB DEFAULT '[]';
 
 CREATE TABLE IF NOT EXISTS vocabulary_items (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -670,3 +684,79 @@ CREATE INDEX IF NOT EXISTS idx_attempts_tenant_user ON attempts(tenant_id, user_
 CREATE INDEX IF NOT EXISTS idx_attempts_node ON attempts(node_id);
 CREATE INDEX IF NOT EXISTS idx_mastery_user ON mastery(user_id);
 CREATE INDEX IF NOT EXISTS idx_ai_usage_tenant_pack ON ai_usage_logs(tenant_id, pack_id);
+
+-- =============================================================================
+-- MULTI-TENANT ROW-LEVEL SECURITY (E1: Strict Tenant Isolation via app.current_tenant)
+-- =============================================================================
+-- NOTE: FORCE ROW LEVEL SECURITY ensures even the table owner (e.g. neondb_owner)
+-- cannot read or mutate rows across tenants unless app.current_tenant matches
+-- tenant_id::text or is explicitly set to '__system__' by trusted auth/seed paths.
+
+DO $$
+DECLARE
+    tbl TEXT;
+    tenant_tables TEXT[] := ARRAY[
+        'tenant_packs',
+        'cohorts',
+        'cohort_members',
+        'cohort_coaches',
+        'consents',
+        'deletion_requests',
+        'learner_profiles',
+        'practice_sessions',
+        'attempts',
+        'cs_attempts',
+        'school_attempts',
+        'mastery',
+        'mastery_snapshots',
+        'score_snapshots',
+        'assessment_reports',
+        'plans',
+        'plan_items',
+        'srs_cards',
+        'code_submissions',
+        'submission_test_results',
+        'hints_given',
+        'solution_reveals',
+        'conversation_sessions',
+        'conversation_turns',
+        'session_reports',
+        'documents',
+        'document_reviews',
+        'ai_usage_logs',
+        'ai_limit_counters',
+        'speech_usage_logs',
+        'feedback_responses'
+    ];
+BEGIN
+    FOREACH tbl IN ARRAY tenant_tables LOOP
+        EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', tbl);
+        EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', tbl);
+        EXECUTE format('DROP POLICY IF EXISTS tenant_isolation ON %I', tbl);
+        EXECUTE format(
+            'CREATE POLICY tenant_isolation ON %I '
+            'USING (current_setting(''app.current_tenant'', true) = ''__system__'' '
+            'OR tenant_id::text = current_setting(''app.current_tenant'', true)) '
+            'WITH CHECK (current_setting(''app.current_tenant'', true) = ''__system__'' '
+            'OR tenant_id::text = current_setting(''app.current_tenant'', true))',
+            tbl
+        );
+    END LOOP;
+END $$;
+
+-- Non-BYPASSRLS runtime role used by tenant-scoped DB connections so PostgreSQL
+-- strictly enforces tenant_isolation RLS policies even when connecting as neondb_owner.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'vidwan_app') THEN
+        CREATE ROLE vidwan_app NOLOGIN NOBYPASSRLS NOSUPERUSER NOCREATEDB NOCREATEROLE;
+    ELSE
+        ALTER ROLE vidwan_app NOLOGIN NOBYPASSRLS;
+    END IF;
+    EXECUTE format('GRANT vidwan_app TO %I', current_user);
+END $$;
+
+GRANT USAGE ON SCHEMA public TO vidwan_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO vidwan_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO vidwan_app;
+

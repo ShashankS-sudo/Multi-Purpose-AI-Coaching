@@ -50,6 +50,14 @@ class SarvamSettings(_StrictBase):
     timeout_s: int = Field(30, ge=5, le=120)
 
 
+class TutorEngineSettings(_StrictBase):
+    enabled: bool = True
+    base_url: str = "http://127.0.0.1:8001"
+    api_key_env: str = "TUTOR_ENGINE_API_KEY"
+    ai_provider: Literal["auto", "ollama", "gemini"] = "auto"
+    timeout_s: int = Field(180, ge=5, le=600)
+
+
 class ProfileSettings(_StrictBase):
     llm: str
 
@@ -60,6 +68,7 @@ class EngineSettings(_StrictBase):
     llms: dict[str, LLMPreset]
     speech: SpeechSettings
     sarvam: SarvamSettings = Field(default_factory=SarvamSettings)
+    tutor_engine: TutorEngineSettings = Field(default_factory=TutorEngineSettings)
     profiles: dict[str, ProfileSettings]
 
     @model_validator(mode="after")

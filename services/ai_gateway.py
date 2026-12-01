@@ -18,6 +18,11 @@ from psycopg.types.json import Jsonb
 
 from config.loader import get_settings, resolve_secret
 from services.db import get_db_connection
+from services.tutor_engine_client import (
+    get_tutor_engine_health,
+    is_tutor_engine_enabled,
+    tutor_engine_chat,
+)
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 POLICIES_DIR = BACKEND_DIR / "policies" / "global"
@@ -84,7 +89,15 @@ def pseudonymise_learner(user_id: str | None) -> str | None:
 
 def _forbidden_secrets() -> list[str]:
     secrets_list: list[str] = []
-    for env_key in ("DATABASE_URL", "ONLINECOMPILER_API_KEY", "AUTH_SHA_SECRET", "GEMINI_API_KEY", "OPENROUTER_API_KEY"):
+    for env_key in (
+        "DATABASE_URL",
+        "ONLINECOMPILER_API_KEY",
+        "AUTH_SHA_SECRET",
+        "GEMINI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "SARVAM_API_KEY",
+        "TUTOR_ENGINE_API_KEY",
+    ):
         val = resolve_secret(env_key)
         if val and len(val) > 8:
             secrets_list.append(val)
@@ -260,20 +273,14 @@ def log_ai_usage(
         pass
 
 
-def call_active_llm(
+def _invoke_preset(
+    preset,
     messages: list[dict[str, str]],
     temperature: float | None = None,
     max_tokens: int | None = None,
 ) -> tuple[str, dict[str, int], str]:
-    """Invoke the configured LLM preset in backend/config.yaml via OpenAI-compatible chat completions."""
-    settings = get_settings()
-    preset = settings.active_llm
     api_key = resolve_secret(preset.api_key_env) or "ollama-local"
     base_norm = preset.base_url.rstrip("/").replace("://localhost:", "://127.0.0.1:")
-    parsed = urlparse(base_norm)
-    if parsed.hostname in ("127.0.0.1", "localhost"):
-        with socket.create_connection((parsed.hostname, parsed.port or 11434), timeout=0.4):
-            pass
     url = f"{base_norm}/chat/completions"
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -285,7 +292,7 @@ def call_active_llm(
         "temperature": temperature if temperature is not None else preset.temperature,
         "max_tokens": max_tokens if max_tokens is not None else preset.max_tokens,
     }
-    resp = requests.post(url, json=payload, headers=headers, timeout=(3, preset.timeout_s))
+    resp = requests.post(url, json=payload, headers=headers, timeout=(4, preset.timeout_s))
     resp.raise_for_status()
     data = resp.json()
     content = data["choices"][0]["message"]["content"]
@@ -297,32 +304,92 @@ def call_active_llm(
     return content, tokens, preset.model_name
 
 
-def check_llm_health() -> dict[str, Any]:
-    """Quick connectivity check for the configured LLM server (e.g. Dockerized Ollama)."""
+def call_active_llm(
+    messages: list[dict[str, str]],
+    temperature: float | None = None,
+    max_tokens: int | None = None,
+    json_mode: bool = False,
+    ai_provider: str | None = None,
+) -> tuple[str, dict[str, int], str]:
+    """Invoke standalone Tutor Engine first when enabled, falling back to configured direct LLM preset."""
+    if is_tutor_engine_enabled():
+        try:
+            return tutor_engine_chat(messages, json_mode=json_mode, ai_provider=ai_provider)
+        except Exception:
+            pass
+
     settings = get_settings()
     preset = settings.active_llm
-    base = preset.base_url.rstrip("/").replace("://localhost:", "://127.0.0.1:")
-    probe_url = base[:-3] + "/api/tags" if base.endswith("/v1") else f"{base}/models"
+    active_llm_key = settings.profiles[settings.active_profile].llm
     try:
-        r = requests.get(probe_url, timeout=1.5)
+        return _invoke_preset(preset, messages, temperature=temperature, max_tokens=max_tokens)
+    except Exception as primary_exc:
+        ollama_preset = settings.llms.get("ollama_local")
+        if active_llm_key != "ollama_local" and ollama_preset is not None:
+            parsed = urlparse(ollama_preset.base_url.rstrip("/").replace("://localhost:", "://127.0.0.1:"))
+            try:
+                with socket.create_connection((parsed.hostname or "127.0.0.1", parsed.port or 11434), timeout=0.4):
+                    pass
+                return _invoke_preset(ollama_preset, messages, temperature=temperature, max_tokens=max_tokens)
+            except Exception:
+                pass
+        raise primary_exc
+
+
+def check_llm_health() -> dict[str, Any]:
+    """Connectivity check prioritizing Tutor Engine when reachable, else direct LLM preset."""
+    settings = get_settings()
+    te = get_tutor_engine_health()
+    if te.get("reachable") and te.get("ai_available"):
+        available_providers = [
+            p.get("id") for p in te.get("providers", []) if isinstance(p, dict) and p.get("available")
+        ]
+        return {
+            "reachable": True,
+            "source": "tutor_engine",
+            "active_profile": settings.active_profile,
+            "model_name": te.get("default_provider") or "tutor-engine",
+            "model_loaded": bool(available_providers),
+            "available_models": available_providers,
+            "tutor_engine": te,
+        }
+
+    preset = settings.active_llm
+    base = preset.base_url.rstrip("/").replace("://localhost:", "://127.0.0.1:")
+    is_local = (urlparse(base).hostname in ("127.0.0.1", "localhost"))
+    probe_url = base[:-3] + "/api/tags" if (is_local and base.endswith("/v1")) else f"{base}/models"
+    api_key = resolve_secret(preset.api_key_env)
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    try:
+        r = requests.get(probe_url, headers=headers, timeout=2.5)
         if r.status_code == 200:
             body = r.json()
             models = [m.get("name") or m.get("id") for m in body.get("models", body.get("data", []))]
             return {
                 "reachable": True,
+                "source": "direct_preset",
                 "active_profile": settings.active_profile,
                 "model_name": preset.model_name,
                 "model_loaded": any(preset.model_name in str(m) for m in models),
-                "available_models": models,
+                "available_models": models[:20],
+                "tutor_engine": te,
             }
     except Exception as exc:
         return {
             "reachable": False,
+            "source": "direct_preset",
             "active_profile": settings.active_profile,
             "model_name": preset.model_name,
             "error": str(exc),
+            "tutor_engine": te,
         }
-    return {"reachable": False, "active_profile": settings.active_profile, "model_name": preset.model_name}
+    return {
+        "reachable": False,
+        "source": "direct_preset",
+        "active_profile": settings.active_profile,
+        "model_name": preset.model_name,
+        "tutor_engine": te,
+    }
 
 
 def run_ai_json(
@@ -375,7 +442,7 @@ def run_ai_json(
     total_in, total_out = 0, 0
     for attempt in range(2):
         try:
-            raw_text, tokens, used_model = call_active_llm(messages)
+            raw_text, tokens, used_model = call_active_llm(messages, json_mode=True)
             total_in += tokens["input_tokens"]
             total_out += tokens["output_tokens"]
             violations = check_output_safety(raw_text, block_code=False)

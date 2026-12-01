@@ -23,27 +23,8 @@ if not raw_db_url:
 
 def get_connection():
     """Establish connection to Neon DB with DNS resolution fallback."""
-    m = re.match(r"postgresql://([^:]+):([^@]+)@([^:/]+)(?::(\d+))?/([^?]+)(?:\?(.+))?", raw_db_url)
-    if not m:
-        return psycopg.connect(raw_db_url)
-
-    user, password, host, port, dbname, query = m.groups()
-    port = port or "5432"
-
-    if host in ("localhost", "127.0.0.1", "db", "postgres") or (query and ("sslmode=disable" in query or "sslmode=prefer" in query)):
-        return psycopg.connect(raw_db_url)
-
-    try:
-        r = dns.resolver.Resolver()
-        r.nameservers = ["8.8.8.8", "1.1.1.1"]
-        answers = r.resolve(host, "A")
-        ip = str(answers[0])
-        conn_str = f"host={host} hostaddr={ip} port={port} dbname={dbname} user={user} password={password} sslmode=require"
-    except Exception as e:
-        print(f"DNS fallback note: {e}, using direct host string", flush=True)
-        conn_str = f"host={host} port={port} dbname={dbname} user={user} password={password} sslmode=require"
-
-    return psycopg.connect(conn_str)
+    from services.db import get_db_connection
+    return get_db_connection(tenant_id="__system__")
 
 
 def ingest_pack_and_taxonomy(cur, default_tenant_id: str, pack_json_name: str):
@@ -98,6 +79,9 @@ def run_migration_and_seed():
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(128);")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ;")
+        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS title TEXT;")
+        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS try_it_code JSONB DEFAULT '{}';")
+        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS check_questions JSONB DEFAULT '[]';")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS state VARCHAR(100);")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS learning_mode VARCHAR(30) DEFAULT 'direct_english';")
         cur.execute("ALTER TABLE users ALTER COLUMN language TYPE VARCHAR(20);")
@@ -265,6 +249,31 @@ def run_migration_and_seed():
                 rubric = EXCLUDED.rubric;
         """, int_rows)
         print(f"Batched {len(int_rows)} technical interview questions.", flush=True)
+
+        # 6b. Batch Ingest Placement Pack Lesson Cards into lessons (Learn Hub)
+        placement_lessons_path = SEED_DATA_DIR / "placement_lessons.json"
+        if placement_lessons_path.exists():
+            with open(placement_lessons_path, "r", encoding="utf-8") as f:
+                pl_items = json.load(f)
+            pl_rows = [
+                (
+                    l["id"], l["node_id"], l["level"], l["language"], l["title"],
+                    l["content"], Jsonb(l.get("try_it_code", {})), Jsonb(l.get("check_questions", [])),
+                )
+                for l in pl_items
+            ]
+            cur.executemany("""
+                INSERT INTO lessons (id, node_id, level, language, title, content, try_it_code, check_questions)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (id) DO UPDATE SET
+                    node_id = EXCLUDED.node_id,
+                    level = EXCLUDED.level,
+                    title = EXCLUDED.title,
+                    content = EXCLUDED.content,
+                    try_it_code = EXCLUDED.try_it_code,
+                    check_questions = EXCLUDED.check_questions;
+            """, pl_rows)
+            print(f"Batched {len(pl_rows)} Placement Lesson Cards.", flush=True)
 
         # 7. Batch Ingest Adult English Pack (Lessons, Vocabulary, Listening, Role-Play, Audio Assets)
         if english_bundle:

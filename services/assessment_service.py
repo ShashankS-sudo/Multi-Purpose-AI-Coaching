@@ -47,7 +47,7 @@ READINESS_WEIGHTS = {
 
 NODE_GROUPS = {
     "aptitude": ("aptitude_quant", "aptitude_logical", "aptitude_verbal"),
-    "coding": ("coding_arrays_strings", "coding_recursion_dp", "coding_trees_graphs"),
+    "coding": ("coding_arrays", "coding_strings", "coding_recursion", "coding_trees"),
     "cs_fundamentals": ("cs_dbms", "cs_os", "cs_cn", "cs_oop", "cs_dsa", "cs_daa", "cs_se_sd", "cs_coa"),
 }
 
@@ -569,7 +569,7 @@ def get_or_create_daily_plan(
             templates = [
                 ("aptitude_practice", next((n[0] for n in node_rank if n[0].startswith("aptitude_")), "aptitude_quant"), 15, "Target weakest aptitude topic"),
                 ("cs_fundamentals_quiz", next((n[0] for n in node_rank if n[0].startswith("cs_")), "cs_dbms"), 15, "Reinforce CS fundamentals (10% Readiness)"),
-                ("coding_practice", next((n[0] for n in node_rank if n[0].startswith("coding_")), "coding_arrays_strings"), 20, "Solve 1 problem with Socratic hints"),
+                ("coding_practice", next((n[0] for n in node_rank if n[0].startswith("coding_")), "coding_arrays"), 20, "Solve 1 problem with Socratic hints"),
                 ("technical_interview", None, 15, "5-question mock interview practice"),
             ]
             for act_type, nid, mins, reason in templates:
