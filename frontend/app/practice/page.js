@@ -181,7 +181,7 @@ export default function PracticePage() {
                 onClick={() => updateLocalePreference({ learningMode: m })}
                 className={`flex-1 h-9 rounded-[var(--radius-md)] border text-xs font-medium cursor-pointer ${
                   learningMode === m
-                    ? "bg-[var(--brand-orange-soft)] border-[#EE7E0E] text-[#B85D05]"
+                    ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]"
                     : "bg-[var(--paper)] border-[var(--line)] text-[var(--ink-soft)]"
                 }`}
               >

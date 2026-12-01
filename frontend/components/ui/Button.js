@@ -6,7 +6,7 @@ const VARIANTS = {
   primary:
     "bg-[var(--accent)] text-white hover:brightness-95 border border-transparent shadow-xs",
   brand:
-    "bg-[#EE7E0E] text-white hover:bg-[#D46C07] border border-transparent shadow-xs",
+    "bg-[var(--accent)] text-white hover:brightness-95 border border-transparent shadow-xs",
   secondary:
     "bg-[var(--paper-raised)] text-[var(--ink)] border border-[var(--line)] hover:bg-[var(--paper)]",
   tertiary:

@@ -46,7 +46,7 @@ export default function LoginGate({ featureName = "this workspace" }) {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-[8px] bg-[#EE7E0E] hover:bg-[#D97009] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-[8px] bg-[var(--accent)] hover:brightness-95 text-white text-sm font-semibold transition-all"
           >
             Sign in <ArrowRight className="w-4 h-4" />
           </Link>

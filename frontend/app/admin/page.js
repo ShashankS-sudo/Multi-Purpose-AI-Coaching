@@ -90,7 +90,7 @@ export default function AdminPage() {
               <StatCard label="Configured Packs" value={Object.keys(PACKS).length} icon={Building2} />
               <StatCard label="School Learners" value={totalStudents} icon={Users} toneColor="var(--signal)" />
               <StatCard label="Struggling Topics" value={strugglingTopics.length} icon={ShieldAlert} toneColor="var(--danger)" />
-              <StatCard label="Curriculum Items" value="760+" icon={BarChart3} toneColor="#EE7E0E" />
+              <StatCard label="Curriculum Items" value="760+" icon={BarChart3} toneColor="var(--accent)" />
             </div>
 
             <div className="surface p-5 space-y-4">

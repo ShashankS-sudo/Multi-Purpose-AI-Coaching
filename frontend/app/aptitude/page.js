@@ -254,7 +254,7 @@ export default function AptitudePage() {
                   Check Answer
                 </Button>
                 <Button variant="secondary" loading={explaining} onClick={requestExplain}>
-                  <Sparkles className="w-3.5 h-3.5 text-[#EE7E0E]" /> Explain Step-by-Step
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--signal)]" /> Explain Step-by-Step
                 </Button>
                 {idx < questions.length - 1 && (
                   <Button

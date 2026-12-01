@@ -26,8 +26,8 @@ export function MarketingNav({ darkHero = false }) {
       <header
         className="fixed top-0 left-0 right-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150"
         style={{
-          backgroundColor: darkHero ? "rgba(11, 14, 20, 0.56)" : "rgba(255, 255, 255, 0.62)",
-          borderColor: darkHero ? "rgba(255,255,255,0.10)" : "rgba(219, 227, 234, 0.75)",
+          backgroundColor: darkHero ? "rgba(20, 45, 67, 0.58)" : "rgba(255, 255, 255, 0.62)",
+          borderColor: darkHero ? "rgba(255,255,255,0.12)" : "rgba(219, 227, 234, 0.75)",
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
@@ -45,10 +45,10 @@ export function MarketingNav({ darkHero = false }) {
                 className={`text-sm font-medium transition-colors ${
                   darkHero
                     ? active
-                      ? "text-[#EE7E0E]"
-                      : "text-slate-300 hover:text-white"
+                      ? "text-[#82B7B2]"
+                      : "text-slate-200 hover:text-white"
                     : active
-                    ? "text-[#EE7E0E]"
+                    ? "text-[var(--accent)]"
                     : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
                 }`}
               >
@@ -110,8 +110,8 @@ export function MarketingNav({ darkHero = false }) {
         <div
           className="md:hidden border-t px-4 py-4 space-y-2"
           style={{
-            backgroundColor: darkHero ? "#0B0E14" : "#FFFFFF",
-            borderColor: darkHero ? "rgba(255,255,255,0.08)" : "var(--line)",
+            backgroundColor: darkHero ? "#142D43" : "#FFFFFF",
+            borderColor: darkHero ? "rgba(255,255,255,0.12)" : "var(--line)",
           }}
         >
           {PUBLIC_LINKS.map((item) => (
@@ -153,7 +153,7 @@ export function MarketingNav({ darkHero = false }) {
 
 export function MarketingFooter() {
   return (
-    <footer style={{ background: "#0B0E14", color: "#E2E8F0" }} className="border-t border-slate-800">
+    <footer style={{ background: "#142D43", color: "#E2E8F0" }} className="border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
           <VidhwanLogo theme="dark" size={32} />
