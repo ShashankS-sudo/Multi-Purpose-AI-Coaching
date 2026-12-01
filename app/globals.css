@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   VIDHWANLAB UNIFIED DESIGN SYSTEM (Prototype Format + Preserved Tokens)
+   ========================================================================== */
+:root {
+  --brand-orange: #EE7E0E;
+  --brand-orange-hover: #D46C07;
+  --brand-orange-soft: rgba(238, 126, 14, 0.12);
+  --brand-orange-border: rgba(238, 126, 14, 0.28);
+  --brand-obsidian: #0B0E14;
+
+  /* Established Product Tokens */
+  --ink: #13263D;
+  --ink-soft: #425269;
+  --paper: #F1F5F9;
+  --paper-raised: #FFFFFF;
+  --line: #DBE3EA;
+  --signal: #159C87;
+  --signal-soft: #E1F3F0;
+  --danger: #B3432B;
+  --danger-soft: #FBEBE0;
+  --accent: #2876B9;
+  --accent-soft: #E5EFF8;
+
+  /* Pack Accents */
+  --pack-placement: #2876B9;
+  --pack-placement-soft: #E5EFF8;
+  --pack-school: #159C87;
+  --pack-school-soft: #E1F3F0;
+  --pack-english: #4A6FA0;
+  --pack-english-soft: #EAEFF5;
+
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 2px 8px rgba(19, 38, 61, 0.035), 0 12px 32px rgba(19, 38, 61, 0.035);
+
+  --font-ui: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.surface {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(19, 38, 61, 0.02);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Prototype Signature Hero Card (#142D43 with Concentric Orbit) */
+.v-hero-card {
+  min-height: 236px;
+  background: #142D43;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #FFFFFF;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr 0.88fr;
+  position: relative;
+  padding: 28px 32px;
+}
+
+.v-hero-card::after {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  left: 36%;
+  top: -160px;
+  pointer-events: none;
+}
+
+.v-orbit-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 185px;
+}
+
+.v-orbit {
+  position: absolute;
+  border: 1px solid rgba(181, 218, 217, 0.18);
+  border-radius: 50%;
+  width: 186px;
+  height: 186px;
+}
+
+.v-orbit-inner {
+  position: absolute;
+  border: 1px solid rgba(181, 218, 217, 0.25);
+  border-radius: 50%;
+  width: 144px;
+  height: 144px;
+}
+
+.v-orbit-core {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #29536A, #1D4055);
+  border: 1px solid rgba(154, 212, 205, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px rgba(64, 157, 148, 0.16);
+}
+
+.v-orbit-tag {
+  position: absolute;
+  background: #24485B;
+  border: 1px solid #426576;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #D3E4E5;
+}
+
+.v-orbit-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #64B9A8;
+  right: 26%;
+  top: 26%;
+  box-shadow: 0 0 0 5px rgba(100, 185, 168, 0.14);
+}
+
+/* Prototype Sparkline Bars & Streak Dots */
+.v-mini-bars {
+  height: 32px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.v-mini-bars i {
+  width: 5px;
+  border-radius: 3px 3px 0 0;
+  background: #A6C9E5;
+  display: block;
+}
+
+.v-mini-bars.teal i {
+  background: #A8D9D0;
+}
+
+.v-streak-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.v-streak-dots span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #F1F3F5;
+  color: #8E99A7;
+  font-size: 9px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.v-streak-dots span.done {
+  background: #F7EBD8;
+  color: #B4853F;
+}
+
+.v-streak-dots span.today {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  .v-hero-card {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v-hero-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}
+
+/* Accessibility & Low Bandwidth */
+html.a11y-large-text { font-size: 114%; }
+html.a11y-large-text .tap-target { min-height: 44px; }
+
+html.mode-low-bandwidth *,
+html.mode-low-bandwidth *::before,
+html.mode-low-bandwidth *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 6-Phase SVG Logo Intro Keyframes */
+@keyframes vNodeAppear {
+  0% { opacity: 0; transform: scale(0.35); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes vPathDraw {
+  0% { stroke-dashoffset: 100; opacity: 0.25; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes vArrowRise {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes vWordmarkReveal {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
