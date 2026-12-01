@@ -134,26 +134,27 @@ export default function AppShell({ children }) {
         style={{ background: "rgba(248, 250, 252, 0.58)" }}
       >
         {/* Top Utility Strip: Brand, Pack Switcher, Search, Language Bridge, Account */}
-        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <Link href="/" className="focus-ring rounded-md inline-flex shrink-0">
-              <VidhwanLogo size={25} />
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <Link href="/" className="focus-ring rounded-md inline-flex shrink-0" aria-label="Vidhwan Home">
+              <span className="sm:hidden inline-flex"><VidhwanLogo size={26} iconOnly /></span>
+              <span className="hidden sm:inline-flex"><VidhwanLogo size={25} /></span>
             </Link>
 
             <span className="h-4 w-px bg-[var(--line)] shrink-0" />
 
             {/* Inline Pack Switcher */}
-            <div className="relative min-w-0">
+            <div className="relative min-w-0 flex-1 max-w-[155px] sm:max-w-[230px]">
               <button
                 type="button"
                 onClick={() => setPackMenuOpen((o) => !o)}
-                className="flex items-center gap-2 h-8 px-2.5 rounded-[8px] border border-[var(--line)]/85 bg-white/70 hover:bg-white transition-colors text-left cursor-pointer max-w-[190px] sm:max-w-[230px]"
+                className="w-full flex items-center gap-2 h-8 px-2 sm:px-2.5 rounded-[8px] border border-[var(--line)]/85 bg-white/70 hover:bg-white transition-colors text-left cursor-pointer overflow-hidden"
               >
                 <span
                   className="w-2 h-2 rounded-full shrink-0"
                   style={{ background: activePack.accent_color }}
                 />
-                <span className="text-xs font-semibold text-[var(--ink)] truncate">
+                <span className="text-xs font-semibold text-[var(--ink)] truncate flex-1 min-w-0">
                   {activePack.display_name}
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 text-[#748195] shrink-0" />
@@ -181,7 +182,7 @@ export default function AppShell({ children }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {isAuthenticated && (
               <>
                 <form
