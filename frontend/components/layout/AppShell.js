@@ -24,9 +24,9 @@ import {
   LogOut,
   LogIn,
   WifiOff,
-  Flame,
 } from "lucide-react";
 import { VidhwanLogo } from "@/components/brand/VidhwanLogo";
+import LoginGate from "@/components/auth/LoginGate";
 import { useApp } from "./AppProvider";
 import { RUNNABLE_PACKS, SARVAM_LANGUAGES } from "@/config/packs";
 import { apiRequest } from "@/lib/apiRequest";
@@ -62,6 +62,7 @@ export default function AppShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const {
+    hydrated,
     activePack,
     switchPack,
     user,
@@ -127,11 +128,11 @@ export default function AppShell({ children }) {
   }
 
   const sidebarInner = (
-    <div className="flex flex-col h-full bg-white border-r border-[var(--line)] px-4 pt-6 pb-4 relative">
-      {/* Brand Lockup */}
-      <div className="px-2 pb-6">
+    <div className="flex flex-col h-full bg-white/90 backdrop-blur-md border-r border-[var(--line)] px-4 pt-5 pb-4 relative">
+      {/* Mobile-only Brand Lockup (Desktop brand sits inside top-0 taskbar) */}
+      <div className="px-2 pb-5 md:hidden">
         <Link href="/" className="focus-ring rounded-md inline-flex" onClick={() => setMobileOpen(false)}>
-          <VidhwanLogo size={30} />
+          <VidhwanLogo size={28} />
         </Link>
       </div>
 
@@ -261,27 +262,16 @@ export default function AppShell({ children }) {
         </div>
       </div>
 
-      {/* Cream Streak Footer Card + User Mini Card */}
-      <div className="pt-4 mt-auto space-y-3">
-        <div
-          className="flex items-center gap-2.5 px-3 py-2.5 rounded-[9px]"
-          style={{ background: "#FBF8F1", border: "1px solid #F0E8D7" }}
-        >
-          <Flame className="w-4 h-4 shrink-0 text-[#C18B35]" />
-          <div>
-            <div className="text-[11px] font-semibold text-[var(--ink)]">4 day streak</div>
-            <div className="text-[10px] text-[#8B96A5]">You&apos;re building a rhythm</div>
-          </div>
-        </div>
-
+      {/* User Session Footer */}
+      <div className="pt-4 mt-auto">
         <div className="pt-3 border-t border-[var(--line)] flex items-center gap-2.5">
-          <UserAvatar name={user?.name || "Vidhwan Learner"} size={30} />
+          <UserAvatar name={isAuthenticated ? (user?.name || "Vidhwan Learner") : "Guest"} size={30} />
           <div className="min-w-0 flex-1">
             <div className="text-[11px] font-semibold text-[var(--ink)] truncate">
-              {user?.name || "Guest Learner"}
+              {isAuthenticated ? (user?.name || "Learner") : "Not signed in"}
             </div>
             <div className="text-[10px] text-[#8B96A5] capitalize truncate">
-              {isAuthenticated ? `${userRole} account` : "Preview mode"}
+              {isAuthenticated ? `${userRole} account` : "Login required"}
             </div>
           </div>
           {isAuthenticated ? (
@@ -310,116 +300,151 @@ export default function AppShell({ children }) {
   const crumb = CRUMB_LABELS[pathname] || "Workspace";
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] flex">
-      {/* Desktop Fixed 248px Sidebar */}
-      <aside className="hidden md:block w-[248px] shrink-0">
-        <div className="fixed inset-y-0 left-0 w-[248px] z-20">{sidebarInner}</div>
-      </aside>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
-          <div className="w-[260px] h-full shadow-xl">{sidebarInner}</div>
-          <div className="flex-1 bg-black/40" onClick={() => setMobileOpen(false)} />
+    <div className="min-h-screen bg-[var(--paper)] flex flex-col">
+      {/* Pushed-Up Full-Width Translucent Taskbar (56px flush at top: 0) */}
+      <header
+        className="fixed top-0 left-0 right-0 z-30 h-14 border-b border-[#DBE3EA]/70 px-4 sm:px-6 flex items-center justify-between gap-4 backdrop-blur-xl backdrop-saturate-150"
+        style={{ background: "rgba(255, 255, 255, 0.56)" }}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation"
+            className="md:hidden w-8 h-8 rounded-[7px] grid place-items-center text-[#748195] hover:bg-white/60 cursor-pointer"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+          <Link href="/" className="focus-ring rounded-md inline-flex shrink-0">
+            <VidhwanLogo size={26} />
+          </Link>
+          <span className="hidden sm:inline-block h-4 w-px bg-[var(--line)] mx-1" />
+          <div className="hidden sm:flex items-center gap-2 text-xs truncate">
+            <span className="text-[#8B97A6]">Workspace</span>
+            <span className="text-[#CBD4DF]">/</span>
+            <strong className="font-semibold text-[var(--ink)]">{crumb}</strong>
+          </div>
         </div>
-      )}
 
-      {/* Main Column */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
-        {/* Sticky Glass Topbar (66px) */}
-        <header
-          className="h-[66px] border-b border-[var(--line)] sticky top-0 z-10 px-4 sm:px-8 flex items-center justify-between gap-4 backdrop-blur-md"
-          style={{ background: "rgba(255, 255, 255, 0.88)" }}
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation"
-              className="md:hidden w-8 h-8 rounded-[7px] grid place-items-center text-[#748195] hover:bg-[#F2F5F8] cursor-pointer"
-            >
-              <Menu className="w-4 h-4" />
-            </button>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#9AA5B3]">Workspace</span>
-              <span className="text-[#D0D7DE]">/</span>
-              <strong className="font-semibold text-[#526175]">{crumb}</strong>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <form
-              onSubmit={handleSearch}
-              className="hidden sm:flex items-center gap-2 h-[34px] w-52 lg:w-64 px-3 rounded-[7px] border border-[var(--line)] bg-white text-[#9AA5B3]"
-            >
-              <Search className="w-3.5 h-3.5 shrink-0" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search anything..."
-                aria-label="Search"
-                className="w-full text-xs text-[var(--ink)] bg-transparent focus:outline-none"
-              />
-            </form>
-
-            {!lowBandwidth && (
-              <button
-                type="button"
-                onClick={() => setBridgeOpen(true)}
-                className="h-[34px] px-2.5 rounded-[7px] border border-[var(--line)] bg-white hover:bg-[var(--paper)] text-xs font-medium text-[var(--ink-soft)] inline-flex items-center gap-1.5 cursor-pointer"
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          {isAuthenticated && (
+            <>
+              <form
+                onSubmit={handleSearch}
+                className="hidden sm:flex items-center gap-2 h-[32px] w-48 lg:w-60 px-3 rounded-[7px] border border-[var(--line)]/80 bg-white/60 text-[#748195]"
               >
-                <Languages className="w-3.5 h-3.5 text-[var(--accent)]" />
-                <span className="hidden lg:inline">Language Bridge</span>
-              </button>
-            )}
+                <Search className="w-3.5 h-3.5 shrink-0" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search workspace..."
+                  aria-label="Search"
+                  className="w-full text-xs text-[var(--ink)] bg-transparent focus:outline-none"
+                />
+              </form>
 
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setNotifOpen((o) => !o)}
-                aria-label="Notifications"
-                className="w-8 h-8 rounded-[7px] grid place-items-center text-[#748195] hover:bg-[#F2F5F8] relative cursor-pointer"
-              >
-                <Bell className="w-4 h-4" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D87961] border border-white absolute top-1.5 right-1.5" />
-              </button>
-              {notifOpen && (
-                <div className="surface absolute right-0 mt-2 w-72 p-4 shadow-lg z-30 text-xs space-y-1.5">
-                  <div className="font-semibold text-[var(--ink)]">Workspace Status</div>
-                  <p className="text-[var(--ink-soft)]">
-                    Active pack: {activePack.display_name}. All backend services are connected.
-                  </p>
-                </div>
+              {!lowBandwidth && (
+                <button
+                  type="button"
+                  onClick={() => setBridgeOpen(true)}
+                  className="h-[32px] px-2.5 rounded-[7px] border border-[var(--line)]/80 bg-white/65 hover:bg-white text-xs font-medium text-[var(--ink-soft)] inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Languages className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <span className="hidden lg:inline">Language Bridge</span>
+                </button>
               )}
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setNotifOpen((o) => !o)}
+                  aria-label="Notifications"
+                  className="w-8 h-8 rounded-[7px] grid place-items-center text-[#526175] hover:bg-white/70 relative cursor-pointer"
+                >
+                  <Bell className="w-4 h-4" />
+                </button>
+                {notifOpen && (
+                  <div className="surface absolute right-0 mt-2 w-72 p-4 shadow-lg z-30 text-xs space-y-1.5">
+                    <div className="font-semibold text-[var(--ink)]">Workspace Status</div>
+                    <p className="text-[var(--ink-soft)]">
+                      Active pack: {activePack.display_name}. Connected to live backend.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <Link href="/profile" className="hidden sm:inline-flex">
+                <UserAvatar name={user?.name || "Learner"} size={28} />
+              </Link>
+            </>
+          )}
+
+          {hydrated && !isAuthenticated && (
+            <div className="flex items-center gap-2">
+              <Link
+                href="/login"
+                className="text-xs font-semibold px-3 py-1.5 rounded-[7px] border border-[var(--line)] bg-white/75 hover:bg-white text-[var(--ink)]"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/register"
+                className="text-xs font-semibold px-3 py-1.5 rounded-[7px] bg-[#EE7E0E] hover:bg-[#D97009] text-white"
+              >
+                Get started
+              </Link>
             </div>
+          )}
+        </div>
+      </header>
 
-            <Link href="/profile" className="hidden sm:inline-flex">
-              <UserAvatar name={user?.name || "Vidhwan Learner"} size={28} />
-            </Link>
-          </div>
-        </header>
+      <div className="flex flex-1 pt-14">
+        {/* Desktop Fixed 248px Sidebar (anchored below pushed-up topbar) */}
+        <aside className="hidden md:block w-[248px] shrink-0">
+          <div className="fixed top-14 bottom-0 left-0 w-[248px] z-20">{sidebarInner}</div>
+        </aside>
 
-        {isOffline && (
-          <div className="bg-[var(--danger)] text-white text-xs px-4 py-1.5 flex items-center justify-center gap-2">
-            <WifiOff className="w-3.5 h-3.5" /> Offline mode active — cached content shown.
+        {/* Mobile Drawer */}
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 md:hidden flex">
+            <div className="w-[260px] h-full shadow-xl">{sidebarInner}</div>
+            <div className="flex-1 bg-black/40" onClick={() => setMobileOpen(false)} />
           </div>
         )}
 
-        <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10 py-8 flex-1">
-          {children}
-        </main>
+        {/* Main Column */}
+        <div className="flex-1 min-w-0 flex flex-col min-h-[calc(100vh-3.5rem)]">
+          {isOffline && (
+            <div className="bg-[var(--danger)] text-white text-xs px-4 py-1.5 flex items-center justify-center gap-2">
+              <WifiOff className="w-3.5 h-3.5" /> Offline mode active — unable to reach live server.
+            </div>
+          )}
 
-        {/* Prototype Minimal Footer */}
-        <footer className="border-t border-[var(--line)] px-4 sm:px-8 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9AA5B1]">
-          <span>© 2026 Vidhwan Labs</span>
-          <span>
-            Built for steady progress <strong className="text-[var(--signal)]">✳</strong>
-          </span>
-          <Link href="/profile" className="hover:text-[var(--ink)]">
-            Help &amp; preferences
-          </Link>
-        </footer>
+          <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10 py-8 flex-1">
+            {!hydrated ? (
+              <div className="space-y-4 py-6">
+                <div className="h-8 w-56 rounded-lg bg-[#E4EAF1] animate-pulse" />
+                <div className="h-44 rounded-xl bg-[#E4EAF1]/70 animate-pulse" />
+              </div>
+            ) : !isAuthenticated ? (
+              <LoginGate featureName={crumb} />
+            ) : (
+              children
+            )}
+          </main>
+
+          {/* Prototype Minimal Footer */}
+          <footer className="border-t border-[var(--line)] px-4 sm:px-8 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9AA5B1]">
+            <span>© 2026 Vidhwan Labs</span>
+            <span>
+              Built for steady progress <strong className="text-[var(--signal)]">✳</strong>
+            </span>
+            <Link href="/profile" className="hover:text-[var(--ink)]">
+              Help &amp; preferences
+            </Link>
+          </footer>
+        </div>
       </div>
 
       {/* Sarvam AI Slide-Over Drawer */}

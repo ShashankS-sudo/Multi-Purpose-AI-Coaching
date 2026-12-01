@@ -22,44 +22,46 @@ import { PACKS, RUNNABLE_PACKS, SAFETY_PROFILES } from "@/config/packs";
 import { useApp } from "@/components/layout/AppProvider";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { MasteryBarChart, ProgressRing } from "@/components/ui/Progress";
 
 const HERO_PREVIEWS = {
   placement_engineering: {
-    score: 76,
-    streak: "6-day streak",
-    bars: [
-      { id: "dsa", label: "Data Structures & Algos", value: 82 },
-      { id: "os", label: "Operating Systems", value: 64 },
-      { id: "dbms", label: "DBMS", value: 78 },
-      { id: "coding", label: "Coding Sandbox", value: 71 },
+    scopeMetric: "760+",
+    scopeLabel: "Seeded items & tasks",
+    subtitle: "CS MCQs · Aptitude · Coding · Interview",
+    tracks: [
+      { id: "cs", label: "CS Core (DSA, DAA, OS, DBMS, CN, OOP)", detail: "400 MCQs" },
+      { id: "apt", label: "Quant, Logical & Verbal Aptitude", detail: "300 Qs" },
+      { id: "coding", label: "Python, Java, C & C++ Sandbox", detail: "60 Problems" },
+      { id: "interview", label: "Mock Interviews & Resume Review", detail: "AI Rubrics" },
     ],
-    nextTitle: "Operating Systems: Process Scheduling & Deadlocks",
-    nextHref: "/aptitude",
+    nextTitle: "Sign in to start Placement Engineering diagnostics",
+    nextHref: "/login",
   },
   school_revision: {
-    score: 72,
-    streak: "3 gentle sessions this week",
-    bars: [
-      { id: "quad", label: "Quadratic Equations", value: 78 },
-      { id: "trig", label: "Trigonometry", value: 66 },
-      { id: "tri", label: "Triangles & Geometry", value: 74 },
-      { id: "stat", label: "Statistics & Probability", value: 70 },
+    scopeMetric: "60",
+    scopeLabel: "CBSE practice questions",
+    subtitle: "Class 9–10 Maths curriculum · Teacher analytics",
+    tracks: [
+      { id: "quad", label: "Quadratic Equations & Polynomials", detail: "Guided steps" },
+      { id: "trig", label: "Trigonometry & Identities", detail: "Concept checks" },
+      { id: "tri", label: "Triangles & Geometry", detail: "Adaptive hints" },
+      { id: "stat", label: "Statistics & Probability", detail: "Unit tests" },
     ],
-    nextTitle: "Trigonometry Identities · 15-min CBSE Review",
-    nextHref: "/aptitude",
+    nextTitle: "Sign in to open School Revision workspace",
+    nextHref: "/login",
   },
   adult_english: {
-    score: "A2+",
-    streak: "11 Indian languages active",
-    bars: [
-      { id: "greetings", label: "Workplace Introductions", value: 80 },
-      { id: "calls", label: "Customer & Bank Calls", value: 68 },
-      { id: "vocab", label: "Practical Vocabulary (150)", value: 74 },
-      { id: "speaking", label: "Speaking Pronunciation", value: 65 },
+    scopeMetric: "11",
+    scopeLabel: "Indian languages active",
+    subtitle: "Sarvam AI bilingual explanations & voice practice",
+    tracks: [
+      { id: "lessons", label: "Everyday Communication Scenarios", detail: "12 Lessons" },
+      { id: "vocab", label: "Practical Vocabulary Deck", detail: "150 Words" },
+      { id: "speech", label: "Pronunciation & Clarity Evaluation", detail: "Voice turns" },
+      { id: "bridge", label: "Regional Language Phrase Bridge", detail: "en-IN + 11" },
     ],
-    nextTitle: "Sarvam Regional Bridge + Guided Voice Turn",
-    nextHref: "/practice",
+    nextTitle: "Sign in to practise Adult English modules",
+    nextHref: "/login",
   },
 };
 
@@ -74,8 +76,8 @@ export function HeroBanner() {
       className="relative overflow-hidden border-b border-slate-800"
       style={{ backgroundColor: "#0B0E14", color: "#FFFFFF" }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16 sm:pt-36 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-6 space-y-6 min-w-0">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#EE7E0E]/35 bg-[#EE7E0E]/10 text-xs font-medium text-[#FDBA74]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#EE7E0E]" />
             Vidhwan Labs Learning &amp; Coaching Platform
@@ -127,9 +129,9 @@ export function HeroBanner() {
         </div>
 
         {/* Live Product Preview */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 min-w-0">
           <div
-            className="rounded-[var(--radius-lg)] border border-slate-800 p-5 sm:p-6 shadow-2xl"
+            className="rounded-[var(--radius-lg)] border border-slate-800 p-4 sm:p-6 shadow-2xl min-w-0"
             style={{ backgroundColor: "#141923" }}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
@@ -158,28 +160,25 @@ export function HeroBanner() {
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-[140px_1fr] gap-5 items-center py-5">
+            <div className="grid sm:grid-cols-[150px_1fr] gap-5 items-center py-5">
               <div className="flex flex-col items-center justify-center p-4 rounded-[var(--radius-md)] bg-[#0B0E14] border border-slate-800">
-                <div className="text-[11px] text-slate-400 mb-1">{pack.labels.score_name}</div>
+                <div className="text-[11px] text-slate-400 mb-1">Curriculum Scope</div>
                 <div className="font-display text-3xl font-bold" style={{ color: pack.accent_color }}>
-                  {typeof data.score === "number" ? `${data.score}%` : data.score}
+                  {data.scopeMetric}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1 text-center">{data.streak}</div>
+                <div className="text-[11px] text-slate-400 mt-1 text-center">{data.scopeLabel}</div>
               </div>
 
-              <div className="space-y-2.5">
-                {data.bars.map((b) => (
-                  <div key={b.id}>
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-300">{b.label}</span>
-                      <span className="font-mono text-slate-400">{b.value}%</span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-300"
-                        style={{ width: `${b.value}%`, background: pack.accent_color }}
-                      />
-                    </div>
+              <div className="space-y-2.5 min-w-0">
+                {data.tracks.map((t) => (
+                  <div
+                    key={t.id}
+                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-[var(--radius-sm)] bg-[#0B0E14] border border-slate-800/80 text-xs min-w-0"
+                  >
+                    <span className="text-slate-200 truncate min-w-0">{t.label}</span>
+                    <span className="font-mono text-[11px] shrink-0" style={{ color: pack.accent_color }}>
+                      {t.detail}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -464,15 +463,14 @@ export function AICoachingAndAnalyticsSection() {
               Inspect weighted readiness, per-subject attempt volume, and confidence levels without punitive streak resets or public class shaming.
             </p>
 
-            <div className="grid sm:grid-cols-[120px_1fr] gap-5 items-center mt-6 p-4 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)]">
-              <ProgressRing value={74} size={104} label="Readiness" />
-              <MasteryBarChart
-                items={[
-                  { id: "cs_dsa", label: "DSA & Algorithms", value: 82 },
-                  { id: "cs_dbms", label: "DBMS", value: 78 },
-                  { id: "cs_os", label: "Operating Systems", value: 64 },
-                ]}
-              />
+            <div className="mt-6 p-4 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-[var(--ink)]">
+                <span>Live Telemetry Sync</span>
+                <span className="text-[11px] text-[var(--accent)]">PostgreSQL + FastAPI</span>
+              </div>
+              <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
+                Sign in to view your actual readiness score, per-subject attempt volume, active days, and adaptive study recommendations computed directly from your submissions.
+              </p>
             </div>
           </div>
 

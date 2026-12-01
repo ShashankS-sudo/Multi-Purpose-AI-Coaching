@@ -49,10 +49,7 @@ function buildHeaders(extra = {}) {
   return headers;
 }
 
-const USE_MOCK_FALLBACK =
-  typeof process !== "undefined"
-    ? process.env.NEXT_PUBLIC_USE_MOCK_FALLBACK !== "false"
-    : true;
+const USE_MOCK_FALLBACK = false;
 
 export async function apiRequest(endpoint, options = {}) {
   const {

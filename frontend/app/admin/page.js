@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ShieldAlert, Building2, Users, BarChart3, Download } from "lucide-react";
+import { ShieldAlert, Building2, Users, BarChart3 } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
 import { useApp } from "@/components/layout/AppProvider";
 import { apiRequest } from "@/lib/apiRequest";
-import { getMock } from "@/lib/mockFallback";
 import { PACKS } from "@/config/packs";
 import { PageHeader, StatCard } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Tabs } from "@/components/ui/Tabs";
 import { DataTable } from "@/components/ui/DataTable";
-import { ProgressBar } from "@/components/ui/Progress";
-import { Dialog } from "@/components/ui/Feedback";
+import { Dialog, EmptyState } from "@/components/ui/Feedback";
 
 const ADMIN_TABS = [
   { id: "overview", label: "Overview" },
@@ -28,24 +26,18 @@ const ADMIN_TABS = [
   { id: "settings", label: "Settings" },
 ];
 
-const SAMPLE_USERS = [
-  { id: "u1", name: "Aarav Sharma", email: "aarav@vidhwan.edu", role: "student", pack: "Placement Engineering", status: "active" },
-  { id: "u2", name: "Meera Nair", email: "meera@cbse.edu", role: "teacher", pack: "School Revision", status: "active" },
-  { id: "u3", name: "Rohan Iyer", email: "rohan@vidhwan.edu", role: "student", pack: "Placement Engineering", status: "active" },
-  { id: "u4", name: "Ananya Rao", email: "ananya@skilling.org", role: "student", pack: "Adult English", status: "active" },
-];
-
 export default function AdminPage() {
-  const { userRole, switchRole, notify } = useApp();
+  const { userRole, switchRole, isAuthenticated } = useApp();
   const [tab, setTab] = useState("overview");
-  const [usage, setUsage] = useState(null);
   const [teacherData, setTeacherData] = useState(null);
   const [selectedRecord, setSelectedRecord] = useState(null);
 
   useEffect(() => {
-    setUsage(getMock("/api/admin/usage"));
-    apiRequest("/api/school/teacher-dashboard").then(setTeacherData).catch(() => {});
-  }, []);
+    if (!isAuthenticated) return;
+    apiRequest("/api/school/teacher-dashboard", { skipCache: true })
+      .then(setTeacherData)
+      .catch(() => setTeacherData(null));
+  }, [isAuthenticated]);
 
   const authorized = userRole === "admin" || userRole === "teacher";
 
@@ -60,11 +52,11 @@ export default function AdminPage() {
             Admin &amp; Institutional Access Restricted
           </h1>
           <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
-            Your active RBAC role is <strong className="text-[var(--ink)]">{userRole}</strong>. Switch to an Admin or Teacher role in Profile Settings (or test below) to review cohort &amp; tenant management screens.
+            Your active RBAC role is <strong className="text-[var(--ink)]">{userRole}</strong>. Switch to an Admin or Teacher role in Profile Settings to inspect cohort and school telemetry.
           </p>
           <div className="flex justify-center gap-2">
             <Button size="sm" variant="primary" onClick={() => switchRole("admin")}>
-              Preview Admin Role
+              Switch to Admin Role
             </Button>
           </div>
         </div>
@@ -72,24 +64,16 @@ export default function AdminPage() {
     );
   }
 
-  const tenants = usage?.tenants || [];
+  const strugglingTopics = teacherData?.struggling_topics || [];
+  const totalStudents = teacherData?.student_count ?? 0;
 
   return (
     <AppShell>
       <div className="space-y-6">
         <PageHeader
-          badge={<Badge tone="warning" showIcon>RBAC Protected · Integration Boundary Ready</Badge>}
+          badge={<Badge tone="warning" showIcon>RBAC Protected · Live API Only</Badge>}
           title="Institutional &amp; Admin Console"
-          subtitle="Manage tenant institutions, learner cohorts, learning packs, and platform analytics."
-          actions={
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() => notify("CSV summary exported cleanly.", "success")}
-            >
-              <Download className="w-3.5 h-3.5" /> Export Report
-            </Button>
-          }
+          subtitle="Monitor live school telemetry and manage configured Vidhwan learning packs."
         />
 
         <div className="overflow-x-auto pb-1">
@@ -97,59 +81,48 @@ export default function AdminPage() {
         </div>
 
         <div className="p-3 rounded-[var(--radius-md)] bg-[var(--paper-raised)] border border-[var(--line)] text-xs text-[var(--ink-soft)]">
-          API Boundary Note: <code className="font-mono">/api/school/teacher-dashboard</code> reads live PostgreSQL class mastery, while full institutional CRUD endpoints (<code className="font-mono">/api/admin/*</code>) use typed integration boundaries awaiting backend admin routes.
+          Backend Integration Status: <code className="font-mono">/api/school/teacher-dashboard</code> is live; institutional tenant &amp; user directory routes (<code className="font-mono">/api/admin/*</code>) are not yet configured in the FastAPI backend.
         </div>
 
         {tab === "overview" && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard label="Active Tenants" value={tenants.length} icon={Building2} />
-              <StatCard label="Tracked Learners" value="824" icon={Users} toneColor="var(--signal)" />
-              <StatCard label="Question Bank" value="760+" icon={BarChart3} toneColor="#EE7E0E" />
-              <StatCard label="School Weak Topics" value={(teacherData?.struggling_topics || []).length} icon={ShieldAlert} toneColor="var(--danger)" />
+              <StatCard label="Configured Packs" value={Object.keys(PACKS).length} icon={Building2} />
+              <StatCard label="School Learners" value={totalStudents} icon={Users} toneColor="var(--signal)" />
+              <StatCard label="Struggling Topics" value={strugglingTopics.length} icon={ShieldAlert} toneColor="var(--danger)" />
+              <StatCard label="Curriculum Items" value="760+" icon={BarChart3} toneColor="#EE7E0E" />
             </div>
 
             <div className="surface p-5 space-y-4">
-              <h2 className="text-sm font-semibold text-[var(--ink)]">Tenant AI Quota Consumption</h2>
-              {tenants.map((t) => (
-                <ProgressBar
-                  key={t.id}
-                  label={`${t.name} (${t.ai_calls_today} / ${t.quota} calls)`}
-                  value={Math.round((t.ai_calls_today / t.quota) * 100)}
+              <h2 className="text-sm font-semibold text-[var(--ink)]">Live School Mastery Gaps (/api/school/teacher-dashboard)</h2>
+              {strugglingTopics.length === 0 ? (
+                <EmptyState
+                  title="No struggling topics reported"
+                  description="School class mastery gaps from PostgreSQL will appear here as learners submit CBSE revision attempts."
                 />
-              ))}
+              ) : (
+                <DataTable
+                  columns={[
+                    { key: "topic_name", label: "Topic" },
+                    { key: "avg_mastery", label: "Average Mastery" },
+                    { key: "attempts", label: "Attempts" },
+                  ]}
+                  rows={strugglingTopics}
+                  searchKeys={["topic_name"]}
+                  onRowClick={(row) => setSelectedRecord(row)}
+                />
+              )}
             </div>
           </div>
         )}
 
-        {(tab === "institutions" || tab === "analytics" || tab === "reports") && (
-          <DataTable
-            columns={[
-              { key: "name", label: "Institution" },
-              { key: "pack", label: "Default Pack" },
-              { key: "users", label: "Learners" },
-              { key: "active_7d", label: "Active (7d)" },
-              { key: "status", label: "Status", render: (r) => <Badge tone="success">{r.status}</Badge> },
-            ]}
-            rows={tenants}
-            searchKeys={["name", "pack"]}
-            onRowClick={(row) => setSelectedRecord(row)}
-          />
-        )}
-
-        {(tab === "users" || tab === "students") && (
-          <DataTable
-            columns={[
-              { key: "name", label: "Name" },
-              { key: "email", label: "Email" },
-              { key: "role", label: "Role", render: (r) => <Badge tone="accent">{r.role}</Badge> },
-              { key: "pack", label: "Track" },
-              { key: "status", label: "Status", render: (r) => <Badge tone="success">{r.status}</Badge> },
-            ]}
-            rows={tab === "students" ? SAMPLE_USERS.filter((u) => u.role === "student") : SAMPLE_USERS}
-            searchKeys={["name", "email", "pack"]}
-            onRowClick={(row) => setSelectedRecord(row)}
-          />
+        {(tab === "institutions" || tab === "users" || tab === "students" || tab === "analytics" || tab === "reports") && (
+          <div className="surface p-6">
+            <EmptyState
+              title="Backend /api/admin/* endpoint not connected"
+              description="No mock user or institution rows are displayed. Add institutional CRUD endpoints in FastAPI to populate this live table."
+            />
+          </div>
         )}
 
         {(tab === "packs" || tab === "content" || tab === "assessments" || tab === "settings") && (
@@ -169,7 +142,7 @@ export default function AdminPage() {
         <Dialog
           open={Boolean(selectedRecord)}
           onClose={() => setSelectedRecord(null)}
-          title={selectedRecord?.name || "Record Detail"}
+          title={selectedRecord?.topic_name || "Record Detail"}
         >
           <pre className="text-xs font-mono bg-[var(--paper)] p-3 rounded border border-[var(--line)] overflow-x-auto">
             {JSON.stringify(selectedRecord, null, 2)}
