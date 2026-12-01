@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Play, Send, Lightbulb, Terminal, Clock, ShieldCheck } from "lucide-react";
+import { Play, Send, Lightbulb, Terminal, Clock, ShieldCheck, Unlock, Sparkles } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
 import { apiRequest } from "@/lib/apiRequest";
 import { PageHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { LoadingSkeleton } from "@/components/ui/Feedback";
+import TutorChatbot from "@/components/tutor/TutorChatbot";
 
 const LANGS = [
   { key: "python", label: "Python 3" },
@@ -25,6 +26,10 @@ export default function CodingPage() {
   const [runResult, setRunResult] = useState(null);
   const [hintLevel, setHintLevel] = useState(0);
   const [hintText, setHintText] = useState("");
+  const [solutionCode, setSolutionCode] = useState(null);
+  const [reviewResult, setReviewResult] = useState(null);
+  const [reviewing, setReviewing] = useState(false);
+  const [actionError, setActionError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -48,6 +53,9 @@ export default function CodingPage() {
     setRunResult(null);
     setHintLevel(0);
     setHintText("");
+    setSolutionCode(null);
+    setReviewResult(null);
+    setActionError("");
   }
 
   function switchLang(next) {
@@ -111,6 +119,56 @@ export default function CodingPage() {
     }
   }
 
+  async function unlockSolution() {
+    if (!problem) return;
+    setActionError("");
+    try {
+      const res = await apiRequest("/api/coding/unlock-solution", {
+        method: "POST",
+        allowMock: false,
+        body: { problem_id: problem.id },
+      });
+      setSolutionCode(res?.solution_code || {});
+    } catch (err) {
+      setActionError(
+        err?.status === 401
+          ? "Sign in via OTP to unlock verified solutions."
+          : err?.message || "Unlock Level 3 hints or pass all test cases first."
+      );
+    }
+  }
+
+  async function requestReview() {
+    if (!problem || !runResult || reviewing) return;
+    setReviewing(true);
+    setActionError("");
+    try {
+      const res = await apiRequest("/api/coding/review", {
+        method: "POST",
+        allowMock: false,
+        body: {
+          problem_id: problem.id,
+          language,
+          code,
+          status: runResult.status || "Executed",
+          tests_passed: runResult.passed ?? 0,
+          tests_total: runResult.total ?? 0,
+        },
+      });
+      setReviewResult(res);
+    } catch (err) {
+      setActionError(
+        err?.status === 401
+          ? "Sign in via OTP to run AI code reviews."
+          : err?.message || "AI code review temporarily unavailable."
+      );
+    } finally {
+      setReviewing(false);
+    }
+  }
+
+  const canUnlockSolution = hintLevel >= 3 || runResult?.status === "Accepted";
+
   return (
     <AppShell>
       <div className="space-y-5">
@@ -173,16 +231,32 @@ export default function CodingPage() {
                 ))}
               </div>
 
-              <div className="p-4 rounded-[var(--radius-md)] bg-[var(--accent-soft)] space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="p-4 rounded-none bg-[var(--accent-soft)] border border-[var(--line)] space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5">
                     <Lightbulb className="w-3.5 h-3.5 text-[var(--accent)]" /> Socratic Hints ({hintLevel}/3)
                   </span>
-                  <Button size="sm" variant="secondary" disabled={hintLevel >= 3} onClick={requestHint}>
-                    {hintLevel >= 3 ? "Max Unlocked" : `Unlock Hint ${hintLevel + 1}`}
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Button size="sm" variant="secondary" disabled={hintLevel >= 3} onClick={requestHint}>
+                      {hintLevel >= 3 ? "Max Unlocked" : `Unlock Hint ${hintLevel + 1}`}
+                    </Button>
+                    <Button size="sm" variant="secondary" disabled={!canUnlockSolution} onClick={unlockSolution}>
+                      <Unlock className="w-3.5 h-3.5" /> Unlock Solution
+                    </Button>
+                  </div>
                 </div>
                 {hintText && <p className="text-xs text-[var(--ink)] leading-relaxed">{hintText}</p>}
+                {actionError && <p className="text-xs text-[var(--danger)]">{actionError}</p>}
+                {solutionCode && (
+                  <div className="pt-2 space-y-1.5">
+                    <div className="text-[11px] font-semibold text-[var(--signal)]">
+                      Reference Solution ({language})
+                    </div>
+                    <pre className="p-3 rounded-none bg-[#15283A] text-[#D8E3EB] text-xs font-mono overflow-x-auto whitespace-pre">
+                      {solutionCode[language] || solutionCode.python || JSON.stringify(solutionCode, null, 2)}
+                    </pre>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -219,12 +293,15 @@ export default function CodingPage() {
                   <div className="text-xs text-[var(--ink-soft)] inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" /> Time Limit: 1000ms
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <Button size="sm" variant="secondary" loading={running} onClick={() => execute("sample")}>
                       <Play className="w-3.5 h-3.5" /> Run Sample
                     </Button>
                     <Button size="sm" variant="brand" loading={running} onClick={() => execute("submit")}>
                       <Send className="w-3.5 h-3.5" /> Submit Solution
+                    </Button>
+                    <Button size="sm" variant="secondary" disabled={!runResult} loading={reviewing} onClick={requestReview}>
+                      <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" /> AI Code Review
                     </Button>
                   </div>
                 </div>
@@ -271,8 +348,34 @@ export default function CodingPage() {
                       ))}
                     </div>
                   )}
+
+                  {reviewResult && (
+                    <div className="p-3.5 rounded-none bg-[var(--paper)] border border-[var(--ink)] text-xs space-y-1.5">
+                      <div className="font-semibold text-[var(--ink)] inline-flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" /> AI Code Review
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge tone="accent" className="tnum">Time: {reviewResult.time_complexity}</Badge>
+                        <Badge tone="neutral" className="tnum">Space: {reviewResult.space_complexity}</Badge>
+                      </div>
+                      <p className="text-[var(--ink)]">{reviewResult.diagnosis}</p>
+                      <p className="text-[var(--signal)] font-medium">Next step: {reviewResult.next_step}</p>
+                    </div>
+                  )}
                 </div>
               )}
+
+              <TutorChatbot
+                mode="coding"
+                itemId={problem.id}
+                itemTitle={problem.title}
+                itemSubtitle={`${problem.node_id} · ${problem.difficulty}`}
+                codingContext={{
+                  language,
+                  code,
+                  solved: runResult?.status === "Accepted",
+                }}
+              />
             </div>
           </div>
         )}

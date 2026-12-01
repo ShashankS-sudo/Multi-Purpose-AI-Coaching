@@ -4,7 +4,7 @@ import { useState } from "react";
 import { UploadCloud, FileText, Download, Trash2 } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
 import { useApp } from "@/components/layout/AppProvider";
-import { apiRequest } from "@/lib/apiRequest";
+import { apiRequest, resolveBackendUrl } from "@/lib/apiRequest";
 import { PageHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -113,7 +113,7 @@ export default function ResumePage() {
                   </div>
                   <div className="flex gap-2">
                     {result.download_url && (
-                      <a href={result.download_url} target="_blank" rel="noreferrer">
+                      <a href={resolveBackendUrl(result.download_url)} target="_blank" rel="noreferrer">
                         <Button size="sm" variant="secondary">
                           <Download className="w-3.5 h-3.5" /> Download
                         </Button>
@@ -125,28 +125,96 @@ export default function ResumePage() {
                   </div>
                 </div>
 
-                {["skills", "projects", "education", "gaps", "suggestions"].map((key) => {
-                  const val = result[key] ?? result?.parsed?.[key];
-                  if (!val) return null;
+                {(() => {
+                  const analysis = result?.analysis || result;
+                  const ats = analysis?.ats_checks;
+                  const fields = [
+                    { key: "summary", label: "Summary" },
+                    { key: "extracted_skills", label: "Extracted Skills" },
+                    { key: "projects_detected", label: "Projects Detected" },
+                    { key: "strengths", label: "Strengths" },
+                    { key: "priority_fixes", label: "Priority Fixes" },
+                    { key: "ats_warnings", label: "ATS Warnings" },
+                  ];
                   return (
-                    <div key={key} className="space-y-1">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
-                        {key}
-                      </div>
-                      <div className="text-sm text-[var(--ink)]">
-                        {Array.isArray(val) ? (
+                    <div className="space-y-4">
+                      {ats && (
+                        <div className="grid sm:grid-cols-3 gap-2.5">
+                          <div className="p-3 rounded-none bg-[var(--paper)] border border-[var(--line)] text-xs">
+                            <div className="text-[var(--ink-soft)]">Length</div>
+                            <div className="font-semibold text-[var(--ink)] tnum">
+                              {ats.word_count ?? 0} words · {ats.page_count ?? 1} page(s)
+                            </div>
+                          </div>
+                          <div className="p-3 rounded-none bg-[var(--paper)] border border-[var(--line)] text-xs">
+                            <div className="text-[var(--ink-soft)]">Quantified Metrics</div>
+                            <div className="font-semibold text-[var(--ink)] tnum">
+                              {ats.quantified_metrics_count ?? 0} detected
+                            </div>
+                          </div>
+                          <div className="p-3 rounded-none bg-[var(--paper)] border border-[var(--line)] text-xs">
+                            <div className="text-[var(--ink-soft)]">JD Alignment</div>
+                            <div className="font-semibold text-[var(--ink)] tnum">
+                              {ats.jd_alignment_pct !== null && ats.jd_alignment_pct !== undefined
+                                ? `${ats.jd_alignment_pct}%`
+                                : "No JD provided"}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {ats?.jd_missing_keywords?.length > 0 && (
+                        <div className="space-y-1">
+                          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                            Missing JD Keywords
+                          </div>
                           <div className="flex flex-wrap gap-1.5">
-                            {val.map((item, idx) => (
-                              <Badge key={idx} tone="neutral">{String(item)}</Badge>
+                            {ats.jd_missing_keywords.map((kw, idx) => (
+                              <Badge key={idx} tone="warning">{kw}</Badge>
                             ))}
                           </div>
-                        ) : (
-                          String(val)
-                        )}
-                      </div>
+                        </div>
+                      )}
+
+                      {fields.map(({ key, label }) => {
+                        const val = analysis?.[key] ?? result?.[key];
+                        if (!val || (Array.isArray(val) && val.length === 0)) return null;
+                        return (
+                          <div key={key} className="space-y-1">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                              {label}
+                            </div>
+                            <div className="text-sm text-[var(--ink)]">
+                              {Array.isArray(val) ? (
+                                <div className="flex flex-wrap gap-1.5">
+                                  {val.map((item, idx) => (
+                                    <Badge key={idx} tone="neutral">{String(item)}</Badge>
+                                  ))}
+                                </div>
+                              ) : (
+                                String(val)
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+
+                      {Array.isArray(analysis?.bullet_rewrites) && analysis.bullet_rewrites.length > 0 && (
+                        <div className="space-y-2">
+                          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                            Suggested Bullet Rewrites
+                          </div>
+                          {analysis.bullet_rewrites.map((bw, idx) => (
+                            <div key={idx} className="p-3 rounded-none bg-[var(--paper)] border border-[var(--line)] text-xs space-y-1">
+                              {bw.original && <div className="text-[var(--ink-soft)]">Before: {bw.original}</div>}
+                              {bw.improved && <div className="text-[var(--signal)] font-medium">Improved: {bw.improved}</div>}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   );
-                })}
+                })()}
               </div>
             )}
           </div>
