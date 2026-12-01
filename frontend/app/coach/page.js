@@ -149,7 +149,7 @@ export default function CoachPage() {
               <Badge tone="neutral">{activePack.display_name}</Badge>
             </div>
           }
-          title="Vidhwan AI Coach"
+          title="Vidwan AI Coach"
           subtitle="Focused tutoring aligned strictly with your active track and guardrails."
           actions={
             <Button size="sm" variant="secondary" onClick={resetChat}>
@@ -200,7 +200,7 @@ export default function CoachPage() {
                 >
                   <div className="text-[10px] font-semibold uppercase tracking-wider opacity-70 mb-1 flex items-center gap-1">
                     {m.role === "assistant" && <Sparkles className="w-3 h-3 text-[var(--signal)]" />}
-                    {m.role === "user" ? "You" : "Vidhwan Coach"}
+                    {m.role === "user" ? "You" : "Vidwan Coach"}
                   </div>
                   {m.text}
                 </div>

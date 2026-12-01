@@ -25,7 +25,7 @@ const FONT_5X7 = {
 };
 
 const WORDS = [
-  { text: "VIDHWAN", caption: "(01 / 04 · Click matrix or hover to scatter · Structured AI coaching)" },
+  { text: "VIDWAN", caption: "(01 / 04 · Click matrix or hover to scatter · Structured AI coaching)" },
   { text: "LEARN", caption: "(02 / 04 · 400 CS MCQs · 300 Aptitude · 60 CBSE Maths questions)" },
   { text: "PRACTISE", caption: "(03 / 04 · Isolated Python, Java, C & C++ sandbox + Socratic hints)" },
   { text: "PROGRESS", caption: "(04 / 04 · Live readiness & adaptive mastery synced to PostgreSQL)" },
@@ -227,7 +227,7 @@ export default function HeroPixelCanvas() {
   }, []);
 
   return (
-    <figure className="mt-6">
+    <figure className="mt-3">
       <canvas
         ref={canvasRef}
         onClick={() => canvasRef.current?._triggerCycle?.()}
@@ -239,11 +239,11 @@ export default function HeroPixelCanvas() {
           pointerRef.current = { x: -9999, y: -9999 };
         }}
         className="w-full block border border-[var(--line)] cursor-pointer select-none"
-        aria-label="Interactive Vidhwan matrix graphic"
+        aria-label="Interactive Vidwan matrix graphic"
       />
-      <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-soft)] tnum">
+      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-soft)] tnum">
         <span>{WORDS[wordIdx].caption}</span>
-        <span>VIDHWAN LABS · 2026</span>
+        <span>VIDWAN LABS</span>
       </figcaption>
     </figure>
   );

@@ -17,7 +17,7 @@ export default function OverviewPage() {
               Built as one unified system, configured per audience.
             </h1>
             <p className="text-base text-[var(--ink-soft)] max-w-2xl leading-relaxed">
-              Vidhwan combines deterministic server grading, multi-language Sarvam AI support, isolated code execution, and role-based workflows across one maintainable Next.js + FastAPI + PostgreSQL platform.
+              Vidwan combines deterministic server grading, multi-language Sarvam AI support, isolated code execution, and role-based workflows across one maintainable Next.js + FastAPI + PostgreSQL platform.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link href="/dashboard">

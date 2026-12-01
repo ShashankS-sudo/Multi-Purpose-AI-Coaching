@@ -47,7 +47,7 @@ const PROGRAMME_COLUMNS = [
 
 const FAQ_ITEMS = [
   {
-    q: "(01) How does Vidhwan protect school learners & prevent cheating?",
+    q: "(01) How does Vidwan protect school learners & prevent cheating?",
     a: "School Revision enforces the minor_safe guard profile: strict off-topic refusal, zero public peer rankings, and Socratic multi-level hints instead of exposing final answers immediately.",
   },
   {
@@ -109,14 +109,14 @@ export function HeroBanner() {
   return (
     <section
       id="hero"
-      className="pt-28 pb-12 sm:pt-32 sm:pb-16 border-b border-[var(--ink)]"
+      className="pt-5 pb-10 sm:pt-6 sm:pb-12 border-b border-[var(--ink)]"
       style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
     >
       <div className="v-grid">
         {/* Top Metadata Row */}
         <div className="col-span-full grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
           <div className="sm:col-span-5 text-sm sm:text-base font-medium leading-snug">
-            <div>Vidhwan Labs</div>
+            <div>Vidwan Labs</div>
             <div className="text-[var(--ink-soft)]">AI Learning &amp; Coaching Workspace</div>
           </div>
 
@@ -138,14 +138,14 @@ export function HeroBanner() {
         </div>
 
         {/* Bottom Split Typographic Statement */}
-        <div className="col-span-full mt-10 pt-8 border-t border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div className="col-span-full mt-8 pt-6 border-t border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-2 text-xs font-medium text-[var(--ink-soft)]">
             (Overview)
           </div>
 
           <div className="lg:col-span-7 space-y-1 t-lead text-[var(--ink)] min-w-0">
             <h1 className="sr-only">
-              Learn with purpose. Practise with intelligence. Progress with Vidhwan.
+              Learn with purpose. Practise with intelligence. Progress with Vidwan.
             </h1>
             <div className="flex flex-wrap justify-between gap-x-6 border-b border-[var(--line)] pb-2">
               <span>Learn with purpose.</span>
@@ -153,7 +153,7 @@ export function HeroBanner() {
             </div>
             <div className="flex flex-wrap justify-between gap-x-6 pt-1">
               <span>Structured modules,</span>
-              <span className="text-[var(--signal)] font-semibold">Progress with Vidhwan.</span>
+              <span className="text-[var(--signal)] font-semibold">Progress with Vidwan.</span>
             </div>
           </div>
 
@@ -190,7 +190,7 @@ export function PlatformIntroduction() {
 
         <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
           <p className="lg:col-start-4 lg:col-span-4 text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
-            Rather than fragmenting quizzes, coding sandboxes, spoken language drills, and AI guidance across disconnected tools, Vidhwan adapts a single PostgreSQL mastery graph to each learner profile.
+            Rather than fragmenting quizzes, coding sandboxes, spoken language drills, and AI guidance across disconnected tools, Vidwan adapts a single PostgreSQL mastery graph to each learner profile.
           </p>
           <p className="lg:col-span-5 text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
             Sign in with OTP verification to unlock adaptive daily schedules, Socratic coding hints, rubric-graded interviews, ATS resume checks, and minor-safe CBSE Maths tutoring.

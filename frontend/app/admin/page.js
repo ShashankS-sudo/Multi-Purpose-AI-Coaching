@@ -73,7 +73,7 @@ export default function AdminPage() {
         <PageHeader
           badge={<Badge tone="warning" showIcon>RBAC Protected · Live API Only</Badge>}
           title="Institutional &amp; Admin Console"
-          subtitle="Monitor live school telemetry and manage configured Vidhwan learning packs."
+          subtitle="Monitor live school telemetry and manage configured Vidwan learning packs."
         />
 
         <div className="overflow-x-auto pb-1">

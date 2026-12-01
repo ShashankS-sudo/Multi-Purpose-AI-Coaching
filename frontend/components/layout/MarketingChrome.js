@@ -136,7 +136,7 @@ export function MarketingFooter() {
         <div>
           <VidhwanLogo theme="dark" size={32} />
           <p className="text-xs text-[#B9C7D2] mt-4 leading-relaxed max-w-xs">
-            Structured Swiss-grid learning, isolated code sandboxes, and minor-safe AI coaching by Vidhwan Labs.
+            Structured Swiss-grid learning, isolated code sandboxes, and minor-safe AI coaching by Vidwan Labs.
           </p>
         </div>
 
@@ -153,7 +153,7 @@ export function MarketingFooter() {
         <div className="space-y-2.5">
           <h3 className="text-xs font-semibold text-[#A4B8C5]">(Company)</h3>
           <ul className="space-y-2 text-xs text-white">
-            <li><Link href="/about" className="u-anim">About Vidhwan</Link></li>
+            <li><Link href="/about" className="u-anim">About Vidwan</Link></li>
             <li><Link href="/contact" className="u-anim">Contact</Link></li>
             <li><Link href="/coach" className="u-anim">AI Coach</Link></li>
             <li><Link href="/admin" className="u-anim">Institutional Console</Link></li>
@@ -173,7 +173,7 @@ export function MarketingFooter() {
 
       <div className="border-t border-white/15 px-4 sm:px-7 py-4">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#A4B8C5] tnum">
-          <span>© 2026 Vidhwan Labs · Live PostgreSQL Telemetry</span>
+          <span>Vidwan Labs · Live PostgreSQL Telemetry</span>
           <span>PLACEMENT · SCHOOL REVISION · ADULT ENGLISH</span>
         </div>
       </div>

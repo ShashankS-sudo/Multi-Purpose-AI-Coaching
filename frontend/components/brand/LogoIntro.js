@@ -72,7 +72,7 @@ export default function LogoIntro({ onComplete }) {
   return (
     <div
       role="dialog"
-      aria-label="Vidhwan Labs Brand Introduction"
+      aria-label="Vidwan Labs Brand Introduction"
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 transition-opacity duration-500"
       style={{
         backgroundColor: "#0B0E14",
@@ -162,7 +162,7 @@ export default function LogoIntro({ onComplete }) {
           }}
         >
           <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Vidhwan <span style={{ color: "#EE7E0E" }}>Labs</span>
+            Vidwan <span style={{ color: "#EE7E0E" }}>Labs</span>
           </div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-slate-400 mt-1.5">
             Learn · Practise · Progress

@@ -2,9 +2,9 @@ import "./globals.css";
 import { AppProvider } from "@/components/layout/AppProvider";
 
 export const metadata = {
-  title: "VidhwanLab · Intelligent Learning & AI Coaching Platform",
+  title: "VidwanLab · Intelligent Learning & AI Coaching Platform",
   description:
-    "Vidhwan Labs brings structured learning, deterministic practice, coding sandboxes, and safety-guarded AI coaching together in one workspace.",
+    "Vidwan Labs brings structured learning, deterministic practice, coding sandboxes, and safety-guarded AI coaching together in one workspace.",
 };
 
 export default function RootLayout({ children }) {
