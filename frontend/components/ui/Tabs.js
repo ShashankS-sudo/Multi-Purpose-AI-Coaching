@@ -7,7 +7,7 @@ export function Tabs({ items = [], activeId, onChange, className = "" }) {
   return (
     <div
       role="tablist"
-      className={`inline-flex flex-wrap gap-1 p-1 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] ${className}`}
+      className={`inline-flex flex-wrap border border-[var(--ink)] bg-[var(--paper-raised)] ${className}`}
     >
       {items.map((tab) => {
         const active = tab.id === activeId;
@@ -18,10 +18,10 @@ export function Tabs({ items = [], activeId, onChange, className = "" }) {
             type="button"
             aria-selected={active}
             onClick={() => onChange(tab.id)}
-            className={`px-3 py-1.5 rounded-[var(--radius-sm)] text-xs font-medium transition-colors cursor-pointer ${
+            className={`px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer border-r border-[var(--line)] last:border-r-0 ${
               active
-                ? "bg-[var(--paper-raised)] text-[var(--ink)] shadow-xs border border-[var(--line)]"
-                : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                ? "bg-[var(--ink)] text-white"
+                : "text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--paper)]"
             }`}
           >
             {tab.label}

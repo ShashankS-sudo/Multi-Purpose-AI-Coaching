@@ -5,10 +5,10 @@ import { ArrowRight } from "lucide-react";
 
 export function PageHeader({ title, subtitle, badge, actions, className = "" }) {
   return (
-    <div className={`flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[var(--line)] ${className}`}>
+    <div className={`flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[var(--ink)] ${className}`}>
       <div>
-        {badge && <div className="mb-1.5">{badge}</div>}
-        <h1 className="font-display text-2xl sm:text-[28px] font-bold text-[var(--ink)] leading-tight">
+        {badge && <div className="mb-1.5 text-xs font-medium text-[var(--ink-soft)]">{badge}</div>}
+        <h1 className="font-display text-2xl sm:text-[32px] font-semibold tracking-tight text-[var(--ink)] leading-tight">
           {title}
         </h1>
         {subtitle && (
@@ -24,10 +24,10 @@ export function StatCard({ label, value, meta, icon: Icon, toneColor = "var(--ac
   return (
     <div className="surface p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-xs font-medium text-[var(--ink-soft)]">{label}</span>
+        <span className="text-xs font-medium text-[var(--ink-soft)]">({label})</span>
         {Icon && <Icon className="w-4 h-4 shrink-0" style={{ color: toneColor }} />}
       </div>
-      <div className="font-display text-2xl font-bold text-[var(--ink)]">{value}</div>
+      <div className="font-display text-2xl sm:text-3xl font-semibold tnum text-[var(--ink)]">{value}</div>
       {meta && <div className="text-xs text-[var(--ink-soft)] mt-1">{meta}</div>}
     </div>
   );
@@ -37,19 +37,19 @@ export function ActivityCard({ title, description, href, icon: Icon, tag, accent
   return (
     <Link
       href={href}
-      className="surface p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent)] transition-colors group"
+      className="surface p-5 flex flex-col justify-between gap-4 hover:border-[var(--ink)] transition-colors group"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
           <span
-            className="w-9 h-9 rounded-[var(--radius-md)] inline-flex items-center justify-center"
+            className="w-9 h-9 rounded-none inline-flex items-center justify-center"
             style={{ background: "var(--paper)", color: accent, border: "1px solid var(--line)" }}
           >
             {Icon && <Icon className="w-4 h-4" />}
           </span>
           {tag && (
-            <span className="text-[11px] font-medium text-[var(--ink-soft)] px-2 py-0.5 rounded-full bg-[var(--paper)] border border-[var(--line)]">
-              {tag}
+            <span className="text-[11px] font-medium text-[var(--ink-soft)] px-2 py-0.5 rounded-none bg-[var(--paper)] border border-[var(--line)]">
+              ({tag})
             </span>
           )}
         </div>

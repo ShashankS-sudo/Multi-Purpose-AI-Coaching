@@ -2,205 +2,169 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BrainCircuit,
-  Code2,
-  Languages,
-  ShieldCheck,
-  MessagesSquare,
-  FileText,
-  CheckCircle2,
-  TrendingUp,
-  Lock,
-  Sparkles,
-  Play,
-  Layers,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, Minus } from "lucide-react";
+import HeroPixelCanvas from "@/components/marketing/HeroPixelCanvas";
 import { VidhwanLogo } from "@/components/brand/VidhwanLogo";
-import { PACKS, RUNNABLE_PACKS, SAFETY_PROFILES } from "@/config/packs";
+import { PACKS, SAFETY_PROFILES } from "@/config/packs";
 import { useApp } from "@/components/layout/AppProvider";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 
-const HERO_PREVIEWS = {
-  placement_engineering: {
-    scopeMetric: "760+",
-    scopeLabel: "Seeded items & tasks",
-    subtitle: "CS MCQs · Aptitude · Coding · Interview",
-    tracks: [
-      { id: "cs", label: "CS Core (DSA, DAA, OS, DBMS, CN, OOP)", detail: "400 MCQs" },
-      { id: "apt", label: "Quant, Logical & Verbal Aptitude", detail: "300 Qs" },
-      { id: "coding", label: "Python, Java, C & C++ Sandbox", detail: "60 Problems" },
-      { id: "interview", label: "Mock Interviews & Resume Review", detail: "AI Rubrics" },
+const PROGRAMME_COLUMNS = [
+  {
+    num: "01",
+    title: "Placement Engineering",
+    meta: "Track #2876B9 · Undergraduate & Final Year",
+    items: [
+      { id: "dsa", code: "CS-01", title: "400 CS Core MCQs (DSA, DAA, OS, DBMS, CN, OOP)", meta: "Adaptive Quiz · Step-by-Step Hints", href: "/aptitude", hoverBg: "#2876B9", hoverFg: "#FFFFFF" },
+      { id: "apt", code: "AP-02", title: "300 Quant, Logical & Verbal Aptitude Drills", meta: "Timed Mode · Accuracy Breakdown", href: "/aptitude", hoverBg: "#2876B9", hoverFg: "#FFFFFF" },
+      { id: "code", code: "CD-03", title: "60 Coding Tasks in Python, Java, C & C++", meta: "Isolated Server Runner · Socratic Hints", href: "/coding", hoverBg: "#2876B9", hoverFg: "#FFFFFF" },
+      { id: "int", code: "IN-04", title: "Technical Mock Interviews & Resume Intelligence", meta: "0–5 Rubric Scoring · ATS Check", href: "/interview", hoverBg: "#2876B9", hoverFg: "#FFFFFF" },
     ],
-    nextTitle: "Sign in to start Placement Engineering diagnostics",
-    nextHref: "/login",
   },
-  school_revision: {
-    scopeMetric: "60",
-    scopeLabel: "CBSE practice questions",
-    subtitle: "Class 9–10 Maths curriculum · Teacher analytics",
-    tracks: [
-      { id: "quad", label: "Quadratic Equations & Polynomials", detail: "Guided steps" },
-      { id: "trig", label: "Trigonometry & Identities", detail: "Concept checks" },
-      { id: "tri", label: "Triangles & Geometry", detail: "Adaptive hints" },
-      { id: "stat", label: "Statistics & Probability", detail: "Unit tests" },
+  {
+    num: "02",
+    title: "School Revision",
+    meta: "Track #159C87 · CBSE Class 9–10 · Minor-Safe",
+    items: [
+      { id: "math", code: "SC-01", title: "60 Verified CBSE Class 9–10 Maths Problems", meta: "Quadratics · Trigonometry · Geometry", href: "/aptitude", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
+      { id: "les", code: "SC-02", title: "12 Micro-Lessons with Guided Step Breakdown", meta: "Multilingual Support · Zero Pressure", href: "/practice", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
+      { id: "saf", code: "SC-03", title: "Minor-Safe AI Doubt Tutor (Strictly Scoped)", meta: "Academic Guardrails · Off-Topic Refusal", href: "/coach", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
+      { id: "tch", code: "SC-04", title: "Teacher Class Gap & Cohort Overview", meta: "Live PostgreSQL Topic Analytics", href: "/admin", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
     ],
-    nextTitle: "Sign in to open School Revision workspace",
-    nextHref: "/login",
   },
-  adult_english: {
-    scopeMetric: "11",
-    scopeLabel: "Indian languages active",
-    subtitle: "Sarvam AI bilingual explanations & voice practice",
-    tracks: [
-      { id: "lessons", label: "Everyday Communication Scenarios", detail: "12 Lessons" },
-      { id: "vocab", label: "Practical Vocabulary Deck", detail: "150 Words" },
-      { id: "speech", label: "Pronunciation & Clarity Evaluation", detail: "Voice turns" },
-      { id: "bridge", label: "Regional Language Phrase Bridge", detail: "en-IN + 11" },
+  {
+    num: "03",
+    title: "Adult English",
+    meta: "Track #4A6FA0 · Sarvam Regional Bridge",
+    items: [
+      { id: "eng1", code: "EN-01", title: "12 Real-World Communication Lessons", meta: "Workplace Calls · Greetings · Confidence", href: "/practice", hoverBg: "#4A6FA0", hoverFg: "#FFFFFF" },
+      { id: "eng2", code: "EN-02", title: "150 Practical Vocabulary & Pronunciation Cards", meta: "Slow Audio · Clarity Feedback", href: "/practice", hoverBg: "#4A6FA0", hoverFg: "#FFFFFF" },
+      { id: "eng3", code: "EN-03", title: "11-Language Regional Bridge Translator", meta: "36 States & UTs Mapped via Sarvam AI", href: "/practice", hoverBg: "#4A6FA0", hoverFg: "#FFFFFF" },
+      { id: "eng4", code: "EN-04", title: "Calm Spoken Role-Play & Daily Plan", meta: "No Punitive Streaks · Non-Judgmental", href: "/coach", hoverBg: "#4A6FA0", hoverFg: "#FFFFFF" },
     ],
-    nextTitle: "Sign in to practise Adult English modules",
-    nextHref: "/login",
   },
-};
+];
+
+const FAQ_ITEMS = [
+  {
+    q: "(01) How does Vidhwan protect school learners & prevent cheating?",
+    a: "School Revision enforces the minor_safe guard profile: strict off-topic refusal, zero public peer rankings, and Socratic multi-level hints instead of exposing final answers immediately.",
+  },
+  {
+    q: "(02) Are metrics and code executions real or simulated?",
+    a: "Everything inside the signed-in workspace is live. Quizzes score against backend SQL banks, code runs inside isolated FastAPI/sandbox runners, and dashboards reflect real PostgreSQL attempt counts.",
+  },
+  {
+    q: "(03) Why is a login required before entering workspace modules?",
+    a: "Each submission updates your personal topic mastery, adaptive daily learning plan, and active-day streak in PostgreSQL. Sign in with OTP verification or create a free account to begin.",
+  },
+  {
+    q: "(04) Which Indian regional languages are supported in Spoken English?",
+    a: "Sarvam AI bridges English explanations across 11 Indian languages mapped across 36 States and Union Territories, toggleable anytime between Regional Bridge and Direct English modes.",
+  },
+];
+
+function PackGeometricBand({ color, softColor, variant }) {
+  return (
+    <svg viewBox="0 0 320 96" className="w-full h-24 block shrink-0" aria-hidden="true">
+      <rect width="320" height="96" fill={softColor} />
+      {variant === 0 && (
+        <g fill={color}>
+          <rect x="0" y="0" width="48" height="48" />
+          <rect x="48" y="48" width="48" height="48" />
+          <rect x="144" y="0" width="64" height="32" />
+          <rect x="208" y="32" width="48" height="64" />
+          <rect x="272" y="0" width="48" height="48" />
+        </g>
+      )}
+      {variant === 1 && (
+        <g fill={color}>
+          <rect x="16" y="16" width="80" height="24" />
+          <rect x="16" y="56" width="80" height="24" />
+          <rect x="128" y="0" width="32" height="96" />
+          <rect x="192" y="24" width="112" height="48" />
+        </g>
+      )}
+      {variant === 2 && (
+        <g fill={color}>
+          <rect x="0" y="0" width="96" height="32" />
+          <rect x="96" y="32" width="96" height="32" />
+          <rect x="192" y="64" width="128" height="32" />
+          <rect x="240" y="0" width="32" height="32" />
+        </g>
+      )}
+      {variant === 3 && (
+        <g fill={color}>
+          <rect x="0" y="32" width="32" height="64" />
+          <rect x="64" y="0" width="32" height="64" />
+          <rect x="128" y="32" width="64" height="32" />
+          <rect x="224" y="0" width="48" height="96" />
+        </g>
+      )}
+    </svg>
+  );
+}
 
 export function HeroBanner() {
-  const { switchPack } = useApp();
-  const [packId, setPackId] = useState("placement_engineering");
-  const pack = PACKS[packId] || PACKS.placement_engineering;
-  const data = HERO_PREVIEWS[packId] || HERO_PREVIEWS.placement_engineering;
-
   return (
     <section
-      className="relative overflow-hidden border-b border-white/10"
-      style={{ backgroundColor: "#142D43", color: "#FFFFFF" }}
+      id="hero"
+      className="pt-28 pb-12 sm:pt-32 sm:pb-16 border-b border-[var(--ink)]"
+      style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-32 pb-16 sm:pt-36 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-6 space-y-6 min-w-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#69BBA9]/35 bg-[#69BBA9]/10 text-xs font-medium text-[#A9D7CE]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#69BBA9]" />
-            Vidhwan Labs Learning &amp; Coaching Platform
+      <div className="v-grid">
+        {/* Top Metadata Row */}
+        <div className="col-span-full grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+          <div className="sm:col-span-5 text-sm sm:text-base font-medium leading-snug">
+            <div>Vidhwan Labs</div>
+            <div className="text-[var(--ink-soft)]">AI Learning &amp; Coaching Workspace</div>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-            Learn with purpose.{" "}
-            <span style={{ color: "#82B7B2" }}>Practise with intelligence.</span>{" "}
-            Progress with Vidhwan.
-          </h1>
-
-          <p className="text-base sm:text-lg text-[#B9C7D2] leading-relaxed max-w-xl">
-            Vidhwan brings structured learning, intelligent practice, and personalized AI
-            coaching together in one platform designed to help you move forward with
-            confidence.
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Link href="/register">
-              <Button variant="primary" size="lg">
-                Get Started <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-            <Link href="/overview">
-              <Button
-                variant="secondary"
-                size="lg"
-                className="!bg-[#1B3B56] !text-white !border-white/20 hover:!border-white/40"
-              >
-                Explore Platform
-              </Button>
-            </Link>
+          <div className="sm:col-span-3">
+            <a href="#about" className="u-anim text-xs font-medium text-[var(--ink)]">
+              (About the platform)
+            </a>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800/90 max-w-md text-xs text-slate-400">
-            <div>
-              <div className="font-display text-lg font-bold text-white">760+</div>
-              <div>Verified MCQs</div>
-            </div>
-            <div>
-              <div className="font-display text-lg font-bold text-white">60</div>
-              <div>Coding Problems</div>
-            </div>
-            <div>
-              <div className="font-display text-lg font-bold text-white">11</div>
-              <div>Indian Languages</div>
-            </div>
+          <div className="sm:col-span-4 sm:text-right text-xs font-medium tnum text-[var(--ink)]">
+            <div>400 CS · 300 APTITUDE · 60 CODE</div>
+            <div className="text-[var(--ink-soft)]">11 INDIAN LANGUAGES · LIVE DB SYNC</div>
           </div>
         </div>
 
-        {/* Live Product Preview */}
-        <div className="lg:col-span-6 min-w-0">
-          <div
-            className="rounded-[var(--radius-lg)] border border-white/15 p-4 sm:p-6 shadow-2xl min-w-0"
-            style={{ backgroundColor: "#19364E" }}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
-              <VidhwanLogo theme="dark" size={26} showProductOnly />
-              <div className="flex flex-wrap gap-1.5">
-                {RUNNABLE_PACKS.map((p) => {
-                  const active = p.pack_id === packId;
-                  return (
-                    <button
-                      key={p.pack_id}
-                      type="button"
-                      onClick={() => {
-                        setPackId(p.pack_id);
-                        switchPack(p.pack_id);
-                      }}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"
-                      style={{
-                        background: active ? p.accent_color : "rgba(255,255,255,0.08)",
-                        color: active ? "#FFFFFF" : "#CBD5E1",
-                      }}
-                    >
-                      {p.badge_text}
-                    </button>
-                  );
-                })}
-              </div>
+        {/* Interactive Pixel-Matrix Centerpiece */}
+        <div className="col-span-full">
+          <HeroPixelCanvas />
+        </div>
+
+        {/* Bottom Split Typographic Statement */}
+        <div className="col-span-full mt-10 pt-8 border-t border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-2 text-xs font-medium text-[var(--ink-soft)]">
+            (Overview)
+          </div>
+
+          <div className="lg:col-span-7 space-y-1 t-lead text-[var(--ink)] min-w-0">
+            <h1 className="sr-only">
+              Learn with purpose. Practise with intelligence. Progress with Vidhwan.
+            </h1>
+            <div className="flex flex-wrap justify-between gap-x-6 border-b border-[var(--line)] pb-2">
+              <span>Learn with purpose.</span>
+              <span className="text-[var(--accent)]">Practise with intelligence.</span>
             </div>
-
-            <div className="grid sm:grid-cols-[150px_1fr] gap-5 items-center py-5">
-              <div className="flex flex-col items-center justify-center p-4 rounded-[var(--radius-md)] bg-[#142D43] border border-white/15">
-                <div className="text-[11px] text-[#A4B8C5] mb-1">Curriculum Scope</div>
-                <div className="font-display text-3xl font-bold" style={{ color: "#A9D7CE" }}>
-                  {data.scopeMetric}
-                </div>
-                <div className="text-[11px] text-[#A4B8C5] mt-1 text-center">{data.scopeLabel}</div>
-              </div>
-
-              <div className="space-y-2.5 min-w-0">
-                {data.tracks.map((t) => (
-                  <div
-                    key={t.id}
-                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-[var(--radius-sm)] bg-[#142D43] border border-white/10 text-xs min-w-0"
-                  >
-                    <span className="text-slate-100 truncate min-w-0">{t.label}</span>
-                    <span className="font-mono text-[11px] shrink-0 text-[#82B7B2]">
-                      {t.detail}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <div className="flex flex-wrap justify-between gap-x-6 pt-1">
+              <span>Structured modules,</span>
+              <span className="text-[var(--signal)] font-semibold">Progress with Vidhwan.</span>
             </div>
+          </div>
 
-            <Link
-              href={data.nextHref}
-              onClick={() => switchPack(pack.pack_id)}
-              className="flex items-center justify-between gap-3 p-3.5 rounded-[var(--radius-md)] bg-[#142D43] border border-white/15 hover:border-[#69BBA9]/70 transition-colors"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-8 h-8 rounded-md bg-[#69BBA9]/15 text-[#82B7B2] inline-flex items-center justify-center shrink-0">
-                  <Play className="w-3.5 h-3.5" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-[10px] uppercase tracking-wider text-[#A4B8C5]">
-                    Recommended Next Step
-                  </div>
-                  <div className="text-xs font-medium text-white truncate">{data.nextTitle}</div>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-[#82B7B2] shrink-0" />
+          <div className="lg:col-span-3 flex flex-wrap lg:justify-end items-center gap-3">
+            <Link href="/register">
+              <Button variant="primary" size="md">
+                Get Started <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+            <Link href="/overview" className="u-anim text-xs font-medium text-[var(--ink)] py-2">
+              (Explore)
             </Link>
           </div>
         </div>
@@ -210,51 +174,27 @@ export function HeroBanner() {
 }
 
 export function PlatformIntroduction() {
-  const pillars = [
-    {
-      title: "Structured Roadmaps",
-      body: "Every learner begins with a diagnostic check and receives a daily schedule sized to their available minutes.",
-      icon: Layers,
-    },
-    {
-      title: "Deterministic Assessment",
-      body: "Objective MCQs and coding test suites are verified strictly on PostgreSQL & sandbox runners—never guessed by an LLM.",
-      icon: CheckCircle2,
-    },
-    {
-      title: "Context-Aware AI Coaching",
-      body: "Socratic coding hints, rubric interviews, regional-language explanations, and scope-locked school tutoring.",
-      icon: Sparkles,
-    },
-  ];
   return (
-    <section className="py-16 sm:py-20 bg-[var(--paper-raised)] border-b border-[var(--line)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-10">
-          <Badge tone="brand" className="mb-3">Platform Philosophy</Badge>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[var(--ink)]">
-            One coherent coaching engine. Tailored to every audience.
+    <section
+      id="about"
+      className="v-sec border-b border-[var(--ink)]"
+      style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
+    >
+      <div className="v-grid gap-y-8">
+        <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <p className="lg:col-span-3 text-xs font-medium text-[var(--ink-soft)]">(About)</p>
+          <h2 className="lg:col-span-9 t-h2-ed text-[var(--ink)]">
+            One unified coaching architecture built around structured practice, isolated code verification, and transparent progress.
           </h2>
-          <p className="text-sm sm:text-base text-[var(--ink-soft)] mt-3 leading-relaxed">
-            Instead of shipping fragmented tools, Vidhwan unifies workspace navigation,
-            assessment grading, and safety rules under pack manifests while adapting accents,
-            vocabulary, and coaching prompts automatically.
-          </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5">
-          {pillars.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="surface p-6">
-                <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--accent-soft)] border border-[var(--line)] flex items-center justify-center text-[var(--accent)] mb-4">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-semibold text-[var(--ink)]">{item.title}</h3>
-                <p className="text-sm text-[var(--ink-soft)] mt-2 leading-relaxed">{item.body}</p>
-              </div>
-            );
-          })}
+        <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
+          <p className="lg:col-start-4 lg:col-span-4 text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
+            Rather than fragmenting quizzes, coding sandboxes, spoken language drills, and AI guidance across disconnected tools, Vidhwan adapts a single PostgreSQL mastery graph to each learner profile.
+          </p>
+          <p className="lg:col-span-5 text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
+            Sign in with OTP verification to unlock adaptive daily schedules, Socratic coding hints, rubric-graded interviews, ATS resume checks, and minor-safe CBSE Maths tutoring.
+          </p>
         </div>
       </div>
     </section>
@@ -265,152 +205,84 @@ export function LearningPacksShowcase() {
   const { switchPack } = useApp();
   const list = Object.values(PACKS);
 
+  const stats = [
+    { val: "760+", label: "Verified questions" },
+    { val: "400", label: "CS Core MCQs (8 topics)" },
+    { val: "300", label: "Aptitude drills" },
+    { val: "60", label: "Coding sandbox tasks" },
+    { val: "11", label: "Indian bridge languages" },
+  ];
+
   return (
-    <section className="py-16 sm:py-20 bg-[var(--paper)] border-b border-[var(--line)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div>
-            <Badge tone="accent" className="mb-3">Configurable Learning Packs</Badge>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[var(--ink)]">
-              Dedicated experiences on shared foundations
-            </h2>
+    <section
+      id="tracks"
+      className="v-sec border-b border-white/20"
+      style={{ backgroundColor: "var(--ink)", color: "#FFFFFF" }}
+    >
+      <div className="v-grid gap-y-12">
+        {/* (In numbers) Real Seeded Counts */}
+        <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-white/15">
+          <p className="lg:col-span-2 text-xs font-medium text-[#A4B8C5]">(In numbers)</p>
+          <div className="lg:col-span-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+            {stats.map((s) => (
+              <div key={s.label} className="border-l border-white/20 pl-4 min-w-0">
+                <div className="text-3xl sm:text-4xl font-semibold tnum text-white">{s.val}</div>
+                <div className="text-xs text-[#B9C7D2] mt-1">{s.label}</div>
+              </div>
+            ))}
           </div>
-          <Link href="/learning-packs">
-            <Button variant="secondary" size="sm">
-              Compare all packs <ArrowRight className="w-3.5 h-3.5" />
-            </Button>
-          </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {list.map((p) => {
+        {/* (Tracks) 4 Color-Band Cards */}
+        <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <p className="lg:col-span-3 text-xs font-medium text-[#A4B8C5]">(Learning packs)</p>
+          <div className="lg:col-span-9 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="t-h2-ed text-white max-w-2xl">
+              Four color-coded learning packs sharing one consistent architectural system.
+            </h2>
+            <Link href="/learning-packs" className="u-anim text-xs font-medium text-[#E5EFF8]">
+              (Compare all packs)
+            </Link>
+          </div>
+        </div>
+
+        <div className="col-span-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {list.map((p, idx) => {
             const isGuardrail = p.status === "design_guardrail_only";
             const safety = SAFETY_PROFILES[p.safety_profile];
-            return (
-              <div
-                key={p.pack_id}
-                className="surface p-5 flex flex-col justify-between gap-5"
-                style={{ borderTop: `3px solid ${p.accent_color}` }}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span
-                      className="text-xs font-semibold px-2.5 py-0.5 rounded-full"
-                      style={{ background: p.accent_soft, color: p.accent_color }}
-                    >
-                      {p.badge_text}
-                    </span>
-                    <span className="text-[11px] text-[var(--ink-soft)]">
-                      {isGuardrail ? "Reference" : "Active"}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-[var(--ink)]">
-                    {p.display_name}
-                  </h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-2 leading-relaxed">
-                    {p.short_description}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-[var(--line)] space-y-2.5">
-                  <div className="text-[11px] text-[var(--ink-soft)]">
-                    Safety: <span className="font-medium text-[var(--ink)]">{safety?.label}</span>
-                  </div>
-                  {!isGuardrail ? (
-                    <Link
-                      href="/dashboard"
-                      onClick={() => switchPack(p.pack_id)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold hover:underline"
-                      style={{ color: p.accent_color }}
-                    >
-                      Launch {p.display_name} <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  ) : (
-                    <span className="text-[11px] text-[var(--ink-soft)]">
-                      Non-punitive escalation pattern
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function HowVidhwanWorks() {
-  const steps = [
-    { num: "01", title: "Select Track & Locale", body: "Choose Placement, CBSE School Revision, or Adult English along with your Indian State and regional bridge language." },
-    { num: "02", title: "Calibrate Baseline", body: "Take a fast diagnostic across CS subjects, Aptitude, CBSE Maths, or CEFR English to map starting mastery." },
-    { num: "03", title: "Practise Daily", body: "Complete 10–60 minute mixes of verified MCQs, sandboxed coding problems, bilingual voice drills, and mock interviews." },
-    { num: "04", title: "Review & Advance", body: "Track genuine skill mastery trends, get step-by-step explanations, and refine resumes without superficial noise." },
-  ];
-
-  return (
-    <section className="py-16 sm:py-20 bg-[var(--paper-raised)] border-b border-[var(--line)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-10">
-          <Badge tone="neutral" className="mb-3">How Vidhwan Works</Badge>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[var(--ink)]">
-            A closed loop built for steady capability growth
-          </h2>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((s) => (
-            <div key={s.num} className="surface p-5">
-              <div className="font-mono text-xs font-bold text-[var(--signal)] mb-3">{s.num}</div>
-              <h3 className="text-base font-semibold text-[var(--ink)]">{s.title}</h3>
-              <p className="text-xs text-[var(--ink-soft)] mt-2 leading-relaxed">{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function KeyCapabilitiesSection() {
-  const caps = [
-    { icon: BrainCircuit, title: "400 CS MCQs & 300 Aptitude", desc: "DSA, DAA, OOP, CN, OS, DBMS, System Design, and COA with difficulty filters and instant explanations.", href: "/aptitude" },
-    { icon: Code2, title: "Isolated Coding Runner", desc: "Python, Java, C++, and C execution via backend sandbox with sample & hidden test reporting and Socratic hints.", href: "/coding" },
-    { icon: Languages, title: "Sarvam AI Regional Bridge", desc: "Learn English directly or bridged through 11 Indian languages mapped to 36 States and Union Territories.", href: "/practice" },
-    { icon: MessagesSquare, title: "Mock Interviews & Role-Play", desc: "Multi-turn technical and workplace conversations scored cleanly against structured 0–5 rubrics.", href: "/interview" },
-    { icon: FileText, title: "ATS Resume Intelligence", desc: "Upload PDF resumes and compare skills and project signals directly against target job descriptions.", href: "/resume" },
-    { icon: ShieldCheck, title: "School Minor-Safe Tutor", desc: "Guardian-consented Class 9–10 CBSE Maths revision with strict off-topic refusal and zero peer rankings.", href: "/coach" },
-  ];
-
-  return (
-    <section className="py-16 sm:py-20 bg-[var(--paper)] border-b border-[var(--line)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div>
-            <Badge tone="brand" className="mb-3">Key Capabilities</Badge>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[var(--ink)]">
-              Every module wired to live backend services
-            </h2>
-          </div>
-          <Link href="/features">
-            <Button variant="secondary" size="sm">View all features</Button>
-          </Link>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {caps.map((c) => {
-            const Icon = c.icon;
+            const href = isGuardrail ? "/learning-packs" : "/dashboard";
             return (
               <Link
-                key={c.title}
-                href={c.href}
-                className="surface p-5 hover:border-[var(--accent)] transition-colors group"
+                key={p.pack_id}
+                href={href}
+                onClick={() => !isGuardrail && switchPack(p.pack_id)}
+                className="flex flex-col justify-between group border border-white/15 transition-transform hover:-translate-y-0.5"
+                style={{ backgroundColor: p.accent_color, color: "#FFFFFF" }}
               >
-                <div className="w-9 h-9 rounded-[var(--radius-md)] bg-[var(--accent-soft)] border border-[var(--line)] flex items-center justify-center text-[var(--accent)] group-hover:text-[var(--signal)] mb-3.5 transition-colors">
-                  <Icon className="w-4 h-4" />
+                <PackGeometricBand
+                  color={p.accent_color}
+                  softColor={p.accent_soft}
+                  variant={idx % 4}
+                />
+
+                <div className="p-5 flex-1 flex flex-col justify-between gap-5">
+                  <div>
+                    <div className="text-[11px] font-medium uppercase tracking-wider opacity-85 mb-2">
+                      {p.badge_text} · {isGuardrail ? "Design Guardrail" : "Active Track"}
+                    </div>
+                    <h3 className="text-xl font-semibold tracking-tight leading-tight text-white">
+                      {p.display_name}
+                    </h3>
+                    <p className="text-xs mt-2.5 leading-relaxed opacity-90 text-white">
+                      {p.short_description}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/25 flex items-center justify-between text-xs font-medium">
+                    <span className="truncate">{safety?.label}</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
                 </div>
-                <h3 className="text-sm font-semibold text-[var(--ink)]">{c.title}</h3>
-                <p className="text-xs text-[var(--ink-soft)] mt-1.5 leading-relaxed">{c.desc}</p>
               </Link>
             );
           })}
@@ -420,119 +292,122 @@ export function KeyCapabilitiesSection() {
   );
 }
 
-export function AICoachingAndAnalyticsSection() {
+export function HowVidhwanWorks() {
   return (
-    <section className="py-16 sm:py-20 bg-[var(--paper-raised)] border-b border-[var(--line)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-stretch">
-        {/* Section 6: AI Coaching Showcase */}
-        <div className="surface p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <Badge tone="brand" className="mb-3">AI Coaching Showcase</Badge>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink)]">
-              Guided coaching grounded in context
-            </h3>
-            <p className="text-sm text-[var(--ink-soft)] mt-2 leading-relaxed">
-              Instead of open-ended distraction, Vidhwan AI Coach constrains prompts to your active track—giving Socratic coding nudges, CBSE-only derivations, or polite English corrections.
-            </p>
-
-            <div className="mt-5 space-y-2.5 text-xs">
-              <div className="p-3 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)]">
-                <span className="font-semibold text-[var(--ink)]">Learner:</span> Help me optimize Two Sum from O(n²) without giving away full code.
-              </div>
-              <div className="p-3 rounded-[var(--radius-md)] bg-[var(--accent-soft)] text-[var(--ink)]">
-                <span className="font-semibold text-[var(--accent)]">Vidhwan Coach:</span> As you scan each element <code className="font-mono">x</code>, think about what complement <code className="font-mono">target - x</code> you need to recall in O(1) time. Which structure supports instant value-to-index lookup?
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-5">
-            <Link href="/coach">
-              <Button variant="secondary" size="sm">Open AI Coach <ArrowRight className="w-3.5 h-3.5" /></Button>
-            </Link>
-          </div>
+    <section
+      id="programme"
+      className="v-sec border-b border-[var(--ink)]"
+      style={{ backgroundColor: "var(--paper-raised)", color: "var(--ink)" }}
+    >
+      <div className="v-grid gap-y-10">
+        <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <p className="lg:col-span-3 text-xs font-medium text-[var(--ink-soft)]">(Curriculum index)</p>
+          <h2 className="lg:col-span-9 t-h2-ed text-[var(--ink)]">
+            Every workflow structured by track and ready on sign-in.
+          </h2>
         </div>
 
-        {/* Section 7: Learning & Progress Analytics */}
-        <div className="surface p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <Badge tone="success" showIcon className="mb-3">Learning &amp; Progress Analytics</Badge>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink)]">
-              Transparent skill confidence, never dark patterns
-            </h3>
-            <p className="text-sm text-[var(--ink-soft)] mt-2 leading-relaxed">
-              Inspect weighted readiness, per-subject attempt volume, and confidence levels without punitive streak resets or public class shaming.
-            </p>
+        <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {PROGRAMME_COLUMNS.map((col) => (
+            <div key={col.num} className="lg:col-span-4 min-w-0">
+              <div className="text-4xl font-semibold tnum text-[var(--ink)] mb-2">{col.num}</div>
+              <h3 className="text-lg font-semibold text-[var(--ink)]">{col.title}</h3>
+              <p className="text-xs text-[var(--ink-soft)] mt-0.5 mb-5">{col.meta}</p>
 
-            <div className="mt-6 p-4 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-[var(--ink)]">
-                <span>Live Telemetry Sync</span>
-                <span className="text-[11px] text-[var(--accent)]">PostgreSQL + FastAPI</span>
-              </div>
-              <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
-                Sign in to view your actual readiness score, per-subject attempt volume, active days, and adaptive study recommendations computed directly from your submissions.
-              </p>
+              <ul className="v-list-rule">
+                {col.items.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      className="v-session-row group"
+                      style={{ "--hover-bg": item.hoverBg, "--hover-fg": item.hoverFg }}
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-medium opacity-75 tnum">
+                        <span>{item.code}</span>
+                        <span>(Open)</span>
+                      </div>
+                      <div className="text-sm font-semibold mt-1">{item.title}</div>
+                      <div className="text-xs opacity-80 mt-0.5">{item.meta}</div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <div className="pt-5">
-            <Link href="/dashboard">
-              <Button variant="primary" size="sm">Inspect Live Dashboard <TrendingUp className="w-3.5 h-3.5" /></Button>
-            </Link>
-          </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
+export function KeyCapabilitiesSection() {
+  return null;
+}
+
+export function AICoachingAndAnalyticsSection() {
+  return null;
+}
+
 export function InteractiveInterfacePreview() {
   const [tab, setTab] = useState("coding");
   const tabs = [
-    { id: "coding", label: "Coding Workspace" },
+    { id: "coding", label: "Coding Runner" },
     { id: "quiz", label: "CS & Aptitude Bank" },
     { id: "voice", label: "Regional English Bridge" },
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-[var(--paper)] border-b border-[var(--line)]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <Badge tone="neutral" className="mb-3">Product Interface Preview</Badge>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink)]">
-            Built for focus across every workflow
-          </h2>
+    <section
+      className="v-sec border-b border-[var(--ink)]"
+      style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
+    >
+      <div className="v-grid gap-y-8">
+        <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <p className="lg:col-span-3 text-xs font-medium text-[var(--ink-soft)]">(Workspace preview)</p>
+          <div className="lg:col-span-9 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="t-h2-ed text-[var(--ink)]">
+              Inspect the real workspace tools before signing in.
+            </h2>
+            <div className="flex border border-[var(--ink)] bg-[var(--paper-raised)]">
+              {tabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id)}
+                  className={`px-3.5 py-2 text-xs font-medium cursor-pointer border-r border-[var(--line)] last:border-r-0 transition-colors ${
+                    tab === t.id
+                      ? "bg-[var(--ink)] text-white"
+                      : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="surface p-5 sm:p-6">
-          <div className="flex flex-wrap gap-2 pb-4 border-b border-[var(--line)] mb-5">
-            {tabs.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTab(t.id)}
-                className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                  tab === t.id
-                    ? "bg-[var(--accent)] text-white"
-                    : "bg-[var(--paper)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
+        <div className="col-span-full border border-[var(--ink)] bg-[var(--paper-raised)] p-5 sm:p-7">
           {tab === "coding" && (
-            <div className="grid md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] space-y-2">
-                <div className="font-semibold text-[var(--ink)]">Two Sum · Medium</div>
-                <p className="text-[var(--ink-soft)]">
-                  Given an array of integers and a target, return indices of two numbers adding up to target. Executes on isolated Python/Java/C/C++ runners.
-                </p>
-                <div className="font-mono text-[11px] bg-white p-2.5 rounded border border-[var(--line)]">
-                  Sample Output: PASS (Case 1) · Runtime: 36ms
+            <div className="grid md:grid-cols-2 gap-6 items-stretch">
+              <div className="flex flex-col justify-between space-y-4">
+                <div>
+                  <span className="text-xs font-semibold text-[var(--accent)]">(Server-Isolated Execution)</span>
+                  <h3 className="text-xl font-semibold text-[var(--ink)] mt-1">
+                    Two Sum · Python / Java / C++ / C
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--ink-soft)] mt-2 leading-relaxed">
+                    Runs your code cleanly against sample and hidden test cases on the FastAPI backend—never simulated in the browser—with 3 progressive Socratic hints.
+                  </p>
+                </div>
+                <div className="border-t border-[var(--line)] pt-3 flex items-center justify-between text-xs">
+                  <span className="text-[var(--ink-soft)]">Requires account sign-in to save submissions</span>
+                  <Link href="/coding" className="u-anim font-semibold text-[var(--accent)]">
+                    Open Coding Lab
+                  </Link>
                 </div>
               </div>
-              <pre className="p-4 rounded-[var(--radius-md)] bg-[#15283A] text-[#D8E3EB] font-mono overflow-x-auto leading-relaxed">
+              <pre className="p-4 bg-[var(--ink)] text-[#F1F5F9] font-mono text-xs overflow-x-auto leading-relaxed border border-[var(--ink)]">
 {`def two_sum(nums, target):
     seen = {}
     for i, val in enumerate(nums):
@@ -544,21 +419,43 @@ export function InteractiveInterfacePreview() {
           )}
 
           {tab === "quiz" && (
-            <div className="grid sm:grid-cols-4 gap-3 text-xs">
-              {["DSA (50)", "DAA (50)", "OOP (50)", "Networks (50)", "OS (50)", "DBMS (50)", "Sys Design (50)", "COA (50)"].map((s) => (
-                <div key={s} className="p-3 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] font-medium text-[var(--ink)]">
-                  {s}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              {[
+                { name: "Data Structures (50)", color: "#2876B9" },
+                { name: "Algorithms / DAA (50)", color: "#2876B9" },
+                { name: "Operating Systems (50)", color: "#2876B9" },
+                { name: "DBMS & SQL (50)", color: "#2876B9" },
+                { name: "Computer Networks (50)", color: "#159C87" },
+                { name: "OOP Concepts (50)", color: "#159C87" },
+                { name: "System Design (50)", color: "#4A6FA0" },
+                { name: "Comp. Architecture (50)", color: "#5FA8A0" },
+              ].map((s) => (
+                <div
+                  key={s.name}
+                  className="p-4 border border-[var(--line)] bg-[var(--paper)]"
+                  style={{ borderLeft: `4px solid ${s.color}` }}
+                >
+                  <div className="font-semibold text-[var(--ink)]">{s.name}</div>
+                  <div className="text-[var(--ink-soft)] mt-1">Instant step explanation</div>
                 </div>
               ))}
             </div>
           )}
 
           {tab === "voice" && (
-            <div className="p-4 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] text-xs space-y-2">
-              <div className="font-semibold text-[var(--ink)]">Karnataka → ಕನ್ನಡ (Kannada Bridge · Sarvam AI)</div>
-              <p className="text-[var(--ink-soft)]">
-                Speak or write in your regional language to get Simple Everyday English and Polite Workplace English responses with optional Bulbul TTS playback.
-              </p>
+            <div className="grid md:grid-cols-3 gap-4 text-xs">
+              <div className="p-4 border border-[var(--line)] bg-[var(--paper)]">
+                <div className="font-semibold text-[var(--accent)] mb-1">(01 · Native Input)</div>
+                <p className="text-[var(--ink)]">Type or speak naturally in Hindi, Kannada, Tamil, Telugu, Marathi, or 6 more Indian languages.</p>
+              </div>
+              <div className="p-4 border border-[var(--line)] bg-[var(--paper)]">
+                <div className="font-semibold text-[var(--signal)] mb-1">(02 · Simple &amp; Polite)</div>
+                <p className="text-[var(--ink)]">Sarvam AI returns crisp Simple English and Workplace-Polite phrasing without intimidating grammar jargon.</p>
+              </div>
+              <div className="p-4 border border-[var(--line)] bg-[var(--paper)]">
+                <div className="font-semibold text-[#4A6FA0] mb-1">(03 · Clarity Loop)</div>
+                <p className="text-[var(--ink)]">Listen at slower pacing and evaluate pronunciation safely inside your signed-in workspace.</p>
+              </div>
             </div>
           )}
         </div>
@@ -568,57 +465,73 @@ export function InteractiveInterfacePreview() {
 }
 
 export function TrustAndCTASection() {
-  const items = [
-    { icon: Lock, title: "DPDP Act 2023 Guardrails", body: "Explicit guardian consent for school learners, strict PII minimization, and zero open unmoderated minor chat." },
-    { icon: ShieldCheck, title: "Server-Verified Isolation", body: "Answers and code tests are evaluated strictly on backend servers; secrets never touch client bundles." },
-    { icon: CheckCircle2, title: "Role-Based Access Control", body: "Student, Teacher/Coach, and Institutional Admin routes respect strict role & tenant isolation." },
-  ];
+  const [openIdx, setOpenIdx] = useState(0);
 
   return (
     <>
-      <section className="py-16 bg-[var(--paper-raised)] border-b border-[var(--line)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-8">
-            <Badge tone="success" showIcon className="mb-3">Trust &amp; Security</Badge>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink)]">
-              Designed responsibly for students, schools, and institutions
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {items.map((it) => {
-              const Icon = it.icon;
-              return (
-                <div key={it.title} className="surface p-5">
-                  <Icon className="w-5 h-5 text-[var(--signal)] mb-3" />
-                  <h3 className="text-sm font-semibold text-[var(--ink)]">{it.title}</h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1.5 leading-relaxed">{it.body}</p>
-                </div>
-              );
-            })}
+      <section
+        className="v-sec border-b border-[var(--ink)]"
+        style={{ backgroundColor: "var(--paper-raised)", color: "var(--ink)" }}
+      >
+        <div className="v-grid gap-y-8">
+          <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <p className="lg:col-span-3 text-xs font-medium text-[var(--ink-soft)]">(FAQ &amp; Safeguards)</p>
+            <div className="lg:col-span-9 divide-y divide-[var(--ink)] border-t border-b border-[var(--ink)]">
+              {FAQ_ITEMS.map((item, idx) => {
+                const open = openIdx === idx;
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIdx(open ? -1 : idx)}
+                      aria-expanded={open}
+                      className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
+                      <span className="text-sm sm:text-base font-semibold text-[var(--ink)]">
+                        {item.q}
+                      </span>
+                      {open ? (
+                        <Minus className="w-4 h-4 shrink-0 text-[var(--ink)]" />
+                      ) : (
+                        <Plus className="w-4 h-4 shrink-0 text-[var(--ink)]" />
+                      )}
+                    </button>
+                    {open && (
+                      <p className="pb-5 text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed max-w-3xl">
+                        {item.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20" style={{ background: "#142D43", color: "#FFFFFF" }}>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5">
-          <div className="inline-flex justify-center">
-            <VidhwanLogo theme="dark" size={38} />
+      <section
+        className="v-sec border-b border-white/15"
+        style={{ backgroundColor: "var(--ink)", color: "#FFFFFF" }}
+      >
+        <div className="v-grid gap-y-6 items-end">
+          <div className="col-span-full lg:col-span-8 space-y-4">
+            <VidhwanLogo theme="dark" size={34} />
+            <h2 className="t-h2-ed text-white">
+              Ready to track real submissions and skill mastery?
+            </h2>
+            <p className="text-sm text-[#B9C7D2] max-w-xl">
+              Create your account or sign in with OTP to enter the live workspace across Placement Engineering, CBSE Revision, or Spoken English.
+            </p>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold">
-            Start building measurable skill mastery today.
-          </h2>
-          <p className="text-sm sm:text-base text-[#B9C7D2]">
-            Onboard in under 3 minutes across Placement Engineering, CBSE School Revision, or Regional-Bridge Spoken English.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <div className="col-span-full lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
             <Link href="/register">
-              <Button variant="primary" size="lg">
+              <Button variant="brand" size="lg">
                 Create Free Account <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
-            <Link href="/dashboard">
-              <Button variant="secondary" size="lg" className="!bg-[#1B3B56] !text-white !border-white/20">
-                Explore Student Workspace
+            <Link href="/login">
+              <Button variant="secondary" size="lg">
+                Sign In
               </Button>
             </Link>
           </div>

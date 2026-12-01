@@ -130,38 +130,38 @@ export default function AppShell({ children }) {
     <div className="min-h-screen bg-[var(--paper)] flex flex-col">
       {/* Unified Fixed Top Translucent Taskbar (replaces left sidebar across all viewports) */}
       <header
-        className="fixed top-0 left-0 right-0 z-40 border-b border-[#DBE3EA]/75 backdrop-blur-xl backdrop-saturate-150"
-        style={{ background: "rgba(248, 250, 252, 0.58)" }}
+        className="fixed top-0 left-0 right-0 z-40 border-b border-[var(--ink)] backdrop-blur-xl backdrop-saturate-150"
+        style={{ background: "rgba(241, 245, 249, 0.72)" }}
       >
         {/* Top Utility Strip: Brand, Pack Switcher, Search, Language Bridge, Account */}
         <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <Link href="/" className="focus-ring rounded-md inline-flex shrink-0" aria-label="Vidhwan Home">
+            <Link href="/" className="focus-ring inline-flex shrink-0" aria-label="Vidhwan Home">
               <span className="sm:hidden inline-flex"><VidhwanLogo size={26} iconOnly /></span>
               <span className="hidden sm:inline-flex"><VidhwanLogo size={25} /></span>
             </Link>
 
-            <span className="h-4 w-px bg-[var(--line)] shrink-0" />
+            <span className="h-4 w-px bg-[var(--ink)]/25 shrink-0" />
 
             {/* Inline Pack Switcher */}
             <div className="relative min-w-0 flex-1 max-w-[155px] sm:max-w-[230px]">
               <button
                 type="button"
                 onClick={() => setPackMenuOpen((o) => !o)}
-                className="w-full flex items-center gap-2 h-8 px-2 sm:px-2.5 rounded-[8px] border border-[var(--line)]/85 bg-white/70 hover:bg-white transition-colors text-left cursor-pointer overflow-hidden"
+                className="w-full flex items-center gap-2 h-8 px-2 sm:px-2.5 rounded-none border border-[var(--ink)] bg-white/80 hover:bg-white transition-colors text-left cursor-pointer overflow-hidden"
               >
                 <span
-                  className="w-2 h-2 rounded-full shrink-0"
+                  className="w-2.5 h-2.5 shrink-0"
                   style={{ background: activePack.accent_color }}
                 />
                 <span className="text-xs font-semibold text-[var(--ink)] truncate flex-1 min-w-0">
                   {activePack.display_name}
                 </span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#748195] shrink-0" />
+                <ChevronDown className="w-3.5 h-3.5 text-[var(--ink)] shrink-0" />
               </button>
 
               {packMenuOpen && (
-                <div className="absolute left-0 mt-1.5 w-60 p-1.5 bg-white border border-[var(--line)] rounded-[10px] shadow-lg z-50 space-y-0.5">
+                <div className="absolute left-0 mt-1.5 w-60 p-1 bg-white border border-[var(--ink)] shadow-lg z-50 space-y-0.5">
                   {RUNNABLE_PACKS.map((p) => (
                     <button
                       key={p.pack_id}
@@ -171,10 +171,10 @@ export default function AppShell({ children }) {
                         setPackMenuOpen(false);
                         notify(`${p.display_name} selected`, "success");
                       }}
-                      className="w-full text-left px-2.5 py-2 rounded-[7px] text-xs text-[var(--ink)] hover:bg-[var(--paper)] flex items-center gap-2.5 cursor-pointer"
+                      className="w-full text-left px-2.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--accent-soft)] flex items-center gap-2.5 cursor-pointer"
                     >
-                      <span className="w-2 h-2 rounded-full shrink-0" style={{ background: p.accent_color }} />
-                      <span className="truncate">{p.display_name}</span>
+                      <span className="w-2.5 h-2.5 shrink-0" style={{ background: p.accent_color }} />
+                      <span className="truncate font-medium">{p.display_name}</span>
                     </button>
                   ))}
                 </div>
@@ -187,7 +187,7 @@ export default function AppShell({ children }) {
               <>
                 <form
                   onSubmit={handleSearch}
-                  className="hidden md:flex items-center gap-2 h-8 w-44 lg:w-56 px-2.5 rounded-[7px] border border-[var(--line)]/85 bg-white/70 text-[#748195]"
+                  className="hidden md:flex items-center gap-2 h-8 w-44 lg:w-56 px-2.5 rounded-none border border-[var(--line)] bg-white/80 text-[var(--ink-soft)]"
                 >
                   <Search className="w-3.5 h-3.5 shrink-0" />
                   <input
@@ -204,7 +204,7 @@ export default function AppShell({ children }) {
                   <button
                     type="button"
                     onClick={() => setBridgeOpen(true)}
-                    className="h-8 px-2.5 rounded-[7px] border border-[var(--line)]/85 bg-white/70 hover:bg-white text-xs font-medium text-[var(--ink-soft)] inline-flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 px-2.5 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--ink)] text-xs font-medium text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Languages className="w-3.5 h-3.5 text-[var(--accent)]" />
                     <span className="hidden sm:inline">Language Bridge</span>
@@ -216,13 +216,13 @@ export default function AppShell({ children }) {
                     type="button"
                     onClick={() => setNotifOpen((o) => !o)}
                     aria-label="Notifications"
-                    className="w-8 h-8 rounded-[7px] grid place-items-center text-[#526175] hover:bg-white/70 relative cursor-pointer"
+                    className="w-8 h-8 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--ink)] grid place-items-center text-[var(--ink)] relative cursor-pointer"
                   >
                     <Bell className="w-4 h-4" />
                   </button>
                   {notifOpen && (
-                    <div className="surface absolute right-0 mt-2 w-72 p-4 shadow-lg z-50 text-xs space-y-1.5">
-                      <div className="font-semibold text-[var(--ink)]">Workspace Status</div>
+                    <div className="surface-strong absolute right-0 mt-2 w-72 p-4 z-50 text-xs space-y-1.5">
+                      <div className="font-semibold text-[var(--ink)]">(Workspace Status)</div>
                       <p className="text-[var(--ink-soft)]">
                         Active pack: {activePack.display_name}. Connected to live backend.
                       </p>
@@ -239,7 +239,7 @@ export default function AppShell({ children }) {
                   onClick={logoutUser}
                   title="Sign out"
                   aria-label="Sign out"
-                  className="w-8 h-8 rounded-[7px] grid place-items-center text-[#526175] hover:text-[var(--danger)] hover:bg-white/70 cursor-pointer"
+                  className="w-8 h-8 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--danger)] hover:text-[var(--danger)] grid place-items-center text-[var(--ink)] cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>
@@ -250,15 +250,15 @@ export default function AppShell({ children }) {
               <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-[7px] border border-[var(--line)] bg-white/75 hover:bg-white text-[var(--ink)]"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-none border border-[var(--ink)] bg-white hover:bg-[var(--accent-soft)] text-[var(--ink)]"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/register"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-[7px] bg-[var(--accent)] hover:brightness-95 text-white"
+                  className="btn-wipe text-xs font-semibold px-3 py-1.5 rounded-none bg-[var(--ink)] text-white"
                 >
-                  Get started
+                  <span>Get started</span>
                 </Link>
               </div>
             )}
@@ -266,7 +266,7 @@ export default function AppShell({ children }) {
         </div>
 
         {/* Always-Visible Horizontal Workspace Taskbar Strip */}
-        <div className="border-t border-[#DBE3EA]/60">
+        <div className="border-t border-[var(--line)]">
           <nav
             aria-label="Workspace navigation"
             className="max-w-[1320px] mx-auto px-3 sm:px-6 h-11 flex items-center gap-1 overflow-x-auto no-scrollbar"
@@ -278,10 +278,10 @@ export default function AppShell({ children }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-[8px] text-xs whitespace-nowrap shrink-0 transition-colors ${
+                  className={`inline-flex items-center gap-1.5 h-7 px-2.5 sm:px-3 rounded-none text-xs whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
-                      : "text-[#425269] hover:bg-white/65 hover:text-[var(--ink)] font-medium"
+                      ? "bg-[var(--ink)] text-white font-semibold"
+                      : "text-[var(--ink-soft)] hover:bg-white hover:text-[var(--ink)] font-medium"
                   }`}
                 >
                   <Icon
@@ -291,7 +291,7 @@ export default function AppShell({ children }) {
                   />
                   <span>{item.label}</span>
                   {item.pill && (
-                    <span className="text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded bg-[var(--signal-soft)] text-[var(--signal)]">
+                    <span className={`text-[9px] font-bold tracking-wider px-1 py-0.5 ${active ? "bg-[var(--signal)] text-white" : "bg-[var(--signal-soft)] text-[var(--signal)]"}`}>
                       {item.pill}
                     </span>
                   )}

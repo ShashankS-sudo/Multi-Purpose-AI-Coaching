@@ -46,7 +46,7 @@ export function Badge({ children, tone = "neutral", showIcon = false, className 
   const Icon = cfg.Icon;
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border ${className}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-xs font-medium border ${className}`}
       style={{ background: cfg.bg, color: cfg.text, borderColor: cfg.border }}
     >
       {showIcon && <Icon className="w-3 h-3 shrink-0" />}
@@ -65,13 +65,13 @@ export function UserAvatar({ name = "Learner", size = 32 }) {
 
   return (
     <span
-      className="inline-flex items-center justify-center rounded-full font-semibold text-xs shrink-0"
+      className="inline-flex items-center justify-center rounded-none font-semibold text-xs shrink-0"
       style={{
         width: size,
         height: size,
         background: "var(--accent-soft)",
-        color: "var(--accent)",
-        border: "1px solid var(--line)",
+        color: "var(--ink)",
+        border: "1px solid var(--ink)",
       }}
       aria-hidden="true"
     >
