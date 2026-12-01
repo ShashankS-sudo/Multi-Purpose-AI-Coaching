@@ -26,6 +26,14 @@ QUIZ_SOURCES: dict[str, dict[str, str]] = {
         "key_table": "cs_fundamentals_answer_keys",
         "attempt_table": "cs_attempts",
         "domain_prefix": "cs_",
+        "pack_id": "placement_engineering",
+    },
+    "school": {
+        "q_table": "school_questions",
+        "key_table": "school_question_answer_keys",
+        "attempt_table": "school_attempts",
+        "domain_prefix": "school_",
+        "pack_id": "school_revision",
     },
 }
 
@@ -39,8 +47,8 @@ READINESS_WEIGHTS = {
 
 NODE_GROUPS = {
     "aptitude": ("aptitude_quant", "aptitude_logical", "aptitude_verbal"),
-    "coding": ("coding_arrays", "coding_strings", "coding_recursion", "coding_trees"),
-    "cs_fundamentals": ("cs_dbms", "cs_os", "cs_cn", "cs_oop"),
+    "coding": ("coding_arrays_strings", "coding_recursion_dp", "coding_trees_graphs"),
+    "cs_fundamentals": ("cs_dbms", "cs_os", "cs_cn", "cs_oop", "cs_dsa", "cs_daa", "cs_se_sd", "cs_coa"),
 }
 
 
@@ -97,7 +105,14 @@ def update_node_mastery(cur, *, user_id: str, tenant_id: str, node_id: str) -> d
             (user_id, node_id),
         )
         records = [(bool(r[0]), r[1]) for r in cur.fetchall()]
+    elif node_id.startswith("school_"):
+        cur.execute(
+            "SELECT is_correct, difficulty FROM school_attempts WHERE user_id = %s::uuid AND node_id = %s ORDER BY created_at ASC;",
+            (user_id, node_id),
+        )
+        records = [(bool(r[0]), r[1]) for r in cur.fetchall()]
 
+    node_pack_id = "school_revision" if node_id.startswith("school_") else PACK_ID
     score = compute_weighted_mastery(records)
     cnt = len(records)
     conf = _confidence_label(cnt)
@@ -112,7 +127,7 @@ def update_node_mastery(cur, *, user_id: str, tenant_id: str, node_id: str) -> d
             attempts = EXCLUDED.attempts,
             updated_at = NOW();
         """,
-        (user_id, tenant_id, PACK_ID, node_id, score, conf, cnt),
+        (user_id, tenant_id, node_pack_id, node_id, score, conf, cnt),
     )
     today = date.today()
     cur.execute(
@@ -169,6 +184,7 @@ def start_practice_session(
         session_id = str(uuid.uuid4())
         deadline = datetime.now(timezone.utc) + timedelta(minutes=duration_minutes)
 
+        session_pack_id = cfg.get("pack_id", PACK_ID)
         cur.execute(
             """
             INSERT INTO practice_sessions (
@@ -176,7 +192,7 @@ def start_practice_session(
             )
             VALUES (%s::uuid, %s::uuid, %s::uuid, %s, %s, %s, %s, 'in_progress', %s, %s);
             """,
-            (session_id, tenant_id, user_id, PACK_ID, mode, node_id, deadline, Jsonb(q_ids), seed),
+            (session_id, tenant_id, user_id, session_pack_id, mode, node_id, deadline, Jsonb(q_ids), seed),
         )
         conn.commit()
 
@@ -476,7 +492,7 @@ def explain_mcq_question(
         task=f"{source}_explain",
         prompt_version="v1",
         skill_prompt=(
-            "Explain why the verified option is correct in 2-4 crisp bullet steps for an engineering student. "
+            "Explain why the verified option is correct in 2-4 crisp bullet steps at the learner's level. "
             'Return ONLY JSON: {"summary": "...", "steps": ["..."], "key_takeaway": "..."}.'
         ),
         user_prompt=f"Question: {stem}\nOptions: {options}\nVerified Correct Option: {correct_opt}\nReference Note: {base_expl}",
@@ -484,6 +500,7 @@ def explain_mcq_question(
         fallback_fn=_fallback,
         tenant_id=tenant_id,
         user_id=user_id,
+        pack_id=cfg.get("pack_id", PACK_ID),
         cache_payload={"source": source, "question_id": question_id},
     )
 
@@ -552,7 +569,7 @@ def get_or_create_daily_plan(
             templates = [
                 ("aptitude_practice", next((n[0] for n in node_rank if n[0].startswith("aptitude_")), "aptitude_quant"), 15, "Target weakest aptitude topic"),
                 ("cs_fundamentals_quiz", next((n[0] for n in node_rank if n[0].startswith("cs_")), "cs_dbms"), 15, "Reinforce CS fundamentals (10% Readiness)"),
-                ("coding_practice", next((n[0] for n in node_rank if n[0].startswith("coding_")), "coding_arrays"), 20, "Solve 1 problem with Socratic hints"),
+                ("coding_practice", next((n[0] for n in node_rank if n[0].startswith("coding_")), "coding_arrays_strings"), 20, "Solve 1 problem with Socratic hints"),
                 ("technical_interview", None, 15, "5-question mock interview practice"),
             ]
             for act_type, nid, mins, reason in templates:

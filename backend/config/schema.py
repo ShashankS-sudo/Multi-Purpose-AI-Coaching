@@ -32,11 +32,22 @@ class LLMPreset(_StrictBase):
 
 
 class SpeechSettings(_StrictBase):
-    tts_provider: Literal["edge_tts"] = "edge_tts"
+    tts_provider: Literal["edge_tts", "sarvam", "auto"] = "auto"
     default_voice: str = "indian_female"
     default_rate: str = "-10%"
     voices: dict[str, str]
     stt_default_language: str = "en-IN"
+
+
+class SarvamSettings(_StrictBase):
+    base_url: str = "https://api.sarvam.ai"
+    api_key_env: str = "SARVAM_API_KEY"
+    tts_model: str = "bulbul:v2"
+    stt_model: str = "saaras:v2.5"
+    translate_model: str = "mayura:v1"
+    chat_model: str = "sarvam-m"
+    default_speaker: str = "anushka"
+    timeout_s: int = Field(30, ge=5, le=120)
 
 
 class ProfileSettings(_StrictBase):
@@ -48,6 +59,7 @@ class EngineSettings(_StrictBase):
     sandbox: SandboxSettings
     llms: dict[str, LLMPreset]
     speech: SpeechSettings
+    sarvam: SarvamSettings = Field(default_factory=SarvamSettings)
     profiles: dict[str, ProfileSettings]
 
     @model_validator(mode="after")

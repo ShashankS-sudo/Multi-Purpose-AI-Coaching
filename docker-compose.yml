@@ -1,7 +1,47 @@
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: vidwan-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-postgres}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-postgres}"
+      POSTGRES_DB: "${POSTGRES_DB:-vidhwan}"
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-vidhwan}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vidwan-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: "${DOCKER_DATABASE_URL:-postgresql://postgres:postgres@db:5432/vidhwan?sslmode=disable}"
+      DATABASE_URL_DIRECT: "${DOCKER_DATABASE_URL:-postgresql://postgres:postgres@db:5432/vidhwan?sslmode=disable}"
+      AUTO_SEED_ON_STARTUP: "true"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - audio_cache:/app/audio_cache
+      - uploaded_resumes:/app/uploaded_resumes
+
   ollama:
     image: ollama/ollama:latest
     container_name: vidwan-ollama
+    profiles: ["ai-local"]
     restart: unless-stopped
     ports:
       - "127.0.0.1:11434:11434"
@@ -17,6 +57,7 @@ services:
   ollama-init:
     image: ollama/ollama:latest
     container_name: vidwan-ollama-init
+    profiles: ["ai-local"]
     restart: "no"
     depends_on:
       ollama:
@@ -42,4 +83,7 @@ services:
         fi
 
 volumes:
+  pg_data:
+  audio_cache:
+  uploaded_resumes:
   ollama_data:

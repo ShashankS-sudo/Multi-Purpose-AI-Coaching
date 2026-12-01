@@ -3398,5 +3398,3405 @@
     "explanation": "Java Records and Python frozen dataclasses auto-generate constructor, equals/hashCode, and read-only value semantics concisely.",
     "verified_by": "vidhwan_cs_validator_v1",
     "id": "552ce853-3772-51b1-be62-1a0538318c72"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the worst-case time complexity of accessing an element by index in a contiguous dynamic array?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N log N)"
+    },
+    "correct_option": "A",
+    "explanation": "Contiguous memory allows computing address = base + index * element_size in O(1).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "b6d799c3-a163-5ebc-853f-6c1be88c0738"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which data structure operates strictly on the LIFO (Last-In, First-Out) principle?",
+    "options": {
+      "A": "Queue",
+      "B": "Stack",
+      "C": "Min-Heap",
+      "D": "Hash Table"
+    },
+    "correct_option": "B",
+    "explanation": "A Stack pushes and pops elements from the top in Last-In, First-Out order.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "d3d3054e-622f-5108-bfec-2e93cdbfd547"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which data structure is used by Breadth-First Search (BFS) to track frontier vertices?",
+    "options": {
+      "A": "Stack",
+      "B": "Queue",
+      "C": "Priority Queue only",
+      "D": "Trie"
+    },
+    "correct_option": "B",
+    "explanation": "BFS explores vertices level-by-level using a FIFO Queue.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "4c67103e-3526-549d-9365-75255c40ee3f"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the time complexity to insert a node at the head of a singly linked list?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N^2)"
+    },
+    "correct_option": "A",
+    "explanation": "Updating the new node's next pointer and reassigning head takes O(1) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f030fe06-3746-508a-a01f-2e4a5e10b653"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In a Binary Search Tree (BST), which traversal visits nodes in non-decreasing sorted order?",
+    "options": {
+      "A": "Preorder",
+      "B": "Inorder",
+      "C": "Postorder",
+      "D": "Level-order"
+    },
+    "correct_option": "B",
+    "explanation": "Inorder traversal (Left -> Root -> Right) visits BST keys in ascending sorted order.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "03d03e6b-7016-56fe-b063-4f1bcfe93c26"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the maximum number of nodes at level L (root at level 0) in a binary tree?",
+    "options": {
+      "A": "2^L",
+      "B": "2^(L+1) - 1",
+      "C": "L^2",
+      "D": "2L"
+    },
+    "correct_option": "A",
+    "explanation": "Level 0 has 1 node, level 1 has 2, so level L can hold at most 2^L nodes.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e0f35dab-9d79-5dd6-b12d-7c3a716ef49e"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which data structure is best suited for checking balanced parentheses in an expression?",
+    "options": {
+      "A": "Queue",
+      "B": "Stack",
+      "C": "Binary Tree",
+      "D": "Adjacency Matrix"
+    },
+    "correct_option": "B",
+    "explanation": "Opening brackets are pushed onto a Stack and matched against closing brackets on pop.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "20ff9e94-50d8-5656-982b-21644d3247e0"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the average-case lookup time complexity in a well-sized Hash Table?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N log N)"
+    },
+    "correct_option": "A",
+    "explanation": "With a uniform hash function and bounded load factor, expected lookup takes O(1) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "de994fcb-f156-5d6e-a519-43442b27273d"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In a Min-Heap, where is the minimum element always located?",
+    "options": {
+      "A": "Any leaf node",
+      "B": "At the root (index 0)",
+      "C": "At the rightmost node",
+      "D": "At the middle index"
+    },
+    "correct_option": "B",
+    "explanation": "Heap-order property guarantees every parent is <= its children, placing the minimum at the root.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "81417cd8-a001-5436-9edd-47d6795b5107"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "How many edges does a Tree with N vertices always have?",
+    "options": {
+      "A": "N",
+      "B": "N - 1",
+      "C": "N + 1",
+      "D": "2N"
+    },
+    "correct_option": "B",
+    "explanation": "A connected acyclic graph on N vertices always has exactly N - 1 edges.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "d197d72f-92cc-50b7-bd85-39d85a3d2ca9"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which representation of a sparse graph uses O(V + E) memory?",
+    "options": {
+      "A": "Adjacency Matrix",
+      "B": "Adjacency List",
+      "C": "Incidence Matrix",
+      "D": "Complete Matrix"
+    },
+    "correct_option": "B",
+    "explanation": "Adjacency lists store only existing edges, taking O(V + E) space vs O(V^2) for a matrix.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "733d32d9-8620-57a6-99b8-a4b2f6b72e00"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the postfix (Reverse Polish) form of the infix expression `A + B * C`?",
+    "options": {
+      "A": "A B + C *",
+      "B": "A B C * +",
+      "C": "+ A * B C",
+      "D": "A * B + C"
+    },
+    "correct_option": "B",
+    "explanation": "Multiplication has higher precedence: B * C becomes B C *, then added to A -> A B C * +.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "663285b1-1492-5b2e-8a35-4e1ec6b184fc"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the time complexity of finding the minimum element in an unsorted array of size N?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N log N)"
+    },
+    "correct_option": "C",
+    "explanation": "Without ordering, every element must be inspected at least once, taking Θ(N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "70fc6eb9-9a38-511f-b4c8-65a7efad2bb8"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which pointer manipulation fixes the wrap-around wasted slots of a simple array-based Queue?",
+    "options": {
+      "A": "Doubly linked pointer",
+      "B": "Circular Queue using modulo arithmetic `(rear + 1) % capacity`",
+      "C": "Stack reversal",
+      "D": "Sorting the array"
+    },
+    "correct_option": "B",
+    "explanation": "A circular ring buffer reuses freed front slots via modulo indexing in O(1).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "717be7e6-196e-5a96-8512-ffae70d108d1"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the worst-case height of an unbalanced Binary Search Tree with N nodes (e.g., inserting sorted keys)?",
+    "options": {
+      "A": "O(log N)",
+      "B": "O(N)",
+      "C": "O(1)",
+      "D": "O(sqrt(N))"
+    },
+    "correct_option": "B",
+    "explanation": "Inserting sorted keys creates a skewed chain of height N - 1.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "2caf6e2e-9a5d-5685-a327-b7afde560bfa"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which data structure stores strings character-by-character along edges for fast prefix autocomplete?",
+    "options": {
+      "A": "Min-Heap",
+      "B": "Trie (Prefix Tree)",
+      "C": "Adjacency Matrix",
+      "D": "Circular Buffer"
+    },
+    "correct_option": "B",
+    "explanation": "A Trie shares common prefixes along root-to-node paths, answering prefix queries in O(L) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "5c1a14cc-7f9f-505c-a84b-5dee63eca7c1"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the amortized time complexity of `push_back` / `append` on a dynamic array that doubles capacity on overflow?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N^2)"
+    },
+    "correct_option": "A",
+    "explanation": "Doubling spreads O(N) resize copy cost over N/2 prior O(1) insertions, yielding O(1) amortized.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "81d7a44a-f1af-5cac-be1b-0bc1ca63dc83"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Floyd's Tortoise and Hare algorithm detect a cycle in a singly linked list using O(1) extra space?",
+    "options": {
+      "A": "Stores visited nodes in a HashSet",
+      "B": "Advances slow pointer by 1 step and fast pointer by 2 steps until they meet or fast hits NULL",
+      "C": "Reverses the list twice",
+      "D": "Sorts node pointers"
+    },
+    "correct_option": "B",
+    "explanation": "If a cycle exists, the fast pointer gains 1 node per step inside the loop and must meet slow.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "59e9e387-5dca-51e0-a51b-27a48409329f"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the time complexity of building a Binary Heap bottom-up (Floyd's `heapify`) from an unsorted array of N items?",
+    "options": {
+      "A": "O(N log N)",
+      "B": "O(N)",
+      "C": "O(log N)",
+      "D": "O(N^2)"
+    },
+    "correct_option": "B",
+    "explanation": "Most nodes sit near the bottom with tiny subtree height; ∑ (N / 2^(h+1)) * h converges to O(N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "cadd6afc-d6ec-5b02-ab25-801bd5bb67da"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How can a FIFO Queue be implemented using two Stacks with O(1) amortized enqueue and dequeue?",
+    "options": {
+      "A": "Move all elements on every push",
+      "B": "Push onto inStack; pop from outStack, lazily transferring all of inStack to outStack only when outStack is empty",
+      "C": "Use only one stack",
+      "D": "Sort stacks after each pop"
+    },
+    "correct_option": "B",
+    "explanation": "Each element is moved from inStack to outStack at most once, giving O(1) amortized cost.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "1fb26901-6a53-5057-83c2-101b21663ac9"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In an AVL tree, what is the allowed range of the balance factor `height(left) - height(right)` at every node?",
+    "options": {
+      "A": "0 only",
+      "B": "{-1, 0, +1}",
+      "C": "{-2, -1, 0, 1, 2}",
+      "D": "Any value <= log N"
+    },
+    "correct_option": "B",
+    "explanation": "AVL trees maintain strict height balance within [-1, +1] via single/double rotations.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "cd857886-3da3-50bd-a848-f8ac09aeed1a"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which rotation repairs a Left-Right (LR) imbalance in an AVL tree?",
+    "options": {
+      "A": "Single Right rotation",
+      "B": "Left rotation on the left child followed by Right rotation on the unbalanced node",
+      "C": "Single Left rotation",
+      "D": "Right rotation on right child"
+    },
+    "correct_option": "B",
+    "explanation": "LR imbalance converts to LL via left-rotating the left child, then right-rotates the root.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ceb0f214-4374-559c-9d19-6ad415d2df21"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the worst-case time complexity of searching in a Red-Black Tree with N nodes?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N log N)"
+    },
+    "correct_option": "B",
+    "explanation": "Red-Black trees enforce height <= 2 log2(N + 1), guaranteeing O(log N) search, insert, and delete.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "820320e7-1080-5473-95b1-7bbffc575fb6"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What problem does Open Addressing (Linear Probing) suffer from compared to Separate Chaining in Hash Tables?",
+    "options": {
+      "A": "Needs extra linked-list pointers",
+      "B": "Primary clustering — long runs of occupied slots grow faster and degrade lookup",
+      "C": "Cannot store integers",
+      "D": "Requires sorted input"
+    },
+    "correct_option": "B",
+    "explanation": "Linear probing forms contiguous occupied clusters, increasing expected probe length at high load factors.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a00026bf-7406-58cc-b916-bd59792f08d8"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which data structure supports range sum queries AND point updates in O(log N) time with N array elements?",
+    "options": {
+      "A": "Prefix Sum array",
+      "B": "Fenwick Tree (Binary Indexed Tree) or Segment Tree",
+      "C": "Singly Linked List",
+      "D": "Monotonic Stack"
+    },
+    "correct_option": "B",
+    "explanation": "Prefix sums take O(N) on point updates; Fenwick/Segment Trees handle both updates and range queries in O(log N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f9bc79f7-8b25-5f88-a5e1-71afc033df83"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is a Monotonic Stack most famously used to compute in O(N) time?",
+    "options": {
+      "A": "All-pairs shortest paths",
+      "B": "Next Greater Element / Largest Rectangle in Histogram",
+      "C": "Minimum Spanning Tree",
+      "D": "Topological sort"
+    },
+    "correct_option": "B",
+    "explanation": "Each element is pushed and popped at most once to find nearest greater/smaller neighbors in O(N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "604d6dc6-0026-53df-8442-dadbb88f8993"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In a Disjoint Set Union (Union-Find) with Path Compression AND Union by Rank, what is the amortized cost per operation?",
+    "options": {
+      "A": "O(log N)",
+      "B": "O(α(N)) — inverse Ackermann function (effectively <= 4)",
+      "C": "O(sqrt(N))",
+      "D": "O(N)"
+    },
+    "correct_option": "B",
+    "explanation": "Combining path compression with union by rank/size achieves nearly constant O(α(N)) amortized time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "3c596b33-8af0-5a03-acb8-ba4e25d309c0"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What data structures combine to build an O(1) `get` and `put` LRU (Least Recently Used) Cache?",
+    "options": {
+      "A": "Binary Tree + Stack",
+      "B": "Hash Map + Doubly Linked List",
+      "C": "Min-Heap + Queue",
+      "D": "Trie + Array"
+    },
+    "correct_option": "B",
+    "explanation": "Hash Map gives O(1) key lookup to DLL nodes; DLL supports O(1) move-to-front and tail eviction.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "fe53d3e6-05e5-5e5c-b330-46353db5eb98"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Given Preorder and Inorder traversals of a binary tree with distinct keys, can you uniquely reconstruct the tree?",
+    "options": {
+      "A": "No, never",
+      "B": "Yes, Preorder gives roots and Inorder partitions left/right subtrees",
+      "C": "Only if the tree is complete",
+      "D": "Only for heaps"
+    },
+    "correct_option": "B",
+    "explanation": "Preorder's first item is the root; locating it in Inorder uniquely separates left and right subtrees.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "2e6c5f2c-b01c-5cab-b667-f346545909bc"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Can a general binary tree ALWAYS be uniquely reconstructed from ONLY Preorder and Postorder traversals?",
+    "options": {
+      "A": "Yes, always",
+      "B": "No — nodes with only one child are ambiguous unless the tree is full (0 or 2 children)",
+      "C": "Yes, for BSTs without values",
+      "D": "Only if height <= 3"
+    },
+    "correct_option": "B",
+    "explanation": "Without knowing whether a single child goes left or right, Preorder + Postorder is ambiguous for non-full trees.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "eaf2d09e-754d-5dcd-bb97-c7bd309db8e2"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In a B-Tree of order m, what is the key purpose of having high branching factor (hundreds of keys per node)?",
+    "options": {
+      "A": "Minimizes CPU branch predictions",
+      "B": "Minimizes tree height and disk/SSD block reads during searches",
+      "C": "Eliminates binary search",
+      "D": "Compresses strings"
+    },
+    "correct_option": "B",
+    "explanation": "High fan-out keeps B-Tree height typically 3–4 even for billions of keys, minimizing slow I/O seeks.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "654883c6-6d03-5b17-952d-1fa591be0b37"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does a Monotonic Decreasing Deque compute in O(N) time?",
+    "options": {
+      "A": "Shortest path in DAG",
+      "B": "Sliding Window Maximum across every window of size k",
+      "C": "Trie prefix counts",
+      "D": "Cycle length in graphs"
+    },
+    "correct_option": "B",
+    "explanation": "Storing candidate indices in decreasing value order lets the front of the deque yield each window's max in O(1) amortized.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "fd0041ab-50ae-5525-ab04-7779e3f5626c"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the space and time complexity of Kahn's Topological Sort (using in-degrees and a Queue) on a DAG?",
+    "options": {
+      "A": "O(V^2) time, O(1) space",
+      "B": "O(V + E) time, O(V) space",
+      "C": "O(E log V) time, O(E) space",
+      "D": "O(V * E) time, O(V) space"
+    },
+    "correct_option": "B",
+    "explanation": "Computing in-degrees and processing each vertex/edge once in BFS order takes O(V + E) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "11a2796e-a1c4-5817-9ccc-7cfbc17923eb"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which traversal order of a Binary Tree matches `Level 0, Level 1, Level 2...`?",
+    "options": {
+      "A": "Postorder",
+      "B": "Level-Order (BFS)",
+      "C": "Morris Inorder",
+      "D": "Reverse Preorder"
+    },
+    "correct_option": "B",
+    "explanation": "Level-order traversal uses a Queue to visit nodes depth by depth from top to bottom.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "57cd2785-4c39-5926-86c5-71a44c9c79c7"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In a Hash Table, what does Rehashing do when load factor `α = N / B` exceeds a threshold (e.g., 0.75)?",
+    "options": {
+      "A": "Deletes half the keys",
+      "B": "Allocates a larger bucket array (often ~2x) and reinserts all existing keys under the new modulus",
+      "C": "Converts chaining to sorting",
+      "D": "Disables hash collisions"
+    },
+    "correct_option": "B",
+    "explanation": "Growing the bucket table restores low average chain/probe length and keeps O(1) expected operations.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "68d53cf0-7040-533a-995d-2582dd660c34"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How do you delete a node `X` in a singly linked list in O(1) time when given ONLY a pointer to `X` (assuming `X` is not the tail)?",
+    "options": {
+      "A": "Traverse from head",
+      "B": "Copy `X.next.val` into `X.val` and set `X.next = X.next.next`",
+      "C": "Set `X = NULL`",
+      "D": "Reverse the list"
+    },
+    "correct_option": "B",
+    "explanation": "Copying the successor's data and bypassing the successor node deletes `X`'s value in O(1) without head pointer.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8b8894b4-0b4b-5159-9e4c-247f2de689c8"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the time complexity of finding the K-th smallest element in an unsorted array using a Max-Heap of size K?",
+    "options": {
+      "A": "O(K log N)",
+      "B": "O(N log K)",
+      "C": "O(N^2)",
+      "D": "O(log N)"
+    },
+    "correct_option": "B",
+    "explanation": "Maintaining a size-K Max-Heap over N elements performs at most N heap updates of O(log K) each.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a46c1002-1ca5-5638-b700-0b1fa86c36c4"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does Morris Inorder Traversal achieve O(N) time and O(1) auxiliary space (no stack, no recursion)?",
+    "options": {
+      "A": "Reverses pointers permanently",
+      "B": "Temporarily threads each node's inorder predecessor's right pointer to the current node, then restores it",
+      "C": "Uses two queues",
+      "D": "Compresses keys into bitmasks"
+    },
+    "correct_option": "B",
+    "explanation": "Morris traversal creates and cleans up temporary threaded links so each edge is traversed at most 2–3 times.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "38f8388e-159d-55eb-bb56-8b32ce501ba3"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the worst-case time complexity of building a Suffix Array naively vs with prefix-doubling / SA-IS?",
+    "options": {
+      "A": "O(N) vs O(N^2)",
+      "B": "O(N^2 log N) naive sorting vs O(N log N) prefix-doubling (or O(N) SA-IS)",
+      "C": "O(log N) vs O(N)",
+      "D": "O(2^N) vs O(N^2)"
+    },
+    "correct_option": "B",
+    "explanation": "Comparing O(N)-length suffixes naively takes O(N^2 log N), whereas prefix-doubling runs in O(N log N) and SA-IS in O(N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "1f93050c-d3c3-5e12-8592-2327ed7b27b3"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In a Skip List with N elements and promotion probability p = 1/2, what is the expected search time and expected space?",
+    "options": {
+      "A": "O(1) time, O(N^2) space",
+      "B": "O(log N) expected time, O(N) expected space",
+      "C": "O(N) time, O(log N) space",
+      "D": "O(sqrt(N)) time, O(N) space"
+    },
+    "correct_option": "B",
+    "explanation": "Expected tower height is 2 (so O(N) total pointers), while halving levels yields O(log N) expected search.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c943276e-cde8-50f9-9f11-35663feda208"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does a Bloom Filter differ from a Hash Set when testing set membership?",
+    "options": {
+      "A": "Bloom filter never has false positives",
+      "B": "Bloom filter is space-efficient with zero false negatives, but can return false positives and does not easily support standard deletion",
+      "C": "Bloom filter stores full strings sorted",
+      "D": "Hash sets allow false negatives"
+    },
+    "correct_option": "B",
+    "explanation": "Multiple hash bits set to 1 mean an absent key can collide (false positive), while any 0 bit proves absence.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "9e538cef-2a06-5346-9a8e-9c944fe9593a"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In a Segment Tree with Lazy Propagation, what is the time complexity of BOTH range-add updates and range-sum queries on size N?",
+    "options": {
+      "A": "O(N) update, O(1) query",
+      "B": "O(log N) for both range update and range query",
+      "C": "O(log^2 N) update",
+      "D": "O(sqrt(N)) query"
+    },
+    "correct_option": "B",
+    "explanation": "Deferring updates to child nodes via lazy tags keeps both range modifications and queries at O(log N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c8b62c73-52a0-54e1-9e9e-228cf6ac5261"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How do Tarjan's and Kosaraju's algorithms compute Strongly Connected Components (SCCs) in a directed graph?",
+    "options": {
+      "A": "In O(V^3) via matrix multiplication",
+      "B": "In O(V + E) linear time using DFS (low-link values in Tarjan; finish-time order + reversed graph in Kosaraju)",
+      "C": "Using Dijkstra's algorithm",
+      "D": "Only on DAGs"
+    },
+    "correct_option": "B",
+    "explanation": "Both find all maximal mutually reachable subgraphs in linear O(V + E) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "9458283a-9f6a-5c83-918f-775210b56925"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What condition identifies a Bridge (cut-edge) `(u, v)` during Tarjan's DFS on an undirected graph?",
+    "options": {
+      "A": "`low[v] <= disc[u]`",
+      "B": "`low[v] > disc[u]` (no back-edge from v's subtree reaches u or its ancestors)",
+      "C": "`disc[v] == 0`",
+      "D": "`degree[u] == 1` only"
+    },
+    "correct_option": "B",
+    "explanation": "If subtree v cannot escape above u via a back-edge, removing `(u, v)` disconnects the graph.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f432db87-d578-58c1-b5c9-af53bdfe7733"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In an LFU (Least Frequently Used) Cache supporting O(1) `get` and `put`, what structures are typically combined?",
+    "options": {
+      "A": "One Stack and one Heap",
+      "B": "Key->Node HashMap + Frequency->DoublyLinkedList HashMap + `minFreq` tracker",
+      "C": "AVL Tree + Queue",
+      "D": "Trie + Array"
+    },
+    "correct_option": "B",
+    "explanation": "Tracking per-frequency DLL buckets and incrementing `minFreq` keeps eviction, insert, and frequency bump all O(1).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "bff9ab82-4df9-5ed1-9f3b-b5acbb533d5e"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does a Treap combine Binary Search Tree and Heap properties using randomness?",
+    "options": {
+      "A": "Alternates BFS and DFS",
+      "B": "Maintains BST order by key and Max/Min-Heap order by random priority, yielding O(log N) expected height",
+      "C": "Uses fixed balance factors",
+      "D": "Stores keys in buckets"
+    },
+    "correct_option": "B",
+    "explanation": "Random priorities induce the exact shape distribution of a randomly built BST, preventing adversarial skew.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "01f76435-6552-54c1-b89e-093b0e661d0e"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why does Consistent Hashing outperform `hash(key) % N` in distributed caches when adding or removing a server?",
+    "options": {
+      "A": "Removes hash collisions completely",
+      "B": "Only ~K/N keys remap to neighboring virtual nodes on the hash ring instead of reshuffling nearly all keys",
+      "C": "Eliminates network calls",
+      "D": "Guarantees zero latency"
+    },
+    "correct_option": "B",
+    "explanation": "Mapping servers (with virtual nodes) onto a ring isolates key movement to the immediate clockwise neighbor.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8571344e-9c5d-512c-9eb6-aa13d470893d"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the time complexity of finding the Lowest Common Ancestor (LCA) of two nodes using Binary Lifting after O(N log N) preprocessing?",
+    "options": {
+      "A": "O(N)",
+      "B": "O(log N) per query",
+      "C": "O(1) without preprocessing",
+      "D": "O(sqrt(N))"
+    },
+    "correct_option": "B",
+    "explanation": "Storing 2^k-th ancestors lets you equalize depths and jump simultaneously in O(log N) time per LCA query.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e0da552b-abec-5384-9ae2-e66c034ec222"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Cuckoo Hashing, what is the guaranteed worst-case lookup time?",
+    "options": {
+      "A": "O(log N)",
+      "B": "O(1) — at most two table positions (one per hash function) are checked",
+      "C": "O(N)",
+      "D": "O(alpha)"
+    },
+    "correct_option": "B",
+    "explanation": "Cuckoo hashing checks just h1(x) and h2(x), guaranteeing strict O(1) worst-case lookup (though inserts are amortized).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "99763345-fe8d-50ea-944d-92327e47e3c4"
+  },
+  {
+    "node_id": "cs_dsa",
+    "subject": "DSA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the key idea behind a Persistent Segment Tree (used to query historical array versions or K-th smallest in a subarray)?",
+    "options": {
+      "A": "Copies the entire 4N tree on every update",
+      "B": "Path-copying creates only O(log N) new nodes along the updated root-to-leaf path while sharing unchanged subtrees",
+      "C": "Uses SQL transactions",
+      "D": "Stores diffs in a queue"
+    },
+    "correct_option": "B",
+    "explanation": "Sharing immutable untouched branches limits each version update to O(log N) time and space.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "5dc0aff8-d96b-5456-a3b0-bd2eec646870"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which asymptotic notation represents a tight bound (both upper and lower) on an algorithm's growth rate?",
+    "options": {
+      "A": "Big-O (O)",
+      "B": "Big-Omega (Ω)",
+      "C": "Big-Theta (Θ)",
+      "D": "Little-o (o)"
+    },
+    "correct_option": "C",
+    "explanation": "f(n) = Θ(g(n)) means g(n) bounds f(n) both from above (O) and below (Ω) asymptotically.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "b89252ed-2265-5aa7-bad8-d8983502bf93"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the worst-case time complexity of Binary Search on a sorted array of N elements?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N log N)"
+    },
+    "correct_option": "B",
+    "explanation": "Binary search halves the search interval every step, completing in at most ⌊log2 N⌋ + 1 comparisons.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "48083b83-9e4e-5eb4-9368-c45fb2d762d2"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which sorting algorithm has O(N log N) worst-case time complexity AND is stable (preserves equal-key order)?",
+    "options": {
+      "A": "Quick Sort (standard)",
+      "B": "Merge Sort",
+      "C": "Heap Sort",
+      "D": "Selection Sort"
+    },
+    "correct_option": "B",
+    "explanation": "Merge Sort always runs in Θ(N log N) and preserves relative order of equal keys when merging.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "426dae21-e67d-5978-8de2-5586b53fd3ac"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the worst-case time complexity of standard Quick Sort (e.g., picking last element as pivot on sorted input)?",
+    "options": {
+      "A": "O(N)",
+      "B": "O(N log N)",
+      "C": "O(N^2)",
+      "D": "O(log N)"
+    },
+    "correct_option": "C",
+    "explanation": "Unbalanced 0 vs N-1 partitions produce N + (N-1) + ... + 1 = Θ(N^2) comparisons.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ed57b9be-9f34-54b3-8462-79b2695b15bd"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which algorithm design paradigm solves a problem by splitting it into independent subproblems, solving them, and combining results?",
+    "options": {
+      "A": "Greedy",
+      "B": "Divide and Conquer",
+      "C": "Backtracking",
+      "D": "Branch and Bound"
+    },
+    "correct_option": "B",
+    "explanation": "Divide and Conquer (e.g., Merge Sort, Binary Search) splits, recursively solves, and merges subproblems.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "20b54db1-4e08-512e-bbc6-1a29beeab230"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which two properties must hold for Dynamic Programming (DP) to apply effectively?",
+    "options": {
+      "A": "Greedy choice + Backtracking",
+      "B": "Optimal Substructure + Overlapping Subproblems",
+      "C": "Divide + Randomization",
+      "D": "Bipartiteness + Acyclicity"
+    },
+    "correct_option": "B",
+    "explanation": "DP avoids recomputing identical overlapping subproblems by caching optimal subproblem solutions.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "195552c3-35a4-5a2d-a38f-6cf003865a5b"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the time complexity of Insertion Sort on an already-sorted array of N elements?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(N)",
+      "C": "O(N log N)",
+      "D": "O(N^2)"
+    },
+    "correct_option": "B",
+    "explanation": "Each element compares once with its immediate predecessor and makes zero shifts, taking Θ(N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "27bbb717-c729-5b5a-88a3-c8c61f08b0de"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which sorting algorithm is NOT comparison-based and runs in O(N + K) when integer keys lie in [0, K]?",
+    "options": {
+      "A": "Merge Sort",
+      "B": "Counting Sort",
+      "C": "Heap Sort",
+      "D": "Shell Sort"
+    },
+    "correct_option": "B",
+    "explanation": "Counting Sort counts key frequencies directly without pairwise comparisons, beating the Ω(N log N) comparison lower bound.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "535272e3-6145-5879-84a1-e9c6bda6b40b"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the lower bound on worst-case comparisons for ANY comparison-based sorting algorithm on N items?",
+    "options": {
+      "A": "Ω(N)",
+      "B": "Ω(N log N)",
+      "C": "Ω(N^2)",
+      "D": "Ω(log N)"
+    },
+    "correct_option": "B",
+    "explanation": "A decision tree with N! leaves must have height at least log2(N!) = Ω(N log N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "d1221360-b674-5751-836c-52c8f9ef935c"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which problem is solved optimally by a Greedy algorithm?",
+    "options": {
+      "A": "0/1 Knapsack",
+      "B": "Fractional Knapsack",
+      "C": "Travelling Salesman Problem",
+      "D": "Longest Common Subsequence"
+    },
+    "correct_option": "B",
+    "explanation": "Fractional Knapsack allows splitting items, so sorting greedily by value/weight ratio is optimal.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "04b98dd1-412a-5354-9d4a-5eb5fc71b9ac"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which algorithm finds a Minimum Spanning Tree (MST) by sorting all edges and greedily adding safe edges using Union-Find?",
+    "options": {
+      "A": "Dijkstra's Algorithm",
+      "B": "Kruskal's Algorithm",
+      "C": "Bellman-Ford Algorithm",
+      "D": "Floyd-Warshall"
+    },
+    "correct_option": "B",
+    "explanation": "Kruskal's sorts edges by weight and merges components via Disjoint Set Union in O(E log E).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ee8fc135-11f9-5817-ae89-1ac4ac81b581"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "How does Memoization (Top-Down DP) differ from Tabulation (Bottom-Up DP)?",
+    "options": {
+      "A": "Memoization uses no recursion",
+      "B": "Memoization caches recursive subproblem results on demand; Tabulation fills an iterative table from base cases up",
+      "C": "Tabulation uses more stack frames",
+      "D": "They solve different problems"
+    },
+    "correct_option": "B",
+    "explanation": "Top-down memoizes recursive calls; bottom-up iteratively computes base states upward without recursion stack.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "1247a48c-9c86-5ee6-840e-99a0e60b2416"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the time complexity of Heap Sort in the worst case?",
+    "options": {
+      "A": "O(N)",
+      "B": "O(N log N)",
+      "C": "O(N^2)",
+      "D": "O(log N)"
+    },
+    "correct_option": "B",
+    "explanation": "Building the heap takes O(N) and extracting N elements takes O(N log N) in all cases, with O(1) extra space.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "3092b7f8-8efc-5389-9d99-3e79db9eb37b"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which shortest-path algorithm fails (can loop or produce wrong distances) if the graph contains negative-weight edges?",
+    "options": {
+      "A": "Bellman-Ford",
+      "B": "Dijkstra's Algorithm",
+      "C": "Floyd-Warshall",
+      "D": "SPFA"
+    },
+    "correct_option": "B",
+    "explanation": "Dijkstra assumes once a vertex is popped as minimum, no future path via remaining vertices can decrease its distance.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "136ffe0c-de63-5566-8e31-3db67eb21167"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does the Activity Selection Greedy algorithm sort activities by to maximize non-overlapping activities?",
+    "options": {
+      "A": "Start time",
+      "B": "Duration",
+      "C": "Earliest finish time",
+      "D": "Latest finish time"
+    },
+    "correct_option": "C",
+    "explanation": "Always picking the compatible activity that finishes earliest leaves maximum remaining time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "cda7b1e4-9257-51d5-8405-b3623da63e1e"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the space complexity of recursive Merge Sort on an array of size N?",
+    "options": {
+      "A": "O(1)",
+      "B": "O(log N)",
+      "C": "O(N)",
+      "D": "O(N^2)"
+    },
+    "correct_option": "C",
+    "explanation": "Standard array Merge Sort allocates O(N) auxiliary buffer space during merging (plus O(log N) stack).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "bad8b13d-8ee3-5ab5-adc4-5443877a31a1"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Using the Master Theorem on `T(n) = 2T(n/2) + n`, what is `T(n)`?",
+    "options": {
+      "A": "Θ(n)",
+      "B": "Θ(n log n)",
+      "C": "Θ(n^2)",
+      "D": "Θ(log n)"
+    },
+    "correct_option": "B",
+    "explanation": "Here a=2, b=2, so n^(log_b a) = n^1 matches f(n) = n (Case 2), giving Θ(n log n).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "54e314cf-8833-5e4a-bd37-1abc30073d1b"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Using the Master Theorem on `T(n) = 4T(n/2) + n`, what is `T(n)`?",
+    "options": {
+      "A": "Θ(n)",
+      "B": "Θ(n log n)",
+      "C": "Θ(n^2)",
+      "D": "Θ(n^2 log n)"
+    },
+    "correct_option": "C",
+    "explanation": "n^(log_2 4) = n^2 polynomially dominates f(n) = n (Case 1), giving Θ(n^2).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "fb1bb645-c956-5cec-bd90-58fa898d853d"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Using the Master Theorem on `T(n) = T(n/2) + 1`, what is `T(n)`?",
+    "options": {
+      "A": "Θ(1)",
+      "B": "Θ(log n)",
+      "C": "Θ(n)",
+      "D": "Θ(n log n)"
+    },
+    "correct_option": "B",
+    "explanation": "n^(log_2 1) = n^0 = 1 matches f(n) = 1 (Case 2), yielding Θ(log n).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "53b9f20b-0f08-5926-a347-a98500a2ea4e"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Strassen's algorithm multiply two N×N matrices faster than the naive O(N^3) divide-and-conquer?",
+    "options": {
+      "A": "Uses 8 recursive multiplications",
+      "B": "Reduces recursive submatrix multiplications from 8 to 7, yielding T(n) = 7T(n/2) + O(n^2) = O(N^2.81)",
+      "C": "Sorts matrix rows first",
+      "D": "Uses dynamic programming"
+    },
+    "correct_option": "B",
+    "explanation": "7 recursive N/2×N/2 multiplications give Θ(N^(log2 7)) ≈ Θ(N^2.807).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f77f3487-8c5f-5445-a340-d6634a3e5f8e"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why does Huffman Coding produce an optimal prefix-free binary code?",
+    "options": {
+      "A": "Assigns equal-length codes to all characters",
+      "B": "Repeatedly merges the two lowest-frequency symbols into a binary tree (greedy choice + optimal substructure)",
+      "C": "Sorts symbols alphabetically",
+      "D": "Uses dynamic programming in O(N^3)"
+    },
+    "correct_option": "B",
+    "explanation": "Placing the least frequent characters deepest minimizes weighted average code length without prefix ambiguity.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "72d78b0b-a4bb-522d-9c71-46572576cc6e"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the time complexity of Bellman-Ford for single-source shortest paths with V vertices and E edges?",
+    "options": {
+      "A": "O(V + E)",
+      "B": "O(V * E)",
+      "C": "O(E log V)",
+      "D": "O(V^3)"
+    },
+    "correct_option": "B",
+    "explanation": "Bellman-Ford relaxes all E edges V - 1 times (plus 1 pass to detect negative cycles), taking O(VE) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "41605a03-87ef-58f1-9cdd-50a9b1fa980c"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the time and space complexity of Floyd-Warshall for All-Pairs Shortest Paths?",
+    "options": {
+      "A": "O(V * E) time, O(V) space",
+      "B": "O(V^3) time, O(V^2) space",
+      "C": "O(V^2) time, O(V^2) space",
+      "D": "O(E log V) time, O(E) space"
+    },
+    "correct_option": "B",
+    "explanation": "Three nested loops over intermediate, source, and destination vertices take Θ(V^3) time and Θ(V^2) matrix space.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "fc0e288c-7842-5036-8933-042c656db441"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the time complexity of solving 0/1 Knapsack of N items and integer capacity W via standard DP?",
+    "options": {
+      "A": "O(N log W)",
+      "B": "O(N * W) — pseudo-polynomial",
+      "C": "O(N + W)",
+      "D": "O(2^N)"
+    },
+    "correct_option": "B",
+    "explanation": "Filling an N×W DP table takes O(NW), which is exponential in the bit-length of W (hence pseudo-polynomial).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "df397b71-129b-59c7-b3e3-389a1e8911df"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the time complexity of Longest Common Subsequence (LCS) of two strings of lengths M and N?",
+    "options": {
+      "A": "O(M + N)",
+      "B": "O(M * N)",
+      "C": "O(M log N)",
+      "D": "O(2^(M+N))"
+    },
+    "correct_option": "B",
+    "explanation": "The 2D DP table of prefix lengths (0..M, 0..N) computes each state in O(1), taking Θ(MN) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "de301019-46c3-5f39-81bb-a15cc633897c"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How fast can Longest Increasing Subsequence (LIS) of an array of size N be computed using patience sorting + binary search?",
+    "options": {
+      "A": "O(N^2) only",
+      "B": "O(N log N)",
+      "C": "O(N)",
+      "D": "O(log N)"
+    },
+    "correct_option": "B",
+    "explanation": "Maintaining minimal ending values `tails` and binary-searching each item yields O(N log N) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "cb772348-8e73-59b5-b623-c940f76b9150"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Dijkstra's time complexity compare using a Binary Heap vs a dense Adjacency Matrix without a heap?",
+    "options": {
+      "A": "Both are O(V^2)",
+      "B": "Binary Heap: O((V + E) log V); Unordered Array/Matrix: O(V^2)",
+      "C": "Binary Heap: O(V^3)",
+      "D": "Matrix: O(E log V)"
+    },
+    "correct_option": "B",
+    "explanation": "For sparse graphs E = O(V), Binary Heap gives O(V log V); for dense graphs E ≈ V^2, O(V^2) avoids log V factor.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e4cd2d9d-5334-5df0-8a6a-ba959f335ac0"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does KMP (Knuth-Morris-Pratt) achieve O(N + M) string pattern matching?",
+    "options": {
+      "A": "Randomizes hashes",
+      "B": "Precomputes an LPS (Longest Proper Prefix also Suffix) failure table so text pointer never backtracks",
+      "C": "Sorts substrings",
+      "D": "Uses 2D dynamic programming"
+    },
+    "correct_option": "B",
+    "explanation": "LPS tells the pattern how far to shift on mismatch, ensuring at most 2N text comparisons.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c54847ed-0f06-5f90-827f-14d173009fb0"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Quickselect (finding the K-th smallest element), what are the expected and worst-case time complexities?",
+    "options": {
+      "A": "O(log N) expected, O(N) worst",
+      "B": "O(N) expected, O(N^2) worst (O(N) worst-case with Median-of-Medians)",
+      "C": "O(N log N) expected, O(N^2) worst",
+      "D": "O(1) expected"
+    },
+    "correct_option": "B",
+    "explanation": "Recursing into only ONE partition side gives N + N/2 + N/4 + ... = O(N) expected time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "54129afa-3f6e-5f12-af5f-f65a572a8db7"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Backtracking differ from Branch and Bound?",
+    "options": {
+      "A": "They are identical",
+      "B": "Backtracking searches constraint-satisfaction trees with feasibility pruning (often DFS); Branch and Bound tracks best-so-far cost bounds to prune suboptimal optimization branches",
+      "C": "Branch and Bound never prunes",
+      "D": "Backtracking requires DP tables"
+    },
+    "correct_option": "B",
+    "explanation": "Branch and Bound computes optimistic lower/upper bounds on partial solutions to prune optimization search spaces.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "b72e031a-3c7e-5009-9cd1-7c41c93730a7"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the time complexity of Matrix Chain Multiplication DP for N matrices?",
+    "options": {
+      "A": "O(N^2)",
+      "B": "O(N^3)",
+      "C": "O(2^N)",
+      "D": "O(N log N)"
+    },
+    "correct_option": "B",
+    "explanation": "There are O(N^2) subproblems `(i, j)`, each iterating over O(N) split points `k`, taking O(N^3) total.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f3c435ac-ed69-5bca-b614-3b464506603a"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Rabin-Karp string search, why is a Rolling Hash used?",
+    "options": {
+      "A": "Eliminates hash collisions permanently",
+      "B": "Computes the next window's hash in O(1) from the previous window instead of O(M)",
+      "C": "Sorts characters",
+      "D": "Avoids comparing matched windows"
+    },
+    "correct_option": "B",
+    "explanation": "Sliding the hash in O(1) yields O(N + M) expected time (still verifying exact match on hash hit).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "07f3536a-f4b4-568b-8156-c47442cefe48"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does the 'Cut Property' of Minimum Spanning Trees state?",
+    "options": {
+      "A": "Every cycle edge is in the MST",
+      "B": "For any cut `(S, V-S)` of a graph, the minimum-weight edge crossing the cut belongs to some MST",
+      "C": "The heaviest edge is always in the MST",
+      "D": "MST requires directed edges"
+    },
+    "correct_option": "B",
+    "explanation": "Both Prim's and Kruskal's rely on the Cut Property to prove greedy edge additions are safe.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "eb63197c-4947-535b-8852-e39cf7962581"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "When is Radix Sort in O(d * (N + b)) faster than O(N log N) comparison sorts?",
+    "options": {
+      "A": "When keys are arbitrary long floats",
+      "B": "When keys have bounded digits `d` in base `b` (e.g., 32-bit integers with base 256, d=4)",
+      "C": "Only when N <= 10",
+      "D": "Never"
+    },
+    "correct_option": "B",
+    "explanation": "With constant passes `d` and base `b = O(N)`, Radix Sort runs in linear O(N) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "bd377bb3-c703-5244-89eb-ca5102c7605e"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How do you compute the shortest paths from a single source in a Directed Acyclic Graph (DAG) with negative weights in O(V + E) time?",
+    "options": {
+      "A": "Run Floyd-Warshall",
+      "B": "Topologically sort the DAG first, then relax outgoing edges once in topological order",
+      "C": "Run BFS",
+      "D": "Add +1000 to every edge"
+    },
+    "correct_option": "B",
+    "explanation": "Because no paths revisit earlier topological vertices, a single pass in topological order suffices in O(V + E).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "d60cf5ac-9242-5af6-b9c9-a63f8ed91609"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What defines a problem as NP-Complete?",
+    "options": {
+      "A": "It runs in O(N^2)",
+      "B": "It is in NP AND every problem in NP is polynomial-time reducible to it (NP-Hard ∩ NP)",
+      "C": "It cannot be verified in polynomial time",
+      "D": "It has no algorithm at all"
+    },
+    "correct_option": "B",
+    "explanation": "NP-Complete problems have polynomial-time verifiers (in NP) and are at least as hard as every problem in NP.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a3e413af-c1a7-559b-a45b-90ebe7a0b836"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does `T(n) = 2T(n/2) + n log n` evaluate to (note standard 3-case Master Theorem gap)?",
+    "options": {
+      "A": "Θ(n log n)",
+      "B": "Θ(n log^2 n)",
+      "C": "Θ(n^2)",
+      "D": "Θ(n)"
+    },
+    "correct_option": "B",
+    "explanation": "By Akra-Bazzi / Extended Master Theorem (Case 2 with log^k n), T(n) = Θ(n log^(k+1) n) = Θ(n log^2 n).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "4f0a0235-ebdb-540a-b251-c35a8c0903fc"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Maximum Flow (Ford-Fulkerson with BFS = Edmonds-Karp), what is the polynomial worst-case time complexity?",
+    "options": {
+      "A": "O(E * max_flow)",
+      "B": "O(V * E^2)",
+      "C": "O(V^2)",
+      "D": "O(2^V)"
+    },
+    "correct_option": "B",
+    "explanation": "Always picking shortest augmenting paths via BFS bounds augmentations to O(VE), each taking O(E) -> O(VE^2).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c23019db-a76c-52cc-96fb-150c89d663c9"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does the Max-Flow Min-Cut Theorem guarantee in a flow network?",
+    "options": {
+      "A": "Max flow equals number of vertices",
+      "B": "Maximum s-t flow value equals the minimum capacity sum of any s-t cut",
+      "C": "Min cut is always 0",
+      "D": "Every edge is saturated"
+    },
+    "correct_option": "B",
+    "explanation": "When no augmenting path remains in the residual graph, the reachable cut capacity equals the achieved flow.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "106a323d-3a14-5faf-9c4a-f6758db27f02"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the time complexity of the Held-Karp (Bitmask DP) exact algorithm for the Travelling Salesman Problem (TSP) on N cities?",
+    "options": {
+      "A": "O(N^3)",
+      "B": "O(N^2 * 2^N)",
+      "C": "O(N!)",
+      "D": "O(2^N)"
+    },
+    "correct_option": "B",
+    "explanation": "Storing `dp[mask][last_city]` has 2^N * N states with O(N) transitions, improving O(N!) brute force to O(N^2 2^N).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "322b91c4-81b6-54e3-83f3-f46d2b5ad3e7"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why does adding a large constant +C to all edge weights in a graph NOT preserve shortest paths for Dijkstra, whereas Johnson's reweighting DOES?",
+    "options": {
+      "A": "Dijkstra only works on trees",
+      "B": "Adding +C penalizes paths with MORE edges unevenly; Johnson's potential reweighting `w'(u,v) = w(u,v) + h(u) - h(v)` shifts every s-t path by constant `h(s) - h(t)`",
+      "C": "Bellman-Ford ignores weights",
+      "D": "Negative edges become 0"
+    },
+    "correct_option": "B",
+    "explanation": "Telescoping potentials `h(u) - h(v)` keeps relative path order identical while making all `w' >= 0`.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "21b751e3-a7f8-54ce-bbeb-e8ea0e32c11d"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Manacher's Algorithm, what problem is solved in strict O(N) linear time?",
+    "options": {
+      "A": "Shortest path in weighted graphs",
+      "B": "Finding all longest palindromic substrings centered at every index",
+      "C": "Matrix inversion",
+      "D": "Sorting suffixes"
+    },
+    "correct_option": "B",
+    "explanation": "Exploiting palindrome symmetry around the current rightmost palindrome boundary avoids O(N^2) center expansion.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "623e46e1-ea06-51a8-928e-00d6798cc8e6"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the difference between a Las Vegas randomized algorithm (e.g., Randomized QuickSort) and a Monte Carlo algorithm (e.g., Miller-Rabin)?",
+    "options": {
+      "A": "Monte Carlo is always deterministic",
+      "B": "Las Vegas always returns the exact correct result with randomized runtime; Monte Carlo has bounded runtime with a tiny error probability",
+      "C": "Las Vegas may return wrong answers",
+      "D": "Both always fail on primes"
+    },
+    "correct_option": "B",
+    "explanation": "Las Vegas guarantees correctness (runtime varies); Monte Carlo trades a tiny controllable error probability for guaranteed speed.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "dd7ed3e5-efdd-57de-af40-0ff811632556"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What approximation ratio does the classic greedy Set Cover algorithm achieve over universe size N?",
+    "options": {
+      "A": "2-approximation",
+      "B": "H_N ≈ ln(N) + 1 approximation",
+      "C": "O(1) constant approximation",
+      "D": "Exact optimal"
+    },
+    "correct_option": "B",
+    "explanation": "Picking the set covering the most uncovered elements achieves an H_N = O(log N) approximation ratio.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "53b43187-98d2-51d3-9092-078c4c9dfdd1"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why is adding +M to every edge weight unable to fix negative cycles, and what happens in 0-1 BFS?",
+    "options": {
+      "A": "0-1 BFS uses a heap in O(E log V)",
+      "B": "0-1 BFS uses a Double-Ended Queue (deque) pushing 0-weight edges to front and 1-weight edges to back in O(V + E)",
+      "C": "0-1 BFS requires Floyd-Warshall",
+      "D": "Deque cannot store vertices"
+    },
+    "correct_option": "B",
+    "explanation": "Deque preserves non-decreasing distance order for weights in {0, 1} in linear O(V + E) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "65329acb-bc02-5b74-9d93-61201dfaf371"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Dinic's Maximum Flow algorithm, what two optimizations improve over Edmonds-Karp to O(V^2 E) (and O(E sqrt(V)) on unit networks)?",
+    "options": {
+      "A": "Sorting edges + Union-Find",
+      "B": "Level graphs (BFS) + Blocking flows (DFS with current-arc pointer)",
+      "C": "Dynamic programming + Hashing",
+      "D": "Topological sort + Prim's"
+    },
+    "correct_option": "B",
+    "explanation": "Constructing layered level graphs and finding blocking flows per phase limits phases to <= V.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "23442459-7254-56f3-b9c7-62f984397043"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does Karatsuba's algorithm achieve for multiplying two N-digit integers?",
+    "options": {
+      "A": "O(N^2)",
+      "B": "O(N^1.585) using 3 recursive half-size multiplications instead of 4",
+      "C": "O(N log N)",
+      "D": "O(N)"
+    },
+    "correct_option": "B",
+    "explanation": "Computing z0, z2, and (a+b)(c+d)-z0-z2 reduces 4 multiplications to 3: T(n) = 3T(n/2) + O(n) = O(n^(log2 3)).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8f078bc4-41d7-55ba-b079-9c52a586be7e"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is the time complexity of Meet-in-the-Middle for Subset Sum on N items?",
+    "options": {
+      "A": "O(2^N)",
+      "B": "O(N * 2^(N/2)) or O(2^(N/2)) space & time",
+      "C": "O(N^2)",
+      "D": "O(N log N)"
+    },
+    "correct_option": "B",
+    "explanation": "Splitting N items into two halves of N/2 reduces 2^N search to ~2^(N/2) via sorting/hashing half-sums.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "022b9c8b-97dc-5f48-9674-30fe26d9a506"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Aho-Corasick multi-pattern string matching (for total pattern length P and text length N with K matches), what is the time complexity?",
+    "options": {
+      "A": "O(N * P)",
+      "B": "O(N + P + K)",
+      "C": "O(N log P)",
+      "D": "O(P^2)"
+    },
+    "correct_option": "B",
+    "explanation": "Building a Trie with failure links (like multi-pattern KMP) streams the text in linear O(N + P + K) time.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8def67b6-e019-520c-bee0-c5a9fbbe85d8"
+  },
+  {
+    "node_id": "cs_daa",
+    "subject": "DAA",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why is 2-SAT solvable in linear O(V + E) time whereas 3-SAT is NP-Complete?",
+    "options": {
+      "A": "2-SAT has no variables",
+      "B": "Each 2-literal clause `(a OR b)` forms two directed implications `(!a -> b)` and `(!b -> a)`, solvable via SCCs",
+      "C": "3-SAT has infinite clauses",
+      "D": "2-SAT only uses XOR"
+    },
+    "correct_option": "B",
+    "explanation": "Checking if any variable `x` and `!x` lie in the same Strongly Connected Component solves 2-SAT in O(V + E).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "43f473f9-57eb-58a9-a64e-79af54a1546c"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does Horizontal Scaling (scaling out) mean vs Vertical Scaling (scaling up)?",
+    "options": {
+      "A": "Adding more RAM to one server vs adding servers",
+      "B": "Adding more machine instances behind a load balancer vs upgrading CPU/RAM of a single machine",
+      "C": "Compressing SQL tables",
+      "D": "Deleting old logs"
+    },
+    "correct_option": "B",
+    "explanation": "Horizontal scaling adds commodity nodes for resilience and scale; vertical scaling upgrades single-node capacity.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "1afe171d-6383-5839-8350-f2143982fb72"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the main purpose of a Load Balancer in a web architecture?",
+    "options": {
+      "A": "Store user passwords",
+      "B": "Distribute incoming client traffic across healthy backend servers and perform health checks",
+      "C": "Compile JavaScript",
+      "D": "Replace the database"
+    },
+    "correct_option": "B",
+    "explanation": "Load balancers prevent single-server overload and route around unhealthy backend instances.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "131d09a6-92e4-53e8-b186-097e26a2334e"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does a Content Delivery Network (CDN) optimize?",
+    "options": {
+      "A": "SQL join speed",
+      "B": "Serving static/cacheable assets from geographically close edge PoPs, reducing latency and origin load",
+      "C": "Unit test coverage",
+      "D": "Password hashing"
+    },
+    "correct_option": "B",
+    "explanation": "Edge caching near end users slashes round-trip network latency and shields origin servers.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "9a6f9c16-3629-5805-87a7-5340010c9a4a"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In the Testing Pyramid, which test layer should have the largest count and fastest execution?",
+    "options": {
+      "A": "End-to-End UI tests",
+      "B": "Unit tests",
+      "C": "Manual QA",
+      "D": "Chaos tests"
+    },
+    "correct_option": "B",
+    "explanation": "Fast, isolated unit tests form the wide base of the pyramid, topped by integration and fewer E2E tests.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "675ef048-1250-5411-8d73-7a52ce4b990a"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is CI/CD in Software Engineering?",
+    "options": {
+      "A": "Database indexing",
+      "B": "Continuous Integration (automated build/tests on commits) & Continuous Delivery/Deployment (automated release pipelines)",
+      "C": "CSS styling",
+      "D": "CPU caching"
+    },
+    "correct_option": "B",
+    "explanation": "CI/CD catches integration defects early and automates reliable software delivery.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ca90085d-f2d6-51c5-9de2-3b9cbdc0984e"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In Agile / Scrum, what is a Sprint?",
+    "options": {
+      "A": "A 1-year waterfall phase",
+      "B": "A short time-boxed iteration (typically 1–4 weeks) producing a potentially shippable increment",
+      "C": "A database backup",
+      "D": "A bug tracker"
+    },
+    "correct_option": "B",
+    "explanation": "Sprints break delivery into short iterative cycles with planning, daily standups, review, and retrospective.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8f2bc9ca-6cda-5e31-97b9-0a8e3c03e184"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does an API Gateway typically handle at the edge of microservices?",
+    "options": {
+      "A": "Direct disk formatting",
+      "B": "Routing, authentication/rate limiting, SSL termination, and request logging",
+      "C": "CPU scheduling",
+      "D": "Browser rendering"
+    },
+    "correct_option": "B",
+    "explanation": "An API Gateway centralizes cross-cutting concerns like auth, quotas, caching, and routing.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "0921892f-11ff-5153-a1c2-c857b3b8c627"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which cache eviction policy discards the item that has gone untouched for the longest time?",
+    "options": {
+      "A": "FIFO",
+      "B": "LRU (Least Recently Used)",
+      "C": "MRU",
+      "D": "Random"
+    },
+    "correct_option": "B",
+    "explanation": "LRU keeps recently accessed hot items in cache and evicts the stalest unused entry.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "836e52e1-a890-5c56-873e-e0b89d20ed34"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does a REST API being 'Stateless' mean?",
+    "options": {
+      "A": "It cannot use a database",
+      "B": "Every HTTP request contains all authentication/context needed to process it without server RAM session affinity",
+      "C": "It only returns HTML",
+      "D": "It disables caching"
+    },
+    "correct_option": "B",
+    "explanation": "Statelessness lets any backend replica handle any request, enabling trivial horizontal scaling.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ba1d171f-5eff-5dc0-9c69-552df57ecd99"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the purpose of Database Replication (Primary-Replica)?",
+    "options": {
+      "A": "Removes all SQL indexes",
+      "B": "Maintains read copies for high availability, disaster recovery, and scaling read-heavy queries",
+      "C": "Eliminates network calls",
+      "D": "Forces single-thread execution"
+    },
+    "correct_option": "B",
+    "explanation": "Offloading SELECT traffic to read replicas scales read throughput and provides failover redundancy.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f0f23a94-4a7f-5218-8314-35040972e879"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is a Message Queue (e.g., RabbitMQ / SQS / Kafka) used for in backend design?",
+    "options": {
+      "A": "Synchronous blocking UI",
+      "B": "Decoupling producers from consumers for asynchronous background processing and traffic spike buffering",
+      "C": "Replacing CSS",
+      "D": "DNS resolution"
+    },
+    "correct_option": "B",
+    "explanation": "Queues absorb burst load and let workers process heavy tasks (emails, video, AI jobs) asynchronously.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "343e09f5-6d85-5e85-87d1-3994d6b7c098"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does SLA / Availability of '99.9%' (three nines) roughly allow in downtime per year?",
+    "options": {
+      "A": "~3.65 days",
+      "B": "~8.76 hours",
+      "C": "~5 minutes",
+      "D": "~52 minutes"
+    },
+    "correct_option": "B",
+    "explanation": "0.1% of 8,760 hours/year ≈ 8.76 hours of total annual downtime.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "3f6fc46f-a083-5d9c-8cf6-ae5b704dba58"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is Regression Testing?",
+    "options": {
+      "A": "Deleting old tests",
+      "B": "Re-running existing tests after code changes to verify previously working features did not break",
+      "C": "Testing only UI colors",
+      "D": "Measuring CPU clock"
+    },
+    "correct_option": "B",
+    "explanation": "Regression suites guard against unintended side effects from new features or bug fixes.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "b703de64-d2dc-516c-b32f-d00b0cb14d7e"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In Git, what is the advantage of Pull Request (PR) code reviews before merging to `main`?",
+    "options": {
+      "A": "Bypasses CI checks",
+      "B": "Catches bugs early, enforces standards, shares codebase knowledge, and protects main branch stability",
+      "C": "Deletes git history",
+      "D": "Avoids writing tests"
+    },
+    "correct_option": "B",
+    "explanation": "Peer review + CI checks on PRs keep `main` clean and deployable.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c8caa9d8-77ae-529a-988b-70d4b2c30d34"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is Latency vs Throughput?",
+    "options": {
+      "A": "Identical metrics",
+      "B": "Latency is time to complete one request; Throughput is number of requests completed per unit time",
+      "C": "Throughput is measured in bytes only",
+      "D": "Latency only applies to SQL"
+    },
+    "correct_option": "B",
+    "explanation": "A system can have high throughput via batching while individual request latency rises.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e77d01af-ac14-5ac2-a7c4-38beee33a3f6"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is Coupling vs Cohesion in modular software design?",
+    "options": {
+      "A": "High coupling + low cohesion is ideal",
+      "B": "Low coupling (minimal inter-module dependency) + High cohesion (focused related responsibilities inside each module) is ideal",
+      "C": "They mean the same thing",
+      "D": "Cohesion means global variables"
+    },
+    "correct_option": "B",
+    "explanation": "High cohesion and loose coupling make modules easy to test, change, and reuse.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c87c374d-76e7-5310-9cad-201ae6c07b89"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does the CAP Theorem prove about a distributed data store during a Network Partition (P)?",
+    "options": {
+      "A": "It can guarantee Consistency, Availability, and Partition tolerance simultaneously",
+      "B": "It must trade off between Linearizable Consistency (CP) and 100% Availability (AP)",
+      "C": "It must drop Partition tolerance",
+      "D": "SQL always beats NoSQL"
+    },
+    "correct_option": "B",
+    "explanation": "Because network partitions are unavoidable in distributed systems, nodes choose CP (reject stale writes/reads) or AP (serve possibly stale data).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "28f55ea7-cf8f-507b-b277-486f3d2d5796"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does the Cache-Aside (Lazy Loading) pattern work?",
+    "options": {
+      "A": "Cache writes directly to disk first",
+      "B": "App checks cache first; on miss, reads DB, populates cache, and returns data (invalidating/updating on writes)",
+      "C": "DB calls the browser",
+      "D": "Cache holds data forever without TTL"
+    },
+    "correct_option": "B",
+    "explanation": "Cache-aside caches only requested hot data, though initial misses incur one extra round-trip.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e8355cee-0dc0-592c-aeb5-73310877e242"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the 'Thundering Herd' / Cache Stampede problem and how is it mitigated?",
+    "options": {
+      "A": "Too many unit tests",
+      "B": "A popular cache key expires and thousands of concurrent requests hit the DB simultaneously; mitigated with mutex/singleflight coalescing, jittered TTLs, or early refresh",
+      "C": "DNS TTL too high",
+      "D": "Disk fragmentation"
+    },
+    "correct_option": "B",
+    "explanation": "Coalescing concurrent misses (singleflight) or adding random TTL jitter prevents synchronized DB overload.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "b62396c0-a5cd-5f62-9af3-1659c0da8911"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Database Sharding differ from Vertical Partitioning?",
+    "options": {
+      "A": "Sharding splits rows horizontally across separate DB servers by shard key; vertical partitioning splits columns across tables",
+      "B": "They are identical",
+      "C": "Sharding keeps all data on one server",
+      "D": "Vertical partitioning replicates rows globally"
+    },
+    "correct_option": "B",
+    "explanation": "Horizontal sharding scales write throughput and storage beyond any single server's capacity.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "78007f36-6010-5ae7-bb48-3b58b2becabd"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why is Idempotency important in payment or retryable REST POST endpoints (using an `Idempotency-Key` header)?",
+    "options": {
+      "A": "Makes JSON smaller",
+      "B": "Safely allows network retries without charging a user or creating duplicate records twice",
+      "C": "Disables TLS",
+      "D": "Skips authentication"
+    },
+    "correct_option": "B",
+    "explanation": "Storing the result keyed by client `Idempotency-Key` guarantees at-most-once side effect across retries.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "16498d8c-2a52-5cc1-b72b-1993e698f120"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which Rate-Limiting algorithm allows short bursts up to capacity C while refilling tokens at steady rate R?",
+    "options": {
+      "A": "Fixed Window Counter",
+      "B": "Token Bucket",
+      "C": "Leaky Bucket (strict constant outflow only)",
+      "D": "Round Robin"
+    },
+    "correct_option": "B",
+    "explanation": "Token Bucket permits controlled bursts up to bucket capacity while bounding long-term average rate to R.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8620db87-f27e-5e2a-972f-86d62ddb0ba7"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the Circuit Breaker pattern in microservices?",
+    "options": {
+      "A": "Shuts down power supply",
+      "B": "Monitors downstream failures and temporarily 'trips open' to fail fast with a fallback instead of exhausting threads waiting on a dead service",
+      "C": "Compiles TypeScript",
+      "D": "Encrypts cookies"
+    },
+    "correct_option": "B",
+    "explanation": "Fail-fast circuit breaking prevents cascading latency and thread-pool exhaustion across upstream services.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "6913b9bc-40c7-5dfe-8356-89d74f2bfdfb"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Write-Through caching differ from Write-Back (Write-Behind) caching?",
+    "options": {
+      "A": "Write-Back is always synchronous",
+      "B": "Write-Through updates cache and DB synchronously (consistent, higher write latency); Write-Back writes cache first and flushes DB asynchronously (fast writes, risk of data loss on crash)",
+      "C": "Write-Through skips DB",
+      "D": "Write-Back cannot cache reads"
+    },
+    "correct_option": "B",
+    "explanation": "Write-Through favors durability/consistency; Write-Back batches writes for speed at crash-window risk.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "7027cbf9-c495-5f58-baf6-178abd2bb8c0"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Event-Driven Systems, what is the difference between At-Least-Once and Exactly-Once delivery semantics?",
+    "options": {
+      "A": "At-least-once may drop messages",
+      "B": "At-least-once retries until ACKed (possible duplicates requiring idempotent consumers); Exactly-once avoids duplicate visible effects via transactions/dedup",
+      "C": "At-most-once retries forever",
+      "D": "UDP guarantees exactly-once"
+    },
+    "correct_option": "B",
+    "explanation": "Distributed networks rarely give magic exactly-once without idempotent consumers or transactional outbox/dedup.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c9d50b6d-3600-5d2f-a22a-0de0977fc242"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the Transactional Outbox Pattern?",
+    "options": {
+      "A": "Sending emails directly inside a SQL transaction",
+      "B": "Writing domain changes and an outbox event row in the SAME local DB transaction, then asynchronously publishing events to Kafka/MQ",
+      "C": "Disabling DB commits",
+      "D": "Storing files in browser cache"
+    },
+    "correct_option": "B",
+    "explanation": "Outbox guarantees the DB state and emitted event never diverge (dual-write consistency).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a01e45eb-7e30-5ada-90f7-c86f7e8c4a98"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "When choosing between SQL (PostgreSQL) and NoSQL (DynamoDB/MongoDB/Cassandra), which workload strongly favors SQL?",
+    "options": {
+      "A": "Unstructured append-only telemetry logs at PB scale",
+      "B": "Complex multi-table relational joins, strict ACID financial invariants, and evolving ad-hoc queries",
+      "C": "Static image CDN",
+      "D": "DNS caching"
+    },
+    "correct_option": "B",
+    "explanation": "Relational DBMS excels at normalized schemas, complex joins, and strong ACID transactions.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "69ddce36-430a-55bc-ba1b-63b07bf63811"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Blue-Green Deployment minimize release downtime and rollback risk?",
+    "options": {
+      "A": "Edits code live on one server",
+      "B": "Runs two identical environments (Blue=live, Green=new), validates Green, then switches router traffic atomically (instant rollback to Blue)",
+      "C": "Restarts DB every minute",
+      "D": "Deletes all user sessions"
+    },
+    "correct_option": "B",
+    "explanation": "Instant load-balancer switch between two environments allows zero-downtime release and immediate rollback.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f05c972e-094e-50da-8731-2af641a4605f"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Canary Deployment?",
+    "options": {
+      "A": "Running no tests at all",
+      "B": "Routing a small fraction (e.g., 1%–5%) of real traffic to the new version while monitoring error/latency metrics before full rollout",
+      "C": "Deploying only on Fridays",
+      "D": "Shutting down replicas"
+    },
+    "correct_option": "B",
+    "explanation": "Canary releases limit blast radius of undetected production regressions.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "2e705184-960b-5f77-a0c8-e8376a0f7738"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In SDLC, how do White-Box Testing and Black-Box Testing differ?",
+    "options": {
+      "A": "White-box inspects UI only",
+      "B": "White-box designs tests using internal code/branch structure; Black-box tests external input-output behavior against specifications",
+      "C": "Black-box requires source code",
+      "D": "White-box skips unit tests"
+    },
+    "correct_option": "B",
+    "explanation": "White-box focuses on code/branch coverage; Black-box verifies functional requirements and edge specs.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e1fa4ff6-a7db-5140-8589-22c2aabe0f16"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Backpressure in streaming/queue systems?",
+    "options": {
+      "A": "Increasing CPU fan speed",
+      "B": "Signaling upstream producers to slow down or buffer/drop when downstream consumers reach capacity",
+      "C": "Compressing PNG images",
+      "D": "Adding extra DNS records"
+    },
+    "correct_option": "B",
+    "explanation": "Without backpressure, slow consumers cause unbounded queue memory growth and OOM crashes.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a73ccfe6-a0cb-54d0-9402-f8b9cf8df7f5"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why do WebSockets or SSE outperform naive HTTP Short Polling for real-time chat or live dashboards?",
+    "options": {
+      "A": "They disable TCP",
+      "B": "They avoid repeated empty HTTP request/header overhead by keeping a persistent connection for server-pushed updates",
+      "C": "They bypass browsers",
+      "D": "They require UDP"
+    },
+    "correct_option": "B",
+    "explanation": "Persistent streams eliminate wasted polling traffic and lower server-to-client push latency.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "3692d89f-b51b-5119-8b2f-14cca8ab8780"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What does 'Observability' combine beyond basic ping checks?",
+    "options": {
+      "A": "Only git commits",
+      "B": "Structured Logs, Time-Series Metrics, and Distributed Traces (correlated via Trace/Request IDs)",
+      "C": "Only CSS styles",
+      "D": "Only unit tests"
+    },
+    "correct_option": "B",
+    "explanation": "Logs, metrics, and traces together let engineers diagnose unexpected failure modes across services.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "fa7b50f3-4ac5-5dc2-af1b-dd667b42a304"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why should database connection pools (like PgBouncer / HikariCP) be bounded rather than opening a new DB connection per HTTP request?",
+    "options": {
+      "A": "TCP ports are free forever",
+      "B": "Each DB connection consumes substantial RAM/process overhead and TLS handshake latency; pooling reuses warm connections safely",
+      "C": "SQL forbids concurrent queries",
+      "D": "Pools eliminate indexes"
+    },
+    "correct_option": "B",
+    "explanation": "Unbounded connections exhaust database memory and cause severe lock/context-switch contention.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "0d26208b-d1c3-5ed8-99da-f9a9a19e897f"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is a Dead-Letter Queue (DLQ)?",
+    "options": {
+      "A": "A deleted user table",
+      "B": "A holding queue where messages that repeatedly fail processing after max retries are routed for inspection without blocking healthy messages",
+      "C": "A fast SSD cache",
+      "D": "A DNS root server"
+    },
+    "correct_option": "B",
+    "explanation": "DLQs isolate poison-pill messages so consumers keep making progress while engineers inspect failures.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "fc6b6761-fb42-5c92-a5f2-1c4b3d2478e9"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does PACELC add beyond CAP Theorem?",
+    "options": {
+      "A": "Proves CAP is false",
+      "B": "If Partition (P), trade off Availability vs Consistency; Else (normal operation), trade off Latency (L) vs Consistency (C)",
+      "C": "Replaces networks with shared RAM",
+      "D": "Guarantees zero latency"
+    },
+    "correct_option": "B",
+    "explanation": "Even without partitions, synchronous multi-region replication trades higher write latency (L) for strong consistency (C).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "af9be358-21e7-5952-bc99-c40c28f607d4"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does the Saga Pattern manage distributed business transactions across microservices without blocking 2-Phase Commit (2PC) locks?",
+    "options": {
+      "A": "Uses a global mutex",
+      "B": "Executes local ACID transactions sequentially/choreographed, triggering Compensating Transactions backward on failure",
+      "C": "Runs everything in one SQL table",
+      "D": "Ignores partial failures"
+    },
+    "correct_option": "B",
+    "explanation": "Sagas trade strict isolation for high availability, undoing prior steps via explicit compensating actions.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "cd8e314e-c306-5fa2-ad26-4fc2bfa858b0"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is a major risk of choosing a monotonically increasing timestamp or auto-increment ID as a Distributed Shard Key?",
+    "options": {
+      "A": "Random distribution across shards",
+      "B": "Write Hotspotting — all new inserts hit the single shard owning the latest range while older shards sit idle",
+      "C": "Queries become too fast",
+      "D": "Primary keys cannot be integers"
+    },
+    "correct_option": "B",
+    "explanation": "Sequential shard keys funnel 100% of current write traffic onto one node; hashed/composite keys spread load evenly.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e8f1827d-3265-5f99-87fa-ed03f3876561"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is CQRS (Command Query Responsibility Segregation)?",
+    "options": {
+      "A": "Merging all tables into one",
+      "B": "Separating write/update models (Commands) from optimized read/projection models (Queries), often paired with async sync",
+      "C": "Disabling REST GET",
+      "D": "Using only CSV files"
+    },
+    "correct_option": "B",
+    "explanation": "CQRS lets read-heavy dashboards query denormalized views independently from strict transactional write stores.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "7fb73dac-2f9c-5730-be8f-8176d29ef8f8"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why can Clock Skew across servers break naive `Last-Write-Wins` conflict resolution based on `System.currentTimeMillis()`?",
+    "options": {
+      "A": "Clocks always run backwards",
+      "B": "Physical NTP clocks drift by milliseconds, so a slightly newer logical write on a slower clock gets silently overwritten by an older event",
+      "C": "JSON cannot store timestamps",
+      "D": "CPUs lack timers"
+    },
+    "correct_option": "B",
+    "explanation": "Logical/Hybrid Logical Clocks (Lamport/Vector/HLC) or single-leader sequences are required for causal ordering.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "20c3015a-c4ac-566c-8f30-d67698913aef"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Split-Brain in a distributed primary-replica cluster, and how do Fencing Tokens / Quorum (Raft) prevent corruption?",
+    "options": {
+      "A": "Two users share one login",
+      "B": "Network partition causes two nodes to both believe they are leader; Raft majority quorum + monotonically increasing fencing tokens let storage reject stale leaders",
+      "C": "Caches hold expired keys",
+      "D": "Load balancer uses round-robin"
+    },
+    "correct_option": "B",
+    "explanation": "Requiring majority votes for leadership plus storage-checked epoch fencing tokens prevents dual-writer split-brain.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "75831ab7-a0db-59ba-8ecc-122648fc7a1e"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why is a Distributed Lock (e.g., Redis Redlock) unsafe for strict correctness WITHOUT a monotonically increasing Fencing Token checked by the downstream store?",
+    "options": {
+      "A": "Redis lacks strings",
+      "B": "A client holding the lock can pause (GC/network stall) past TTL, wake up, and overwrite storage after a second client acquired the lock",
+      "C": "Locks run on UDP",
+      "D": "Clients never crash"
+    },
+    "correct_option": "B",
+    "explanation": "Without server-side token monotonicity verification, GC pauses break mutual exclusion guarantees.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "4499b264-3272-51eb-9685-9cd58dac43c5"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In Log-Structured Merge-Tree (LSM-Tree) engines (RocksDB/Cassandra) vs B+ Trees, why are LSM-Trees faster for heavy random writes?",
+    "options": {
+      "A": "LSM-Trees skip disk completely",
+      "B": "Writes append sequentially to a WAL + in-memory MemTable and flush sorted SSTables sequentially, avoiding random in-place page writes",
+      "C": "B+ Trees cannot index integers",
+      "D": "LSM-Trees never read disk"
+    },
+    "correct_option": "B",
+    "explanation": "Converting random writes into sequential append + background compaction boosts write throughput dramatically.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "94d535fe-c512-5c6f-8d82-d2d7b7221205"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Tail Latency Amplification ('tail at scale') in fan-out microservice architectures?",
+    "options": {
+      "A": "Single server runs slowly once",
+      "B": "If a page fans out to 50 parallel backend calls each with 1% slow-tail probability, ~40% of user requests experience the slow tail",
+      "C": "Logs grow too large",
+      "D": "DNS caches expire"
+    },
+    "correct_option": "B",
+    "explanation": "Overall latency equals the MAX of parallel fan-out calls; hedged requests/timeouts mitigate tail amplification.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "2f531cdb-9f9a-5907-accb-3211fd98289f"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does a Read-Repair + Quorum `(R + W > N)` configuration work in Dynamo-style AP databases?",
+    "options": {
+      "A": "Requires 100% of nodes online",
+      "B": "Reading from R nodes and writing to W nodes (with R + W > N replicas) guarantees at least one overlapping node holds the latest version",
+      "C": "Disables replication",
+      "D": "Uses a single master"
+    },
+    "correct_option": "B",
+    "explanation": "Quorum overlap `R + W > N` ensures read quorums intersect the latest write quorum and can repair stale replicas.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "598e0ecd-505e-5324-b0f9-8a510b088b2f"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is a 'Poison Pill' message in Kafka/Queue consumers and how should resilient pipelines handle it?",
+    "options": {
+      "A": "A large encrypted key",
+      "B": "A malformed message causing every consumer instance to crash repeatedly; handle via schema validation, bounded retries, and Dead-Letter Queue routing",
+      "C": "A slow SQL query",
+      "D": "An expired JWT"
+    },
+    "correct_option": "B",
+    "explanation": "Unbounded immediate retries on corrupt payloads stall partition progress indefinitely until isolated to a DLQ.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8ca83e00-405a-5d32-96ee-b5c6a30bac00"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why does Geo-Distributed Active-Active writing require CRDTs (Conflict-free Replicated Data Types) or Operational Transformation for offline/local-first sync?",
+    "options": {
+      "A": "To disable encryption",
+      "B": "CRDTs guarantee mathematically commutative/associative merges so concurrent disconnected edits converge deterministically without coordination",
+      "C": "To enforce strict locks across oceans",
+      "D": "To compress HTML"
+    },
+    "correct_option": "B",
+    "explanation": "Strong-consistency locks across continents incur speed-of-light RTTs; CRDTs allow local writes with conflict-free convergence.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e0ecd724-3328-5458-ba4b-96df7e243f0c"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does a Bloom Filter inside an LSM-Tree (Cassandra/RocksDB) speed up point reads for non-existent keys?",
+    "options": {
+      "A": "Sorts SSTables per read",
+      "B": "Each SSTable keeps an in-memory Bloom Filter so reads skip inspecting SSTables that definitely do NOT contain the key",
+      "C": "Caches all rows in L1",
+      "D": "Deletes tombstones immediately"
+    },
+    "correct_option": "B",
+    "explanation": "Checking cheap RAM Bloom filters eliminates wasted disk seeks across old SSTable levels.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "45af4f79-cabc-5cec-9696-28ac38ca955c"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In OAuth 2.0 / OIDC for public SPA/mobile clients, why is Authorization Code Flow with PKCE used instead of Implicit Flow?",
+    "options": {
+      "A": "Implicit flow is too slow",
+      "B": "PKCE binds the token exchange to a cryptographic `code_verifier` so intercepted authorization codes cannot be redeemed by attackers, and avoids tokens in URL fragments",
+      "C": "PKCE removes HTTPS",
+      "D": "Implicit flow only works on localhost"
+    },
+    "correct_option": "B",
+    "explanation": "PKCE prevents authorization code interception attacks without embedding client secrets in public frontend bundles.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "370aab9a-6803-52f9-8060-964f777e9e51"
+  },
+  {
+    "node_id": "cs_se_sd",
+    "subject": "System Design & SE",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does Little's Law (`L = λ * W`) relate in capacity planning and queueing systems?",
+    "options": {
+      "A": "Disk size and network bandwidth",
+      "B": "Average items in system `L` equals arrival rate `λ` multiplied by average time spent in system `W`",
+      "C": "CPU cores and RAM speed",
+      "D": "Cache size and hit rate"
+    },
+    "correct_option": "B",
+    "explanation": "Little's Law helps size thread pools, connection pools, and queue capacities directly from RPS (λ) and latency (W).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "34ff35fa-82ff-598c-9d5b-bc71a1e41cfd"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What are the three classic phases inside the CPU Instruction Cycle?",
+    "options": {
+      "A": "Compile, Link, Load",
+      "B": "Fetch, Decode, Execute",
+      "C": "Push, Pop, Return",
+      "D": "Hash, Probe, Store"
+    },
+    "correct_option": "B",
+    "explanation": "The CPU fetches the instruction at PC, decodes opcode/operands, and executes it in the ALU/control path.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "88338e33-1001-578c-a741-7f1ccae3990a"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which CPU register holds the memory address of the NEXT instruction to be fetched?",
+    "options": {
+      "A": "Instruction Register (IR)",
+      "B": "Program Counter (PC)",
+      "C": "Accumulator (AC)",
+      "D": "Stack Pointer (SP)"
+    },
+    "correct_option": "B",
+    "explanation": "The Program Counter (IP/PC) tracks the sequential or branched next instruction address.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "95aa8469-c88d-53bf-8807-de013d3bfdcb"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In memory hierarchy, why are L1/L2/L3 caches built with SRAM while main memory uses DRAM?",
+    "options": {
+      "A": "SRAM is cheaper per GB",
+      "B": "SRAM is much faster (no capacitor refresh) and costs more per bit, fitting small fast on-die caches; DRAM is denser and cheaper for GBs of RAM",
+      "C": "DRAM cannot store instructions",
+      "D": "SRAM is non-volatile"
+    },
+    "correct_option": "B",
+    "explanation": "SRAM flip-flops deliver nanosecond access times for CPU caches, whereas 1-transistor DRAM scales capacity economically.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "587bc260-563a-5493-9801-216e38dd6609"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What two principles of locality explain why CPU caches achieve >95% hit rates?",
+    "options": {
+      "A": "Static and Dynamic locality",
+      "B": "Temporal Locality (reusing recent items soon) and Spatial Locality (accessing nearby memory addresses)",
+      "C": "Global and Local scope",
+      "D": "Virtual and Physical locality"
+    },
+    "correct_option": "B",
+    "explanation": "Loops exhibit temporal locality; array sequential scans exhibit spatial locality.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f86052eb-57b1-5174-8a69-05741f3a78c2"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the difference between Little-Endian and Big-Endian byte ordering?",
+    "options": {
+      "A": "Bit length of integers",
+      "B": "Little-Endian stores the least-significant byte at the lowest memory address; Big-Endian stores the most-significant byte first",
+      "C": "CPU clock multiplier",
+      "D": "Signed vs unsigned ints"
+    },
+    "correct_option": "B",
+    "explanation": "x86/ARM are predominantly Little-Endian; network byte order (TCP/IP headers) is Big-Endian.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "25e7fd17-f427-534b-a526-460d67cffb49"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In two's complement representation with 8 bits, what is the representable signed integer range?",
+    "options": {
+      "A": "-127 to +127",
+      "B": "-128 to +127",
+      "C": "0 to 255",
+      "D": "-256 to +255"
+    },
+    "correct_option": "B",
+    "explanation": "N-bit two's complement represents `[-2^(N-1), 2^(N-1) - 1]`, giving a unique zero.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "6b236aaa-907f-5d24-8ce5-598a7f137c9b"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which characteristic distinguishes RISC (e.g., ARM/RISC-V) from CISC (e.g., x86) architectures?",
+    "options": {
+      "A": "RISC uses variable-length microcoded instructions",
+      "B": "RISC favors fixed-length simple instructions, load-store memory access, and large register files for clean pipelining",
+      "C": "CISC has no registers",
+      "D": "RISC cannot run OS kernels"
+    },
+    "correct_option": "B",
+    "explanation": "Uniform instruction lengths and load-store separation simplify decode and pipelined execution.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "310ed11a-eaef-5a42-b329-b736a42b7c48"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the primary goal of Instruction Pipelining in a CPU?",
+    "options": {
+      "A": "Reduce latency of a single isolated instruction",
+      "B": "Increase instruction throughput (IPC) by overlapping stages of multiple instructions concurrently",
+      "C": "Eliminate RAM",
+      "D": "Double clock voltage"
+    },
+    "correct_option": "B",
+    "explanation": "Pipelining overlaps Fetch/Decode/Execute/Memory/Writeback across consecutive instructions to approach 1 instruction/cycle.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "448976ea-3538-56a7-a528-99908182bd44"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the role of the Lexical Analyzer (Scanner) — the first phase of a compiler?",
+    "options": {
+      "A": "Generates x86 assembly",
+      "B": "Groups raw source characters into meaningful tokens (identifiers, keywords, operators) while stripping whitespace/comments",
+      "C": "Allocates heap objects",
+      "D": "Checks type mismatches"
+    },
+    "correct_option": "B",
+    "explanation": "Lexical analysis uses finite automata/regex rules to emit a token stream for the parser.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a06d77c2-79c8-552c-95f0-a760750dfbd8"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What data structure does the Syntax Analyzer (Parser) produce from the token stream?",
+    "options": {
+      "A": "Hash table",
+      "B": "Parse Tree / Abstract Syntax Tree (AST)",
+      "C": "CPU page table",
+      "D": "Linked list of bytes"
+    },
+    "correct_option": "B",
+    "explanation": "The parser validates context-free grammar syntax and constructs an AST representing program structure.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f7980e75-c052-51ac-b5e7-ae898940b7ec"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What does the Semantic Analysis phase check that a Context-Free Grammar parser alone cannot easily verify?",
+    "options": {
+      "A": "Matching parentheses",
+      "B": "Type compatibility, declared-before-use variables, and function argument arity",
+      "C": "Removing whitespace",
+      "D": "Register spilling"
+    },
+    "correct_option": "B",
+    "explanation": "Type checking and scope symbol-table rules are context-sensitive semantic checks.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "95db3121-ad04-5338-b4f7-1fc86c3433c3"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the role of a Linker vs a Loader?",
+    "options": {
+      "A": "Linker runs the OS; Loader writes C",
+      "B": "Linker combines compiled object files/libraries resolving external symbols into an executable; Loader maps the executable into RAM to run",
+      "C": "They are identical",
+      "D": "Loader optimizes loops"
+    },
+    "correct_option": "B",
+    "explanation": "The linker resolves cross-module symbol addresses; the OS loader sets up virtual memory segments at launch.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e3410d67-1539-5404-8fc6-1f73cd631bc7"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In IEEE 754 single-precision (32-bit) floating-point format, how are the 32 bits partitioned?",
+    "options": {
+      "A": "1 sign, 15 exponent, 16 mantissa",
+      "B": "1 sign bit, 8 exponent bits (bias 127), 23 mantissa/fraction bits",
+      "C": "8 sign, 8 exponent, 16 mantissa",
+      "D": "1 sign, 11 exponent, 20 mantissa"
+    },
+    "correct_option": "B",
+    "explanation": "32-bit float = 1 + 8 + 23; 64-bit double = 1 + 11 + 52 (bias 1023).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "185cf46d-0551-5e83-8b8a-216cb305b486"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "Which logic gate is called 'universal' (along with NOR) because any Boolean function can be built solely from it?",
+    "options": {
+      "A": "AND",
+      "B": "OR",
+      "C": "NAND",
+      "D": "XOR"
+    },
+    "correct_option": "C",
+    "explanation": "NAND (and NOR) are functionally complete: NOT, AND, and OR can all be synthesized using NAND gates alone.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "c615b4cf-c964-517f-9daf-779fd1f573ac"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "What is the difference between Combinational Logic and Sequential Logic circuits?",
+    "options": {
+      "A": "Combinational uses clocks; Sequential does not",
+      "B": "Combinational outputs depend solely on current inputs; Sequential outputs depend on current inputs AND stored state (flip-flops/memory)",
+      "C": "Sequential circuits have no gates",
+      "D": "Combinational circuits store registers"
+    },
+    "correct_option": "B",
+    "explanation": "Adders/MUXes are combinational; registers/counters/FSMs are sequential with clock-triggered state.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "cc2638c9-de12-5093-968f-9e4d118d347c"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "easy",
+    "language": "en",
+    "stem": "In a 5-stage classic RISC pipeline (IF, ID, EX, MEM, WB), what is the ideal speedup over non-pipelined execution on long instruction streams?",
+    "options": {
+      "A": "2x",
+      "B": "5x (approaching number of pipeline stages k)",
+      "C": "10x",
+      "D": "1x"
+    },
+    "correct_option": "B",
+    "explanation": "In steady state with no hazards, a k-stage balanced pipeline completes 1 instruction per clock cycle instead of k cycles.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "9c3f1120-b4c4-57c5-bef1-b237a0b0898a"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What are the three categories of Pipeline Hazards?",
+    "options": {
+      "A": "Syntax, Semantic, Lexical",
+      "B": "Structural (hardware conflict), Data (RAW/WAR/WAW dependencies), and Control (branches/jumps)",
+      "C": "L1, L2, L3 hazards",
+      "D": "Fetch, Link, Load hazards"
+    },
+    "correct_option": "B",
+    "explanation": "Pipeline stalls stem from resource conflicts (structural), operand dependencies (data), or branch target uncertainty (control).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f8affa3b-591c-5673-a512-26c46ce21c4d"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Operand Forwarding (Bypassing) resolve most Read-After-Write (RAW) data hazards?",
+    "options": {
+      "A": "Reorders code randomly",
+      "B": "Routes the EX/MEM ALU output directly back to the next instruction's ALU input without waiting for Register File Writeback",
+      "C": "Flushes the entire cache",
+      "D": "Disables pipelining"
+    },
+    "correct_option": "B",
+    "explanation": "Forwarding paths eliminate stall bubbles for consecutive ALU instructions (though Load-Use still needs 1 stall cycle without scheduling).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "5ffac922-d843-5e05-93b6-8c365502a397"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How do Branch Predictors mitigate Control Hazards in deep CPU pipelines?",
+    "options": {
+      "A": "Stop fetching until branch resolves",
+      "B": "Speculatively predict branch direction/target (via BTB + history counters) and flush only on misprediction",
+      "C": "Convert all branches to loops",
+      "D": "Move branches to RAM"
+    },
+    "correct_option": "B",
+    "explanation": "Modern CPUs achieve >95% branch prediction accuracy, keeping deep pipelines busy instead of stalling every branch.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ee22eb1f-f184-58c2-bbd0-0210f350be3a"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Compare Direct-Mapped, Fully Associative, and Set-Associative Cache mapping:",
+    "options": {
+      "A": "Direct-mapped has zero conflict misses",
+      "B": "Direct-mapped maps each block to 1 fixed line (cheap, conflict misses); Fully Associative allows any line (high hardware cost); N-way Set-Associative balances both",
+      "C": "Fully associative uses 1 comparator",
+      "D": "Set-associative needs no tags"
+    },
+    "correct_option": "B",
+    "explanation": "N-way set-associativity cuts conflict misses dramatically while searching only N tags per set in parallel.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a0ae54b1-2e2a-58dd-a457-bd2c5a418e97"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Given a 32-bit physical address, 64 KB (2^16 B) 4-way set-associative cache, and 64-byte (2^6 B) blocks, how many bits are Tag, Index, and Offset?",
+    "options": {
+      "A": "16 Tag, 10 Index, 6 Offset",
+      "B": "18 Tag, 8 Index, 6 Offset",
+      "C": "20 Tag, 6 Index, 6 Offset",
+      "D": "14 Tag, 12 Index, 6 Offset"
+    },
+    "correct_option": "B",
+    "explanation": "Offset = 6 bits (64B). Total lines = 64KB/64B = 1024; sets = 1024/4 = 256 = 2^8 -> Index = 8 bits; Tag = 32 - 8 - 6 = 18 bits.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "1a9d816a-4d45-5d15-a2a4-1d59f4fb1aac"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the difference between Write-Through and Write-Back cache policies?",
+    "options": {
+      "A": "Write-Back writes RAM immediately",
+      "B": "Write-Through updates cache and lower memory on every write; Write-Back marks the cache line dirty and writes RAM only upon eviction",
+      "C": "Write-Through uses dirty bits",
+      "D": "Write-Back cannot cache reads"
+    },
+    "correct_option": "B",
+    "explanation": "Write-Back coalesces repeated writes to the same cache line, saving memory bandwidth via a dirty bit.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "81e68a9c-75f5-5b74-b4e5-de1098fff9db"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What are the '3 Cs' of Cache Misses?",
+    "options": {
+      "A": "Cold (Compulsory), Capacity, and Conflict misses",
+      "B": "Create, Copy, Commit misses",
+      "C": "Control, Code, Core misses",
+      "D": "Cache, Clock, Bus misses"
+    },
+    "correct_option": "A",
+    "explanation": "Compulsory (first access), Capacity (working set > cache size), and Conflict (set collision; plus Coherence in multicore).",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "9bafddfd-8e89-5399-a32d-fbfd1443e795"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why is accessing a 2D array in Row-Major order (e.g., C/Python) dramatically faster than Column-Major traversal for large matrices?",
+    "options": {
+      "A": "Column access causes integer overflow",
+      "B": "Row-major sequential traversal hits contiguous cache lines (spatial locality), whereas column strides miss cache nearly every step",
+      "C": "Rows use fewer bits",
+      "D": "Compilers forbid column loops"
+    },
+    "correct_option": "B",
+    "explanation": "Striding by an entire row width skips past the 64-byte cache line on each access, causing severe cache misses.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "e79a35e2-ca61-5ce4-8b24-e00d558883b9"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "In Compilers, what is the difference between Top-Down (LL) and Bottom-Up (LR) parsing?",
+    "options": {
+      "A": "LL parses right-to-left",
+      "B": "LL builds the parse tree from start symbol down using leftmost derivation; LR shifts/reduces tokens bottom-up tracing rightmost derivation in reverse",
+      "C": "LR cannot parse arithmetic",
+      "D": "LL handles all left-recursive grammars directly"
+    },
+    "correct_option": "B",
+    "explanation": "LR parsers (e.g., LALR) accept a strictly larger class of deterministic grammars including left recursion.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "6388b0f1-55f3-53ed-9fec-849254357289"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why must Left Recursion (`E -> E + T | T`) be eliminated in recursive-descent (LL) parsers?",
+    "options": {
+      "A": "Causes memory leaks in linker",
+      "B": "An LL parser expanding `E -> E + ...` enters infinite recursion without consuming any input token",
+      "C": "Breaks two's complement",
+      "D": "Slows down register allocation"
+    },
+    "correct_option": "B",
+    "explanation": "Converting left recursion to right recursion/iteration lets LL(1) decide cleanly on lookahead.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "573a1fcf-e049-5c61-87cd-0a2c66928ff4"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Three-Address Code (TAC) in compiler Intermediate Representation (IR)?",
+    "options": {
+      "A": "Assembly using only 3 registers",
+      "B": "Linearized IR instructions with at most one operator and up to three operands (`x = y op z`), simplifying optimization and target codegen",
+      "C": "Source code with 3 lines",
+      "D": "A 3-bit CPU mode"
+    },
+    "correct_option": "B",
+    "explanation": "TAC decomposes nested AST expressions into explicit temporaries ideal for dataflow analysis.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "644ead0e-b33a-5cb2-b222-e4aa615876ca"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Which classic compiler optimization replaces `x = 2 * 8` or `y = 3 + 4` at compile time?",
+    "options": {
+      "A": "Loop Unrolling",
+      "B": "Constant Folding (and Constant Propagation)",
+      "C": "Dead Code Elimination",
+      "D": "Register Spilling"
+    },
+    "correct_option": "B",
+    "explanation": "Constant folding evaluates constant expressions at compile time instead of emitting runtime arithmetic.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "a894faf0-059d-5a28-886e-513c8b4b1e2a"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "How does Register Allocation commonly model interference between live variables?",
+    "options": {
+      "A": "Binary Search",
+      "B": "Graph Coloring — variables live at the same program point share an edge and need distinct CPU register colors",
+      "C": "BFS shortest path",
+      "D": "Counting Sort"
+    },
+    "correct_option": "B",
+    "explanation": "Chaitin's graph-coloring algorithm assigns K CPU registers as colors and spills remaining variables to stack.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "2be91dc9-d442-5309-ac93-8121c77084ba"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Amdahl's Law?",
+    "options": {
+      "A": "CPU power scales linearly with frequency",
+      "B": "Overall speedup is capped by the non-parallelizable (serial) fraction `1 - p`: `Speedup <= 1 / ((1 - p) + p/s)`",
+      "C": "Transistors double every 2 years",
+      "D": "Cache misses scale with O(N^2)"
+    },
+    "correct_option": "B",
+    "explanation": "Even with infinite parallel cores (s -> ∞), a 10% serial bottleneck caps total speedup at 10x.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ac75aba9-1613-5250-a524-bfc273402a5b"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is the purpose of an Interrupt Vector Table (IVT) / Interrupt Descriptor Table (IDT)?",
+    "options": {
+      "A": "Stores user passwords",
+      "B": "Maps hardware/software interrupt numbers to the memory addresses of their kernel Interrupt Service Routines (ISRs)",
+      "C": "Caches DNS records",
+      "D": "Allocates heap chunks"
+    },
+    "correct_option": "B",
+    "explanation": "When an IRQ or syscall trap fires, the CPU indexes the IDT/IVT to jump safely into the kernel handler.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "d5963e24-6485-5810-b741-e1b7e68067d7"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What distinguishes Memory-Mapped I/O from Port-Mapped (Isolated) I/O?",
+    "options": {
+      "A": "Memory-mapped I/O uses separate CPU instructions `IN`/`OUT`",
+      "B": "Memory-mapped I/O assigns device registers into the normal physical address space using standard load/store instructions",
+      "C": "Port-mapped I/O uses RAM exclusively",
+      "D": "Memory-mapped I/O disables DMA"
+    },
+    "correct_option": "B",
+    "explanation": "MMIO lets CPUs reuse regular memory instructions and page-table protection for peripheral control registers.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "f2f08c83-da39-5181-b802-049dfc38a155"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Static Single Assignment (SSA) form in modern compiler IRs (like LLVM)?",
+    "options": {
+      "A": "Each variable is assigned at most once, using `phi` (φ) nodes at control-flow merge points",
+      "B": "All variables are global",
+      "C": "Functions accept only 1 argument",
+      "D": "Code runs single-threaded"
+    },
+    "correct_option": "A",
+    "explanation": "SSA makes def-use chains explicit, vastly simplifying dead-code elimination, GVN, and constant propagation.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "353f7149-374f-56be-bc0a-e0eae7633054"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "What is Dead Code Elimination (DCE) in compilers?",
+    "options": {
+      "A": "Deleting comments",
+      "B": "Removing instructions whose computed results are never used on any reachable path or branches proven unreachable",
+      "C": "Compressing binaries with gzip",
+      "D": "Disabling exceptions"
+    },
+    "correct_option": "B",
+    "explanation": "DCE trims unreachable blocks and unused computations after constant propagation/liveness analysis.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "b5db3316-fbf5-50f4-895c-8c75b892d891"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "medium",
+    "language": "en",
+    "stem": "Why does a CPU clock speed wall (~3–5 GHz) exist, pushing industry toward multi-core & SIMD?",
+    "options": {
+      "A": "Software became slower",
+      "B": "Dynamic power scales as `P ∝ C * V^2 * f` and thermal density (Dennard scaling breakdown) prevents raising voltage/frequency safely",
+      "C": "RAM ran out of pins",
+      "D": "Compilers max out at 4 GHz"
+    },
+    "correct_option": "B",
+    "explanation": "Power/heat dissipation rises sharply with voltage and frequency, making parallel cores/SIMD more energy-efficient.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "0e616a81-cbd9-58b9-a165-652dfc07a864"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does Tomasulo's Algorithm enable in superscalar Out-of-Order (OoO) CPUs?",
+    "options": {
+      "A": "Eliminates L1 cache",
+      "B": "Dynamic instruction scheduling with Register Renaming via Reservation Stations & Common Data Bus, removing false WAR/WAW hazards",
+      "C": "Forces strict in-order execution",
+      "D": "Doubles page size"
+    },
+    "correct_option": "B",
+    "explanation": "Hardware register renaming resolves anti- (WAR) and output- (WAW) dependencies so independent instructions execute out-of-order while committing in-order via ROB.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "97afcf73-acfa-564b-85e1-e61567088b1c"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is a Reorder Buffer (ROB) in an Out-of-Order CPU?",
+    "options": {
+      "A": "Sorts memory addresses in RAM",
+      "B": "Buffers completed OoO results so instructions commit architecturally in program order, preserving precise exceptions and branch rollback",
+      "C": "Replaces L2 cache",
+      "D": "Manages PCIe lanes"
+    },
+    "correct_option": "B",
+    "explanation": "In-order commit via the ROB ensures mispredicted speculative instructions leave zero corrupt architectural state.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "731d9252-42dc-5bcb-971f-65bc4bf1c846"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In the MESI cache coherency protocol across CPU cores, what are the 4 states of a cache line?",
+    "options": {
+      "A": "Main, Empty, Shared, Invalid",
+      "B": "Modified, Exclusive, Shared, Invalid",
+      "C": "Master, Equal, Synced, Idle",
+      "D": "Mapped, Evicted, Saved, Inuse"
+    },
+    "correct_option": "B",
+    "explanation": "MESI tracks ownership/dirty status (M=dirty private, E=clean private, S=clean shared, I=invalid) across snooped/directory caches.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "ade9534f-bd32-5792-b9f3-30e5b8dd9f6a"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why does `VIPT` (Virtually Indexed, Physically Tagged) L1 cache allow faster access than `PIPT` without virtual synonym aliasing issues (when index+offset <= page size)?",
+    "options": {
+      "A": "Skips tags entirely",
+      "B": "Cache set lookup begins in parallel with TLB virtual-to-physical translation because page-offset bits are identical in virtual and physical addresses",
+      "C": "Eliminates the TLB",
+      "D": "Uses 1-byte pages"
+    },
+    "correct_option": "B",
+    "explanation": "When the cache index bits lie entirely inside the un-translated page offset (e.g., <= 4 KB per way), TLB lookup and cache tag array read overlap in 1 cycle.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "5ffab5ee-a69f-53ca-951f-eafb351df1d4"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Loop-Invariant Code Motion (Hoisting) in compiler optimization?",
+    "options": {
+      "A": "Unrolling loops 100 times",
+      "B": "Moving expressions inside a loop whose operands never change across iterations to the loop preheader",
+      "C": "Deleting the loop body",
+      "D": "Sorting loop variables"
+    },
+    "correct_option": "B",
+    "explanation": "Evaluating loop-invariant subexpressions once before the loop cuts redundant work per iteration.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "37385264-6c14-5a83-b7e4-e2168ba9aeea"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Tail Call Optimization (TCO) in compilers?",
+    "options": {
+      "A": "Deleting return statements",
+      "B": "Replacing a recursive/function call in final tail position with a jump (`JMP`), reusing the current stack frame for O(1) stack space",
+      "C": "Inlining every function",
+      "D": "Running calls on GPU"
+    },
+    "correct_option": "B",
+    "explanation": "When nothing remains after a call returns, reusing the stack frame turns tail recursion into an iterative loop.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "b8e6b03e-1a51-5929-8dce-ec95998e6514"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "How does a Shift-Reduce Conflict vs Reduce-Reduce Conflict arise in LR parser tables?",
+    "options": {
+      "A": "Lexer fails on numbers",
+      "B": "Shift-Reduce: parser state cannot decide whether to shift next lookahead token or reduce a handle (e.g., dangling else); Reduce-Reduce: two different grammar rules can reduce the same handle",
+      "C": "Stack overflows at 10 tokens",
+      "D": "Missing semicolon in C"
+    },
+    "correct_option": "B",
+    "explanation": "Resolving shift-reduce (via precedence/associativity) and avoiding reduce-reduce conflicts defines unambiguous LR(1)/LALR(1) grammars.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "382d14ad-958a-5ecb-92f4-8cf97a2425bb"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is Strength Reduction in compiler optimization?",
+    "options": {
+      "A": "Removing type checks",
+      "B": "Replacing expensive operations with equivalent cheaper ones (e.g., `i * 8 -> i << 3`, or induction-variable multiplication inside a loop with addition)",
+      "C": "Using float instead of int",
+      "D": "Lowering clock frequency"
+    },
+    "correct_option": "B",
+    "explanation": "Replacing multiplications or divisions inside loops with shifts or incremental additions speeds up tight inner loops.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "6fed4d07-0c6d-5934-886f-39a0275f2ac8"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is a Spectre-class speculative execution side-channel vulnerability?",
+    "options": {
+      "A": "Buffer overflow on stack",
+      "B": "CPU speculatively executes past a mispredicted branch/bounds check, loading secret data into cache timing state even after architectural rollback",
+      "C": "SQL injection in lexer",
+      "D": "Missing TLS cert"
+    },
+    "correct_option": "B",
+    "explanation": "While the ROB discards invalid architectural values, transient cache footprints leak secrets via timing side channels.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "71b0c37d-e567-57fc-a3ed-eb8cb75a2891"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "Why does a CPU with `CPI_base = 1.0` drop sharply in effective IPC if 20% of instructions are loads/stores incurring 5% L1 miss rate with a 100-cycle miss penalty?",
+    "options": {
+      "A": "Clock halves automatically",
+      "B": "Miss stall CPI adds `0.20 * 0.05 * 100 = 1.0` cycle/instruction, cutting effective throughput in half (CPI = 2.0)",
+      "C": "ALU stops working",
+      "D": "TLB duplicates instructions"
+    },
+    "correct_option": "B",
+    "explanation": "Effective CPI = Base CPI + Memory Stall CPI = 1.0 + 1.0 = 2.0, showing why memory hierarchy dominates CPU performance.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8cc3ad5f-c589-56a0-9b38-4d3b5861cdf2"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What does Copy Propagation + Reaching Definitions dataflow analysis enable in a compiler?",
+    "options": {
+      "A": "Creates extra variables",
+      "B": "Tracks where `x = y` reaches uses of `x` without modification so `y` can substitute directly, making `x` dead code",
+      "C": "Splits loops into threads",
+      "D": "Compresses ELF headers"
+    },
+    "correct_option": "B",
+    "explanation": "Substituting `y` for `x` removes redundant copies and exposes further constant folding and dead-code opportunities.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "8ce92bf0-3a41-53a1-ad2e-e197197751fa"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In SIMD (Single Instruction, Multiple Data — e.g., AVX2/NEON), how does a single instruction boost throughput?",
+    "options": {
+      "A": "Runs multiple threads per core",
+      "B": "Operates simultaneously across packed vector lanes (e.g., 8 floats in one 256-bit YMM register) per instruction issue",
+      "C": "Skips L1 cache",
+      "D": "Doubles branch count"
+    },
+    "correct_option": "B",
+    "explanation": "Vectorized data-level parallelism processes 4–16 elements in lockstep with one fetch/decode.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "4ae03bbe-b6a1-5cac-a115-d7d7ae6277cb"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What distinguishes JIT (Just-In-Time) compilation (e.g., V8 / HotSpot JVM) from pure Ahead-of-Time (AOT) compilation?",
+    "options": {
+      "A": "JIT never emits machine code",
+      "B": "JIT profiles live runtime hot paths and type feedback to perform speculative optimizations (with deopt guards) dynamically",
+      "C": "AOT runs inside browsers only",
+      "D": "JIT cannot inline functions"
+    },
+    "correct_option": "B",
+    "explanation": "Dynamic runtime profiling lets JITs optimize actual hot polymorphic call sites beyond static AOT visibility.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "3ab09ed6-e47d-51f2-a23a-5943827cc4dd"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "In virtual-address translation with Huge Pages (e.g., 2 MB vs 4 KB pages), what hardware bottleneck improves dramatically?",
+    "options": {
+      "A": "Disk RPM",
+      "B": "TLB Reach (coverage) increases 512x per TLB entry, slashing TLB misses on multi-GB heaps/databases",
+      "C": "CPU clock frequency",
+      "D": "Network MTU"
+    },
+    "correct_option": "B",
+    "explanation": "Each TLB entry covers 2 MB instead of 4 KB, eliminating costly multi-level page-table walks on large datasets.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "5e237fa9-1038-5daf-b4ad-9e9f90c8ce7d"
+  },
+  {
+    "node_id": "cs_coa",
+    "subject": "COA & Compilers",
+    "difficulty": "hard",
+    "language": "en",
+    "stem": "What is a Hazard Pointer / Read-Copy-Update (RCU) mechanism in lock-free concurrent systems?",
+    "options": {
+      "A": "Disables all caches",
+      "B": "Safe memory reclamation allowing readers to traverse lock-free structures without atomic writes while deferring freeing until all active readers exit grace periods",
+      "C": "Forces global spinlocks",
+      "D": "Flushes page tables per read"
+    },
+    "correct_option": "B",
+    "explanation": "RCU and hazard pointers solve the ABA/reclamation problem so writers don't free nodes still being read concurrently.",
+    "verified_by": "vidhwan_cs_validator_v2",
+    "id": "fb91e389-dad2-5ff5-9631-afbb12562aad"
   }
 ]

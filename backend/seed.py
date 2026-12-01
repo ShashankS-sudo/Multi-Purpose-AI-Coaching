@@ -30,6 +30,9 @@ def get_connection():
     user, password, host, port, dbname, query = m.groups()
     port = port or "5432"
 
+    if host in ("localhost", "127.0.0.1", "db", "postgres") or (query and ("sslmode=disable" in query or "sslmode=prefer" in query)):
+        return psycopg.connect(raw_db_url)
+
     try:
         r = dns.resolver.Resolver()
         r.nameservers = ["8.8.8.8", "1.1.1.1"]
@@ -95,9 +98,13 @@ def run_migration_and_seed():
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(128);")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ;")
-        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS title TEXT;")
-        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS try_it_code JSONB DEFAULT '{}';")
-        cur.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS check_questions JSONB DEFAULT '[]';")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS state VARCHAR(100);")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS learning_mode VARCHAR(30) DEFAULT 'direct_english';")
+        cur.execute("ALTER TABLE users ALTER COLUMN language TYPE VARCHAR(20);")
+        cur.execute("ALTER TABLE audio_assets ALTER COLUMN language TYPE VARCHAR(20);")
+        cur.execute("ALTER TABLE conversation_turns ALTER COLUMN language TYPE VARCHAR(20);")
+        cur.execute("ALTER TABLE cs_fundamentals_questions DROP CONSTRAINT IF EXISTS cs_fundamentals_questions_subject_check;")
+        cur.execute("ALTER TABLE cs_fundamentals_questions ALTER COLUMN subject TYPE VARCHAR(80);")
 
         # 2. Default Initial Tenant
         default_tenant_id = "00000000-0000-0000-0000-000000000001"
@@ -112,8 +119,10 @@ def run_migration_and_seed():
             Jsonb({"monthly_ai_budget": 50.0, "languages": ["en", "hi", "kn"]})
         ))
 
-        # 3. Packs & Taxonomy Nodes (Placement + Adult English)
+        # 3. Packs & Taxonomy Nodes (Placement + School Revision + Adult English)
         ingest_pack_and_taxonomy(cur, default_tenant_id, "placement_pack.json")
+        if (SEED_DATA_DIR / "school_pack.json").exists():
+            ingest_pack_and_taxonomy(cur, default_tenant_id, "school_pack.json")
         if (SEED_DATA_DIR / "english_pack.json").exists():
             ingest_pack_and_taxonomy(cur, default_tenant_id, "english_pack.json")
 
@@ -257,31 +266,6 @@ def run_migration_and_seed():
         """, int_rows)
         print(f"Batched {len(int_rows)} technical interview questions.", flush=True)
 
-        # 6b. Batch Ingest 20 Placement Pack Lesson Cards into lessons
-        placement_lessons_path = SEED_DATA_DIR / "placement_lessons.json"
-        if placement_lessons_path.exists():
-            with open(placement_lessons_path, "r", encoding="utf-8") as f:
-                pl_items = json.load(f)
-            pl_rows = [
-                (
-                    l["id"], l["node_id"], l["level"], l["language"], l["title"],
-                    l["content"], Jsonb(l.get("try_it_code", {})), Jsonb(l.get("check_questions", [])),
-                )
-                for l in pl_items
-            ]
-            cur.executemany("""
-                INSERT INTO lessons (id, node_id, level, language, title, content, try_it_code, check_questions)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-                ON CONFLICT (id) DO UPDATE SET
-                    node_id = EXCLUDED.node_id,
-                    level = EXCLUDED.level,
-                    title = EXCLUDED.title,
-                    content = EXCLUDED.content,
-                    try_it_code = EXCLUDED.try_it_code,
-                    check_questions = EXCLUDED.check_questions;
-            """, pl_rows)
-            print(f"Batched {len(pl_rows)} Placement Lesson Cards.", flush=True)
-
         # 7. Batch Ingest Adult English Pack (Lessons, Vocabulary, Listening, Role-Play, Audio Assets)
         if english_bundle:
             lesson_rows = [
@@ -389,10 +373,60 @@ def run_migration_and_seed():
                 flush=True
             )
 
+        # 7b. Batch Ingest School Revision Pack (Pack 2: 12 Lessons + 60 Verified Questions)
+        school_bundle_path = SEED_DATA_DIR / "school_bundle.json"
+        if school_bundle_path.exists():
+            with open(school_bundle_path, "r", encoding="utf-8") as f:
+                school_bundle = json.load(f)
+
+            s_lesson_rows = [
+                (l["id"], l["node_id"], l["level"], l["language"], l["content"])
+                for l in school_bundle["lessons"]
+            ]
+            cur.executemany("""
+                INSERT INTO lessons (id, node_id, level, language, content)
+                VALUES (%s, %s, %s, %s, %s)
+                ON CONFLICT (id) DO UPDATE SET
+                    node_id = EXCLUDED.node_id,
+                    level = EXCLUDED.level,
+                    content = EXCLUDED.content;
+            """, s_lesson_rows)
+
+            sq_rows, sk_rows = [], []
+            for item in school_bundle["questions"]:
+                sq_rows.append((
+                    item["id"], item["node_id"], item["chapter"], item["class_level"],
+                    item["board"], item["difficulty"], item["language"], item["stem"],
+                    Jsonb(item["options"]), item["verified_by"]
+                ))
+                sk_rows.append((item["id"], item["correct_option"], item["explanation"]))
+
+            cur.executemany("""
+                INSERT INTO school_questions (id, node_id, chapter, class_level, board, difficulty, language, stem, options, verified_by)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (id) DO UPDATE SET
+                    node_id = EXCLUDED.node_id,
+                    chapter = EXCLUDED.chapter,
+                    difficulty = EXCLUDED.difficulty,
+                    stem = EXCLUDED.stem,
+                    options = EXCLUDED.options,
+                    verified_by = EXCLUDED.verified_by;
+            """, sq_rows)
+
+            cur.executemany("""
+                INSERT INTO school_question_answer_keys (question_id, correct_option, explanation)
+                VALUES (%s, %s, %s)
+                ON CONFLICT (question_id) DO UPDATE SET
+                    correct_option = EXCLUDED.correct_option,
+                    explanation = EXCLUDED.explanation;
+            """, sk_rows)
+            print(f"Batched School Revision pack: {len(s_lesson_rows)} lessons, {len(sq_rows)} verified questions.", flush=True)
+
         # 8. Final Verification Queries
         print("\n--- Neon Database Verification ---", flush=True)
         for tbl in [
             "questions", "question_answer_keys",
+            "school_questions", "school_question_answer_keys",
             "english_questions", "english_question_answer_keys",
             "lessons", "vocabulary_items", "listening_items", "role_play_scenarios", "audio_assets",
             "coding_problems", "coding_tests", "interview_questions"

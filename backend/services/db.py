@@ -32,8 +32,11 @@ def get_db_connection() -> psycopg.Connection:
     if not m:
         return psycopg.connect(raw_db_url)
 
-    user, password, host, port, dbname, _ = m.groups()
+    user, password, host, port, dbname, query = m.groups()
     port = port or "5432"
+
+    if host in ("localhost", "127.0.0.1", "db", "postgres") or (query and ("sslmode=disable" in query or "sslmode=prefer" in query)):
+        return psycopg.connect(raw_db_url)
 
     ip = _resolve_ipv4_cached(host)
     if ip:

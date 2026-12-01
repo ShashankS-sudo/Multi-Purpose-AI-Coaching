@@ -7,5 +7,13 @@
 node_modules/
 .next/
 backend/venv/
+backend/.venv/
 backend/private_uploads/
+backend/audio_cache/
+.pgdata/
+.logs/
+.pids/
 __pycache__/
+*.pyc
+.pytest_cache/
+backend/uploaded_resumes/

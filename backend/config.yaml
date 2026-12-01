@@ -61,6 +61,16 @@ speech:
     uk_female: en-GB-SoniaNeural
   stt_default_language: en-IN
 
+sarvam:
+  base_url: https://api.sarvam.ai
+  api_key_env: SARVAM_API_KEY
+  tts_model: bulbul:v2
+  stt_model: saaras:v2.5
+  translate_model: mayura:v1
+  chat_model: sarvam-m
+  default_speaker: anushka
+  timeout_s: 30
+
 profiles:
   dev_local:
     llm: ollama_local

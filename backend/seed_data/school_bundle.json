@@ -1,0 +1,1951 @@
+{
+  "pack_id": "school_revision",
+  "lessons": [
+    {
+      "id": "d0da1029-19a5-5c7f-be30-5d8f9e0671ef",
+      "node_id": "school_real_numbers",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Real Numbers & Fundamental Theorem of Arithmetic\n- Every composite number factorises uniquely into primes.\n- Key identity: `HCF(a, b) × LCM(a, b) = a × b`.\n- Irrationality proof tip: Assume rational `p/q` with `HCF(p, q) = 1` and show a contradiction."
+    },
+    {
+      "id": "9bc09cc3-3dd1-5fa5-b940-73c3830d555b",
+      "node_id": "school_polynomials",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Quadratic Polynomials & Zeros\nFor `p(x) = ax² + bx + c` with zeros `α, β`:\n- Sum of zeros: `α + β = -b / a`\n- Product of zeros: `αβ = c / a`\n- Graphically, the number of zeros equals the number of times `y = p(x)` cuts the x-axis."
+    },
+    {
+      "id": "5bd1d6a1-54a8-5bb6-85da-739ad17a7cf5",
+      "node_id": "school_linear_eq",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Pair of Linear Equations (`a₁x + b₁y + c₁ = 0`, `a₂x + b₂y + c₂ = 0`)\n- `a₁/a₂ ≠ b₁/b₂` → Intersecting lines (Unique solution)\n- `a₁/a₂ = b₁/b₂ = c₁/c₂` → Coincident lines (Infinitely many solutions)\n- `a₁/a₂ = b₁/b₂ ≠ c₁/c₂` → Parallel lines (No solution)"
+    },
+    {
+      "id": "d6183bc1-4749-53ca-9bde-c38fb16f65b0",
+      "node_id": "school_quadratic_eq",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Quadratic Equations (`ax² + bx + c = 0`, `a ≠ 0`)\n- Discriminant `D = b² - 4ac`.\n- `D > 0`: Two distinct real roots; `D = 0`: Two equal real roots; `D < 0`: No real roots.\n- Formula: `x = (-b ± √D) / (2a)`."
+    },
+    {
+      "id": "c2cebcf6-0c69-5a82-8f38-f917b8ffc9b4",
+      "node_id": "school_triangles",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Similar Triangles & Basic Proportionality Theorem (Thales)\n- If a line is drawn parallel to one side of a triangle to intersect the other two sides, it divides them in the same ratio.\n- Similarity criteria: **AAA (AA)**, **SAS**, and **SSS**."
+    },
+    {
+      "id": "64c5d919-0f34-5127-8ef5-df63c81f4b27",
+      "node_id": "school_coord_geo",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Coordinate Geometry Formulas\n- Distance between `(x₁, y₁)` and `(x₂, y₂)`: `√((x₂ - x₁)² + (y₂ - y₁)²)`.\n- Section formula (`m₁:m₂`): `((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂))`.\n- Midpoint is the special case `m₁ = m₂ = 1`."
+    },
+    {
+      "id": "8644b3f7-e29f-552d-a5e0-0ef0e8dbaa0d",
+      "node_id": "school_trig_ratios",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Trigonometric Ratios & Core Identities\n- Standard values: `sin 30° = 1/2`, `cos 30° = √3/2`, `tan 45° = 1`, `sin 60° = √3/2`.\n- Identities: `sin²θ + cos²θ = 1`, `1 + tan²θ = sec²θ`, `1 + cot²θ = cosec²θ`."
+    },
+    {
+      "id": "50289db7-1739-54aa-8113-5261b5a585d7",
+      "node_id": "school_heights_dist",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Heights & Distances (Applications of Trigonometry)\n- Angle of elevation: looking UP from horizontal line of sight.\n- Angle of depression: looking DOWN from horizontal line of sight (equals elevation angle by alternate interior angles).\n- Draw a neat right-triangle diagram first and label `tan θ = Opposite / Adjacent`."
+    },
+    {
+      "id": "e22575e9-4cb1-50ec-8f1a-219e64c81249",
+      "node_id": "school_circles_area",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Areas Related to Circles\n- Circumference = `2πr`, Area = `πr²`.\n- Sector area (`θ` in degrees) = `(θ / 360) × πr²`.\n- Arc length = `(θ / 360) × 2πr`.\n- Area of minor segment = Area of sector − Area of triangle."
+    },
+    {
+      "id": "e10ba1b2-dcf4-5118-8e60-7f7d82035100",
+      "node_id": "school_surface_vol",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Surface Areas & Volumes of Combined Solids\n- Cylinder: CSA `2πrh`, Volume `πr²h`.\n- Cone: CSA `πrl` (`l = √(r² + h²)`), Volume `(1/3)πr²h`.\n- Sphere: SA `4πr²`, Volume `(4/3)πr³`; Hemisphere: CSA `2πr²`, Volume `(2/3)πr³`."
+    },
+    {
+      "id": "07773f88-d401-5ad7-b3ca-58d2d471337a",
+      "node_id": "school_statistics",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Statistics for Grouped Data\n- Empirical relation: `3 × Median = Mode + 2 × Mean`.\n- Mode = `l + ((f₁ - f₀) / (2f₁ - f₀ - f₂)) × h`.\n- Median = `l + ((n/2 - cf) / f) × h`."
+    },
+    {
+      "id": "b9ed4f94-c2ee-52da-9cbe-5fa14b84203c",
+      "node_id": "school_probability",
+      "level": "Class 10",
+      "language": "en",
+      "content": "### Classical Probability\n- `P(E) = (Number of favourable outcomes) / (Total number of possible outcomes)`.\n- `0 ≤ P(E) ≤ 1`, and `P(E) + P(not E) = 1`.\n- Impossible event has probability `0`; sure event has probability `1`."
+    }
+  ],
+  "questions": [
+    {
+      "id": "51bafee2-be1f-51cb-9260-cafd5e55abbd",
+      "node_id": "school_real_numbers",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "If HCF(26, 91) = 13, what is LCM(26, 91)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "236"
+        },
+        {
+          "key": "B",
+          "text": "169"
+        },
+        {
+          "key": "C",
+          "text": "91"
+        },
+        {
+          "key": "D",
+          "text": "182"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "HCF × LCM = 26 × 91 = 2366, so LCM = 2366 / 13 = 182."
+    },
+    {
+      "id": "b248195a-f85a-5bec-a76d-6177264c96c7",
+      "node_id": "school_real_numbers",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is the prime factorisation of 140?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 × 5² × 7"
+        },
+        {
+          "key": "B",
+          "text": "2² × 5 × 7"
+        },
+        {
+          "key": "C",
+          "text": "2³ × 5 × 7"
+        },
+        {
+          "key": "D",
+          "text": "2² × 3 × 7"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "140 = 4 × 35 = 2² × 5 × 7."
+    },
+    {
+      "id": "ac789a35-c416-5b2d-8812-433f620e0505",
+      "node_id": "school_real_numbers",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "The HCF of 96 and 404 by prime factorisation is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "12"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "96 = 2⁵ × 3 and 404 = 2² × 101; common prime power is 2² = 4."
+    },
+    {
+      "id": "5ed41dc9-5fba-5489-bca2-741fe566e0d3",
+      "node_id": "school_real_numbers",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "If two positive integers a and b are written as a = x³y² and b = xy³ (x, y are primes), then HCF(a, b) is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "x³y³"
+        },
+        {
+          "key": "B",
+          "text": "x²y²"
+        },
+        {
+          "key": "C",
+          "text": "xy²"
+        },
+        {
+          "key": "D",
+          "text": "xy"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "Take the lowest power of each common prime factor: x¹ × y² = xy²."
+    },
+    {
+      "id": "8755fdc4-e18d-5cc0-8345-f99ed76623d6",
+      "node_id": "school_real_numbers",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "For any positive integer n, 6ⁿ cannot end with the digit 0 because its prime factorisation lacks:",
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "2"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "6ⁿ = (2 × 3)ⁿ only has primes 2 and 3; ending in 0 requires both 2 and 5."
+    },
+    {
+      "id": "aa07e0fe-a07b-5b6d-815c-1bf0caf2d79a",
+      "node_id": "school_polynomials",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is the sum of the zeros of the quadratic polynomial x² + 7x + 10?",
+      "options": [
+        {
+          "key": "A",
+          "text": "-7"
+        },
+        {
+          "key": "B",
+          "text": "-10"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "7"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "Sum of zeros = -b/a = -7/1 = -7."
+    },
+    {
+      "id": "8db87177-2ece-54a9-bec0-2ec3ca000970",
+      "node_id": "school_polynomials",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is the product of the zeros of 2x² - 8x + 6?",
+      "options": [
+        {
+          "key": "A",
+          "text": "4"
+        },
+        {
+          "key": "B",
+          "text": "-4"
+        },
+        {
+          "key": "C",
+          "text": "6"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Product of zeros = c/a = 6/2 = 3."
+    },
+    {
+      "id": "6d7f619a-233b-5d91-a353-0c2266faa03d",
+      "node_id": "school_polynomials",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "The zeros of the polynomial x² - 3 are:",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and -3"
+        },
+        {
+          "key": "B",
+          "text": "√3 only"
+        },
+        {
+          "key": "C",
+          "text": "√3 and -√3"
+        },
+        {
+          "key": "D",
+          "text": "3 and -3"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "x² - 3 = (x - √3)(x + √3) = 0 gives x = √3, -√3."
+    },
+    {
+      "id": "89528012-187e-5d09-852d-45ed9f28940b",
+      "node_id": "school_polynomials",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "A quadratic polynomial whose sum of zeros is -3 and product of zeros is 2 is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "x² - 2x + 3"
+        },
+        {
+          "key": "B",
+          "text": "x² + 3x - 2"
+        },
+        {
+          "key": "C",
+          "text": "x² - 3x + 2"
+        },
+        {
+          "key": "D",
+          "text": "x² + 3x + 2"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "p(x) = x² - (sum)x + (product) = x² - (-3)x + 2 = x² + 3x + 2."
+    },
+    {
+      "id": "61150715-2076-5626-8dc2-b53c1ed36adc",
+      "node_id": "school_polynomials",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "If one zero of (k - 1)x² + kx + 1 is -3, then the value of k is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "2/3"
+        },
+        {
+          "key": "B",
+          "text": "-2/3"
+        },
+        {
+          "key": "C",
+          "text": "-4/3"
+        },
+        {
+          "key": "D",
+          "text": "4/3"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Substitute x = -3: 9(k - 1) - 3k + 1 = 0 ⇒ 6k - 8 = 0 ⇒ k = 8/6 = 4/3."
+    },
+    {
+      "id": "9416375c-aedc-500b-91b8-7cecc81f9f4f",
+      "node_id": "school_linear_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "The pair of equations 2x + 3y = 5 and 4x + 6y = 10 represents:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parallel lines (no solution)"
+        },
+        {
+          "key": "B",
+          "text": "Coincident lines (infinitely many solutions)"
+        },
+        {
+          "key": "C",
+          "text": "Perpendicular lines"
+        },
+        {
+          "key": "D",
+          "text": "Intersecting lines (unique solution)"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "a₁/a₂ = 2/4 = 1/2, b₁/b₂ = 3/6 = 1/2, c₁/c₂ = 5/10 = 1/2 ⇒ coincident lines."
+    },
+    {
+      "id": "c888cff4-9179-56bb-8308-deb6d592fb42",
+      "node_id": "school_linear_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Solve: x + y = 14 and x - y = 4.",
+      "options": [
+        {
+          "key": "A",
+          "text": "x = 10, y = 4"
+        },
+        {
+          "key": "B",
+          "text": "x = 7, y = 7"
+        },
+        {
+          "key": "C",
+          "text": "x = 8, y = 6"
+        },
+        {
+          "key": "D",
+          "text": "x = 9, y = 5"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Adding both equations: 2x = 18 ⇒ x = 9, and y = 14 - 9 = 5."
+    },
+    {
+      "id": "48ef370c-c1d5-5474-bb41-8b4616fd26b7",
+      "node_id": "school_linear_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "For what value of k do the lines 3x - y + 8 = 0 and 6x - ky + 16 = 0 coincide?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "1/2"
+        },
+        {
+          "key": "D",
+          "text": "-2"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "For coincident lines, 3/6 = (-1)/(-k) = 8/16 ⇒ 1/2 = 1/k ⇒ k = 2."
+    },
+    {
+      "id": "8fc16cd1-f8ea-5605-bdea-1e89854b6f19",
+      "node_id": "school_linear_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "For what value of p does the pair 4x + py + 8 = 0 and 2x + 2y + 2 = 0 have a unique solution?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All values except p = 4"
+        },
+        {
+          "key": "B",
+          "text": "Only p = 4"
+        },
+        {
+          "key": "C",
+          "text": "All values except p = 2"
+        },
+        {
+          "key": "D",
+          "text": "Only p = 2"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "Unique solution requires a₁/a₂ ≠ b₁/b₂ ⇒ 4/2 ≠ p/2 ⇒ p ≠ 4."
+    },
+    {
+      "id": "2a984075-d80e-5224-a0aa-a7340d401441",
+      "node_id": "school_linear_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Five years ago, Nuri was thrice as old as Sonu. Ten years later, Nuri will be twice as old as Sonu. Their present ages (Nuri, Sonu) are:",
+      "options": [
+        {
+          "key": "A",
+          "text": "50 and 20 years"
+        },
+        {
+          "key": "B",
+          "text": "40 and 20 years"
+        },
+        {
+          "key": "C",
+          "text": "45 and 15 years"
+        },
+        {
+          "key": "D",
+          "text": "60 and 25 years"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "n - 5 = 3(s - 5) and n + 10 = 2(s + 10) ⇒ s = 20, n = 50."
+    },
+    {
+      "id": "8c5b26ee-c9d3-5f39-80bb-05a47b44710d",
+      "node_id": "school_quadratic_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is the discriminant of 2x² - 4x + 3 = 0?",
+      "options": [
+        {
+          "key": "A",
+          "text": "-8"
+        },
+        {
+          "key": "B",
+          "text": "40"
+        },
+        {
+          "key": "C",
+          "text": "0"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "D = b² - 4ac = (-4)² - 4(2)(3) = 16 - 24 = -8."
+    },
+    {
+      "id": "d4f55591-fae4-5301-a07e-bde9cf518a4d",
+      "node_id": "school_quadratic_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "The roots of x² - 5x + 6 = 0 are:",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 and 3"
+        },
+        {
+          "key": "B",
+          "text": "-2 and -3"
+        },
+        {
+          "key": "C",
+          "text": "1 and 6"
+        },
+        {
+          "key": "D",
+          "text": "-1 and 6"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "x² - 5x + 6 = (x - 2)(x - 3) = 0 ⇒ x = 2, 3."
+    },
+    {
+      "id": "e4d52a6b-0d93-54cc-9072-de74ecd6610a",
+      "node_id": "school_quadratic_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "If 2x² + kx + 3 = 0 has two equal real roots, then k equals:",
+      "options": [
+        {
+          "key": "A",
+          "text": "±6"
+        },
+        {
+          "key": "B",
+          "text": "±√6"
+        },
+        {
+          "key": "C",
+          "text": "±12"
+        },
+        {
+          "key": "D",
+          "text": "±2√6"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Equal roots ⇒ D = k² - 4(2)(3) = 0 ⇒ k² = 24 ⇒ k = ±2√6."
+    },
+    {
+      "id": "7037c7f6-ad28-5def-ba10-a36d098ab4ed",
+      "node_id": "school_quadratic_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Find two consecutive positive integers whose sum of squares is 365.",
+      "options": [
+        {
+          "key": "A",
+          "text": "14 and 15"
+        },
+        {
+          "key": "B",
+          "text": "11 and 12"
+        },
+        {
+          "key": "C",
+          "text": "12 and 13"
+        },
+        {
+          "key": "D",
+          "text": "13 and 14"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "x² + (x+1)² = 365 ⇒ x² + x - 182 = 0 ⇒ (x + 14)(x - 13) = 0 ⇒ 13, 14."
+    },
+    {
+      "id": "7ab4de1c-447e-516d-a6db-1d85a809afe5",
+      "node_id": "school_quadratic_eq",
+      "chapter": "Chapter 1: Real Numbers & Algebra",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "The altitude of a right triangle is 7 cm less than its base. If the hypotenuse is 13 cm, the base is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 cm"
+        },
+        {
+          "key": "B",
+          "text": "8 cm"
+        },
+        {
+          "key": "C",
+          "text": "12 cm"
+        },
+        {
+          "key": "D",
+          "text": "5 cm"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "x² + (x - 7)² = 13² ⇒ x² - 7x - 60 = 0 ⇒ (x - 12)(x + 5) = 0 ⇒ x = 12 cm."
+    },
+    {
+      "id": "728dae58-2317-5802-8302-109ef30f2307",
+      "node_id": "school_triangles",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "In △ABC, DE ∥ BC with AD = 1.5 cm, DB = 3 cm, AE = 1 cm. Find EC.",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 cm"
+        },
+        {
+          "key": "B",
+          "text": "1.5 cm"
+        },
+        {
+          "key": "C",
+          "text": "2 cm"
+        },
+        {
+          "key": "D",
+          "text": "3 cm"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "By BPT, AD/DB = AE/EC ⇒ 1.5/3 = 1/EC ⇒ EC = 2 cm."
+    },
+    {
+      "id": "c0e8d8b3-5ea2-5d97-a93a-4528f50ade19",
+      "node_id": "school_triangles",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Which criterion is NOT a valid triangle similarity rule?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSS"
+        },
+        {
+          "key": "B",
+          "text": "AAA"
+        },
+        {
+          "key": "C",
+          "text": "SAS"
+        },
+        {
+          "key": "D",
+          "text": "SSA"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Valid similarity criteria are AAA (or AA), SAS, and SSS; SSA is not sufficient."
+    },
+    {
+      "id": "491a1b14-97b6-517f-8273-f6408a783402",
+      "node_id": "school_triangles",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "If △ABC ~ △DEF with AB = 4 cm, DE = 6 cm, and perimeter of △ABC = 18 cm, what is the perimeter of △DEF?",
+      "options": [
+        {
+          "key": "A",
+          "text": "27 cm"
+        },
+        {
+          "key": "B",
+          "text": "36 cm"
+        },
+        {
+          "key": "C",
+          "text": "24 cm"
+        },
+        {
+          "key": "D",
+          "text": "12 cm"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "Ratio of perimeters equals ratio of corresponding sides: 18/P = 4/6 ⇒ P = 27 cm."
+    },
+    {
+      "id": "c38f614f-e19f-5fe1-b8c5-1845e0119261",
+      "node_id": "school_triangles",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Sides of two similar triangles are in the ratio 4 : 9. What is the ratio of their corresponding medians?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 : 27"
+        },
+        {
+          "key": "B",
+          "text": "4 : 9"
+        },
+        {
+          "key": "C",
+          "text": "16 : 81"
+        },
+        {
+          "key": "D",
+          "text": "2 : 3"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "Corresponding medians of similar triangles have the same ratio as corresponding sides (4 : 9)."
+    },
+    {
+      "id": "1d5fdacd-7c6c-553e-8e34-1da3676ec264",
+      "node_id": "school_triangles",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "A vertical pole of length 6 m casts a shadow 4 m long on the ground, and at the same time a tower casts a shadow 28 m long. Find the height of the tower.",
+      "options": [
+        {
+          "key": "A",
+          "text": "42 m"
+        },
+        {
+          "key": "B",
+          "text": "36 m"
+        },
+        {
+          "key": "C",
+          "text": "48 m"
+        },
+        {
+          "key": "D",
+          "text": "24 m"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "By AA similarity of sun-ray triangles: h/28 = 6/4 ⇒ h = 42 m."
+    },
+    {
+      "id": "8d3241dc-7b4e-5506-9768-9c0acc085d15",
+      "node_id": "school_coord_geo",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is the distance between points (2, 3) and (4, 1)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2√2"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "2√3"
+        },
+        {
+          "key": "D",
+          "text": "√2"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "d = √((4-2)² + (1-3)²) = √(4 + 4) = √8 = 2√2."
+    },
+    {
+      "id": "a17ed438-5c26-53b4-a20e-52bd165bdd3e",
+      "node_id": "school_coord_geo",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Find the distance of point P(-6, 8) from the origin (0, 0).",
+      "options": [
+        {
+          "key": "A",
+          "text": "√14"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "14"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "d = √((-6)² + 8²) = √(36 + 64) = √100 = 10."
+    },
+    {
+      "id": "4144b23b-0537-5939-abdb-7c1e16d6d1ba",
+      "node_id": "school_coord_geo",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "Find the midpoint of the line segment joining (-5, 7) and (-1, 3).",
+      "options": [
+        {
+          "key": "A",
+          "text": "(-6, 10)"
+        },
+        {
+          "key": "B",
+          "text": "(-3, 5)"
+        },
+        {
+          "key": "C",
+          "text": "(3, 5)"
+        },
+        {
+          "key": "D",
+          "text": "(-2, 2)"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "Midpoint = ((-5 + (-1))/2, (7 + 3)/2) = (-3, 5)."
+    },
+    {
+      "id": "524cab32-8bd9-50b0-8c8a-ab30913f8272",
+      "node_id": "school_coord_geo",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "In what ratio does the point (-4, 6) divide the segment joining A(-6, 10) and B(3, -8)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 : 4"
+        },
+        {
+          "key": "B",
+          "text": "1 : 3"
+        },
+        {
+          "key": "C",
+          "text": "2 : 7"
+        },
+        {
+          "key": "D",
+          "text": "7 : 2"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "Using x-coordinate: -4 = (3k - 6)/(k + 1) ⇒ -4k - 4 = 3k - 6 ⇒ 7k = 2 ⇒ k = 2/7 (2 : 7)."
+    },
+    {
+      "id": "ebd8e149-022e-5e34-ac39-759e12a0462f",
+      "node_id": "school_coord_geo",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Find the point on the x-axis which is equidistant from (2, -5) and (-2, 9).",
+      "options": [
+        {
+          "key": "A",
+          "text": "(7, 0)"
+        },
+        {
+          "key": "B",
+          "text": "(0, -7)"
+        },
+        {
+          "key": "C",
+          "text": "(-7, 0)"
+        },
+        {
+          "key": "D",
+          "text": "(-5, 0)"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "(x - 2)² + 25 = (x + 2)² + 81 ⇒ -4x + 29 = 4x + 85 ⇒ 8x = -56 ⇒ x = -7."
+    },
+    {
+      "id": "e79a117f-f865-5ec6-92fb-6874168e0fe0",
+      "node_id": "school_trig_ratios",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "If sin A = 3/5 (A acute), what is cos A?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5/4"
+        },
+        {
+          "key": "B",
+          "text": "4/5"
+        },
+        {
+          "key": "C",
+          "text": "3/4"
+        },
+        {
+          "key": "D",
+          "text": "5/3"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "cos A = √(1 - sin²A) = √(1 - 9/25) = √(16/25) = 4/5."
+    },
+    {
+      "id": "5ff84ce7-ed41-5e1c-ae80-615c14ed46d0",
+      "node_id": "school_trig_ratios",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "What is the value of 2 tan²45° + cos²30° - sin²60°?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "0"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "2(1)² + (√3/2)² - (√3/2)² = 2 + 3/4 - 3/4 = 2."
+    },
+    {
+      "id": "8c079748-4a7d-5c18-91a6-d3aad7481a1b",
+      "node_id": "school_trig_ratios",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "What is the value of 9 sec²A - 9 tan²A?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "9"
+        },
+        {
+          "key": "C",
+          "text": "18"
+        },
+        {
+          "key": "D",
+          "text": "1"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "9(sec²A - tan²A) = 9(1) = 9."
+    },
+    {
+      "id": "f35cb622-998d-54c8-a6da-a2c3ca97b9e5",
+      "node_id": "school_trig_ratios",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "If tan(A + B) = √3 and tan(A - B) = 1/√3 (0° < A+B ≤ 90°, A > B), find A and B.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A = 45°, B = 15°"
+        },
+        {
+          "key": "B",
+          "text": "A = 50°, B = 10°"
+        },
+        {
+          "key": "C",
+          "text": "A = 60°, B = 30°"
+        },
+        {
+          "key": "D",
+          "text": "A = 30°, B = 15°"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "A + B = 60° and A - B = 30° ⇒ 2A = 90° ⇒ A = 45°, B = 15°."
+    },
+    {
+      "id": "1fa442fb-b0dc-57d5-a4cd-1c3a37a1d524",
+      "node_id": "school_trig_ratios",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Simplify: (sec A + tan A)(1 - sin A).",
+      "options": [
+        {
+          "key": "A",
+          "text": "cosec A"
+        },
+        {
+          "key": "B",
+          "text": "sec A"
+        },
+        {
+          "key": "C",
+          "text": "sin A"
+        },
+        {
+          "key": "D",
+          "text": "cos A"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "(1/cos A + sin A/cos A)(1 - sin A) = (1 - sin²A)/cos A = cos²A/cos A = cos A."
+    },
+    {
+      "id": "b7550660-129e-5410-a113-37ce240c7cad",
+      "node_id": "school_heights_dist",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "A tower stands vertically on the ground. From a point 15 m away from its foot, the angle of elevation of its top is 60°. Find the height of the tower.",
+      "options": [
+        {
+          "key": "A",
+          "text": "15/√3 m"
+        },
+        {
+          "key": "B",
+          "text": "15 m"
+        },
+        {
+          "key": "C",
+          "text": "15√3 m"
+        },
+        {
+          "key": "D",
+          "text": "30 m"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "tan 60° = h / 15 ⇒ √3 = h / 15 ⇒ h = 15√3 m."
+    },
+    {
+      "id": "71a1e7f3-ca1e-5376-81b2-e72b3a29651b",
+      "node_id": "school_heights_dist",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "If the height of a vertical pole equals the length of its shadow on the ground, what is the Sun's angle of elevation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "60°"
+        },
+        {
+          "key": "B",
+          "text": "30°"
+        },
+        {
+          "key": "C",
+          "text": "45°"
+        },
+        {
+          "key": "D",
+          "text": "90°"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "tan θ = height / shadow = 1 ⇒ θ = 45°."
+    },
+    {
+      "id": "f5c27fbe-1a84-5e19-b7ec-1f7a54a14258",
+      "node_id": "school_heights_dist",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "A kite is flying at a height of 60 m above the ground with a taut string inclined at 60° to the ground. Find the length of the string.",
+      "options": [
+        {
+          "key": "A",
+          "text": "120 m"
+        },
+        {
+          "key": "B",
+          "text": "40√3 m"
+        },
+        {
+          "key": "C",
+          "text": "60√3 m"
+        },
+        {
+          "key": "D",
+          "text": "30√3 m"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "sin 60° = 60 / L ⇒ √3/2 = 60 / L ⇒ L = 120/√3 = 40√3 m."
+    },
+    {
+      "id": "9a16bf81-1faa-5e98-8c7e-4e850710d971",
+      "node_id": "school_heights_dist",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "From the top of a 7 m high building, the angle of elevation of the top of a cable tower is 60° and the angle of depression of its foot is 45°. Find the tower's height.",
+      "options": [
+        {
+          "key": "A",
+          "text": "7(√3 + 1) m"
+        },
+        {
+          "key": "B",
+          "text": "7(√3 - 1) m"
+        },
+        {
+          "key": "C",
+          "text": "7√3 m"
+        },
+        {
+          "key": "D",
+          "text": "14 m"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "Base distance d = 7 / tan 45° = 7 m. Upper part = 7 tan 60° = 7√3 m. Total = 7 + 7√3 = 7(√3 + 1) m."
+    },
+    {
+      "id": "b6d2578c-8a92-5fe3-82a7-e9618d2fac56",
+      "node_id": "school_heights_dist",
+      "chapter": "Chapter 2: Geometry & Trigonometry",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "A 1.5 m tall boy stands some distance from a 30 m tall building. His angle of elevation to the top increases from 30° to 60° as he walks toward the building. How far did he walk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "57√3 m"
+        },
+        {
+          "key": "B",
+          "text": "19√3 m"
+        },
+        {
+          "key": "C",
+          "text": "28.5√3 m"
+        },
+        {
+          "key": "D",
+          "text": "9.5√3 m"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "Effective height = 30 - 1.5 = 28.5 m. Walked = 28.5(cot 30° - cot 60°) = 28.5(√3 - 1/√3) = 28.5 × (2/√3) = 19√3 m."
+    },
+    {
+      "id": "a54fb051-3abf-5265-892c-b4f8f6928b03",
+      "node_id": "school_circles_area",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Find the area of a sector of a circle with radius 6 cm if the angle of the sector is 60° (in terms of π).",
+      "options": [
+        {
+          "key": "A",
+          "text": "6π cm²"
+        },
+        {
+          "key": "B",
+          "text": "3π cm²"
+        },
+        {
+          "key": "C",
+          "text": "12π cm²"
+        },
+        {
+          "key": "D",
+          "text": "36π cm²"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "Area = (60/360) × π × 6² = (1/6) × 36π = 6π cm²."
+    },
+    {
+      "id": "26b453c7-6cf0-5f3d-b48f-f2afa3534853",
+      "node_id": "school_circles_area",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "The length of the minute hand of a clock is 14 cm. Find the area swept by it in 5 minutes (use π = 22/7).",
+      "options": [
+        {
+          "key": "A",
+          "text": "308/3 cm²"
+        },
+        {
+          "key": "B",
+          "text": "154 cm²"
+        },
+        {
+          "key": "C",
+          "text": "154/3 cm²"
+        },
+        {
+          "key": "D",
+          "text": "77/3 cm²"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "5 mins = 30°. Area = (30/360) × (22/7) × 14 × 14 = (1/12) × 616 = 154/3 cm²."
+    },
+    {
+      "id": "fe98d771-813a-5856-be16-02e41bdad869",
+      "node_id": "school_circles_area",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "In a circle of radius 21 cm, an arc subtends an angle of 60° at the centre. Find the length of the arc (use π = 22/7).",
+      "options": [
+        {
+          "key": "A",
+          "text": "11 cm"
+        },
+        {
+          "key": "B",
+          "text": "22 cm"
+        },
+        {
+          "key": "C",
+          "text": "66 cm"
+        },
+        {
+          "key": "D",
+          "text": "44 cm"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "Arc length = (60/360) × 2 × (22/7) × 21 = (1/6) × 132 = 22 cm."
+    },
+    {
+      "id": "119fde71-9576-5446-a2be-56d179903b56",
+      "node_id": "school_circles_area",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "If the perimeter and the area of a circle are numerically equal, what is the radius of the circle?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 units"
+        },
+        {
+          "key": "B",
+          "text": "π units"
+        },
+        {
+          "key": "C",
+          "text": "7 units"
+        },
+        {
+          "key": "D",
+          "text": "4 units"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "2πr = πr² ⇒ r = 2 units."
+    },
+    {
+      "id": "8d4b85c1-3e58-557d-a284-3224a8e9f871",
+      "node_id": "school_circles_area",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "A chord of a circle of radius 10 cm subtends a right angle at the centre. Find the area of the corresponding minor segment (use π = 3.14).",
+      "options": [
+        {
+          "key": "A",
+          "text": "78.5 cm²"
+        },
+        {
+          "key": "B",
+          "text": "28.5 cm²"
+        },
+        {
+          "key": "C",
+          "text": "50 cm²"
+        },
+        {
+          "key": "D",
+          "text": "35.5 cm²"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "Sector area = (90/360) × 3.14 × 100 = 78.5 cm². Triangle area = ½ × 10 × 10 = 50 cm². Segment = 78.5 - 50 = 28.5 cm²."
+    },
+    {
+      "id": "36da1665-c354-5d54-93a0-4ba22ae3cb3f",
+      "node_id": "school_surface_vol",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "2 cubes each of volume 64 cm³ are joined end to end. Find the surface area of the resulting cuboid.",
+      "options": [
+        {
+          "key": "A",
+          "text": "192 cm²"
+        },
+        {
+          "key": "B",
+          "text": "144 cm²"
+        },
+        {
+          "key": "C",
+          "text": "128 cm²"
+        },
+        {
+          "key": "D",
+          "text": "160 cm²"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Cube side a = ∛64 = 4 cm. Cuboid dimensions: 8 × 4 × 4 cm. SA = 2(32 + 16 + 32) = 160 cm²."
+    },
+    {
+      "id": "c9f20fe9-dab5-53ce-80cd-e95d139396cb",
+      "node_id": "school_surface_vol",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "A solid cone and a solid cylinder have the same base radius and same height. What is the ratio of the cone's volume to the cylinder's volume?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 : 2"
+        },
+        {
+          "key": "B",
+          "text": "1 : 3"
+        },
+        {
+          "key": "C",
+          "text": "2 : 3"
+        },
+        {
+          "key": "D",
+          "text": "3 : 1"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "Volume of cone = (1/3)πr²h and cylinder = πr²h ⇒ ratio 1 : 3."
+    },
+    {
+      "id": "e2758875-9166-5f57-be20-966c6947cf32",
+      "node_id": "school_surface_vol",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "A medicine capsule is in the shape of a cylinder with two hemispheres stuck to each end. Total length = 14 mm, diameter = 5 mm. What is the radius of each hemisphere?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.5 mm"
+        },
+        {
+          "key": "B",
+          "text": "3.5 mm"
+        },
+        {
+          "key": "C",
+          "text": "4.5 mm"
+        },
+        {
+          "key": "D",
+          "text": "5 mm"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "Radius r = diameter / 2 = 5 / 2 = 2.5 mm."
+    },
+    {
+      "id": "eaae8b4b-444e-5b80-b30d-292f7b28d3e1",
+      "node_id": "school_surface_vol",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "A solid is in the shape of a cone standing on a hemisphere with both radii = 1 cm and cone height = 1 cm. Find the volume of the solid in terms of π.",
+      "options": [
+        {
+          "key": "A",
+          "text": "2π cm³"
+        },
+        {
+          "key": "B",
+          "text": "π cm³"
+        },
+        {
+          "key": "C",
+          "text": "(4/3)π cm³"
+        },
+        {
+          "key": "D",
+          "text": "(2/3)π cm³"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "Total volume = (2/3)π(1)³ + (1/3)π(1)²(1) = (2/3 + 1/3)π = π cm³."
+    },
+    {
+      "id": "9e5a6d20-5b8c-542b-bdcc-c31a9bef046a",
+      "node_id": "school_surface_vol",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "A hemispherical bowl of internal radius 9 cm is full of liquid, which is filled into cylindrical bottles of diameter 3 cm and height 4 cm. How many bottles are needed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "72"
+        },
+        {
+          "key": "B",
+          "text": "36"
+        },
+        {
+          "key": "C",
+          "text": "54"
+        },
+        {
+          "key": "D",
+          "text": "48"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "Bowl volume = (2/3)π(9)³ = 486π cm³. One bottle = π(1.5)²(4) = 9π cm³. Count = 486π / 9π = 54."
+    },
+    {
+      "id": "ef09a932-c088-5cf2-86e0-93536aee9e81",
+      "node_id": "school_statistics",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Which measure of central tendency uses the cumulative frequency column directly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mean"
+        },
+        {
+          "key": "B",
+          "text": "Range"
+        },
+        {
+          "key": "C",
+          "text": "Mode"
+        },
+        {
+          "key": "D",
+          "text": "Median"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Grouped Median = l + ((n/2 - cf)/f) × h uses cumulative frequency (cf)."
+    },
+    {
+      "id": "9019881b-4945-525b-9d44-becccd6d5be1",
+      "node_id": "school_statistics",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "Using the empirical relationship, if Mean = 20 and Median = 22, find the Mode.",
+      "options": [
+        {
+          "key": "A",
+          "text": "24"
+        },
+        {
+          "key": "B",
+          "text": "21"
+        },
+        {
+          "key": "C",
+          "text": "26"
+        },
+        {
+          "key": "D",
+          "text": "18"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "3 × Median = Mode + 2 × Mean ⇒ Mode = 3(22) - 2(20) = 66 - 40 = 26."
+    },
+    {
+      "id": "13127486-8711-5d8a-b510-8df13481c66f",
+      "node_id": "school_statistics",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "For classes 10-25, 25-40, 40-55, 55-70, what is the class mark of the class interval 25-40?",
+      "options": [
+        {
+          "key": "A",
+          "text": "15"
+        },
+        {
+          "key": "B",
+          "text": "35"
+        },
+        {
+          "key": "C",
+          "text": "30"
+        },
+        {
+          "key": "D",
+          "text": "32.5"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Class mark = (Lower limit + Upper limit) / 2 = (25 + 40) / 2 = 32.5."
+    },
+    {
+      "id": "a2e55b4a-1144-508c-bb67-3fc4074555b5",
+      "node_id": "school_statistics",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "If the mean of 5 observations x, x+2, x+4, x+6, x+8 is 11, find x.",
+      "options": [
+        {
+          "key": "A",
+          "text": "9"
+        },
+        {
+          "key": "B",
+          "text": "7"
+        },
+        {
+          "key": "C",
+          "text": "11"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "(5x + 20) / 5 = 11 ⇒ x + 4 = 11 ⇒ x = 7."
+    },
+    {
+      "id": "65da5996-6d04-5de5-80ed-b0e32d09262e",
+      "node_id": "school_statistics",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "In a grouped distribution, the modal class has l = 40, h = 10, f₁ = 20, f₀ = 12, f₂ = 11. What is the mode (to 2 decimal places)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "44.71"
+        },
+        {
+          "key": "B",
+          "text": "46.15"
+        },
+        {
+          "key": "C",
+          "text": "43.20"
+        },
+        {
+          "key": "D",
+          "text": "45.33"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "A",
+      "explanation": "Mode = 40 + ((20 - 12)/(40 - 12 - 11)) × 10 = 40 + (8/17) × 10 = 40 + 4.71 = 44.71."
+    },
+    {
+      "id": "6e28eeb0-29c8-55ee-b232-72a24cd8c026",
+      "node_id": "school_probability",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "If P(E) = 0.05, what is the probability of 'not E'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.05"
+        },
+        {
+          "key": "B",
+          "text": "0.95"
+        },
+        {
+          "key": "C",
+          "text": "0.50"
+        },
+        {
+          "key": "D",
+          "text": "0.05"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "B",
+      "explanation": "P(not E) = 1 - P(E) = 1 - 0.05 = 0.95."
+    },
+    {
+      "id": "2b6f9149-9a21-5742-a07d-be41e7cecdbe",
+      "node_id": "school_probability",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "easy",
+      "language": "en",
+      "stem": "A die is thrown once. What is the probability of getting a prime number?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2/3"
+        },
+        {
+          "key": "B",
+          "text": "1/3"
+        },
+        {
+          "key": "C",
+          "text": "1/6"
+        },
+        {
+          "key": "D",
+          "text": "1/2"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Primes on a die are {2, 3, 5} (3 out of 6) ⇒ 3/6 = 1/2."
+    },
+    {
+      "id": "1c00bd95-5555-57f3-a813-2ae68ee53de4",
+      "node_id": "school_probability",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "A bag contains 3 red balls and 5 black balls. A ball is drawn at random. What is the probability that the ball is NOT red?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3/5"
+        },
+        {
+          "key": "B",
+          "text": "3/8"
+        },
+        {
+          "key": "C",
+          "text": "5/8"
+        },
+        {
+          "key": "D",
+          "text": "1/2"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "Non-red balls = 5 black out of 8 total ⇒ P = 5/8."
+    },
+    {
+      "id": "079ec218-6854-5f1c-ac9a-1922b14c986f",
+      "node_id": "school_probability",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "medium",
+      "language": "en",
+      "stem": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting a king of red colour.",
+      "options": [
+        {
+          "key": "A",
+          "text": "2/13"
+        },
+        {
+          "key": "B",
+          "text": "1/52"
+        },
+        {
+          "key": "C",
+          "text": "1/26"
+        },
+        {
+          "key": "D",
+          "text": "1/13"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "C",
+      "explanation": "There are 2 red kings (Hearts, Diamonds) in 52 cards ⇒ 2/52 = 1/26."
+    },
+    {
+      "id": "f711ecfe-5773-5c31-9f5b-06423745d96b",
+      "node_id": "school_probability",
+      "chapter": "Chapter 3: Mensuration, Statistics & Probability",
+      "class_level": "Class 10",
+      "board": "CBSE",
+      "difficulty": "hard",
+      "language": "en",
+      "stem": "Two different dice are thrown together. What is the probability that the sum of the two numbers appearing on the top is 8?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/6"
+        },
+        {
+          "key": "B",
+          "text": "7/36"
+        },
+        {
+          "key": "C",
+          "text": "1/9"
+        },
+        {
+          "key": "D",
+          "text": "5/36"
+        }
+      ],
+      "verified_by": "CBSE Class 10 Mathematics Teacher Reviewer",
+      "correct_option": "D",
+      "explanation": "Pairs summing to 8: (2,6),(3,5),(4,4),(5,3),(6,2) = 5 outcomes out of 36 ⇒ 5/36."
+    }
+  ]
+}
