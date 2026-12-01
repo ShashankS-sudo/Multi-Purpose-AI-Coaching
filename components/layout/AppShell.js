@@ -134,11 +134,11 @@ export default function AppShell({ children }) {
         style={{ background: "rgba(241, 245, 249, 0.72)" }}
       >
         {/* Top Utility Strip: Brand, Pack Switcher, Search, Language Bridge, Account */}
-        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-10 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <Link href="/" className="focus-ring inline-flex shrink-0" aria-label="Vidhwan Home">
-              <span className="sm:hidden inline-flex"><VidhwanLogo size={26} iconOnly /></span>
-              <span className="hidden sm:inline-flex"><VidhwanLogo size={25} /></span>
+            <Link href="/" className="focus-ring inline-flex shrink-0" aria-label="Vidwan Home">
+              <span className="sm:hidden inline-flex"><VidhwanLogo size={24} iconOnly /></span>
+              <span className="hidden sm:inline-flex"><VidhwanLogo size={24} /></span>
             </Link>
 
             <span className="h-4 w-px bg-[var(--ink)]/25 shrink-0" />
@@ -269,7 +269,7 @@ export default function AppShell({ children }) {
         <div className="border-t border-[var(--line)]">
           <nav
             aria-label="Workspace navigation"
-            className="max-w-[1320px] mx-auto px-3 sm:px-6 h-11 flex items-center gap-1 overflow-x-auto no-scrollbar"
+            className="max-w-[1320px] mx-auto px-3 sm:px-6 h-9 flex items-center gap-1 overflow-x-auto no-scrollbar"
           >
             {WORKSPACE_NAV.map((item) => {
               const Icon = item.icon;
@@ -303,13 +303,13 @@ export default function AppShell({ children }) {
       </header>
 
       {isOffline && (
-        <div className="fixed top-[92px] left-0 right-0 z-30 bg-[var(--danger)] text-white text-xs px-4 py-1.5 flex items-center justify-center gap-2">
+        <div className="fixed top-[77px] left-0 right-0 z-30 bg-[var(--danger)] text-white text-xs px-4 py-1.5 flex items-center justify-center gap-2">
           <WifiOff className="w-3.5 h-3.5" /> Offline mode active — unable to reach live server.
         </div>
       )}
 
       {/* Main Content Area (starts clearly below top translucent taskbar; scrolls underneath it) */}
-      <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 pt-28 pb-10 flex-1">
+      <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 pt-24 pb-8 flex-1">
         {!hydrated ? (
           <div className="space-y-4 py-6">
             <div className="h-8 w-56 rounded-lg bg-[#E4EAF1] animate-pulse" />
@@ -324,7 +324,7 @@ export default function AppShell({ children }) {
 
       {/* Prototype Minimal Footer */}
       <footer className="border-t border-[var(--line)] max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9AA5B1]">
-        <span>© 2026 Vidhwan Labs</span>
+        <span>Vidwan Labs</span>
         <span>
           Built for steady progress <strong className="text-[var(--signal)]">✳</strong>
         </span>

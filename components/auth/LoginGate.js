@@ -8,7 +8,7 @@ const UNLOCKED_MODULES = [
   { icon: Target, label: "Live readiness & topic mastery synced with PostgreSQL" },
   { icon: Compass, label: "Adaptive learning plan, Aptitude drills & School revision" },
   { icon: Code2, label: "Coding sandbox, Interview practice & Resume review" },
-  { icon: Sparkles, label: "Multilingual Vidhwan AI Coach across 11 languages" },
+  { icon: Sparkles, label: "Multilingual Vidwan AI Coach across 11 languages" },
 ];
 
 export default function LoginGate({ featureName = "this workspace" }) {
@@ -27,7 +27,7 @@ export default function LoginGate({ featureName = "this workspace" }) {
             Sign in to access {featureName}
           </h1>
           <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
-            Log in or create a Vidhwan account to unlock workspace features, save every attempt to your profile, and track real progress without sample data.
+            Log in or create a Vidwan account to unlock workspace features, save every attempt to your profile, and track real progress without sample data.
           </p>
         </div>
 

@@ -226,7 +226,7 @@ export default function ProfilePage() {
             notify("Signed out and cleared local session.", "info");
           }}
           destructive
-          title="Sign out of Vidhwan?"
+          title="Sign out of Vidwan?"
           message="This clears your local session headers from this browser."
           confirmLabel="Sign Out"
         />

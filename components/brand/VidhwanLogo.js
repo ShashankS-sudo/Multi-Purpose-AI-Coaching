@@ -55,13 +55,14 @@ export function VidhwanLogo({
   theme = "light",
   size = 34,
   showProductOnly = false,
+  iconOnly = false,
   className = "",
 }) {
   const isDark = theme === "dark";
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <VidhwanMark size={size} darkSurface={isDark} />
-      {variant === "wordmark" && (
+      {variant === "wordmark" && !iconOnly && (
         <span className="inline-flex flex-col leading-none">
           <span
             className="font-display font-bold tracking-tight"
@@ -70,7 +71,7 @@ export function VidhwanLogo({
               color: isDark ? "#FFFFFF" : "var(--ink)",
             }}
           >
-            Vidhwan
+            Vidwan
             {!showProductOnly && (
               <span style={{ color: "#EE7E0E" }} className="ml-1 font-semibold">
                 Labs

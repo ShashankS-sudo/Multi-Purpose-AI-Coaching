@@ -3,8 +3,8 @@
 // Sarvam AI Indian regional languages, and 36 Indian States/UTs mapping.
 
 export const BRAND = {
-  name: "Vidhwan",
-  wordmark: "Vidhwan Labs",
+  name: "Vidwan",
+  wordmark: "Vidwan Labs",
   orange: "#EE7E0E",
   obsidian: "#0B0E14",
 };
@@ -314,12 +314,12 @@ export function getSafety(packId) {
 export const TENANTS = {
   "00000000-0000-0000-0000-000000000001": {
     id: "00000000-0000-0000-0000-000000000001",
-    name: "Vidhwan Engineering Campus",
+    name: "Vidwan Engineering Campus",
     default_pack: "placement_engineering",
   },
   tenant_school_cbse: {
     id: "tenant_school_cbse",
-    name: "Vidhwan CBSE Academy",
+    name: "Vidwan CBSE Academy",
     default_pack: "school_revision",
   },
   tenant_ngo_english: {
