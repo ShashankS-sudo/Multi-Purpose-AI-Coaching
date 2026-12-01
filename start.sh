@@ -8,6 +8,7 @@ LOG_DIR="${ROOT_DIR}/.logs"
 PID_DIR="${ROOT_DIR}/.pids"
 PG_PORT="${PG_PORT:-5433}"
 BACKEND_PORT="${BACKEND_PORT:-8000}"
+FRONTEND_PORT="${FRONTEND_PORT:-3000}"
 
 mkdir -p "${LOG_DIR}" "${PID_DIR}"
 
@@ -22,7 +23,6 @@ EOF
   echo "[vidhwan] Created backend/.env for local PostgreSQL on port ${PG_PORT}."
 fi
 
-# 1. Initialize and start PostgreSQL
 if [ ! -f "${PG_DATA}/PG_VERSION" ]; then
   echo "[vidhwan] Initializing PostgreSQL data directory at .pgdata ..."
   mkdir -p "${PG_SOCK}"
@@ -36,7 +36,6 @@ fi
 psql -h 127.0.0.1 -p "${PG_PORT}" -U postgres -tc "SELECT 1 FROM pg_database WHERE datname = 'vidhwan'" | grep -q 1 || \
   createdb -h 127.0.0.1 -p "${PG_PORT}" -U postgres vidhwan
 
-# 2. Start Backend (auto-seeds DB on startup if fresh)
 PY_BIN="${ROOT_DIR}/backend/.venv/bin/python"
 UVICORN_BIN="${ROOT_DIR}/backend/.venv/bin/uvicorn"
 if [ ! -x "${UVICORN_BIN}" ]; then
@@ -50,23 +49,34 @@ AUTO_SEED_ON_STARTUP=true "${UVICORN_BIN}" main:app --app-dir "${ROOT_DIR}/backe
   > "${LOG_DIR}/backend.log" 2>&1 &
 echo $! > "${PID_DIR}/backend.pid"
 
+if [ ! -d "${ROOT_DIR}/frontend/node_modules" ]; then
+  echo "[vidhwan] Installing frontend dependencies..."
+  npm --prefix "${ROOT_DIR}/frontend" install
+fi
+
+echo "[vidhwan] Starting Next.js app on http://127.0.0.1:${FRONTEND_PORT} ..."
+BACKEND_API_BASE="http://127.0.0.1:${BACKEND_PORT}" NEXT_PUBLIC_API_BASE="" \
+  npm --prefix "${ROOT_DIR}/frontend" run dev -- --hostname 127.0.0.1 --port "${FRONTEND_PORT}" \
+  > "${LOG_DIR}/frontend.log" 2>&1 &
+echo $! > "${PID_DIR}/frontend.pid"
+
 cleanup() {
   echo ""
-  echo "[vidhwan] Stopping backend and PostgreSQL..."
+  echo "[vidhwan] Stopping frontend, backend, and PostgreSQL..."
+  [ -f "${PID_DIR}/frontend.pid" ] && kill "$(cat "${PID_DIR}/frontend.pid")" 2>/dev/null || true
   [ -f "${PID_DIR}/backend.pid" ] && kill "$(cat "${PID_DIR}/backend.pid")" 2>/dev/null || true
   pg_ctl -D "${PG_DATA}" stop -m fast >/dev/null 2>&1 || true
-  rm -f "${PID_DIR}/backend.pid"
+  rm -f "${PID_DIR}/frontend.pid" "${PID_DIR}/backend.pid"
 }
 
 trap cleanup INT TERM
 
 echo ""
 echo "=============================================================="
-echo " Vidhwan Backend + PostgreSQL API is running!"
-echo "  API Base URL:     http://127.0.0.1:${BACKEND_PORT}"
-echo "  Swagger UI Docs:  http://127.0.0.1:${BACKEND_PORT}/docs"
-echo "  OpenAPI Spec:     http://127.0.0.1:${BACKEND_PORT}/openapi.json"
-echo "  PostgreSQL:       127.0.0.1:${PG_PORT}/vidhwan"
+echo " Vidhwan Platform is running!"
+echo "  Web App (Frontend + Proxy): http://localhost:${FRONTEND_PORT}"
+echo "  Backend API Docs:           http://127.0.0.1:${BACKEND_PORT}/docs"
+echo "  PostgreSQL:                 127.0.0.1:${PG_PORT}/vidhwan"
 echo " Press Ctrl+C to stop services (or run ./stop.sh)."
 echo "=============================================================="
 

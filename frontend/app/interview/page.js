@@ -1,0 +1,251 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { MessagesSquare, Send, BookOpen, Lock } from "lucide-react";
+import AppShell from "@/components/layout/AppShell";
+import { useApp } from "@/components/layout/AppProvider";
+import { apiRequest } from "@/lib/apiRequest";
+import { PageHeader } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Tabs } from "@/components/ui/Tabs";
+import { LoadingSkeleton } from "@/components/ui/Feedback";
+
+const HR_PROMPTS = [
+  { id: "hr1", subject: "Ownership", question_text: "Tell me about a time a production bug or deadline slipped. How did you handle communication and recovery?", key_points: ["Own accountability without blaming", "Describe concrete root cause", "Share preventive measure"] },
+  { id: "hr2", subject: "Collaboration", question_text: "Describe a technical disagreement with a teammate and how you reached an engineering decision.", key_points: ["Focus on trade-offs & data", "Listen before proposing", "Document outcome"] },
+  { id: "hr3", subject: "Growth", question_text: "Which CS concept took you longest to master, and what approach unlocked it?", key_points: ["Honest self-reflection", "Structured practice method", "Practical application"] },
+];
+
+export default function InterviewPage() {
+  const { isAuthenticated, notify } = useApp();
+  const [tab, setTab] = useState("technical");
+  const [subjects, setSubjects] = useState([]);
+  const [bank, setBank] = useState([]);
+  const [selectedSubject, setSelectedSubject] = useState("");
+  const [sessionId, setSessionId] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [rubric, setRubric] = useState(null);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
+
+  // HR self-check state
+  const [hrAnswer, setHrAnswer] = useState({});
+
+  useEffect(() => {
+    apiRequest("/api/interview/questions")
+      .then((res) => {
+        const subs = res?.subjects || [];
+        setSubjects(subs);
+        setSelectedSubject(subs[0] || "OOP");
+        setBank(res?.questions || []);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function startSession() {
+    setSending(true);
+    try {
+      const res = await apiRequest("/api/interview/session/start", {
+        method: "POST",
+        allowMock: false,
+        body: { subject: selectedSubject || "OOP" },
+      });
+      setSessionId(res.session_id);
+      setRubric(null);
+      setMessages([
+        { role: "ai", text: res.current_question || `Let's begin your ${selectedSubject} technical interview.` },
+      ]);
+    } catch (err) {
+      if (err?.status === 401 || err?.status === 403) {
+        notify("Sign in with OTP to start a tracked mock interview session.", "error");
+      } else {
+        notify(err?.message || "Could not start interview session.", "error");
+      }
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function sendAnswer(e) {
+    e.preventDefault();
+    if (!input.trim() || !sessionId || sending) return;
+    const text = input.trim();
+    setInput("");
+    setMessages((m) => [...m, { role: "learner", text }]);
+    setSending(true);
+    try {
+      const res = await apiRequest(`/api/interview/session/${sessionId}/answer`, {
+        method: "POST",
+        allowMock: false,
+        body: { answer: text },
+      });
+      if (res?.rubric_scores) setRubric(res.rubric_scores);
+      const reply = [res?.ai_feedback, res?.next_question ? `Next: ${res.next_question}` : ""]
+        .filter(Boolean)
+        .join("\n\n");
+      setMessages((m) => [...m, { role: "ai", text: reply || "Good explanation. Let's continue." }]);
+    } catch (err) {
+      setMessages((m) => [...m, { role: "ai", text: err?.message || "Temporary issue submitting turn." }]);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <AppShell>
+      <div className="space-y-6">
+        <PageHeader
+          badge={<Badge tone="accent">Technical &amp; HR Preparation</Badge>}
+          title="Interview Studio"
+          subtitle="Practise multi-turn technical interviews scored 0–5 on correctness, clarity, and depth, plus HR scenarios."
+          actions={
+            <Tabs
+              activeId={tab}
+              onChange={setTab}
+              items={[
+                { id: "technical", label: "Technical Mock" },
+                { id: "hr", label: "HR Practice" },
+                { id: "bank", label: `Question Bank (${bank.length})` },
+              ]}
+            />
+          }
+        />
+
+        {loading ? (
+          <LoadingSkeleton rows={4} />
+        ) : tab === "technical" ? (
+          <div className="grid lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-4 surface p-5 space-y-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                Select Subject ({subjects.length})
+              </div>
+              <div className="space-y-1.5">
+                {subjects.map((sub) => (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => {
+                      setSelectedSubject(sub);
+                      setSessionId(null);
+                      setMessages([]);
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-[var(--radius-md)] border text-xs font-medium cursor-pointer ${
+                      selectedSubject === sub
+                        ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]"
+                        : "bg-[var(--paper)] border-[var(--line)] text-[var(--ink-soft)]"
+                    }`}
+                  >
+                    {sub}
+                  </button>
+                ))}
+              </div>
+
+              {!isAuthenticated && (
+                <div className="p-3 rounded-[var(--radius-md)] bg-[var(--paper)] border border-[var(--line)] text-xs text-[var(--ink-soft)] space-y-2">
+                  <div className="font-medium text-[var(--ink)] inline-flex items-center gap-1">
+                    <Lock className="w-3.5 h-3.5" /> Auth Required for Live Sessions
+                  </div>
+                  <p>Sign in via OTP to store interview rubrics in PostgreSQL.</p>
+                  <Link href="/login"><Button size="sm" variant="secondary">Sign in</Button></Link>
+                </div>
+              )}
+
+              <Button variant="brand" loading={sending} onClick={startSession} className="w-full">
+                <MessagesSquare className="w-4 h-4" /> Start {selectedSubject} Session
+              </Button>
+            </div>
+
+            <div className="lg:col-span-8 surface p-5 flex flex-col h-[540px]">
+              <div className="pb-3 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-[var(--ink)]">
+                  {sessionId ? `${selectedSubject} Interview Session` : "Ready to start"}
+                </span>
+                {rubric && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {Object.entries(rubric).map(([k, v]) => (
+                      <Badge key={k} tone="accent">{k}: {v}/5</Badge>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex-1 overflow-y-auto py-4 space-y-3">
+                {messages.length === 0 ? (
+                  <p className="text-sm text-[var(--ink-soft)]">
+                    Pick a subject on the left and click &ldquo;Start Session&rdquo; to begin a multi-turn interview.
+                  </p>
+                ) : (
+                  messages.map((m, i) => (
+                    <div
+                      key={i}
+                      className={`p-3.5 rounded-[var(--radius-md)] text-sm whitespace-pre-line max-w-[85%] ${
+                        m.role === "learner"
+                          ? "ml-auto bg-[var(--accent)] text-white"
+                          : "bg-[var(--paper)] border border-[var(--line)] text-[var(--ink)]"
+                      }`}
+                    >
+                      {m.text}
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <form onSubmit={sendAnswer} className="pt-3 border-t border-[var(--line)] flex gap-2">
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  disabled={!sessionId || sending}
+                  placeholder={sessionId ? "Write your structured explanation..." : "Start a session first"}
+                  className="flex-1 h-10 rounded-[var(--radius-md)] border border-[var(--line)] px-3 text-sm bg-[var(--paper-raised)]"
+                />
+                <Button type="submit" variant="brand" disabled={!sessionId || !input.trim()} loading={sending}>
+                  <Send className="w-4 h-4" /> Send
+                </Button>
+              </form>
+            </div>
+          </div>
+        ) : tab === "hr" ? (
+          <div className="space-y-4">
+            {HR_PROMPTS.map((hr) => (
+              <div key={hr.id} className="surface p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <Badge tone="brand">{hr.subject}</Badge>
+                  <span className="text-xs text-[var(--ink-soft)]">STAR Framework Drill</span>
+                </div>
+                <h2 className="text-sm font-semibold text-[var(--ink)]">{hr.question_text}</h2>
+                <textarea
+                  rows={3}
+                  value={hrAnswer[hr.id] || ""}
+                  onChange={(e) => setHrAnswer({ ...hrAnswer, [hr.id]: e.target.value })}
+                  placeholder="Draft Situation, Task, Action, and Result..."
+                  className="w-full rounded-[var(--radius-md)] border border-[var(--line)] p-3 text-xs bg-[var(--paper)]"
+                />
+                <div className="text-xs text-[var(--ink-soft)]">
+                  Checklist: {hr.key_points.join(" · ")}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 gap-4">
+            {bank.map((q) => (
+              <div key={q.id} className="surface p-4 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <Badge tone="neutral">{q.subject}</Badge>
+                  <span className="uppercase text-[var(--ink-soft)]">{q.difficulty}</span>
+                </div>
+                <div className="text-sm font-medium text-[var(--ink)] inline-flex items-start gap-2">
+                  <BookOpen className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+                  <span>{q.question_text}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </AppShell>
+  );
+}
