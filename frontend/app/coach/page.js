@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Sparkles, Send, RotateCcw, Shield } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Sparkles, Send, RotateCcw, Shield, Cpu } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
 import { useApp } from "@/components/layout/AppProvider";
 import { apiRequest } from "@/lib/apiRequest";
@@ -28,8 +28,9 @@ const PROMPTS_BY_PACK = {
 };
 
 export default function CoachPage() {
-  const { activePack, regionalLanguage, notify } = useApp();
+  const { activePack, regionalLanguage, learningMode, notify } = useApp();
   const [sessionId, setSessionId] = useState(null);
+  const [tutorHealth, setTutorHealth] = useState(null);
   const [messages, setMessages] = useState([
     {
       role: "assistant",
@@ -38,6 +39,12 @@ export default function CoachPage() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    apiRequest("/api/tutor/health", { skipCache: true, allowMock: false })
+      .then(setTutorHealth)
+      .catch(() => setTutorHealth(null));
+  }, []);
 
   const suggestions = PROMPTS_BY_PACK[activePack.pack_id] || PROMPTS_BY_PACK.placement_engineering;
 
@@ -54,11 +61,23 @@ export default function CoachPage() {
         const res = await apiRequest("/api/school/tutor", {
           method: "POST",
           allowMock: false,
-          body: { message: prompt, topic: "CBSE Class 9-10 Maths" },
+          body: {
+            question: prompt,
+            learning_mode: learningMode,
+            language: regionalLanguage,
+          },
         });
+        const reply = [
+          res.reply,
+          res.key_formula ? `Formula: ${res.key_formula}` : "",
+          res.regional_reply ? `Regional note: ${res.regional_reply}` : "",
+          res.practice_tip ? `Tip: ${res.practice_tip}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n\n");
         setMessages((m) => [
           ...m,
-          { role: "assistant", text: res.answer || res.refusal_reason || "Let's stay focused on Class 9–10 Maths." },
+          { role: "assistant", text: reply || res.refusal_reason || "Let's stay focused on Class 9–10 Maths." },
         ]);
       } else if (activePack.pack_id === "adult_english") {
         let sid = sessionId;
@@ -66,27 +85,39 @@ export default function CoachPage() {
           const started = await apiRequest("/api/english/roleplay/start", {
             method: "POST",
             allowMock: false,
-            body: {},
+            body: { learning_mode: learningMode, language: regionalLanguage },
           }).catch(() => null);
           if (started?.session_id) {
             sid = started.session_id;
             setSessionId(sid);
+            if (started.ai_reply) {
+              setMessages((m) => [...m, { role: "assistant", text: started.ai_reply }]);
+            }
           }
         }
         if (sid) {
           const turn = await apiRequest(`/api/english/roleplay/${sid}/turn`, {
             method: "POST",
             allowMock: false,
-            body: { message: prompt },
+            body: {
+              learner_text: prompt,
+              learning_mode: learningMode,
+              language: regionalLanguage,
+            },
           });
-          const reply = [turn.ai_reply, turn.regional_tip ? `Regional tip: ${turn.regional_tip}` : ""]
+          if (turn.state === "completed") setSessionId(null);
+          const reply = [
+            turn.ai_reply,
+            turn.gentle_correction ? `Correction: ${turn.gentle_correction}` : "",
+            turn.regional_tip ? `Regional tip: ${turn.regional_tip}` : "",
+          ]
             .filter(Boolean)
             .join("\n\n");
           setMessages((m) => [...m, { role: "assistant", text: reply }]);
         } else {
           const bridge = await apiRequest("/api/english/bridge-phrase", {
             method: "POST",
-            body: { phrase: prompt, learning_mode: "regional_bridge", language: regionalLanguage },
+            body: { phrase: prompt, learning_mode: learningMode, language: regionalLanguage },
           });
           setMessages((m) => [
             ...m,
@@ -106,16 +137,33 @@ export default function CoachPage() {
           });
           sid = started.session_id;
           setSessionId(sid);
+          if (started.current_question?.question_text) {
+            setMessages((m) => [
+              ...m,
+              { role: "assistant", text: `Prompt: ${started.current_question.question_text}` },
+            ]);
+          }
         }
         const ans = await apiRequest(`/api/interview/session/${sid}/answer`, {
           method: "POST",
           allowMock: false,
-          body: { answer: prompt },
+          body: { learner_text: prompt },
         });
-        setMessages((m) => [
-          ...m,
-          { role: "assistant", text: [ans.ai_feedback, ans.next_question ? `Follow-up: ${ans.next_question}` : ""].filter(Boolean).join("\n\n") },
-        ]);
+        if (ans.state === "completed") setSessionId(null);
+        const ev = ans.evaluation || {};
+        const nextQ =
+          typeof ans.next_question === "string"
+            ? ans.next_question
+            : ans.next_question?.question_text;
+        const reply = [
+          ev.score_0_5 !== undefined ? `Rubric Score: ${ev.score_0_5}/5` : "",
+          ev.feedback || ans.ai_feedback,
+          nextQ ? `Next question: ${nextQ}` : "",
+          ans.session_report?.summary ? `Session summary: ${ans.session_report.summary}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n\n");
+        setMessages((m) => [...m, { role: "assistant", text: reply || "Evaluated." }]);
       }
     } catch (err) {
       const msg =
@@ -145,7 +193,7 @@ export default function CoachPage() {
         <PageHeader
           badge={
             <div className="flex items-center gap-2">
-              <Badge tone="brand" showIcon>Scoped AI Gateway</Badge>
+              <Badge tone="accent" showIcon>Scoped AI Gateway</Badge>
               <Badge tone="neutral">{activePack.display_name}</Badge>
             </div>
           }
@@ -178,12 +226,30 @@ export default function CoachPage() {
               </div>
             </div>
 
-            <div className="surface p-4 text-xs text-[var(--ink-soft)] space-y-1.5">
+            <div className="surface p-4 text-xs text-[var(--ink-soft)] space-y-2">
               <div className="font-semibold text-[var(--ink)] inline-flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-[var(--signal)]" /> Active Context &amp; Safety
               </div>
               <p>Track: {activePack.display_name}</p>
               <p>Profile: {activePack.safety_profile}</p>
+              <div className="pt-2 border-t border-[var(--line)] space-y-1.5">
+                <div className="font-semibold text-[var(--ink)] inline-flex items-center gap-1.5">
+                  <Cpu className="w-3.5 h-3.5 text-[var(--accent)]" /> AI Engine Status
+                </div>
+                {tutorHealth?.reachable && tutorHealth?.ai_available ? (
+                  <Badge tone="success" showIcon>
+                    Tutor Engine Connected ·{" "}
+                    {(tutorHealth.providers || [])
+                      .filter((p) => p.available)
+                      .map((p) => p.id)
+                      .join(" / ") ||
+                      tutorHealth.default_provider ||
+                      "ready"}
+                  </Badge>
+                ) : (
+                  <Badge tone="warning">Fallback Mode</Badge>
+                )}
+              </div>
             </div>
           </div>
 

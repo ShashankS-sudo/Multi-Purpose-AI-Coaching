@@ -1,0 +1,26 @@
+# Optional Docker Compose overlay when BOTH `tutor-engine` and `vidhwan` run in Docker Compose
+# on the same host via the shared `tutor-engine-net` network.
+#
+# Quick start:
+#   1. Start standalone tutor-engine first:
+#      cd /data/Projects/tutorengine
+#      TUTOR_PORT=8001 SERVE_DEMO_UI=false docker compose up -d --build
+#
+#   2. Start Vidhwan attached to tutor-engine-net:
+#      cd /data/Projects/vidhwan/Vidwan-Lab-Project
+#      docker compose -f docker-compose.yml -f docker-compose.tutor.yml up -d --build
+#
+# (If tutor-engine runs natively on the host or on a remote URL, just set TUTOR_ENGINE_URL
+#  in backend/.env and run `docker compose up -d --build` without this overlay.)
+
+services:
+  backend:
+    environment:
+      TUTOR_ENGINE_URL: "${TUTOR_ENGINE_URL:-http://tutor-engine:8000}"
+    networks:
+      - default
+      - tutor-engine-net
+
+networks:
+  tutor-engine-net:
+    external: true

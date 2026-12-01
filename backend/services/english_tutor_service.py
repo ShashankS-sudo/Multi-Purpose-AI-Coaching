@@ -182,7 +182,7 @@ def bridge_phrase_to_english(
 
 def start_english_roleplay(
     *,
-    scenario_id: str,
+    scenario_id: str | None = None,
     user_id: str,
     tenant_id: str = DEFAULT_TENANT_ID,
     learning_mode: str = "direct_english",
@@ -194,13 +194,18 @@ def start_english_roleplay(
 
     with get_db_connection() as conn:
         cur = conn.cursor()
-        cur.execute(
-            "SELECT id, level, scenario_title, persona_and_scope_rules, turn_limit FROM role_play_scenarios WHERE id = %s;",
-            (scenario_id,),
-        )
+        if scenario_id:
+            cur.execute(
+                "SELECT id, level, scenario_title, persona_and_scope_rules, turn_limit FROM role_play_scenarios WHERE id = %s;",
+                (scenario_id,),
+            )
+        else:
+            cur.execute(
+                "SELECT id, level, scenario_title, persona_and_scope_rules, turn_limit FROM role_play_scenarios ORDER BY level, id LIMIT 1;"
+            )
         row = cur.fetchone()
         if not row:
-            raise ValueError(f"Role-play scenario '{scenario_id}' not found.")
+            raise ValueError(f"Role-play scenario '{scenario_id}' not found." if scenario_id else "No role-play scenarios available.")
         sid, level, title, rules, turn_limit = row
 
         session_id = str(uuid.uuid4())

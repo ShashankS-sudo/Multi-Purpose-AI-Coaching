@@ -27,16 +27,23 @@ services:
       db:
         condition: service_healthy
     env_file:
-      - ./backend/.env
+      - path: ./backend/.env
+        required: false
     environment:
       DATABASE_URL: "${DOCKER_DATABASE_URL:-postgresql://postgres:postgres@db:5432/vidhwan?sslmode=disable}"
       DATABASE_URL_DIRECT: "${DOCKER_DATABASE_URL:-postgresql://postgres:postgres@db:5432/vidhwan?sslmode=disable}"
       AUTO_SEED_ON_STARTUP: "true"
+      TUTOR_ENGINE_URL: "${TUTOR_ENGINE_URL:-http://host.docker.internal:8001}"
+      TUTOR_ENGINE_API_KEY: "${TUTOR_ENGINE_API_KEY:-}"
+      TUTOR_ENGINE_AI_PROVIDER: "${TUTOR_ENGINE_AI_PROVIDER:-auto}"
+      TUTOR_ENGINE_TIMEOUT_S: "${TUTOR_ENGINE_TIMEOUT_S:-180}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - audio_cache:/app/audio_cache
-      - uploaded_resumes:/app/uploaded_resumes
+      - private_uploads:/app/private_uploads
 
   ollama:
     image: ollama/ollama:latest
@@ -85,5 +92,5 @@ services:
 volumes:
   pg_data:
   audio_cache:
-  uploaded_resumes:
+  private_uploads:
   ollama_data:

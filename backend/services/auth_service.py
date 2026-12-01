@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import os
 import secrets
+import threading
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,6 +17,7 @@ from services.db import get_db_connection
 from services.locale_service import LEARNING_MODES, normalize_language_code
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
+_SCHEMA_INIT_LOCK = threading.Lock()
 
 
 def _get_sha_secret() -> str:
@@ -55,16 +57,25 @@ def _hash_otp(user_id: str, otp: str) -> str:
 
 
 def ensure_auth_columns() -> None:
-    with get_db_connection() as conn:
-        cur = conn.cursor()
-        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS user_sha_key VARCHAR(128) NOT NULL DEFAULT '';")
-        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
-        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(128);")
-        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ;")
-        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS state VARCHAR(100);")
-        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS learning_mode VARCHAR(30) DEFAULT 'direct_english';")
-        cur.execute("ALTER TABLE users ALTER COLUMN language TYPE VARCHAR(20);")
-        conn.commit()
+    with _SCHEMA_INIT_LOCK:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT to_regclass('public.users');")
+            has_users = cur.fetchone()[0] is not None
+        if not has_users:
+            from seed import run_migration_and_seed
+
+            run_migration_and_seed()
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS user_sha_key VARCHAR(128) NOT NULL DEFAULT '';")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(128);")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ;")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS state VARCHAR(100);")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS learning_mode VARCHAR(30) DEFAULT 'direct_english';")
+            cur.execute("ALTER TABLE users ALTER COLUMN language TYPE VARCHAR(20);")
+            conn.commit()
 
 
 def register_user(

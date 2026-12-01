@@ -9,6 +9,7 @@ import speech_recognition as sr
 
 from services.locale_service import get_language_info, normalize_language_code
 from services.sarvam_service import log_speech_usage, sarvam_tts_bytes
+from services.tutor_engine_client import is_tutor_engine_enabled, tutor_engine_synthesize
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 AUDIO_CACHE_DIR = BASE_DIR / "audio_cache"
@@ -51,6 +52,34 @@ async def synthesize_speech_async(
         except Exception:
             if provider == "sarvam":
                 raise
+
+    if provider == "tutor_engine" or (provider == "auto" and bcp_lang == "en-IN"):
+        if is_tutor_engine_enabled():
+            try:
+                te_res = tutor_engine_synthesize(text=text)
+                if te_res.get("mode") == "audio" and te_res.get("audio_url"):
+                    word_count = max(1, len(text.split()))
+                    est_seconds = round(word_count / 2.2, 2)
+                    log_speech_usage(
+                        tenant_id="00000000-0000-0000-0000-000000000001",
+                        pack_id="adult_english",
+                        speech_type="tts",
+                        seconds=est_seconds,
+                    )
+                    audio_id = str(te_res["audio_url"]).rsplit("/", 1)[-1].split(".")[0]
+                    return {
+                        "text_hash": f"tutor_{audio_id}",
+                        "voice_id": te_res.get("voice") or "kokoro",
+                        "language": bcp_lang,
+                        "storage_path": None,
+                        "audio_url": te_res["audio_url"],
+                        "cached": bool(te_res.get("cached")),
+                        "provider": f"tutor_engine:{te_res.get('provider', 'kokoro')}",
+                        "estimated_seconds": est_seconds,
+                    }
+            except Exception:
+                if provider == "tutor_engine":
+                    raise
 
     if bcp_lang != "en-IN":
         voice_name = lang_info.get("edge_tts_voice", "en-IN-NeerjaNeural")
