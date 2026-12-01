@@ -76,7 +76,7 @@ export function HeroBanner() {
       className="relative overflow-hidden border-b border-white/10"
       style={{ backgroundColor: "#142D43", color: "#FFFFFF" }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16 sm:pt-36 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-32 pb-16 sm:pt-36 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-6 space-y-6 min-w-0">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#69BBA9]/35 bg-[#69BBA9]/10 text-xs font-medium text-[#A9D7CE]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#69BBA9]" />
