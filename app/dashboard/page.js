@@ -15,17 +15,7 @@ import {
 import AppShell from "@/components/layout/AppShell";
 import { useApp } from "@/components/layout/AppProvider";
 import { apiRequest } from "@/lib/apiRequest";
-import { LoadingSkeleton } from "@/components/ui/Feedback";
-
-const WEEKLY_BARS = [
-  { day: "Mon", h: "40%" },
-  { day: "Tue", h: "68%" },
-  { day: "Wed", h: "50%" },
-  { day: "Thu", h: "88%" },
-  { day: "Fri", h: "60%" },
-  { day: "Sat", h: "76%" },
-  { day: "Sun", h: "94%", today: true },
-];
+import { LoadingSkeleton, EmptyState } from "@/components/ui/Feedback";
 
 const PICKED_BY_PACK = {
   placement_engineering: [
@@ -159,99 +149,119 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!isAuthenticated) return;
     let cancelled = false;
     async function load() {
       setLoading(true);
       try {
         if (activePack.pack_id === "school_revision") {
-          const ov = await apiRequest("/api/school/overview");
+          const [ov, planRes] = await Promise.all([
+            apiRequest("/api/school/overview", { skipCache: true }).catch(() => null),
+            apiRequest("/api/school/plan", { skipCache: true }).catch(() => null),
+          ]);
           if (cancelled) return;
           const topics = ov?.topics || [];
           const masteryMap = ov?.topic_mastery || {};
-          const focus = topics.slice(0, 3).map((t, idx) => ({
+          const masteryValues = Object.values(masteryMap);
+          const totalAttempts = masteryValues.reduce((acc, m) => acc + (m?.attempts ?? 0), 0);
+          const focus = topics.slice(0, 4).map((t, idx) => ({
             id: t.id || `sch_${idx}`,
             name: t.name || "CBSE Maths Chapter",
-            sub: "CBSE Class 9–10 revision",
+            sub: `${masteryMap[t.id]?.attempts ?? 0} attempts recorded`,
             pct: Math.round(masteryMap[t.id]?.mastery ?? 0),
           }));
-          const avg = focus.length
-            ? Math.round(focus.reduce((a, b) => a + b.pct, 0) / focus.length)
+          const attemptedTopics = focus.filter((f) => f.pct > 0);
+          const avg = attemptedTopics.length
+            ? Math.round(attemptedTopics.reduce((a, b) => a + b.pct, 0) / attemptedTopics.length)
             : 0;
+          const planItems = planRes?.items || [];
+          const planDone = planItems.filter((i) => i.status === "completed").length;
+          const planMinutes = planItems.reduce((acc, i) => acc + (i.estimated_minutes || i.minutes || 0), 0);
           setReadiness({
             score: avg,
-            streak: 3,
-            hours: "2.5",
-            solved: 18,
+            streak: 0,
+            attempts: totalAttempts,
+            planDone,
+            planTotal: planItems.length,
+            planMinutes,
+            explanation: ov ? "Live CBSE topic mastery synced from backend" : "Unable to load overview",
             focus,
-            nextTitle: "Quadratic Equations",
-            nextMeta: "15 min · CBSE Maths quiz",
+            nextTitle: planItems[0]?.title || "CBSE Class 9–10 Maths Quiz",
+            nextMeta: planItems[0] ? `${planItems[0].estimated_minutes || 15} min · Planned today` : "60 verified CBSE questions",
             nextHref: "/aptitude",
           });
           return;
         }
 
         if (activePack.pack_id === "adult_english") {
-          const ov = await apiRequest("/api/english/overview");
+          const ov = await apiRequest("/api/english/overview", { skipCache: true }).catch(() => null);
           if (cancelled) return;
+          const lessonCount = (ov?.lessons || []).length;
+          const vocabCount = (ov?.vocabulary || []).length;
+          const completedLessons = ov?.completed_lessons ?? 0;
+          const masteredVocab = ov?.vocab_mastered ?? 0;
           setReadiness({
-            score: ov?.level || "A2",
-            streak: 5,
-            hours: "2.0",
-            solved: (ov?.lessons || []).length || 20,
+            score: ov?.level || "A1",
+            streak: ov?.active_days_7d ?? 0,
+            attempts: completedLessons + masteredVocab,
+            planDone: completedLessons,
+            planTotal: lessonCount,
+            planMinutes: lessonCount ? lessonCount * 10 : 0,
+            explanation: ov ? "Live English curriculum from backend" : "Unable to load overview",
             focus: [
-              { id: "e1", name: "Everyday Introductions", sub: "20 lessons available", pct: 72 },
-              { id: "e2", name: "Vocabulary Builder", sub: `${(ov?.vocabulary || []).length || 150} flashcards`, pct: 64 },
-              { id: "e3", name: "Spoken Clarity", sub: "Sarvam AI Regional Bridge", pct: 58 },
+              {
+                id: "e1",
+                name: "Guided Micro-Lessons",
+                sub: `${completedLessons} of ${lessonCount} completed`,
+                pct: lessonCount ? Math.round((completedLessons / lessonCount) * 100) : 0,
+              },
+              {
+                id: "e2",
+                name: "Vocabulary Builder",
+                sub: `${masteredVocab} of ${vocabCount} cards practised`,
+                pct: vocabCount ? Math.round((masteredVocab / vocabCount) * 100) : 0,
+              },
             ],
             nextTitle: "Sarvam Regional Phrase Bridge",
-            nextMeta: "10 min · Voice & phrase coach",
+            nextMeta: "Bilingual phrase & pronunciation coach",
             nextHref: "/practice",
           });
           return;
         }
 
-        if (!isAuthenticated) {
-          setReadiness({
-            score: 72,
-            streak: 4,
-            hours: "3.5",
-            solved: 48,
-            focus: [
-              { id: "f1", name: "Data structures", sub: "12 of 20 topics covered", pct: 60 },
-              { id: "f2", name: "Quantitative aptitude", sub: "8 of 15 topics covered", pct: 53 },
-              { id: "f3", name: "Technical interviews", sub: "3 of 10 sessions completed", pct: 30 },
-            ],
-            nextTitle: "Arrays & strings",
-            nextMeta: "25 min · Coding practice",
-            nextHref: "/coding",
-          });
-          return;
-        }
-
-        const r = await apiRequest("/api/dashboard/readiness");
+        const [r, planRes] = await Promise.all([
+          apiRequest("/api/dashboard/readiness", { skipCache: true }).catch(() => null),
+          apiRequest("/api/plan/today", { skipCache: true }).catch(() => null),
+        ]);
         if (cancelled) return;
-        const focus = Object.entries(r?.node_mastery || {})
-          .slice(0, 3)
-          .map(([nid, m]) => ({
-            id: nid,
-            name: nid.replace(/^(cs|aptitude|coding)_/, "").toUpperCase(),
-            sub: `${m.attempts ?? 0} verified attempts`,
-            pct: Math.round(m.mastery ?? 0),
-          }));
+        const masteryEntries = Object.entries(r?.node_mastery || {});
+        const totalAttempts = masteryEntries.reduce((acc, [, m]) => acc + (m?.attempts ?? 0), 0);
+        const focus = masteryEntries.slice(0, 5).map(([nid, m]) => ({
+          id: nid,
+          name: nid.replace(/^(cs|aptitude|coding)_/, "").toUpperCase(),
+          sub: `${m.attempts ?? 0} verified attempts`,
+          pct: Math.round(m.mastery ?? 0),
+        }));
+        const planItems = planRes?.items || [];
+        const planDone = planItems.filter((i) => i.status === "completed").length;
+        const planMinutes = planItems.reduce((acc, i) => acc + (i.estimated_minutes || 0), 0);
+        const firstPending = planItems.find((i) => i.status !== "completed") || planItems[0];
         setReadiness({
-          score: Math.round(r?.readiness_score ?? 68),
-          streak: r?.active_days_7d ?? 4,
-          hours: "3.5",
-          solved: 48,
-          focus: focus.length
-            ? focus
-            : [
-                { id: "f1", name: "Data structures", sub: "Start practicing", pct: 45 },
-                { id: "f2", name: "Operating Systems", sub: "50 verified questions", pct: 35 },
-              ],
-          nextTitle: "Arrays & strings",
-          nextMeta: "25 min · Coding practice",
-          nextHref: "/coding",
+          score: Math.round(r?.readiness_score ?? 0),
+          streak: r?.active_days_7d ?? 0,
+          attempts: totalAttempts,
+          planDone,
+          planTotal: planItems.length,
+          planMinutes,
+          explanation: r?.explanation || "No attempts recorded yet",
+          focus,
+          nextTitle: firstPending
+            ? `${(firstPending.activity_type || "Practice").replace(/_/g, " ")} (${firstPending.node_id || "Core"})`
+            : "Start your first CS or Coding diagnostic",
+          nextMeta: firstPending
+            ? `${firstPending.estimated_minutes || 20} min · ${firstPending.reason || "Daily plan"}`
+            : "400 CS MCQs & 60 coding tasks ready",
+          nextHref: firstPending?.activity_type === "coding_practice" ? "/coding" : "/aptitude",
         });
       } finally {
         if (!cancelled) setLoading(false);
@@ -333,24 +343,36 @@ export default function DashboardPage() {
                   {activePack.labels.score_name.split(" ")[0]}
                 </small>
               </div>
-              <div className="v-orbit-tag top-4 right-2">+8 this week</div>
-              <div className="v-orbit-tag bottom-4 left-2">On track</div>
+              <div className="v-orbit-tag top-4 right-2">{readiness.attempts} attempts</div>
+              <div className="v-orbit-tag bottom-4 left-2">Live DB sync</div>
               <div className="v-orbit-dot" />
             </div>
 
-            {/* Right Column Weekly Goal + Next Up */}
+            {/* Right Column Daily Plan + Next Up */}
             <div className="lg:border-l lg:border-white/15 lg:pl-6 flex flex-col justify-between relative z-10">
               <div>
                 <div className="text-[9px] font-bold tracking-[1px] uppercase text-[#A4B8C5]">
-                  WEEKLY GOAL
+                  TODAY&apos;S PLAN
                 </div>
                 <div className="text-2xl font-semibold text-white mt-1.5 mb-2">
-                  {readiness.hours} <small className="text-xs font-normal text-[#A4B8C5]">/ 5 hrs</small>
+                  {readiness.planDone}{" "}
+                  <small className="text-xs font-normal text-[#A4B8C5]">
+                    / {readiness.planTotal} tasks
+                  </small>
                 </div>
                 <div className="h-1.5 rounded-full bg-[#345064] overflow-hidden mb-1.5">
-                  <span className="block h-full rounded-full bg-[#69BBA9]" style={{ width: "70%" }} />
+                  <span
+                    className="block h-full rounded-full bg-[#69BBA9] transition-all"
+                    style={{
+                      width: `${readiness.planTotal ? Math.round((readiness.planDone / readiness.planTotal) * 100) : 0}%`,
+                    }}
+                  />
                 </div>
-                <div className="text-[10px] text-[#A4B8C5]">70% of your weekly goal</div>
+                <div className="text-[10px] text-[#A4B8C5]">
+                  {readiness.planTotal
+                    ? `${Math.round((readiness.planDone / readiness.planTotal) * 100)}% of today's plan · ${readiness.planMinutes}m estimated`
+                    : "No tasks queued yet — generate a learning plan"}
+                </div>
               </div>
 
               <div className="h-px bg-white/15 my-4" />
@@ -380,7 +402,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between mb-3.5">
               <div>
                 <h2 className="text-base font-semibold text-[var(--ink)]">Your overview</h2>
-                <p className="text-xs text-[#8491A1]">A snapshot of how you&apos;re progressing.</p>
+                <p className="text-xs text-[#8491A1]">Live telemetry computed from your saved backend submissions.</p>
               </div>
               <Link href="/assessment" className="text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1 hover:underline">
                 View full report <ArrowUpRight className="w-3.5 h-3.5" />
@@ -402,69 +424,47 @@ export default function DashboardPage() {
                     <span className="text-xs font-normal text-[#98A3B0] ml-0.5">/100</span>
                   )}
                 </div>
-                <div className="flex items-end justify-between">
-                  <div className="text-[10px] text-[#A0AAB6]">
-                    <span className="font-bold text-[#249A80] mr-1">↗ 8.4%</span> vs. last week
-                  </div>
-                  <div className="v-mini-bars">
-                    {["35%", "47%", "42%", "60%", "55%", "73%", "86%"].map((h, i) => (
-                      <i key={i} style={{ height: h }} />
-                    ))}
-                  </div>
+                <div className="text-[10px] text-[#8A96A5] truncate" title={readiness.explanation}>
+                  {readiness.explanation}
                 </div>
               </article>
 
               {/* Stat 2 */}
               <article className="surface p-4 relative flex flex-col justify-between min-h-[136px]">
                 <div className="flex items-center justify-between text-xs text-[#778597]">
-                  <span>Learning time</span>
+                  <span>Planned today</span>
                   <span className="w-7 h-7 rounded-[8px] bg-[#E1F3F0] text-[#159C87] grid place-items-center">
                     <Clock3 className="w-3.5 h-3.5" />
                   </span>
                 </div>
                 <div className="text-[26px] font-semibold text-[var(--ink)] tracking-tight">
-                  {readiness.hours} <span className="text-xs font-normal text-[#98A3B0]">hrs</span>
+                  {readiness.planMinutes} <span className="text-xs font-normal text-[#98A3B0]">min</span>
                 </div>
-                <div className="flex items-end justify-between">
-                  <div className="text-[10px] text-[#A0AAB6]">
-                    <span className="font-bold text-[#249A80] mr-1">↗ 12%</span> this week
-                  </div>
-                  <div className="v-mini-bars teal">
-                    {["30%", "65%", "44%", "85%", "56%", "70%", "92%"].map((h, i) => (
-                      <i key={i} style={{ height: h }} />
-                    ))}
-                  </div>
+                <div className="text-[10px] text-[#8A96A5]">
+                  {readiness.planDone} of {readiness.planTotal} planned modules complete
                 </div>
               </article>
 
               {/* Stat 3 */}
               <article className="surface p-4 flex flex-col justify-between min-h-[136px]">
                 <div className="flex items-center justify-between text-xs text-[#778597]">
-                  <span>Items completed</span>
+                  <span>Recorded attempts</span>
                   <span className="w-7 h-7 rounded-[8px] bg-[#F8F0E4] text-[#B78742] grid place-items-center">
                     <Code2 className="w-3.5 h-3.5" />
                   </span>
                 </div>
                 <div className="text-[26px] font-semibold text-[var(--ink)] tracking-tight">
-                  {readiness.solved}
+                  {readiness.attempts}
                 </div>
-                <div className="space-y-1.5">
-                  <div className="text-[10px] text-[#A0AAB6]">
-                    <span className="font-bold text-[#249A80] mr-1">↗ 6 new</span> this week
-                  </div>
-                  <div className="flex items-center gap-2 text-[10px] text-[#9AA5B1]">
-                    <span className="w-16 h-1 bg-[#EDF1F4] rounded-full overflow-hidden">
-                      <i className="block h-full bg-[#C9A56A]" style={{ width: "64%" }} />
-                    </span>
-                    <span>64% weekly target</span>
-                  </div>
+                <div className="text-[10px] text-[#8A96A5]">
+                  Across {readiness.focus.length} skill areas tracked in DB
                 </div>
               </article>
 
               {/* Stat 4 */}
               <article className="surface p-4 flex flex-col justify-between min-h-[136px]">
                 <div className="flex items-center justify-between text-xs text-[#778597]">
-                  <span>Current streak</span>
+                  <span>Active days (7d)</span>
                   <span className="w-7 h-7 rounded-[8px] bg-[#F8EBE8] text-[#B86A58] grid place-items-center">
                     <Flame className="w-3.5 h-3.5" />
                   </span>
@@ -472,62 +472,61 @@ export default function DashboardPage() {
                 <div className="text-[26px] font-semibold text-[var(--ink)] tracking-tight">
                   {readiness.streak} <span className="text-xs font-normal text-[#98A3B0]">days</span>
                 </div>
-                <div className="v-streak-dots">
-                  <span className="done">M</span>
-                  <span className="done">T</span>
-                  <span className="done">W</span>
-                  <span className="today">T</span>
-                  <span>F</span>
-                  <span>S</span>
-                  <span>S</span>
+                <div className="v-streak-dots" aria-label={`${readiness.streak} active days out of 7`}>
+                  {["1", "2", "3", "4", "5", "6", "7"].map((d, idx) => (
+                    <span key={d} className={idx < readiness.streak ? "done" : ""}>
+                      D{d}
+                    </span>
+                  ))}
                 </div>
               </article>
             </div>
           </div>
 
-          {/* 2-Column Grid: Learning Activity Bar Chart + Focus Areas */}
+          {/* 2-Column Grid: Subject Mastery Chart + Focus Areas */}
           <div className="grid lg:grid-cols-[1.35fr_1fr] gap-4">
-            <section className="surface p-5">
+            <section className="surface p-5 flex flex-col justify-between">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-[var(--ink)]">Learning activity</h3>
-                  <p className="text-[11px] text-[#8491A1]">Your focus over the last 7 days</p>
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">Subject mastery</h3>
+                  <p className="text-[11px] text-[#8491A1]">Computed from your real backend submissions</p>
                 </div>
                 <span className="text-[10px] font-medium px-2.5 py-1 rounded-md border border-[var(--line)] text-[#7D8998]">
-                  This week
+                  Live DB
                 </span>
               </div>
 
-              <div className="flex items-center gap-4 text-[10px] text-[#8B97A5] mb-3">
-                <span className="inline-flex items-center gap-1.5">
-                  <i className="w-2 h-2 rounded-xs bg-[#9CBFDE] inline-block" /> Learning hours
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <i className="w-2.5 h-0.5 bg-[#B4C0CC] inline-block" /> Daily average
-                </span>
-              </div>
-
-              <div className="h-[150px] flex gap-2">
-                <div className="w-7 flex flex-col justify-between text-[10px] text-[#A7B0BB] pb-5">
-                  <span>4h</span><span>3h</span><span>2h</span><span>1h</span><span>0</span>
-                </div>
-                <div className="flex-1 flex items-end justify-around border-b border-[var(--line)] pb-1">
-                  {WEEKLY_BARS.map((b) => (
-                    <div key={b.day} className="h-full flex flex-col items-center justify-end gap-1.5 w-8">
-                      <div className="flex-1 w-full flex items-end justify-center">
-                        <div
-                          className="w-5 rounded-t-[4px] transition-all"
-                          style={{
-                            height: b.h,
-                            background: b.today ? "var(--accent)" : "#B9D2E6",
-                          }}
-                        />
+              {readiness.focus.length === 0 ? (
+                <EmptyState
+                  title="No mastery data recorded yet"
+                  description="Complete an Aptitude quiz, Coding problem, or Practice module to build your mastery profile."
+                />
+              ) : (
+                <div className="h-[160px] flex gap-2 pt-2">
+                  <div className="w-8 flex flex-col justify-between text-[10px] text-[#A7B0BB] pb-6">
+                    <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+                  </div>
+                  <div className="flex-1 flex items-end justify-around border-b border-[var(--line)] pb-1 gap-2">
+                    {readiness.focus.map((item) => (
+                      <div key={item.id} className="h-full flex flex-col items-center justify-end gap-1.5 min-w-[44px] max-w-[80px] flex-1">
+                        <div className="flex-1 w-full flex flex-col items-center justify-end">
+                          <span className="text-[10px] font-semibold text-[var(--ink-soft)] mb-1">{item.pct}%</span>
+                          <div
+                            className="w-7 rounded-t-[4px] transition-all"
+                            style={{
+                              height: `${Math.max(4, item.pct)}%`,
+                              background: "var(--accent)",
+                            }}
+                          />
+                        </div>
+                        <span className="text-[10px] text-[#7D8998] truncate w-full text-center" title={item.name}>
+                          {item.name}
+                        </span>
                       </div>
-                      <span className="text-[10px] text-[#9BA6B3]">{b.day}</span>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </section>
 
             <section className="surface p-5 flex flex-col justify-between">
@@ -535,40 +534,46 @@ export default function DashboardPage() {
                 <div className="flex items-start justify-between mb-3">
                   <div>
                     <h3 className="text-sm font-semibold text-[var(--ink)]">Focus areas</h3>
-                    <p className="text-[11px] text-[#8491A1]">Skills that need your attention</p>
+                    <p className="text-[11px] text-[#8491A1]">Skills ranked from your recorded attempts</p>
                   </div>
                   <MoreHorizontal className="w-4 h-4 text-[#8794A3]" />
                 </div>
 
-                <div className="space-y-4 mt-4">
-                  {readiness.focus.map((item, idx) => {
-                    const colors = [
-                      { bg: "#EAF2F8", fg: "#397CAD", bar: "#6B9FC6" },
-                      { bg: "#E5F3F0", fg: "#299784", bar: "#5CB4A3" },
-                      { bg: "#F8F0E4", fg: "#B68B4F", bar: "#C7A36A" },
-                    ][idx % 3];
-                    return (
-                      <div key={item.id} className="flex items-center gap-3">
-                        <span
-                          className="w-8 h-8 rounded-[8px] grid place-items-center shrink-0"
-                          style={{ background: colors.bg, color: colors.fg }}
-                        >
-                          <MessagesSquare className="w-4 h-4" />
-                        </span>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex justify-between text-xs mb-1">
-                            <span className="font-semibold text-[var(--ink)] truncate">{item.name}</span>
-                            <span className="text-[#68788B] font-semibold">{item.pct}%</span>
-                          </div>
-                          <div className="text-[10px] text-[#9AA5B1] mb-1.5">{item.sub}</div>
-                          <div className="h-1 bg-[#EEF2F5] rounded-full overflow-hidden">
-                            <div className="h-full rounded-full" style={{ width: `${Math.max(6, item.pct)}%`, background: colors.bar }} />
+                {readiness.focus.length === 0 ? (
+                  <p className="text-xs text-[var(--ink-soft)] py-6">
+                    No attempts yet. Launch any module below to generate live skill focus insights.
+                  </p>
+                ) : (
+                  <div className="space-y-4 mt-4">
+                    {readiness.focus.slice(0, 3).map((item, idx) => {
+                      const colors = [
+                        { bg: "#EAF2F8", fg: "#397CAD", bar: "#6B9FC6" },
+                        { bg: "#E5F3F0", fg: "#299784", bar: "#5CB4A3" },
+                        { bg: "#F8F0E4", fg: "#B68B4F", bar: "#C7A36A" },
+                      ][idx % 3];
+                      return (
+                        <div key={item.id} className="flex items-center gap-3">
+                          <span
+                            className="w-8 h-8 rounded-[8px] grid place-items-center shrink-0"
+                            style={{ background: colors.bg, color: colors.fg }}
+                          >
+                            <MessagesSquare className="w-4 h-4" />
+                          </span>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex justify-between text-xs mb-1">
+                              <span className="font-semibold text-[var(--ink)] truncate">{item.name}</span>
+                              <span className="text-[#68788B] font-semibold">{item.pct}%</span>
+                            </div>
+                            <div className="text-[10px] text-[#9AA5B1] mb-1.5">{item.sub}</div>
+                            <div className="h-1 bg-[#EEF2F5] rounded-full overflow-hidden">
+                              <div className="h-full rounded-full" style={{ width: `${item.pct}%`, background: colors.bar }} />
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <Link href="/learning-plan" className="text-xs font-semibold text-[var(--accent)] hover:underline mt-5 inline-flex items-center gap-1">

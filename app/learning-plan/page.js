@@ -23,23 +23,9 @@ export default function LearningPlanPage() {
   }, [activePack.pack_id, activePack.plan_templates]);
 
   useEffect(() => {
+    if (!isAuthenticated) return;
     let active = true;
     setLoading(true);
-    if (!isAuthenticated) {
-      const sample =
-        activePack.pack_id === "school_revision"
-          ? [
-              { id: "sch_1", title: "Real Numbers & Euclid's Division Lemma", type: "CBSE Maths", minutes: 15, reason: "Foundation topic review", status: "pending" },
-              { id: "sch_2", title: "Trigonometry Ratios Practice (15 Qs)", type: "CBSE Maths", minutes: Math.max(15, minutes - 15), reason: "Chapter fluency check", status: "pending" },
-            ]
-          : [
-              { id: "p1", title: "Operating Systems Quiz (50 Qs)", type: "cs_quiz", minutes: 20, reason: "Sign in to persist live mastery", status: "pending" },
-              { id: "p2", title: "Two Sum — Sandbox Coding", type: "coding", minutes: Math.max(10, minutes - 20), reason: "Practice Python/Java/C++ runner", status: "pending" },
-            ];
-      setItems(sample);
-      setLoading(false);
-      return;
-    }
 
     const endpoint =
       activePack.pack_id === "school_revision"
@@ -58,10 +44,13 @@ export default function LearningPlanPage() {
             }`,
           type: it.type || it.activity_type || it.chapter || "module",
           minutes: it.estimated_minutes || it.minutes || 15,
-          reason: it.reason || "Recommended based on recent mastery gaps",
+          reason: it.reason || "Recommended from recorded mastery gaps",
           status: it.status || "pending",
         }));
         setItems(list);
+      })
+      .catch(() => {
+        if (active) setItems([]);
       })
       .finally(() => active && setLoading(false));
     return () => {

@@ -22,14 +22,15 @@ export function MarketingNav({ darkHero = false }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b backdrop-blur-md"
-      style={{
-        backgroundColor: darkHero ? "rgba(11, 14, 20, 0.92)" : "rgba(255, 255, 255, 0.94)",
-        borderColor: darkHero ? "rgba(255,255,255,0.08)" : "var(--line)",
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <>
+      <header
+        className="fixed top-0 left-0 right-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150"
+        style={{
+          backgroundColor: darkHero ? "rgba(11, 14, 20, 0.56)" : "rgba(255, 255, 255, 0.62)",
+          borderColor: darkHero ? "rgba(255,255,255,0.10)" : "rgba(219, 227, 234, 0.75)",
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <Link href="/" className="shrink-0 focus-ring rounded-md">
           <VidhwanLogo theme={darkHero ? "dark" : "light"} size={34} />
         </Link>
@@ -144,7 +145,9 @@ export function MarketingNav({ darkHero = false }) {
           </div>
         </div>
       )}
-    </header>
+      </header>
+      {!darkHero && <div className="h-14 shrink-0" aria-hidden="true" />}
+    </>
   );
 }
 
