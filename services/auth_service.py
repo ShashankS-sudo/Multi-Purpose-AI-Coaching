@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from psycopg.types.json import Jsonb
 
 from services.db import get_db_connection
+from services.locale_service import LEARNING_MODES, normalize_language_code
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 
@@ -60,6 +61,9 @@ def ensure_auth_columns() -> None:
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(128);")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ;")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS state VARCHAR(100);")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS learning_mode VARCHAR(30) DEFAULT 'direct_english';")
+        cur.execute("ALTER TABLE users ALTER COLUMN language TYPE VARCHAR(20);")
         conn.commit()
 
 
@@ -67,12 +71,20 @@ def register_user(
     email: str,
     password: str,
     name: str,
-    language: str = "en",
+    language: str = "en-IN",
     age_band: str = "adult",
+    state: str | None = None,
+    learning_mode: str = "direct_english",
 ) -> dict:
     clean_email = email.strip().lower()
     if len(password) < 6:
         raise ValueError("Password must be at least 6 characters long.")
+    _, norm_lang = normalize_language_code(language)
+    clean_mode = learning_mode if learning_mode in LEARNING_MODES else "direct_english"
+    if clean_mode == "direct_english" and norm_lang != "en-IN":
+        # If user explicitly picked a regional language, honor regional_bridge unless en-IN
+        pass
+    clean_state = state.strip() if state and state.strip() else None
 
     ensure_auth_columns()
     otp_code = f"{secrets.randbelow(900000) + 100000}"
@@ -93,17 +105,27 @@ def register_user(
             cur.execute(
                 """
                 UPDATE users
-                SET password_hash = %s, name = %s, user_sha_key = %s, otp_hash = %s, otp_expires_at = %s
+                SET password_hash = %s, name = %s, language = %s, state = %s, learning_mode = %s,
+                    user_sha_key = %s, otp_hash = %s, otp_expires_at = %s
                 WHERE id = %s;
                 """,
-                (hash_password(password), name.strip(), sha_key, _hash_otp(user_id, otp_code), expires_at, user_id),
+                (hash_password(password), name.strip(), norm_lang, clean_state, clean_mode, sha_key, _hash_otp(user_id, otp_code), expires_at, user_id),
             )
             cur.execute(
                 "INSERT INTO audit_logs (actor_id, action, target, details) VALUES (%s, %s, %s, %s);",
                 (user_id, "user.register_otp_refreshed", clean_email, Jsonb({"sha_key_prefix": sha_key[:12]})),
             )
             conn.commit()
-            return {"user_id": user_id, "email": clean_email, "name": name.strip(), "user_sha_key": sha_key, "otp_code": otp_code}
+            return {
+                "user_id": user_id,
+                "email": clean_email,
+                "name": name.strip(),
+                "language": norm_lang,
+                "state": clean_state,
+                "learning_mode": clean_mode,
+                "user_sha_key": sha_key,
+                "otp_code": otp_code,
+            }
 
         user_id = str(uuid.uuid4())
         sha_key = compute_user_sha_key(user_id, clean_email)
@@ -112,10 +134,10 @@ def register_user(
 
         cur.execute(
             """
-            INSERT INTO users (id, email, password_hash, name, language, age_band, user_sha_key, is_verified, otp_hash, otp_expires_at)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, FALSE, %s, %s);
+            INSERT INTO users (id, email, password_hash, name, language, state, learning_mode, age_band, user_sha_key, is_verified, otp_hash, otp_expires_at)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, FALSE, %s, %s);
             """,
-            (user_id, clean_email, pw_hash, name.strip(), language, age_band, sha_key, otp_digest, expires_at),
+            (user_id, clean_email, pw_hash, name.strip(), norm_lang, clean_state, clean_mode, age_band, sha_key, otp_digest, expires_at),
         )
 
         # Create personal tenant workspace & learner membership
@@ -130,7 +152,7 @@ def register_user(
         )
         cur.execute(
             "INSERT INTO audit_logs (tenant_id, actor_id, action, target, details) VALUES (%s, %s, %s, %s, %s);",
-            (tenant_id, user_id, "user.register", clean_email, Jsonb({"sha_key_prefix": sha_key[:12]})),
+            (tenant_id, user_id, "user.register", clean_email, Jsonb({"sha_key_prefix": sha_key[:12], "state": clean_state, "language": norm_lang, "learning_mode": clean_mode})),
         )
         conn.commit()
 
@@ -139,6 +161,9 @@ def register_user(
         "tenant_id": tenant_id,
         "email": clean_email,
         "name": name.strip(),
+        "language": norm_lang,
+        "state": clean_state,
+        "learning_mode": clean_mode,
         "user_sha_key": sha_key,
         "otp_code": otp_code,
     }
@@ -203,7 +228,7 @@ def verify_otp(email: str, otp: str, provided_sha_key: str | None = None) -> dic
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
-            "SELECT id, name, user_sha_key, otp_hash, otp_expires_at FROM users WHERE email = %s;",
+            "SELECT id, name, user_sha_key, otp_hash, otp_expires_at, language, state, learning_mode, age_band FROM users WHERE email = %s;",
             (clean_email,),
         )
         row = cur.fetchone()
@@ -211,6 +236,7 @@ def verify_otp(email: str, otp: str, provided_sha_key: str | None = None) -> dic
             raise ValueError("Account not found.")
 
         user_id, name, stored_sha, otp_hash, expires_at = str(row[0]), row[1], row[2], row[3], row[4]
+        pref_lang, pref_state, pref_mode, pref_age = row[5] or "en-IN", row[6], row[7] or "direct_english", row[8] or "adult"
         expected_sha = compute_user_sha_key(user_id, clean_email)
         if not stored_sha or not hmac.compare_digest(stored_sha, expected_sha):
             raise PermissionError("User SHA key mismatch in database.")
@@ -243,6 +269,10 @@ def verify_otp(email: str, otp: str, provided_sha_key: str | None = None) -> dic
         "user_id": user_id,
         "email": clean_email,
         "name": name,
+        "language": pref_lang,
+        "state": pref_state,
+        "learning_mode": pref_mode,
+        "age_band": pref_age,
         "user_sha_key": stored_sha,
     }
 
@@ -298,7 +328,7 @@ def verify_user_sha_access(user_id: str, provided_sha_key: str) -> dict:
         cur = conn.cursor()
         try:
             cur.execute(
-                "SELECT email, name, user_sha_key, is_verified FROM users WHERE id = %s::uuid;",
+                "SELECT email, name, user_sha_key, is_verified, language, state, learning_mode, age_band FROM users WHERE id = %s::uuid;",
                 (user_id,),
             )
         except Exception as exc:
@@ -309,6 +339,7 @@ def verify_user_sha_access(user_id: str, provided_sha_key: str) -> dict:
             raise PermissionError("User not found — access denied.")
 
         email, name, stored_sha, is_verified = row[0], row[1], row[2], bool(row[3])
+        pref_lang, pref_state, pref_mode, pref_age = row[4] or "en-IN", row[5], row[6] or "direct_english", row[7] or "adult"
         expected_sha = compute_user_sha_key(user_id, email)
 
         sha_ok = (
@@ -345,5 +376,53 @@ def verify_user_sha_access(user_id: str, provided_sha_key: str) -> dict:
         "tenant_id": tenant_id,
         "email": email,
         "name": name,
+        "language": pref_lang,
+        "state": pref_state,
+        "learning_mode": pref_mode,
+        "age_band": pref_age,
         "user_sha_key": stored_sha,
+    }
+
+
+def update_user_preferences(
+    *,
+    user_id: str,
+    state: str | None = None,
+    language: str = "en-IN",
+    learning_mode: str = "direct_english",
+) -> dict:
+    """Persist learner's Indian state, preferred language, and Direct vs Regional Bridge mode."""
+    ensure_auth_columns()
+    _, norm_lang = normalize_language_code(language)
+    clean_mode = learning_mode if learning_mode in LEARNING_MODES else "direct_english"
+    clean_state = state.strip() if state and state.strip() else None
+
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            UPDATE users
+            SET state = %s, language = %s, learning_mode = %s
+            WHERE id = %s::uuid
+            RETURNING id, email, name, language, state, learning_mode, age_band;
+            """,
+            (clean_state, norm_lang, clean_mode, user_id),
+        )
+        row = cur.fetchone()
+        if not row:
+            raise ValueError("User not found.")
+        cur.execute(
+            "INSERT INTO audit_logs (actor_id, action, target, details) VALUES (%s::uuid, %s, %s, %s);",
+            (user_id, "user.preferences_updated", row[1], Jsonb({"state": clean_state, "language": norm_lang, "learning_mode": clean_mode})),
+        )
+        conn.commit()
+
+    return {
+        "user_id": str(row[0]),
+        "email": row[1],
+        "name": row[2],
+        "language": row[3],
+        "state": row[4],
+        "learning_mode": row[5],
+        "age_band": row[6] or "adult",
     }

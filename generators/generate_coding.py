@@ -4,8 +4,6 @@ import sys
 import uuid
 from pathlib import Path
 
-from coding_solutions_multi import build_multi_solutions
-
 NAMESPACE = uuid.UUID("b2c3d4e5-f6a7-4890-bcde-2345678901bc")
 
 def pid(slug: str, fixed_id: str | None = None) -> str:
@@ -52,14 +50,6 @@ def make_problem(
                 f"[{slug}] {kind} test #{order} failed!\nInput:\n{inp}\nExpected:\n{exp!r}\nActual:\n{actual!r}"
             )
 
-    starters = {
-        "python": py_starter,
-        "java": java_starter,
-        "cpp": cpp_starter,
-        "c": c_starter,
-    }
-    solutions = build_multi_solutions(slug, starters, py_solution)
-
     ex_inp, ex_out = sample_tests[0]
     statement = f"### {title}\n\n{description}\n\n#### Example:\n```\nInput:\n{ex_inp}\n\nOutput:\n{ex_out}\n```"
     return {
@@ -70,8 +60,13 @@ def make_problem(
         "constraints": constraints,
         "time_limit_ms": 1000,
         "memory_limit_mb": 256,
-        "starter_code": starters,
-        "solution_code": solutions,
+        "starter_code": {
+            "python": py_starter,
+            "java": java_starter,
+            "cpp": cpp_starter,
+            "c": c_starter,
+        },
+        "solution_code": {"python": py_solution},
         "comparison_rule": "exact_match",
         "tests": [
             {"kind": kind, "input": inp, "expected_output": exp, "test_order": order}

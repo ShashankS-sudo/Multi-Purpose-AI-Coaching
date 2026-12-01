@@ -1,14 +1,26 @@
 """
-CS Fundamentals MCQ Generator & Validator (200 Questions: 50 DBMS, 50 OS, 50 CN, 50 OOP).
+CS Fundamentals MCQ Generator & Validator (400 Questions across 8 subjects:
+50 DBMS, 50 OS, 50 CN, 50 OOP, 50 DSA, 50 DAA, 50 System Design & SE, 50 COA & Compilers).
 Generates verified placement-ready MCQs into backend/seed_data/cs_fundamentals_200.json.
 """
 from __future__ import annotations
 
 import json
+import sys
 import uuid
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from generators.cs_extra_subjects import (
+    coa_questions,
+    daa_questions,
+    dsa_questions,
+    se_sd_questions,
+)
+
 OUT_PATH = BASE_DIR / "seed_data" / "cs_fundamentals_200.json"
 NS_CS = uuid.UUID("d1a2b3c4-e5f6-4789-abcd-1029384756ef")
 
@@ -262,7 +274,16 @@ def oop_questions() -> list[dict]:
 
 
 def generate_all() -> list[dict]:
-    all_items = dbms_questions() + os_questions() + cn_questions() + oop_questions()
+    all_items = (
+        dbms_questions()
+        + os_questions()
+        + cn_questions()
+        + oop_questions()
+        + dsa_questions()
+        + daa_questions()
+        + se_sd_questions()
+        + coa_questions()
+    )
     seen_stems = set()
     final_items = []
     for idx, item in enumerate(all_items, start=1):
@@ -272,7 +293,7 @@ def generate_all() -> list[dict]:
         item["id"] = str(uuid.uuid5(NS_CS, f"{item['node_id']}::{item['stem']}"))
         final_items.append(item)
 
-    assert len(final_items) == 200, f"Expected 200 questions total, got {len(final_items)}"
+    assert len(final_items) == 400, f"Expected 400 questions total, got {len(final_items)}"
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(final_items, f, indent=2, ensure_ascii=False)

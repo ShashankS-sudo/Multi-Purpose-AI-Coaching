@@ -45,12 +45,8 @@ print("Total English Questions:", cur.fetchone()[0])
 cur.execute("SELECT COUNT(*) FROM english_question_answer_keys;")
 print("Total English Answer Keys:", cur.fetchone()[0])
 
-cur.execute(
-    "SELECT COUNT(*) FROM coding_problems "
-    "WHERE starter_code ? 'python' AND starter_code ? 'java' AND starter_code ? 'cpp' AND starter_code ? 'c' "
-    "AND solution_code ? 'python' AND solution_code ? 'java' AND solution_code ? 'cpp' AND solution_code ? 'c';"
-)
-print("\nCoding problems (4-language boilerplate + 4-language solutions):", cur.fetchone()[0])
+cur.execute("SELECT COUNT(*) FROM coding_problems WHERE starter_code ? 'python' AND starter_code ? 'java' AND starter_code ? 'cpp' AND starter_code ? 'c' AND solution_code ? 'python';")
+print("\nCoding problems (4-language boilerplate + solution):", cur.fetchone()[0])
 cur.execute("SELECT COUNT(*) FROM coding_tests;")
 print("Coding test cases:", cur.fetchone()[0])
 
@@ -70,9 +66,6 @@ cur.execute("SELECT COUNT(*) FROM cs_fundamentals_questions;")
 print("Total CS Questions:", cur.fetchone()[0])
 cur.execute("SELECT COUNT(*) FROM cs_fundamentals_answer_keys;")
 print("Total CS Answer Keys:", cur.fetchone()[0])
-
-cur.execute("SELECT COUNT(*) FROM lessons WHERE node_id NOT LIKE 'eng_%';")
-print("Placement Lesson Cards (`lessons`):", cur.fetchone()[0])
 
 for tbl in ["lessons", "vocabulary_items", "listening_items", "role_play_scenarios", "audio_assets"]:
     cur.execute(f"SELECT COUNT(*) FROM {tbl};")

@@ -22,7 +22,9 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     name TEXT NOT NULL,
-    language VARCHAR(10) DEFAULT 'en',
+    language VARCHAR(20) DEFAULT 'en-IN',
+    state VARCHAR(100),
+    learning_mode VARCHAR(30) DEFAULT 'direct_english',
     age_band VARCHAR(20),
     pin_hash TEXT,
     user_sha_key VARCHAR(128) NOT NULL,
@@ -214,10 +216,7 @@ CREATE TABLE IF NOT EXISTS lessons (
     node_id VARCHAR(100) REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
     level VARCHAR(20),
     language VARCHAR(10) DEFAULT 'en',
-    title TEXT,
     content TEXT NOT NULL,
-    try_it_code JSONB DEFAULT '{}',
-    check_questions JSONB DEFAULT '[]',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -274,7 +273,7 @@ CREATE TABLE IF NOT EXISTS english_question_answer_keys (
 CREATE TABLE IF NOT EXISTS cs_fundamentals_questions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     node_id VARCHAR(100) NOT NULL REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
-    subject VARCHAR(50) NOT NULL CHECK (subject IN ('DBMS', 'Operating Systems', 'Computer Networks', 'OOP')),
+    subject VARCHAR(80) NOT NULL,
     difficulty VARCHAR(20) NOT NULL CHECK (difficulty IN ('easy', 'medium', 'hard')),
     language VARCHAR(10) DEFAULT 'en',
     stem TEXT NOT NULL,
@@ -286,6 +285,28 @@ CREATE TABLE IF NOT EXISTS cs_fundamentals_questions (
 
 CREATE TABLE IF NOT EXISTS cs_fundamentals_answer_keys (
     question_id UUID PRIMARY KEY REFERENCES cs_fundamentals_questions(id) ON DELETE CASCADE,
+    correct_option VARCHAR(10) NOT NULL,
+    explanation TEXT NOT NULL
+);
+
+-- School Revision Pack Questions (Pack 2: Minor-Safe CBSE Class 9-10)
+CREATE TABLE IF NOT EXISTS school_questions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    node_id VARCHAR(100) NOT NULL REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
+    chapter VARCHAR(120) NOT NULL,
+    class_level VARCHAR(20) DEFAULT 'Class 10',
+    board VARCHAR(30) DEFAULT 'CBSE',
+    difficulty VARCHAR(20) NOT NULL CHECK (difficulty IN ('easy', 'medium', 'hard')),
+    language VARCHAR(20) DEFAULT 'en',
+    stem TEXT NOT NULL,
+    options JSONB NOT NULL,
+    verified_by TEXT,
+    verified_at TIMESTAMPTZ DEFAULT NOW(),
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS school_question_answer_keys (
+    question_id UUID PRIMARY KEY REFERENCES school_questions(id) ON DELETE CASCADE,
     correct_option VARCHAR(10) NOT NULL,
     explanation TEXT NOT NULL
 );
@@ -344,6 +365,21 @@ CREATE TABLE IF NOT EXISTS cs_attempts (
     session_id UUID REFERENCES practice_sessions(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     question_id UUID NOT NULL REFERENCES cs_fundamentals_questions(id) ON DELETE CASCADE,
+    node_id VARCHAR(100) REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
+    chosen_option VARCHAR(10),
+    is_correct BOOLEAN NOT NULL,
+    difficulty VARCHAR(20),
+    time_taken_seconds NUMERIC(8,2),
+    idempotency_key VARCHAR(100) UNIQUE,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS school_attempts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    session_id UUID REFERENCES practice_sessions(id) ON DELETE CASCADE,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    question_id UUID NOT NULL REFERENCES school_questions(id) ON DELETE CASCADE,
     node_id VARCHAR(100) REFERENCES taxonomy_nodes(id) ON DELETE CASCADE,
     chosen_option VARCHAR(10),
     is_correct BOOLEAN NOT NULL,
@@ -504,7 +540,7 @@ CREATE TABLE IF NOT EXISTS conversation_turns (
     ai_text TEXT,
     scores JSONB DEFAULT '{}',
     evaluation_status VARCHAR(20) DEFAULT 'unevaluated',
-    language VARCHAR(10) DEFAULT 'en',
+    language VARCHAR(20) DEFAULT 'en',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -597,7 +633,7 @@ CREATE TABLE IF NOT EXISTS speech_usage_logs (
 
 CREATE TABLE IF NOT EXISTS audio_assets (
     text_hash VARCHAR(64) PRIMARY KEY,
-    language VARCHAR(10) NOT NULL,
+    language VARCHAR(20) NOT NULL,
     storage_path TEXT NOT NULL,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -626,6 +662,8 @@ CREATE INDEX IF NOT EXISTS idx_english_questions_node ON english_questions(node_
 CREATE INDEX IF NOT EXISTS idx_english_questions_kind ON english_questions(question_kind, level);
 CREATE INDEX IF NOT EXISTS idx_cs_questions_node ON cs_fundamentals_questions(node_id);
 CREATE INDEX IF NOT EXISTS idx_cs_attempts_tenant_user ON cs_attempts(tenant_id, user_id);
+CREATE INDEX IF NOT EXISTS idx_school_questions_node ON school_questions(node_id);
+CREATE INDEX IF NOT EXISTS idx_school_attempts_tenant_user ON school_attempts(tenant_id, user_id);
 CREATE INDEX IF NOT EXISTS idx_coding_problems_node ON coding_problems(node_id);
 CREATE INDEX IF NOT EXISTS idx_coding_tests_problem ON coding_tests(problem_id);
 CREATE INDEX IF NOT EXISTS idx_attempts_tenant_user ON attempts(tenant_id, user_id);

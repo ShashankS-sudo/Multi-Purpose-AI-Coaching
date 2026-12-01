@@ -7,6 +7,9 @@ from typing import Optional
 import edge_tts
 import speech_recognition as sr
 
+from services.locale_service import get_language_info, normalize_language_code
+from services.sarvam_service import log_speech_usage, sarvam_tts_bytes
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 AUDIO_CACHE_DIR = BASE_DIR / "audio_cache"
 AUDIO_CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -19,8 +22,8 @@ TTS_VOICES = {
 }
 
 
-def compute_text_hash(text: str, voice_id: str = "indian_female") -> str:
-    normalized = f"{voice_id}:{text.strip().lower()}"
+def compute_text_hash(text: str, voice_id: str = "indian_female", language_code: str = "en-IN") -> str:
+    normalized = f"{language_code}:{voice_id}:{text.strip().lower()}"
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:24]
 
 
@@ -28,32 +31,55 @@ async def synthesize_speech_async(
     text: str,
     voice_id: str = "indian_female",
     rate: str = "-10%",
+    language_code: str = "en-IN",
+    provider: str = "auto",
 ) -> dict:
     """
-    Generate or return cached MP3 audio for `text` using Microsoft Edge Neural TTS.
-    Uses a slightly slower default speaking rate (-10%) for A1/A2 learner clarity.
+    Generate or return cached audio for `text`.
+    When `provider` is `'auto'` or `'sarvam'` and `SARVAM_API_KEY` is configured,
+    uses Sarvam AI Bulbul TTS first (ideal for regional Indian languages & Indian English),
+    then falls back cleanly to Microsoft Edge Neural TTS (`edge_tts`).
     """
-    if voice_id not in TTS_VOICES:
-        raise ValueError(f"Unknown voice_id '{voice_id}'. Available: {list(TTS_VOICES)}")
+    _, bcp_lang = normalize_language_code(language_code)
+    lang_info = get_language_info(bcp_lang)
 
-    text_hash = compute_text_hash(text, voice_id)
+    if provider in ("auto", "sarvam"):
+        try:
+            sarvam_res = sarvam_tts_bytes(text=text, language_code=bcp_lang)
+            if sarvam_res is not None:
+                return sarvam_res
+        except Exception:
+            if provider == "sarvam":
+                raise
+
+    if bcp_lang != "en-IN":
+        voice_name = lang_info.get("edge_tts_voice", "en-IN-NeerjaNeural")
+        eff_voice_id = f"edge_{lang_info['short']}"
+    else:
+        if voice_id not in TTS_VOICES:
+            raise ValueError(f"Unknown voice_id '{voice_id}'. Available: {list(TTS_VOICES)}")
+        voice_name = TTS_VOICES[voice_id]["voice"]
+        eff_voice_id = voice_id
+
+    text_hash = compute_text_hash(text, eff_voice_id, bcp_lang)
     rel_path = f"audio_cache/{text_hash}.mp3"
     out_file = BASE_DIR / rel_path
     cached = out_file.exists() and out_file.stat().st_size > 0
 
     if not cached:
-        voice_name = TTS_VOICES[voice_id]["voice"]
         communicate = edge_tts.Communicate(text=text.strip(), voice=voice_name, rate=rate)
         await communicate.save(str(out_file))
 
     word_count = max(1, len(text.split()))
     est_seconds = round(word_count / 2.2, 2)
+    log_speech_usage(tenant_id="00000000-0000-0000-0000-000000000001", pack_id="adult_english", speech_type="tts", seconds=est_seconds)
     return {
         "text_hash": text_hash,
-        "voice_id": voice_id,
-        "language": "en",
+        "voice_id": eff_voice_id,
+        "language": bcp_lang,
         "storage_path": rel_path,
         "cached": cached,
+        "provider": "edge_tts",
         "estimated_seconds": est_seconds,
     }
 

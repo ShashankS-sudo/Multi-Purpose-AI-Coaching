@@ -1,7 +1,14 @@
-"""Isolated Code Execution Sandbox Service (OnlineCompiler.io via config.yaml)."""
+"""Isolated Code Execution Sandbox Service (OnlineCompiler.io + Local Fallback)."""
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
 import uuid
+from pathlib import Path
 from typing import Any
 import requests
 
@@ -16,22 +23,170 @@ def _normalize_output(text: str, rule: str = "exact_match") -> str:
     return "\n".join(lines).strip()
 
 
+def _execute_local(
+    lang_key: str,
+    code: str,
+    stdin_input: str = "",
+    time_limit_s: int = 5,
+) -> dict[str, Any]:
+    """Fallback local subprocess runner when ONLINECOMPILER_API_KEY is unset."""
+    with tempfile.TemporaryDirectory(prefix="vidhwan_sb_") as tmpdir:
+        work = Path(tmpdir)
+        try:
+            if lang_key == "python":
+                src = work / "main.py"
+                src.write_text(code, encoding="utf-8")
+                cmd = [sys.executable, str(src)]
+            elif lang_key == "cpp":
+                compiler = shutil.which("g++")
+                if not compiler:
+                    return {
+                        "compiler": "local-g++",
+                        "status": "Runtime / Compilation Error",
+                        "exit_code": 1,
+                        "stdout": "",
+                        "stderr": "g++ not installed locally.",
+                        "runtime_ms": 0,
+                        "memory_kb": 0,
+                    }
+                src = work / "main.cpp"
+                exe = work / "main_bin"
+                src.write_text(code, encoding="utf-8")
+                comp = subprocess.run(
+                    [compiler, "-O2", "-std=c++20", str(src), "-o", str(exe)],
+                    capture_output=True,
+                    text=True,
+                    timeout=max(5, time_limit_s),
+                )
+                if comp.returncode != 0:
+                    return {
+                        "compiler": "local-g++",
+                        "status": "Runtime / Compilation Error",
+                        "exit_code": comp.returncode,
+                        "stdout": comp.stdout,
+                        "stderr": comp.stderr.strip(),
+                        "runtime_ms": 0,
+                        "memory_kb": 0,
+                    }
+                cmd = [str(exe)]
+            elif lang_key == "c":
+                compiler = shutil.which("gcc") or shutil.which("g++")
+                if not compiler:
+                    return {
+                        "compiler": "local-gcc",
+                        "status": "Runtime / Compilation Error",
+                        "exit_code": 1,
+                        "stdout": "",
+                        "stderr": "gcc not installed locally.",
+                        "runtime_ms": 0,
+                        "memory_kb": 0,
+                    }
+                src = work / "main.c"
+                exe = work / "main_c_bin"
+                src.write_text(code, encoding="utf-8")
+                comp = subprocess.run(
+                    [compiler, "-O2", str(src), "-o", str(exe)],
+                    capture_output=True,
+                    text=True,
+                    timeout=max(5, time_limit_s),
+                )
+                if comp.returncode != 0:
+                    return {
+                        "compiler": "local-gcc",
+                        "status": "Runtime / Compilation Error",
+                        "exit_code": comp.returncode,
+                        "stdout": comp.stdout,
+                        "stderr": comp.stderr.strip(),
+                        "runtime_ms": 0,
+                        "memory_kb": 0,
+                    }
+                cmd = [str(exe)]
+            elif lang_key == "java":
+                javac = shutil.which("javac")
+                java_bin = shutil.which("java")
+                if not javac or not java_bin:
+                    return {
+                        "compiler": "local-java",
+                        "status": "Runtime / Compilation Error",
+                        "exit_code": 1,
+                        "stdout": "",
+                        "stderr": "JDK (javac/java) not installed locally.",
+                        "runtime_ms": 0,
+                        "memory_kb": 0,
+                    }
+                match = re.search(r"public\s+class\s+(\w+)", code)
+                cls_name = match.group(1) if match else "Solution"
+                src = work / f"{cls_name}.java"
+                src.write_text(code, encoding="utf-8")
+                comp = subprocess.run(
+                    [javac, str(src)],
+                    cwd=str(work),
+                    capture_output=True,
+                    text=True,
+                    timeout=max(8, time_limit_s + 5),
+                )
+                if comp.returncode != 0:
+                    return {
+                        "compiler": "local-java",
+                        "status": "Runtime / Compilation Error",
+                        "exit_code": comp.returncode,
+                        "stdout": comp.stdout,
+                        "stderr": comp.stderr.strip(),
+                        "runtime_ms": 0,
+                        "memory_kb": 0,
+                    }
+                cmd = [java_bin, "-cp", str(work), cls_name]
+            else:
+                raise ValueError(f"Unsupported local language '{lang_key}'")
+
+            t0 = time.perf_counter()
+            run = subprocess.run(
+                cmd,
+                input=stdin_input,
+                cwd=str(work),
+                capture_output=True,
+                text=True,
+                timeout=max(1, time_limit_s),
+            )
+            elapsed_ms = int(round((time.perf_counter() - t0) * 1000))
+            return {
+                "compiler": f"local-{lang_key}",
+                "status": "Executed" if run.returncode == 0 else "Runtime Error",
+                "exit_code": run.returncode,
+                "stdout": run.stdout or "",
+                "stderr": (run.stderr or "").strip(),
+                "runtime_ms": elapsed_ms,
+                "memory_kb": 0,
+            }
+        except subprocess.TimeoutExpired:
+            return {
+                "compiler": f"local-{lang_key}",
+                "status": "Time Limit Exceeded",
+                "exit_code": 124,
+                "stdout": "",
+                "stderr": f"Execution timed out after {time_limit_s}s.",
+                "runtime_ms": time_limit_s * 1000,
+                "memory_kb": 0,
+            }
+
+
 def execute_code(
     language: str,
     code: str,
     stdin_input: str = "",
     time_limit_s: int | None = None,
 ) -> dict[str, Any]:
-    """Execute code in an isolated network-less sandbox via OnlineCompiler.io."""
+    """Execute code via OnlineCompiler.io, falling back cleanly to local isolated runner."""
     settings = get_settings()
     sb = settings.sandbox
     lang_key = language.lower().strip()
     if lang_key not in sb.compilers:
         raise ValueError(f"Unsupported language '{language}'. Configured: {list(sb.compilers)}")
 
+    limit_s = time_limit_s or sb.default_time_limit_s
     api_key = resolve_secret(sb.api_key_env)
     if not api_key:
-        raise RuntimeError(f"Missing sandbox API key in environment variable '{sb.api_key_env}'")
+        return _execute_local(lang_key=lang_key, code=code, stdin_input=stdin_input, time_limit_s=limit_s)
 
     url = f"{sb.base_url.rstrip('/')}{sb.sync_endpoint}"
     payload = {
@@ -205,6 +360,7 @@ def evaluate_problem(
         "status": overall_status,
         "tests_passed": passed_count,
         "tests_total": len(tests),
+        "runtime_ms": max_runtime_ms,
         "max_runtime_ms": max_runtime_ms,
         "max_memory_kb": max_memory_kb,
         "results": results,

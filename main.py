@@ -1,6 +1,8 @@
 """FastAPI Test & Coaching Engine API."""
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -31,6 +33,7 @@ from services.auth_service import (
     login_user,
     register_user,
     resend_otp,
+    update_user_preferences,
     verify_otp,
     verify_user_sha_access,
 )
@@ -42,7 +45,16 @@ from services.coaching_service import (
     unlock_coding_solution,
 )
 from services.db import get_db_connection
-from services.learn_service import ask_lesson_ai_tutor, check_lesson_question, list_placement_lessons
+from services.english_tutor_service import (
+    bridge_phrase_to_english,
+    evaluate_spoken_bilingual,
+    start_english_roleplay,
+    submit_english_roleplay_turn,
+)
+from services.locale_service import (
+    get_state_language_recommendation,
+    list_states_and_languages,
+)
 from services.resume_service import (
     BACKEND_DIR as RESUME_BASE_DIR,
     delete_resume_document,
@@ -50,18 +62,59 @@ from services.resume_service import (
     verify_signed_download_token,
 )
 from services.sandbox_service import evaluate_problem, execute_code
+from services.sarvam_service import (
+    sarvam_status,
+    sarvam_stt_audio,
+    sarvam_translate,
+)
+from services.school_service import (
+    ask_school_tutor,
+    get_school_overview,
+    get_school_revision_plan,
+    get_school_teacher_dashboard,
+    grant_guardian_consent,
+)
 from services.speech_service import (
     TTS_VOICES,
     compute_cefr_level,
-    evaluate_spoken_attempt,
     synthesize_speech_async,
 )
 
-app = FastAPI(title="Vidhwan Multi-Purpose AI Coaching API", version="2.0.0")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Auto-initialize schema and seed packs if database is fresh."""
+    try:
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT to_regclass('public.school_questions');")
+            has_school = cur.fetchone()[0] is not None
+            cur.execute("SELECT to_regclass('public.packs');")
+            has_packs = cur.fetchone()[0] is not None
+            pack_count = 0
+            cs_count = 0
+            if has_packs:
+                cur.execute("SELECT COUNT(*) FROM packs;")
+                pack_count = cur.fetchone()[0]
+                cur.execute("SELECT COUNT(*) FROM cs_fundamentals_questions;")
+                cs_count = cur.fetchone()[0]
+        if (not has_school or pack_count < 3 or cs_count < 400) or os.getenv("AUTO_SEED_ON_STARTUP", "").lower() == "true":
+            from seed import run_migration_and_seed
+            run_migration_and_seed()
+    except Exception as exc:
+        print(f"[startup] DB auto-seed skipped/deferred: {exc}", flush=True)
+    yield
+
+
+app = FastAPI(title="Vidhwan Multi-Purpose AI Coaching API", version="2.0.0", lifespan=lifespan)
+
+_extra_origins = [
+    o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=_extra_origins,
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -96,19 +149,67 @@ class TTSRequest(BaseModel):
     text: str
     voice_id: str = "indian_female"
     rate: str = "-10%"
+    language_code: str = "en-IN"
+    provider: str = "auto"
+
+
+class TranslateRequest(BaseModel):
+    text: str
+    target_language: str = "hi-IN"
+    source_language: str = "en-IN"
+    mode: str = "formal"
+
+
+class BridgePhraseRequest(BaseModel):
+    phrase: str
+    learning_mode: str = "regional_bridge"
+    language: str = "hi-IN"
+
+
+class RolePlayStartRequest(BaseModel):
+    scenario_id: str
+    learning_mode: str = "direct_english"
+    language: str = "en-IN"
+
+
+class RolePlayTurnRequest(BaseModel):
+    learner_text: str
+    learning_mode: str = "direct_english"
+    language: str = "en-IN"
 
 
 class SpeakingEvalRequest(BaseModel):
     expected_text: str
     transcribed_text: str
+    learning_mode: str = "direct_english"
+    language: str = "en-IN"
 
 
 class RegisterRequest(BaseModel):
     email: str
     password: str
     name: str
-    language: str = "en"
+    language: str = "en-IN"
     age_band: str = "adult"
+    state: Optional[str] = None
+    learning_mode: str = "direct_english"
+
+
+class PreferencesUpdateRequest(BaseModel):
+    state: Optional[str] = None
+    language: str = "en-IN"
+    learning_mode: str = "direct_english"
+
+
+class SchoolConsentRequest(BaseModel):
+    guardian_name: str = "Parent / Guardian"
+
+
+class SchoolTutorRequest(BaseModel):
+    question: str
+    topic_node_id: Optional[str] = None
+    learning_mode: str = "direct_english"
+    language: str = "en-IN"
 
 
 class LoginRequest(BaseModel):
@@ -193,18 +294,6 @@ class PlanItemStatusRequest(BaseModel):
     status: str
 
 
-class LessonCheckRequest(BaseModel):
-    lesson_id: str
-    question_index: int
-    chosen_option: str
-
-
-class LessonAskRequest(BaseModel):
-    lesson_id: str
-    question: str
-    language: str = "en"
-
-
 def _require_auth(x_user_id: Optional[str], x_user_sha_key: Optional[str]) -> dict:
     if not x_user_id or not x_user_sha_key:
         raise HTTPException(status_code=401, detail="Missing X-User-Id or X-User-Sha-Key header")
@@ -235,6 +324,7 @@ def health():
         for tbl in [
             "questions",
             "cs_fundamentals_questions",
+            "school_questions",
             "coding_problems",
             "coding_tests",
             "interview_questions",
@@ -244,18 +334,33 @@ def health():
             "listening_items",
             "role_play_scenarios",
         ]:
-            cur.execute(f"SELECT COUNT(*) FROM {tbl};")
-            counts[tbl] = cur.fetchone()[0]
-        cur.execute("SELECT COUNT(*) FROM lessons WHERE node_id NOT LIKE 'eng_%';")
-        counts["placement_lessons"] = cur.fetchone()[0]
+            try:
+                cur.execute(f"SELECT COUNT(*) FROM {tbl};")
+                counts[tbl] = cur.fetchone()[0]
+            except Exception:
+                counts[tbl] = 0
     return {
         "status": "ok",
         "sandbox_provider": settings.sandbox.provider,
         "compilers": settings.sandbox.compilers,
         "llm": check_llm_health(),
+        "sarvam": sarvam_status(),
         "tts_voices": TTS_VOICES,
         "counts": counts,
     }
+
+
+# ---------------------------------------------------------------------------
+# Indian States, Regional Languages & Learning Mode Locales
+# ---------------------------------------------------------------------------
+@app.get("/api/locales/states")
+def api_locales_states():
+    return {**list_states_and_languages(), "sarvam": sarvam_status()}
+
+
+@app.get("/api/locales/recommend")
+def api_locales_recommend(state: Optional[str] = Query(default=None)):
+    return get_state_language_recommendation(state)
 
 
 # ---------------------------------------------------------------------------
@@ -602,7 +707,13 @@ def grade_english_questions(req: ProficiencySubmitRequest):
 @app.post("/api/english/tts")
 async def generate_tts(req: TTSRequest):
     try:
-        res = await synthesize_speech_async(text=req.text, voice_id=req.voice_id, rate=req.rate)
+        res = await synthesize_speech_async(
+            text=req.text,
+            voice_id=req.voice_id,
+            rate=req.rate,
+            language_code=req.language_code,
+            provider=req.provider,
+        )
         with get_db_connection() as conn:
             cur = conn.cursor()
             cur.execute(
@@ -622,11 +733,226 @@ async def generate_tts(req: TTSRequest):
         raise HTTPException(status_code=502, detail=f"TTS generation failed: {exc}") from exc
 
 
+@app.post("/api/english/translate")
+def api_english_translate(
+    req: TranslateRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    return sarvam_translate(
+        text=req.text,
+        target_language=req.target_language,
+        source_language=req.source_language,
+        tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        user_id=auth["user_id"] if auth else None,
+        pack_id="adult_english",
+        mode=req.mode,
+    )
+
+
+@app.post("/api/english/stt")
+async def api_english_stt(
+    file: UploadFile = File(...),
+    language_code: str = Form(default="unknown"),
+    translate_to_english: bool = Form(default=False),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    audio_bytes = await file.read()
+    try:
+        return sarvam_stt_audio(
+            audio_bytes=audio_bytes,
+            filename=file.filename or "speech.wav",
+            language_code=language_code,
+            translate_to_english=translate_to_english,
+            tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+            user_id=auth["user_id"] if auth else None,
+            pack_id="adult_english",
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/english/bridge-phrase")
+def api_english_bridge_phrase(
+    req: BridgePhraseRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    try:
+        return bridge_phrase_to_english(
+            phrase=req.phrase,
+            learning_mode=req.learning_mode,
+            language=req.language,
+            tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+            user_id=auth["user_id"] if auth else None,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/english/roleplay/start")
+def api_english_roleplay_start(
+    req: RolePlayStartRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return start_english_roleplay(
+            scenario_id=req.scenario_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            learning_mode=req.learning_mode,
+            language=req.language,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/english/roleplay/{session_id}/turn")
+def api_english_roleplay_turn(
+    session_id: str,
+    req: RolePlayTurnRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return submit_english_roleplay_turn(
+            session_id=session_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            learner_text=req.learner_text,
+            learning_mode=req.learning_mode,
+            language=req.language,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @app.post("/api/english/speaking/evaluate")
-def evaluate_speaking(req: SpeakingEvalRequest):
-    return evaluate_spoken_attempt(
+def evaluate_speaking(
+    req: SpeakingEvalRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    return evaluate_spoken_bilingual(
         expected_text=req.expected_text,
         transcribed_text=req.transcribed_text,
+        learning_mode=req.learning_mode,
+        language=req.language,
+        tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        user_id=auth["user_id"] if auth else None,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Pack 2: School Revision (CBSE Class 9-10, Minor-Safe, Guardian Consent)
+# ---------------------------------------------------------------------------
+@app.get("/api/school/overview")
+def api_school_overview(
+    node_id: Optional[str] = Query(default=None),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    return get_school_overview(
+        user_id=auth["user_id"] if auth else None,
+        tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        node_id=node_id,
+    )
+
+
+@app.post("/api/school/consent")
+def api_school_consent(
+    req: SchoolConsentRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    return grant_guardian_consent(
+        user_id=auth["user_id"],
+        tenant_id=auth["tenant_id"],
+        guardian_name=req.guardian_name,
+    )
+
+
+@app.post("/api/school/check")
+def api_school_check(req: AptitudeCheckRequest):
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT correct_option, explanation FROM school_question_answer_keys WHERE question_id = %s::uuid;",
+            (req.question_id,),
+        )
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="School question answer key not found")
+    correct_opt, explanation = row
+    return {
+        "question_id": req.question_id,
+        "chosen_option": req.chosen_option,
+        "correct_option": correct_opt,
+        "is_correct": req.chosen_option.upper() == correct_opt.upper(),
+        "explanation": explanation,
+    }
+
+
+@app.post("/api/school/tutor")
+def api_school_tutor(
+    req: SchoolTutorRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    try:
+        return ask_school_tutor(
+            question=req.question,
+            topic_node_id=req.topic_node_id,
+            user_id=auth["user_id"] if auth else None,
+            tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+            learning_mode=req.learning_mode,
+            language=req.language,
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+
+
+@app.get("/api/school/plan")
+def api_school_plan(
+    daily_minutes: int = Query(default=30, ge=15, le=90),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    return get_school_revision_plan(
+        user_id=auth["user_id"],
+        tenant_id=auth["tenant_id"],
+        daily_minutes=daily_minutes,
+    )
+
+
+@app.get("/api/school/teacher-dashboard")
+def api_school_teacher_dashboard(
+    threshold: float = Query(default=60.0, ge=10.0, le=95.0),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    return get_school_teacher_dashboard(
+        tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        threshold=threshold,
     )
 
 
@@ -642,6 +968,26 @@ def api_register(req: RegisterRequest):
             name=req.name,
             language=req.language,
             age_band=req.age_band,
+            state=req.state,
+            learning_mode=req.learning_mode,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/auth/preferences")
+def api_auth_preferences(
+    req: PreferencesUpdateRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return update_user_preferences(
+            user_id=auth["user_id"],
+            state=req.state,
+            language=req.language,
+            learning_mode=req.learning_mode,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -700,28 +1046,39 @@ def api_auth_me(
 def list_cs_questions(
     subject: Optional[str] = Query(default=None),
     node_id: Optional[str] = Query(default=None),
-    limit: int = Query(default=20, ge=1, le=200),
+    difficulty: Optional[str] = Query(default=None),
+    limit: int = Query(default=25, ge=1, le=400),
 ):
     with get_db_connection() as conn:
         cur = conn.cursor()
-        cur.execute("SELECT DISTINCT node_id, subject FROM cs_fundamentals_questions ORDER BY subject;")
-        subjects = [{"node_id": r[0], "subject": r[1]} for r in cur.fetchall()]
+        cur.execute(
+            """
+            SELECT node_id, subject, COUNT(*) AS cnt
+            FROM cs_fundamentals_questions
+            GROUP BY node_id, subject
+            ORDER BY subject;
+            """
+        )
+        subjects = [{"node_id": r[0], "subject": r[1], "count": int(r[2])} for r in cur.fetchall()]
 
+        clauses = []
+        params: list = []
         if node_id:
-            cur.execute(
-                "SELECT id, node_id, subject, difficulty, stem, options FROM cs_fundamentals_questions WHERE node_id = %s ORDER BY id LIMIT %s;",
-                (node_id, limit),
-            )
+            clauses.append("node_id = %s")
+            params.append(node_id)
         elif subject:
-            cur.execute(
-                "SELECT id, node_id, subject, difficulty, stem, options FROM cs_fundamentals_questions WHERE subject = %s ORDER BY id LIMIT %s;",
-                (subject, limit),
-            )
-        else:
-            cur.execute(
-                "SELECT id, node_id, subject, difficulty, stem, options FROM cs_fundamentals_questions ORDER BY subject, id LIMIT %s;",
-                (limit,),
-            )
+            clauses.append("subject = %s")
+            params.append(subject)
+        if difficulty in ("easy", "medium", "hard"):
+            clauses.append("difficulty = %s")
+            params.append(difficulty)
+
+        where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        params.append(limit)
+        cur.execute(
+            f"SELECT id, node_id, subject, difficulty, stem, options FROM cs_fundamentals_questions {where_sql} ORDER BY subject, id LIMIT %s;",
+            tuple(params),
+        )
         rows = cur.fetchall()
     return {
         "subjects": subjects,
@@ -1085,44 +1442,3 @@ def api_resume_delete(
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-
-
-# ---------------------------------------------------------------------------
-# Pack 1 Interactive Learning Hub (W3Schools-style Lessons + Try It + AI)
-# ---------------------------------------------------------------------------
-@app.get("/api/learn/lessons")
-def api_list_placement_lessons(node_id: Optional[str] = Query(default=None)):
-    return list_placement_lessons(node_id=node_id)
-
-
-@app.post("/api/learn/check")
-def api_check_lesson_question(req: LessonCheckRequest):
-    try:
-        return check_lesson_question(
-            lesson_id=req.lesson_id,
-            question_index=req.question_index,
-            chosen_option=req.chosen_option,
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-
-@app.post("/api/learn/ask")
-def api_ask_lesson_tutor(
-    req: LessonAskRequest,
-    x_user_id: Optional[str] = Header(default=None),
-    x_user_sha_key: Optional[str] = Header(default=None),
-):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
-    try:
-        return ask_lesson_ai_tutor(
-            lesson_id=req.lesson_id,
-            question=req.question,
-            language=req.language,
-            user_id=auth["user_id"] if auth else None,
-            tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
-        )
-    except RateLimitExceededError as exc:
-        raise HTTPException(status_code=429, detail=str(exc)) from exc
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc

@@ -35,7 +35,7 @@
       "taxonomy": {
         "aptitude": ["quant", "logical", "verbal"],
         "coding": ["arrays", "strings", "recursion", "trees"],
-        "cs_fundamentals": ["dbms", "os", "cn", "oop"],
+        "cs_fundamentals": ["dbms", "os", "cn", "oop", "dsa", "daa", "se_sd", "coa"],
         "interview": ["Python", "Java", "SQL", "DBMS", "Operating Systems", "Computer Networks", "OOP", "Data Structures & Algorithms"]
       },
       "scoring": {
@@ -144,6 +144,30 @@
       "parent_id": "cs_fundamentals",
       "name": "Object-Oriented Programming",
       "translations": {"hi": "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग", "kn": "ಆಬ್ಜೆಕ್ಟ್-ಓರಿಯೆಂಟೆಡ್ ಪ್ರೋಗ್ರಾಮಿಂಗ್"}
+    },
+    {
+      "id": "cs_dsa",
+      "parent_id": "cs_fundamentals",
+      "name": "Data Structures & Algorithms (DSA)",
+      "translations": {"hi": "डेटा संरचनाएं (DSA)", "kn": "ಡೇಟಾ ರಚನೆಗಳು (DSA)"}
+    },
+    {
+      "id": "cs_daa",
+      "parent_id": "cs_fundamentals",
+      "name": "Design & Analysis of Algorithms (DAA)",
+      "translations": {"hi": "एल्गोरिदम डिज़ाइन और विश्लेषण (DAA)", "kn": "ಅಲ್ಗಾರಿದಮ್ ವಿನ್ಯಾಸ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ (DAA)"}
+    },
+    {
+      "id": "cs_se_sd",
+      "parent_id": "cs_fundamentals",
+      "name": "Software Engineering & System Design",
+      "translations": {"hi": "सॉफ्टवेयर इंजीनियरिंग और सिस्टम डिज़ाइन", "kn": "ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರಿಂಗ್ ಮತ್ತು ಸಿಸ್ಟಮ್ ಡಿಸೈನ್"}
+    },
+    {
+      "id": "cs_coa",
+      "parent_id": "cs_fundamentals",
+      "name": "Computer Architecture & Compilers",
+      "translations": {"hi": "कंप्यूटर आर्किटेक्चर और कंपाइलर", "kn": "ಕಂಪ್ಯೂಟರ್ ಆರ್ಕಿಟೆಕ್ಚರ್ ಮತ್ತು ಕಂಪೈಲರ್‌ಗಳು"}
     }
   ]
 }
