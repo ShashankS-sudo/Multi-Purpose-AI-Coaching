@@ -1306,11 +1306,29 @@ def api_admin_list_users(
         cur = conn.cursor()
         cur.execute(
             """
-            SELECT u.id::text, u.email, u.name, u.is_verified, COALESCE(u.active_pack, 'placement_engineering'),
-                   COALESCE(m.role, 'learner'), u.created_at
-            FROM users u
-            LEFT JOIN memberships m ON m.user_id = u.id
-            ORDER BY u.created_at DESC
+            SELECT id, email, name, is_verified, active_pack, role, created_at
+            FROM (
+                SELECT DISTINCT ON (u.id)
+                       u.id::text AS id,
+                       u.email,
+                       u.name,
+                       u.is_verified,
+                       COALESCE(u.active_pack, 'placement_engineering') AS active_pack,
+                       COALESCE(m.role, 'learner') AS role,
+                       u.created_at
+                FROM users u
+                LEFT JOIN memberships m ON m.user_id = u.id
+                ORDER BY
+                    u.id,
+                    CASE m.role
+                        WHEN 'platform_admin' THEN 1
+                        WHEN 'tenant_admin' THEN 2
+                        WHEN 'coach' THEN 3
+                        ELSE 4
+                    END ASC,
+                    m.created_at ASC
+            ) AS deduped
+            ORDER BY created_at DESC
             LIMIT 100;
             """
         )
