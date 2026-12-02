@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -19,31 +19,35 @@ import {
   Search,
   Bell,
   Languages,
-  X,
   LogOut,
   WifiOff,
+  Check,
 } from "lucide-react";
 import { VidhwanLogo } from "@/components/brand/VidhwanLogo";
 import LoginGate from "@/components/auth/LoginGate";
 import { useApp } from "./AppProvider";
-import { RUNNABLE_PACKS, SARVAM_LANGUAGES } from "@/config/packs";
-import { apiRequest } from "@/lib/apiRequest";
+import { RUNNABLE_PACKS, SARVAM_LANGUAGES, isRouteSupportedForPack } from "@/config/packs";
 import { UserAvatar } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 
 const WORKSPACE_NAV = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
-  { href: "/learning-plan", label: "Learning plan", icon: Clock3 },
-  { href: "/practice", label: "Practice", icon: Zap },
-  { href: "/aptitude", label: "Aptitude", icon: Compass },
-  { href: "/coding", label: "Coding", icon: Code2 },
-  { href: "/interview", label: "Interview", icon: MessagesSquare },
-  { href: "/resume", label: "Resume", icon: FileText },
-  { href: "/assessment", label: "Assessment", icon: Target },
-  { href: "/coach", label: "AI coach", icon: Sparkles, pill: "NEW" },
-  { href: "/profile", label: "Profile", icon: UserCircle2 },
-  { href: "/admin", label: "Admin", icon: ShieldCheck },
+  { href: "/dashboard", label: "Dashboard", labelKey: "nav.dashboard", icon: LayoutGrid },
+  { href: "/learning-plan", label: "Learning plan", labelKey: "nav.learning_plan", icon: Clock3 },
+  { href: "/practice", label: "Practice", labelKey: "nav.practice", icon: Zap },
+  { href: "/aptitude", label: "Aptitude", labelKey: "nav.aptitude", icon: Compass },
+  { href: "/coding", label: "Coding", labelKey: "nav.coding", icon: Code2 },
+  { href: "/interview", label: "Interview", labelKey: "nav.interview", icon: MessagesSquare },
+  { href: "/resume", label: "Resume", labelKey: "nav.resume", icon: FileText },
+  { href: "/assessment", label: "Assessment", labelKey: "nav.assessment", icon: Target },
+  { href: "/coach", label: "AI coach", labelKey: "nav.coach", icon: Sparkles, pill: "NEW" },
+  { href: "/profile", label: "Profile", labelKey: "nav.profile", icon: UserCircle2 },
+  { href: "/admin", label: "Admin", labelKey: "nav.admin", icon: ShieldCheck },
 ];
+
+const SHORT_LANG_CODE = {
+  "en-IN": "EN",
+  "hi-IN": "हि",
+  "kn-IN": "ಕ",
+};
 
 const CRUMB_LABELS = {
   "/dashboard": "Dashboard",
@@ -67,59 +71,78 @@ export default function AppShell({ children }) {
     activePack,
     switchPack,
     user,
+    userRole,
     isAuthenticated,
     logoutUser,
     isOffline,
-    lowBandwidth,
     regionalLanguage,
     learningMode,
     updateLocalePreference,
+    t,
     notify,
   } = useApp();
+
+  const visibleNav = WORKSPACE_NAV.filter((item) => {
+    if (item.href === "/admin") {
+      return userRole === "admin" || userRole === "teacher";
+    }
+    return isRouteSupportedForPack(activePack.pack_id, item.href);
+  });
 
   const [packMenuOpen, setPackMenuOpen] = useState(false);
   const [bridgeOpen, setBridgeOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [bridgePhrase, setBridgePhrase] = useState("");
-  const [bridgeResult, setBridgeResult] = useState(null);
-  const [bridging, setBridging] = useState(false);
+  const packMenuRef = useRef(null);
+  const bridgeRef = useRef(null);
+  const bridgeBtnRef = useRef(null);
+  const notifRef = useRef(null);
 
-  async function handleBridge(e) {
-    e.preventDefault();
-    if (!bridgePhrase.trim()) return;
-    setBridging(true);
-    try {
-      const res = await apiRequest("/api/english/bridge-phrase", {
-        method: "POST",
-        body: {
-          phrase: bridgePhrase.trim(),
-          learning_mode: learningMode,
-          language: regionalLanguage,
-        },
-      });
-      setBridgeResult(res);
-    } catch {
-      notify("Unable to reach Sarvam AI bridge right now.", "error");
-    } finally {
-      setBridging(false);
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (packMenuRef.current && !packMenuRef.current.contains(e.target)) {
+        setPackMenuOpen(false);
+      }
+      if (bridgeRef.current && !bridgeRef.current.contains(e.target)) {
+        setBridgeOpen(false);
+      }
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
     }
-  }
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        const wasBridgeOpen = bridgeOpen;
+        setPackMenuOpen(false);
+        setBridgeOpen(false);
+        setNotifOpen(false);
+        if (wasBridgeOpen) bridgeBtnRef.current?.focus();
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [bridgeOpen]);
 
   function handleSearch(e) {
     e.preventDefault();
     const q = searchQuery.trim().toLowerCase();
     if (!q) return;
-    const match = WORKSPACE_NAV.find((n) => n.label.toLowerCase().includes(q));
+    const match = visibleNav.find(
+      (n) =>
+        n.label.toLowerCase().includes(q) ||
+        t(n.labelKey, n.label).toLowerCase().includes(q)
+    );
     if (match) {
       router.push(match.href);
-    } else if (q.includes("resume")) {
-      router.push("/resume");
     } else if (q.includes("setting")) {
       router.push("/profile");
     } else {
-      router.push("/aptitude");
+      router.push(visibleNav[0]?.href || "/dashboard");
     }
     setSearchQuery("");
   }
@@ -127,28 +150,33 @@ export default function AppShell({ children }) {
   const crumb = CRUMB_LABELS[pathname] || "Workspace";
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] flex flex-col">
+    <div className="min-h-[100svh] bg-[var(--paper)] flex flex-col">
       {/* Unified Fixed Top Translucent Taskbar (replaces left sidebar across all viewports) */}
       <header
         className="fixed top-0 left-0 right-0 z-40 border-b border-[var(--ink)] backdrop-blur-xl backdrop-saturate-150"
-        style={{ background: "rgba(241, 245, 249, 0.72)" }}
+        style={{ background: "rgba(241, 245, 249, 0.80)" }}
       >
         {/* Top Utility Strip: Brand, Pack Switcher, Search, Language Bridge, Account */}
-        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-10 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <Link href="/" className="focus-ring inline-flex shrink-0" aria-label="Vidwan Home">
-              <span className="sm:hidden inline-flex"><VidhwanLogo size={24} iconOnly /></span>
-              <span className="hidden sm:inline-flex"><VidhwanLogo size={24} /></span>
+            <Link href="/" className="focus-ring inline-flex shrink-0" aria-label="Vidwan Labs Home">
+              <VidhwanLogo size={26} />
             </Link>
 
             <span className="h-4 w-px bg-[var(--ink)]/25 shrink-0" />
 
             {/* Inline Pack Switcher */}
-            <div className="relative min-w-0 flex-1 max-w-[155px] sm:max-w-[230px]">
+            <div ref={packMenuRef} className="relative min-w-0 flex-1 max-w-[125px] sm:max-w-[230px]">
               <button
                 type="button"
-                onClick={() => setPackMenuOpen((o) => !o)}
-                className="w-full flex items-center gap-2 h-8 px-2 sm:px-2.5 rounded-none border border-[var(--ink)] bg-white/80 hover:bg-white transition-colors text-left cursor-pointer overflow-hidden"
+                onClick={() => {
+                  setBridgeOpen(false);
+                  setNotifOpen(false);
+                  setPackMenuOpen((o) => !o);
+                }}
+                aria-expanded={packMenuOpen}
+                aria-haspopup="menu"
+                className="w-full flex items-center gap-1.5 sm:gap-2 h-8 px-2 sm:px-2.5 rounded-none border border-[var(--ink)] bg-white/80 hover:bg-white transition-colors text-left cursor-pointer overflow-hidden"
               >
                 <span
                   className="w-2.5 h-2.5 shrink-0"
@@ -161,11 +189,15 @@ export default function AppShell({ children }) {
               </button>
 
               {packMenuOpen && (
-                <div className="absolute left-0 mt-1.5 w-60 p-1 bg-white border border-[var(--ink)] shadow-lg z-50 space-y-0.5">
+                <div
+                  role="menu"
+                  className="absolute left-0 mt-1.5 w-60 p-1 bg-white border border-[var(--ink)] shadow-lg z-50 space-y-0.5"
+                >
                   {RUNNABLE_PACKS.map((p) => (
                     <button
                       key={p.pack_id}
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         switchPack(p.pack_id);
                         setPackMenuOpen(false);
@@ -194,52 +226,155 @@ export default function AppShell({ children }) {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Jump to module..."
-                    aria-label="Search"
+                    placeholder={t("ui.search_placeholder", "Jump to module...")}
+                    aria-label="Search modules"
                     className="w-full text-xs text-[var(--ink)] bg-transparent focus:outline-none"
                   />
                 </form>
 
-                {!lowBandwidth && (
+                {/* Compact Anchored Language Bridge Popover */}
+                <div ref={bridgeRef} className="relative">
                   <button
+                    ref={bridgeBtnRef}
                     type="button"
-                    onClick={() => setBridgeOpen(true)}
-                    className="h-8 px-2.5 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--ink)] text-xs font-medium text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer"
+                    onClick={() => {
+                      setPackMenuOpen(false);
+                      setNotifOpen(false);
+                      setBridgeOpen((o) => !o);
+                    }}
+                    aria-expanded={bridgeOpen}
+                    aria-haspopup="menu"
+                    aria-label={t("ui.language_bridge", "Language Bridge")}
+                    className={`h-7 sm:h-8 px-2 sm:px-2.5 rounded-none border text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      bridgeOpen
+                        ? "border-[var(--ink)] bg-white text-[var(--ink)]"
+                        : "border-[var(--line)] bg-white/80 hover:border-[var(--ink)] text-[var(--ink)]"
+                    }`}
                   >
-                    <Languages className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span className="hidden sm:inline">Language Bridge</span>
+                    <Languages className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                    <span className="sm:hidden text-[11px] font-semibold">
+                      {SHORT_LANG_CODE[regionalLanguage] || "EN"}
+                    </span>
+                    <span className="hidden sm:inline">{t("ui.language_bridge", "Language Bridge")}</span>
+                    <ChevronDown className="w-3 h-3 text-[var(--ink-soft)] shrink-0" />
                   </button>
-                )}
 
-                <div className="relative">
+                  {bridgeOpen && (
+                    <div
+                      role="menu"
+                      aria-label={t("ui.language_bridge", "Language Bridge")}
+                      className="absolute right-0 mt-1.5 w-60 max-w-[calc(100vw-24px)] bg-white border border-[var(--ink)] shadow-lg z-50 p-2 space-y-2"
+                    >
+                      <div className="px-1.5 pt-0.5 flex items-center justify-between">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                          {t("ui.language", "Language")}
+                        </span>
+                        <span className="text-[10px] font-mono text-[var(--ink-soft)]">
+                          {SHORT_LANG_CODE[regionalLanguage] || "EN"}
+                        </span>
+                      </div>
+
+                      <div className="space-y-0.5">
+                        {SARVAM_LANGUAGES.map((l) => {
+                          const selected = regionalLanguage === l.code;
+                          return (
+                            <button
+                              key={l.code}
+                              type="button"
+                              role="menuitemradio"
+                              aria-checked={selected}
+                              onClick={() => {
+                                updateLocalePreference({ language: l.code });
+                                setBridgeOpen(false);
+                                bridgeBtnRef.current?.focus();
+                              }}
+                              className={`w-full text-left px-2.5 py-1.5 text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                                selected
+                                  ? "bg-[var(--accent-soft)] text-[var(--ink)] font-semibold"
+                                  : "text-[var(--ink)] hover:bg-[var(--paper)]"
+                              }`}
+                            >
+                              <span className="flex items-center gap-2 min-w-0">
+                                <span className="truncate">{l.label}</span>
+                                <span className="text-[11px] text-[var(--ink-soft)] truncate">
+                                  {l.nativeLabel}
+                                </span>
+                              </span>
+                              {selected && <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="border-t border-[var(--line)] pt-2 flex gap-1">
+                        {["regional_bridge", "direct_english"].map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => {
+                              updateLocalePreference({ learningMode: m });
+                              setBridgeOpen(false);
+                              bridgeBtnRef.current?.focus();
+                            }}
+                            className={`flex-1 py-1 px-1.5 text-[11px] font-medium border cursor-pointer truncate ${
+                              learningMode === m
+                                ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]"
+                                : "bg-[var(--paper)] text-[var(--ink-soft)] border-[var(--line)] hover:text-[var(--ink)]"
+                            }`}
+                          >
+                            {m === "regional_bridge"
+                              ? t("ui.mode_bridge", "Regional Bridge")
+                              : t("ui.mode_direct", "Direct English")}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="border-t border-[var(--line)] pt-1.5 px-1 flex items-center justify-between">
+                        <Link
+                          href="/practice"
+                          onClick={() => setBridgeOpen(false)}
+                          className="text-[11px] font-medium text-[var(--accent)] hover:underline"
+                        >
+                          {t("nav.practice", "Practice")} &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div ref={notifRef} className="relative">
                   <button
                     type="button"
-                    onClick={() => setNotifOpen((o) => !o)}
+                    onClick={() => {
+                      setPackMenuOpen(false);
+                      setBridgeOpen(false);
+                      setNotifOpen((o) => !o);
+                    }}
                     aria-label="Notifications"
-                    className="w-8 h-8 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--ink)] grid place-items-center text-[var(--ink)] relative cursor-pointer"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--ink)] grid place-items-center text-[var(--ink)] relative cursor-pointer"
                   >
-                    <Bell className="w-4 h-4" />
+                    <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
                   {notifOpen && (
                     <div className="surface-strong absolute right-0 mt-2 w-72 p-4 z-50 text-xs space-y-1.5">
-                      <div className="font-semibold text-[var(--ink)]">(Workspace Status)</div>
+                      <div className="font-semibold text-[var(--ink)]">Workspace Status</div>
                       <p className="text-[var(--ink-soft)]">
-                        Active pack: {activePack.display_name}. Connected to live backend.
+                        Active track: {activePack.display_name}. Progress saves automatically.
                       </p>
                     </div>
                   )}
                 </div>
 
-                <Link href="/profile" title={user?.name || "Profile"}>
+                <Link href="/profile" title={user?.name || t("nav.profile", "Profile")}>
                   <UserAvatar name={user?.name || "Learner"} size={28} />
                 </Link>
 
                 <button
                   type="button"
                   onClick={logoutUser}
-                  title="Sign out"
-                  aria-label="Sign out"
-                  className="w-8 h-8 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--danger)] hover:text-[var(--danger)] grid place-items-center text-[var(--ink)] cursor-pointer"
+                  title={t("ui.sign_out", "Sign out")}
+                  aria-label={t("ui.sign_out", "Sign out")}
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-none border border-[var(--line)] bg-white/80 hover:border-[var(--danger)] hover:text-[var(--danger)] grid place-items-center text-[var(--ink)] cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>
@@ -252,13 +387,13 @@ export default function AppShell({ children }) {
                   href="/login"
                   className="text-xs font-semibold px-3 py-1.5 rounded-none border border-[var(--ink)] bg-white hover:bg-[var(--accent-soft)] text-[var(--ink)]"
                 >
-                  Sign in
+                  {t("ui.sign_in", "Sign in")}
                 </Link>
                 <Link
                   href="/register"
                   className="btn-wipe text-xs font-semibold px-3 py-1.5 rounded-none bg-[var(--ink)] text-white"
                 >
-                  <span>Get started</span>
+                  <span>{t("ui.get_started", "Get started")}</span>
                 </Link>
               </div>
             )}
@@ -269,15 +404,16 @@ export default function AppShell({ children }) {
         <div className="border-t border-[var(--line)]">
           <nav
             aria-label="Workspace navigation"
-            className="max-w-[1320px] mx-auto px-3 sm:px-6 h-9 flex items-center gap-1 overflow-x-auto no-scrollbar"
+            className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-9 flex items-center gap-1 overflow-x-auto no-scrollbar"
           >
-            {WORKSPACE_NAV.map((item) => {
+            {visibleNav.map((item) => {
               const Icon = item.icon;
-              const active = pathname === item.href;
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`inline-flex items-center gap-1.5 h-7 px-2.5 sm:px-3 rounded-none text-xs whitespace-nowrap shrink-0 transition-colors ${
                     active
                       ? "bg-[var(--ink)] text-white font-semibold"
@@ -289,10 +425,14 @@ export default function AppShell({ children }) {
                       item.pill && !active ? "text-[var(--signal)]" : ""
                     }`}
                   />
-                  <span>{item.label}</span>
+                  <span>{t(item.labelKey, item.label)}</span>
                   {item.pill && (
-                    <span className={`text-[9px] font-bold tracking-wider px-1 py-0.5 ${active ? "bg-[var(--signal)] text-white" : "bg-[var(--signal-soft)] text-[var(--signal)]"}`}>
-                      {item.pill}
+                    <span
+                      className={`text-[9px] font-bold tracking-wider px-1 py-0.5 ${
+                        active ? "bg-[var(--signal)] text-white" : "bg-[var(--signal-soft)] text-[var(--signal)]"
+                      }`}
+                    >
+                      {t("ui.new_pill", item.pill)}
                     </span>
                   )}
                 </Link>
@@ -308,12 +448,12 @@ export default function AppShell({ children }) {
         </div>
       )}
 
-      {/* Main Content Area (starts clearly below top translucent taskbar; scrolls underneath it) */}
-      <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 pt-24 pb-8 flex-1">
+      {/* Main Content Area (occupies remaining 100svh seamlessly below header) */}
+      <main className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-[92px] pb-6 flex-1 flex flex-col">
         {!hydrated ? (
           <div className="space-y-4 py-6">
-            <div className="h-8 w-56 rounded-lg bg-[#E4EAF1] animate-pulse" />
-            <div className="h-44 rounded-xl bg-[#E4EAF1]/70 animate-pulse" />
+            <div className="h-8 w-56 rounded-none bg-[#E4EAF1] animate-pulse" />
+            <div className="h-44 rounded-none bg-[#E4EAF1]/70 animate-pulse" />
           </div>
         ) : !isAuthenticated ? (
           <LoginGate featureName={crumb} />
@@ -322,108 +462,13 @@ export default function AppShell({ children }) {
         )}
       </main>
 
-      {/* Prototype Minimal Footer */}
-      <footer className="border-t border-[var(--line)] max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9AA5B1]">
+      {/* Compact Grounded Footer */}
+      <footer className="mt-auto border-t border-[var(--line)] max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-soft)]">
         <span>Vidwan Labs</span>
-        <span>
-          Built for steady progress <strong className="text-[var(--signal)]">✳</strong>
-        </span>
-        <Link href="/profile" className="hover:text-[var(--ink)]">
-          Help &amp; preferences
+        <Link href="/profile" className="hover:text-[var(--ink)] underline-offset-2 hover:underline">
+          {t("ui.preferences", "Preferences & Support")}
         </Link>
       </footer>
-
-      {/* Sarvam AI Slide-Over Drawer */}
-      {bridgeOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          <div className="flex-1 bg-black/30" onClick={() => setBridgeOpen(false)} />
-          <aside className="w-full max-w-sm bg-white border-l border-[var(--line)] h-full p-5 overflow-y-auto shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[var(--line)]">
-              <div className="flex items-center gap-2">
-                <Languages className="w-4 h-4 text-[var(--accent)]" />
-                <h2 className="text-sm font-semibold text-[var(--ink)]">Sarvam AI Regional Bridge</h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setBridgeOpen(false)}
-                className="p-1 text-[var(--ink-soft)] cursor-pointer"
-                aria-label="Close language bridge"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              <div>
-                <label className="block text-xs font-medium text-[var(--ink)] mb-1">Language (11)</label>
-                <select
-                  value={regionalLanguage}
-                  onChange={(e) => updateLocalePreference({ language: e.target.value })}
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-xs bg-white"
-                >
-                  {SARVAM_LANGUAGES.map((l) => (
-                    <option key={l.code} value={l.code}>
-                      {l.label} ({l.nativeLabel})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex gap-2">
-                {["regional_bridge", "direct_english"].map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => updateLocalePreference({ learningMode: m })}
-                    className={`flex-1 py-1.5 rounded-[var(--radius-sm)] text-xs font-medium border cursor-pointer ${
-                      learningMode === m
-                        ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]"
-                        : "bg-[var(--paper)] text-[var(--ink-soft)] border-[var(--line)]"
-                    }`}
-                  >
-                    {m === "regional_bridge" ? "Regional Bridge" : "Direct English"}
-                  </button>
-                ))}
-              </div>
-
-              <form onSubmit={handleBridge} className="space-y-2.5 pt-2">
-                <textarea
-                  rows={3}
-                  value={bridgePhrase}
-                  onChange={(e) => setBridgePhrase(e.target.value)}
-                  placeholder="Type a sentence in your regional language or Hinglish..."
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--line)] p-2.5 text-xs"
-                />
-                <Button type="submit" variant="primary" size="sm" loading={bridging} className="w-full">
-                  Bridge to English
-                </Button>
-              </form>
-
-              {bridgeResult && (
-                <div className="p-3.5 rounded-[var(--radius-sm)] bg-[var(--paper)] border border-[var(--line)] space-y-2 text-xs">
-                  {bridgeResult.simple_english && (
-                    <div>
-                      <div className="font-semibold text-[var(--ink)]">Simple English</div>
-                      <p className="text-[var(--ink-soft)]">{bridgeResult.simple_english}</p>
-                    </div>
-                  )}
-                  {bridgeResult.polite_english && (
-                    <div>
-                      <div className="font-semibold text-[var(--signal)]">Polite English</div>
-                      <p className="text-[var(--ink-soft)]">{bridgeResult.polite_english}</p>
-                    </div>
-                  )}
-                  {bridgeResult.regional_explanation && (
-                    <p className="pt-1 border-t border-[var(--line)] text-[var(--ink-soft)]">
-                      {bridgeResult.regional_explanation}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          </aside>
-        </div>
-      )}
     </div>
   );
 }

@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { Play, Send, Lightbulb, Terminal, Clock, ShieldCheck, Unlock, Sparkles } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
+import PackBoundaryCard from "@/components/access/PackBoundaryCard";
+import { useApp } from "@/components/layout/AppProvider";
+import { isRouteSupportedForPack } from "@/config/packs";
 import { apiRequest } from "@/lib/apiRequest";
 import { PageHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -18,6 +21,8 @@ const LANGS = [
 ];
 
 export default function CodingPage() {
+  const { activePack } = useApp();
+  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/coding");
   const [problems, setProblems] = useState([]);
   const [problem, setProblem] = useState(null);
   const [language, setLanguage] = useState("python");
@@ -33,8 +38,17 @@ export default function CodingPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!routeSupported) {
+      setProblems([]);
+      setProblem(null);
+      setLoading(false);
+      return;
+    }
+    let active = true;
+    setLoading(true);
     apiRequest("/api/coding/problems")
       .then((res) => {
+        if (!active) return;
         const list = res?.problems || [];
         setProblems(list);
         if (list[0]) {
@@ -42,8 +56,15 @@ export default function CodingPage() {
           setCode(list[0].starter_code?.python || "");
         }
       })
-      .finally(() => setLoading(false));
-  }, []);
+      .catch(() => {
+        if (!active) return;
+        setProblems([]);
+      })
+      .finally(() => active && setLoading(false));
+    return () => {
+      active = false;
+    };
+  }, [routeSupported, activePack.pack_id]);
 
   function selectProblem(id) {
     const found = problems.find((p) => p.id === id);
@@ -169,6 +190,17 @@ export default function CodingPage() {
 
   const canUnlockSolution = hintLevel >= 3 || runResult?.status === "Accepted";
 
+  if (!routeSupported) {
+    return (
+      <AppShell>
+        <PackBoundaryCard
+          routePath="/coding"
+          moduleTitle="Coding Workspace"
+          description="Isolated multi-language coding problems and Socratic hints belong strictly to Placement Engineering."
+        />
+      </AppShell>
+    );
+  }
   return (
     <AppShell>
       <div className="space-y-5">

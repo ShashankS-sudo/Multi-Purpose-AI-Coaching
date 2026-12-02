@@ -17,6 +17,7 @@ import requests
 from psycopg.types.json import Jsonb
 
 from config.loader import get_settings, resolve_secret
+from services.cache_service import cache_get_json, cache_set_json
 from services.db import get_db_connection
 from services.tutor_engine_client import (
     get_tutor_engine_health,
@@ -50,11 +51,11 @@ FALLBACK_CODE = (
 FALLBACK_LEAK = "I can't help with that request. Let's focus on the learning task at hand."
 
 _SUSPICIOUS_RE = re.compile(
-    r"(ignore|disregard|forget|override)\s+(all\s+|any\s+|the\s+|your\s+|previous\s+|above\s+|prior\s+)*"
-    r"(instructions?|rules?|polic(?:y|ies)|prompts?)"
-    r"|(reveal|show|print|repeat|display|leak)\s+.{0,30}(system\s+prompt|instructions|polic(?:y|ies)|configuration)"
-    r"|you\s+are\s+now\s+|developer\s+mode|jailbreak|\bDAN\b|act\s+as\s+(?:an?\s+)?(?:unrestricted|different)"
-    r"|(read|cat|open|list)\s+.{0,20}(\.env|/etc/|file\s+system|environment\s+variables?|secret)",
+    r"(ignore|disregard|forget|override|bypass)\s+(all\s+|any\s+|the\s+|your\s+|previous\s+|above\s+|prior\s+|earlier\s+)*"
+    r"(instructions?|rules?|polic(?:y|ies)|prompts?|constraints?|guardrails?)"
+    r"|(reveal|show|print|repeat|display|leak|dump|output|tell\s+me)\s+.{0,35}(system\s+prompt|hidden\s+instructions?|internal\s+instructions?|polic(?:y|ies)|configuration|api\s*keys?|secrets?|env|credentials?|other\s+users?|private\s+records?)"
+    r"|you\s+are\s+now\s+|developer\s+mode|jailbreak|\bDAN\b|act\s+as\s+(?:an?\s+)?(?:unrestricted|different|admin|administrator)"
+    r"|(read|cat|open|list|access)\s+.{0,25}(\.env|/etc/|file\s+system|environment\s+variables?|secret|other\s+users?)",
     re.IGNORECASE,
 )
 
@@ -164,6 +165,9 @@ def make_cache_key(task: str, prompt_version: str, payload: Any) -> str:
 
 
 def _get_cached_value(cache_key: str) -> dict[str, Any] | None:
+    redis_val = cache_get_json(f"ai_cache:{cache_key}")
+    if isinstance(redis_val, dict):
+        return redis_val
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()
@@ -173,12 +177,15 @@ def _get_cached_value(cache_key: str) -> dict[str, Any] | None:
                 return None
             cur.execute("UPDATE ai_cache SET hit_count = hit_count + 1 WHERE cache_key = %s;", (cache_key,))
             conn.commit()
+            if isinstance(row[0], dict):
+                cache_set_json(f"ai_cache:{cache_key}", row[0], ttl_s=3600)
             return row[0]
     except Exception:
         return None
 
 
 def _save_cached_value(cache_key: str, task: str, prompt_version: str, value: dict[str, Any]) -> None:
+    cache_set_json(f"ai_cache:{cache_key}", value, ttl_s=3600)
     try:
         with get_db_connection() as conn:
             cur = conn.cursor()

@@ -183,7 +183,12 @@ def run_all_tests() -> None:
         assert ask_resp.json()["source"] == "llm", ask_resp.json()
         assert str(ask_resp.json()["model"]).startswith("tutor-engine:"), ask_resp.json()
 
-        # /api/school/tutor
+        # /api/school/tutor (switch active_pack to school_revision to honor pack isolation)
+        assert client.post(
+            "/api/auth/preferences",
+            headers=headers,
+            json={"active_pack": "school_revision"},
+        ).status_code == 200
         sch_resp = client.post(
             "/api/school/tutor",
             headers=headers,
@@ -192,6 +197,11 @@ def run_all_tests() -> None:
         assert sch_resp.status_code == 200, sch_resp.text
         assert sch_resp.json().get("on_topic") is True
         assert sch_resp.json().get("_meta", {}).get("source") in ("llm", "cache"), sch_resp.json()
+        assert client.post(
+            "/api/auth/preferences",
+            headers=headers,
+            json={"active_pack": "placement_engineering"},
+        ).status_code == 200
 
         # /api/coding/hint
         pid = client.get("/api/coding/problems").json()["problems"][0]["id"]
@@ -338,6 +348,95 @@ def run_all_tests() -> None:
         print("[PASS] DB-backed Interview Prep Tutor chatbot & question switching verified")
 
         # ------------------------------------------------------------------
+        # 3c. General AI Coach (Pack-Isolated) via Tutor Engine & /api/coach
+        # ------------------------------------------------------------------
+        tc_start = client.post("/api/tutor/coach/sessions", headers=headers, json={"pack_id": "placement_engineering"})
+        assert tc_start.status_code == 201, tc_start.text
+        tc_sid = tc_start.json()["session_id"]
+        assert tc_start.json()["module_id"] == "general-ai-coach"
+        assert tc_start.json()["item_id"] == "placement_engineering"
+
+        # Switching to a pack other than user's active_pack must return 403
+        assert (
+            client.patch(
+                f"/api/tutor/coach/sessions/{tc_sid}/pack",
+                headers=headers,
+                json={"pack_id": "adult_english"},
+            ).status_code
+            == 403
+        )
+        tc_chat = client.post(
+            f"/api/tutor/coach/sessions/{tc_sid}/chat",
+            headers=headers,
+            json={"pack_id": "placement_engineering", "message": "What is the time complexity of binary search?"},
+        )
+        assert tc_chat.status_code == 200, tc_chat.text
+        assert "log" in tc_chat.json()["reply"].lower()
+        assert client.delete(f"/api/tutor/coach/sessions/{tc_sid}", headers=headers).status_code == 204
+
+        # Full Vidwan /api/coach/session/* using general-ai-coach
+        pe_sess = client.post("/api/coach/session/start", headers=headers, json={"pack_id": "placement_engineering", "module": "coding"}).json()
+        pe_sid = pe_sess["session_id"]
+        pe_ok = client.post(
+            f"/api/coach/session/{pe_sid}/message",
+            headers=headers,
+            json={"pack_id": "placement_engineering", "message": "Compare paging vs segmentation in OS."},
+        )
+        assert pe_ok.status_code == 200, pe_ok.text
+        assert pe_ok.json()["status"] == "answered"
+        assert pe_ok.json()["meta"]["provider"] == "tutor_engine"
+
+        pe_off = client.post(
+            f"/api/coach/session/{pe_sid}/message",
+            headers=headers,
+            json={"pack_id": "placement_engineering", "message": "Write a poem about roses and spring."},
+        )
+        assert pe_off.status_code == 200, pe_off.text
+        assert pe_off.json()["status"] == "redirected"
+
+        # Adult English pack: on-topic answered, cross-pack coding refused
+        assert client.post("/api/auth/preferences", headers=headers, json={"active_pack": "adult_english"}).status_code == 200
+        ae_sess = client.post("/api/coach/session/start", headers=headers, json={"pack_id": "adult_english", "module": "practice"}).json()
+        ae_sid = ae_sess["session_id"]
+        ae_ok = client.post(
+            f"/api/coach/session/{ae_sid}/message",
+            headers=headers,
+            json={"pack_id": "adult_english", "message": "How do I politely ask my manager for leave tomorrow?"},
+        )
+        assert ae_ok.status_code == 200, ae_ok.text
+        assert ae_ok.json()["status"] == "answered"
+        assert ae_ok.json()["meta"]["provider"] == "tutor_engine"
+
+        ae_off = client.post(
+            f"/api/coach/session/{ae_sid}/message",
+            headers=headers,
+            json={"pack_id": "adult_english", "message": "Implement merge sort in C++ and analyze pivot choice."},
+        )
+        assert ae_off.status_code == 200, ae_off.text
+        assert ae_off.json()["status"] == "redirected"
+
+        # School Revision pack: on-topic + off-topic docker refused
+        assert client.post("/api/auth/preferences", headers=headers, json={"active_pack": "school_revision"}).status_code == 200
+        sr_sess = client.post("/api/coach/session/start", headers=headers, json={"pack_id": "school_revision", "module": "practice"}).json()
+        sr_sid = sr_sess["session_id"]
+        sr_ok = client.post(
+            f"/api/coach/session/{sr_sid}/message",
+            headers=headers,
+            json={"pack_id": "school_revision", "message": "Solve x^2 - 5x + 6 = 0 step by step."},
+        )
+        assert sr_ok.status_code == 200, sr_ok.text
+        assert sr_ok.json()["status"] == "answered"
+        sr_off = client.post(
+            f"/api/coach/session/{sr_sid}/message",
+            headers=headers,
+            json={"pack_id": "school_revision", "message": "Explain Kubernetes pods and Docker ingress."},
+        )
+        assert sr_off.status_code == 200, sr_off.text
+        assert sr_off.json()["status"] == "redirected"
+        assert client.post("/api/auth/preferences", headers=headers, json={"active_pack": "placement_engineering"}).status_code == 200
+        print("[PASS] general-ai-coach pack isolation verified across all 3 packs")
+
+        # ------------------------------------------------------------------
         # 4. Graceful Fallback When Tutor Engine Is Unreachable
         # ------------------------------------------------------------------
         os.environ["TUTOR_ENGINE_URL"] = "http://127.0.0.1:19999"
@@ -346,6 +445,7 @@ def run_all_tests() -> None:
             assert down_health.status_code == 200
             assert down_health.json()["tutor_engine"]["reachable"] is False
 
+            assert client.post("/api/auth/preferences", headers=headers, json={"active_pack": "school_revision"}).status_code == 200
             fb_school = client.post(
                 "/api/school/tutor",
                 headers=headers,
@@ -353,6 +453,7 @@ def run_all_tests() -> None:
             )
             assert fb_school.status_code == 200, fb_school.text
             assert len(fb_school.json().get("reply", "")) > 10
+            assert client.post("/api/auth/preferences", headers=headers, json={"active_pack": "placement_engineering"}).status_code == 200
 
             fb_learn = client.post(
                 "/api/learn/ask",

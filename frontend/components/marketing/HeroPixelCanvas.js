@@ -19,21 +19,18 @@ const FONT_5X7 = {
   T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
   V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
   W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
-  "/": ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
-  "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
-  "6": ["01110", "10000", "10000", "11110", "10001", "10001", "01110"],
 };
 
 const WORDS = [
-  { text: "VIDWAN", caption: "(01 / 04 · Click matrix or hover to scatter · Structured AI coaching)" },
-  { text: "LEARN", caption: "(02 / 04 · 400 CS MCQs · 300 Aptitude · 60 CBSE Maths questions)" },
-  { text: "PRACTISE", caption: "(03 / 04 · Isolated Python, Java, C & C++ sandbox + Socratic hints)" },
-  { text: "PROGRESS", caption: "(04 / 04 · Live readiness & adaptive mastery synced to PostgreSQL)" },
+  { text: "VIDWAN", code: "01", caption: "Structured AI learning and guided placement practice" },
+  { text: "LEARN", code: "02", caption: "CS core fundamentals, aptitude drills & CBSE Maths revision" },
+  { text: "PRACTISE", code: "03", caption: "Hands-on coding challenges paired with progressive hints" },
+  { text: "PROGRESS", code: "04", caption: "Measured topic mastery built from your real attempts" },
 ];
 
 const SPARK_COLORS = ["#2876B9", "#159C87", "#4A6FA0", "#5FA8A0"];
 
-function buildCells(word, padCols = 1, padRows = 1) {
+function buildCells(word, padCols = 2, padRows = 1) {
   const chars = word.split("");
   const glyphW = 5;
   const gap = 1;
@@ -41,7 +38,7 @@ function buildCells(word, padCols = 1, padRows = 1) {
   const totalRows = padRows * 2 + 7;
   const cells = [];
   chars.forEach((ch, ci) => {
-    const bmp = FONT_5X7[ch] || FONT_5X7["/"];
+    const bmp = FONT_5X7[ch] || FONT_5X7.I;
     const baseX = padCols + ci * (glyphW + gap);
     for (let r = 0; r < 7; r++) {
       for (let c = 0; c < glyphW; c++) {
@@ -61,6 +58,7 @@ export default function HeroPixelCanvas() {
   const pointerRef = useRef({ x: -9999, y: -9999 });
   const particlesRef = useRef([]);
   const morphStartRef = useRef(0);
+  const selectWordRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -85,8 +83,10 @@ export default function HeroPixelCanvas() {
       const next = [];
       for (let i = 0; i < count; i++) {
         const dst = target.cells[i % target.cells.length];
-        const src = initial ? { x: ((i * 17) % target.totalCols), y: ((i * 7) % target.totalRows) } : (old[i % old.length] || dst);
-        const isSpark = !initial && (i % 7 === 0);
+        const src = initial
+          ? { x: (i * 13) % target.totalCols, y: (i * 5) % target.totalRows }
+          : old[i % old.length] || dst;
+        const isSpark = !initial && i % 6 === 0;
         next.push({
           sx: src.x,
           sy: src.y,
@@ -96,11 +96,9 @@ export default function HeroPixelCanvas() {
           y: initial ? dst.y : src.y,
           vx: 0,
           vy: 0,
-          delay: (dst.x / target.totalCols) * 260,
+          delay: (dst.x / target.totalCols) * 240,
           color: isSpark ? SPARK_COLORS[i % SPARK_COLORS.length] : "#13263D",
           sparkle: isSpark,
-          cols: target.totalCols,
-          rows: target.totalRows,
         });
       }
       particlesRef.current = next;
@@ -109,11 +107,11 @@ export default function HeroPixelCanvas() {
 
     function sizeCanvas() {
       const rect = canvas.getBoundingClientRect();
-      cssW = Math.max(300, Math.floor(rect.width));
+      cssW = Math.max(280, Math.floor(rect.width));
       const layout = buildCells(WORDS[wordIdxRef.current].text);
       const cellW = cssW / layout.totalCols;
-      const cellH = cellW * 1.15;
-      cssH = Math.max(120, Math.round(cellH * layout.totalRows));
+      const cellH = cellW * (cssW >= 768 ? 1.0 : 1.12);
+      cssH = Math.max(108, Math.round(cellH * layout.totalRows));
       dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssH * dpr);
@@ -126,23 +124,23 @@ export default function HeroPixelCanvas() {
       const cellW = cssW / layout.totalCols;
       const cellH = cssH / layout.totalRows;
       const elapsed = now - morphStartRef.current;
-      const morphDur = 760;
+      const morphDur = 720;
 
       ctx.fillStyle = "#F1F5F9";
       ctx.fillRect(0, 0, cssW, cssH);
 
-      // Draw hairline pixel grid background subtly
+      // Clean geometric coordinate grid
       ctx.strokeStyle = "#DBE3EA";
-      ctx.lineWidth = 0.6;
+      ctx.lineWidth = 0.75;
       for (let gx = 0; gx <= layout.totalCols; gx++) {
-        const x = Math.round(gx * cellW);
+        const x = Math.round(gx * cellW) + 0.5;
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, cssH);
         ctx.stroke();
       }
       for (let gy = 0; gy <= layout.totalRows; gy++) {
-        const y = Math.round(gy * cellH);
+        const y = Math.round(gy * cellH) + 0.5;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(cssW, y);
@@ -150,7 +148,7 @@ export default function HeroPixelCanvas() {
       }
 
       const pointer = pointerRef.current;
-      const repelRadius = cellW * 3.2;
+      const repelRadius = cellW * 3.1;
 
       for (let i = 0; i < particlesRef.current.length; i++) {
         const p = particlesRef.current[i];
@@ -168,7 +166,7 @@ export default function HeroPixelCanvas() {
           const dy = py - pointer.y;
           const dist = Math.hypot(dx, dy);
           if (dist > 0.01 && dist < repelRadius) {
-            const push = (1 - dist / repelRadius) * 1.4;
+            const push = (1 - dist / repelRadius) * 1.35;
             targetDx = (dx / dist) * push;
             targetDy = (dy / dist) * push;
           }
@@ -179,10 +177,17 @@ export default function HeroPixelCanvas() {
         p.x = reducedMotion ? p.tx : baseX + (p.x - baseX) + p.vx;
         p.y = reducedMotion ? p.ty : baseY + (p.y - baseY) + p.vy;
 
-        ctx.fillStyle = p.sparkle && elapsed < 520 ? p.color : "#13263D";
-        const x0 = Math.floor(p.x * cellW);
-        const y0 = Math.floor(p.y * cellH);
-        ctx.fillRect(x0, y0, Math.ceil(cellW), Math.ceil(cellH));
+        const settled =
+          reducedMotion || (t >= 1 && pointer.x < -5000 && Math.abs(p.vx) < 0.01 && Math.abs(p.vy) < 0.01);
+        const drawX = settled ? p.tx : p.x;
+        const drawY = settled ? p.ty : p.y;
+
+        ctx.fillStyle = p.sparkle && elapsed < 540 ? p.color : "#13263D";
+        const x0 = Math.round(drawX * cellW);
+        const y0 = Math.round(drawY * cellH);
+        const x1 = Math.round((drawX + 1) * cellW);
+        const y1 = Math.round((drawY + 1) * cellH);
+        ctx.fillRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
       }
 
       if (!reducedMotion) {
@@ -190,9 +195,25 @@ export default function HeroPixelCanvas() {
       }
     }
 
+    function switchToIndex(nextIdx) {
+      const normalized = ((nextIdx % WORDS.length) + WORDS.length) % WORDS.length;
+      wordIdxRef.current = normalized;
+      setWordIdx(normalized);
+      sizeCanvas();
+      rebuildParticles(normalized, false);
+      if (reducedMotion) drawFrame(performance.now());
+    }
+
+    selectWordRef.current = switchToIndex;
     sizeCanvas();
     rebuildParticles(0, true);
     rafId = requestAnimationFrame(drawFrame);
+
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
+      sizeCanvas();
+      if (reducedMotion) drawFrame(performance.now());
+    }) : null;
+    if (ro) ro.observe(canvas);
 
     const onResize = () => {
       sizeCanvas();
@@ -203,34 +224,23 @@ export default function HeroPixelCanvas() {
     const cycleInterval = reducedMotion
       ? null
       : window.setInterval(() => {
-          const next = (wordIdxRef.current + 1) % WORDS.length;
-          wordIdxRef.current = next;
-          setWordIdx(next);
-          sizeCanvas();
-          rebuildParticles(next, false);
+          switchToIndex(wordIdxRef.current + 1);
         }, 4200);
-
-    canvas._triggerCycle = () => {
-      const next = (wordIdxRef.current + 1) % WORDS.length;
-      wordIdxRef.current = next;
-      setWordIdx(next);
-      sizeCanvas();
-      rebuildParticles(next, false);
-      if (reducedMotion) drawFrame(performance.now());
-    };
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
       window.removeEventListener("resize", onResize);
       if (cycleInterval) clearInterval(cycleInterval);
     };
   }, []);
 
   return (
-    <figure className="mt-3">
+    <figure className="border border-[var(--ink)] bg-[var(--paper-raised)]">
+      {/* Pixel Matrix Canvas */}
       <canvas
         ref={canvasRef}
-        onClick={() => canvasRef.current?._triggerCycle?.()}
+        onClick={() => selectWordRef.current?.(wordIdxRef.current + 1)}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           pointerRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -238,12 +248,33 @@ export default function HeroPixelCanvas() {
         onMouseLeave={() => {
           pointerRef.current = { x: -9999, y: -9999 };
         }}
-        className="w-full block border border-[var(--line)] cursor-pointer select-none"
+        className="w-full block cursor-pointer select-none"
         aria-label="Interactive Vidwan matrix graphic"
       />
-      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-soft)] tnum">
-        <span>{WORDS[wordIdx].caption}</span>
-        <span>VIDWAN LABS</span>
+
+      {/* Restrained Caption & Mode Switcher Strip */}
+      <figcaption className="px-3 sm:px-4 py-2.5 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--ink-soft)] bg-[var(--paper-raised)]">
+        <span className="text-[var(--ink)] font-medium">{WORDS[wordIdx].caption}</span>
+
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Matrix focus selector">
+          {WORDS.map((w, idx) => {
+            const active = wordIdx === idx;
+            return (
+              <button
+                key={w.text}
+                type="button"
+                onClick={() => selectWordRef.current?.(idx)}
+                className={`px-2 py-0.5 text-[11px] font-medium tnum border transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[var(--ink)] text-white border-[var(--ink)]"
+                    : "bg-[var(--paper)] text-[var(--ink-soft)] border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {w.code} {w.text}
+              </button>
+            );
+          })}
+        </div>
       </figcaption>
     </figure>
   );

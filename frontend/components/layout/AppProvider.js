@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getPack, getSafety, TENANTS } from "@/config/packs";
-import { clearApiCache } from "@/lib/apiRequest";
+import { translateUI } from "@/config/translations";
+import { apiRequest, clearApiCache, registerPendingPrefSync } from "@/lib/apiRequest";
 
 const AppContext = createContext(null);
 
@@ -70,21 +71,65 @@ export function AppProvider({ children }) {
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
-    setUser(readJSON(LS.user, null));
-    setUserRole(read(LS.role, "student"));
+    const savedUser = readJSON(LS.user, null);
+    setUser(savedUser);
+    // Role must come from authenticated backend state, never trusted client overrides
+    setUserRole(savedUser?.role || "student");
     setTenantId(read(LS.tenant, DEFAULT_TENANT_ID));
     setActivePackId(read(LS.pack, "placement_engineering"));
-    setLocalePref(
-      readJSON(LS.localePref, {
-        state: "Karnataka",
-        learningMode: "regional_bridge",
-        language: "kn-IN",
-      })
-    );
+    const savedLocale = readJSON(LS.localePref, {
+      state: "Karnataka",
+      learningMode: "regional_bridge",
+      language: "kn-IN",
+    });
+    const allowedLangs = ["en-IN", "hi-IN", "kn-IN"];
+    setLocalePref({
+      ...savedLocale,
+      language: allowedLangs.includes(savedLocale?.language) ? savedLocale.language : "hi-IN",
+    });
     setLowBandwidth(read(LS.lowBandwidth, "false") === "true");
     setLargeText(read(LS.largeText, "false") === "true");
     setIsOffline(typeof navigator !== "undefined" ? !navigator.onLine : false);
-    setHydrated(true);
+
+    // Sync authoritative role and active_pack from PostgreSQL before revealing workspace
+    if (savedUser?.user_id && savedUser?.user_sha_key) {
+      apiRequest("/api/auth/me", { skipCache: true, bypassSyncWait: true })
+        .then((me) => {
+          const serverRole = me?.role || "student";
+          const serverPack = me?.active_pack;
+          setUserRole(serverRole);
+          write(LS.role, serverRole);
+          if (serverPack) {
+            setActivePackId(serverPack);
+            write(LS.pack, serverPack);
+          }
+          const updatedUser = {
+            ...savedUser,
+            name: me?.name || savedUser.name,
+            email: me?.email || savedUser.email,
+            role: serverRole,
+            active_pack: serverPack || savedUser.active_pack,
+          };
+          setUser(updatedUser);
+          writeJSON(LS.user, updatedUser);
+        })
+        .catch((err) => {
+          if (err?.status === 401 || err?.status === 403) {
+            setUser(null);
+            setUserRole("student");
+            try {
+              window.localStorage.removeItem(LS.user);
+              window.localStorage.removeItem(LS.token);
+              window.localStorage.removeItem(LS.role);
+            } catch {}
+          }
+        })
+        .finally(() => {
+          setHydrated(true);
+        });
+    } else {
+      setHydrated(true);
+    }
 
     const goOnline = () => setIsOffline(false);
     const goOffline = () => setIsOffline(true);
@@ -134,11 +179,17 @@ export function AppProvider({ children }) {
     const nextRole = role || nextUser?.role || "student";
     setUserRole(nextRole);
     write(LS.role, nextRole);
+    if (nextUser?.active_pack) {
+      const valid = ["placement_engineering", "school_revision", "adult_english"].includes(nextUser.active_pack)
+        ? nextUser.active_pack
+        : "placement_engineering";
+      setActivePackId(valid);
+      write(LS.pack, valid);
+    }
   }, []);
 
-  const switchRole = useCallback((nextRole) => {
-    setUserRole(nextRole);
-    write(LS.role, nextRole);
+  const switchRole = useCallback(() => {
+    // Client-side privilege escalation is disabled; role is enforced by backend memberships.
   }, []);
 
   const logoutUser = useCallback(() => {
@@ -153,14 +204,40 @@ export function AppProvider({ children }) {
   }, []);
 
   const switchPack = useCallback((packId) => {
-    setActivePackId(packId);
-    write(LS.pack, packId);
+    const valid = ["placement_engineering", "school_revision", "adult_english"].includes(packId)
+      ? packId
+      : "placement_engineering";
+    setActivePackId(valid);
+    write(LS.pack, valid);
     clearApiCache();
+
+    const currentUser = readJSON(LS.user, null);
+    if (currentUser?.user_id && currentUser?.user_sha_key) {
+      const updatedUser = { ...currentUser, active_pack: valid };
+      setUser(updatedUser);
+      writeJSON(LS.user, updatedUser);
+      const savedLoc = readJSON(LS.localePref, {});
+      const syncPromise = apiRequest("/api/auth/preferences", {
+        method: "POST",
+        bypassSyncWait: true,
+        body: {
+          state: savedLoc?.state || null,
+          language: savedLoc?.language || "en-IN",
+          learning_mode: savedLoc?.learningMode || "regional_bridge",
+          active_pack: valid,
+        },
+      }).catch(() => {});
+      registerPendingPrefSync(syncPromise);
+    }
   }, []);
 
   const updateLocalePreference = useCallback((pref) => {
+    const allowedLangs = ["en-IN", "hi-IN", "kn-IN"];
     setLocalePref((prev) => {
       const merged = { ...prev, ...pref };
+      if (!allowedLangs.includes(merged.language)) {
+        merged.language = "hi-IN";
+      }
       writeJSON(LS.localePref, merged);
       return merged;
     });
@@ -185,6 +262,11 @@ export function AppProvider({ children }) {
   const pack = useMemo(() => getPack(activePackId), [activePackId]);
   const safetyProfile = useMemo(() => getSafety(activePackId), [activePackId]);
 
+  const t = useCallback(
+    (key, fallback) => translateUI(localePref.language, key, fallback),
+    [localePref.language]
+  );
+
   const value = useMemo(
     () => ({
       hydrated,
@@ -204,6 +286,7 @@ export function AppProvider({ children }) {
       learningMode: localePref.learningMode,
       regionalLanguage: localePref.language,
       updateLocalePreference,
+      t,
       lowBandwidth,
       largeText,
       isOffline,
@@ -214,7 +297,7 @@ export function AppProvider({ children }) {
     [
       hydrated, user, userRole, switchRole, tenantId, switchTenant,
       updateUserSession, logoutUser, pack, safetyProfile, switchPack,
-      localePref, updateLocalePreference, lowBandwidth, largeText, isOffline,
+      localePref, updateLocalePreference, t, lowBandwidth, largeText, isOffline,
       toggleLowBandwidth, toggleLargeText, notify,
     ]
   );

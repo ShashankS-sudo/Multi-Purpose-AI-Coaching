@@ -1,6 +1,5 @@
 "use client";
 
-import LogoIntro from "@/components/brand/LogoIntro";
 import { MarketingNav, MarketingFooter } from "@/components/layout/MarketingChrome";
 import {
   HeroBanner,
@@ -13,9 +12,8 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--paper)]">
-      <LogoIntro />
-      <MarketingNav />
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] overflow-x-clip">
+      <MarketingNav flushTop />
       <main className="flex-1">
         <HeroBanner />
         <PlatformIntroduction />

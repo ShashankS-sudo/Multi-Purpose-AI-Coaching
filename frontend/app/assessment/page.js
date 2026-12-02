@@ -12,9 +12,9 @@ import { ProgressBar } from "@/components/ui/Progress";
 import { ConfirmationDialog, LoadingSkeleton } from "@/components/ui/Feedback";
 
 const CATALOG = [
-  { id: "cs_diag", title: "CS Fundamentals Mixed Diagnostic", source: "cs_fundamentals", endpoint: "/api/cs/questions?limit=10", check: "/api/cs/check", durationMin: 10 },
-  { id: "apt_diag", title: "Placement Aptitude Diagnostic", source: "aptitude", endpoint: "/api/aptitude/questions?limit=10", check: "/api/aptitude/check", durationMin: 10 },
-  { id: "school_diag", title: "CBSE Class 9–10 Maths Check", source: "school", endpoint: "/api/school/overview", check: "/api/school/check", durationMin: 15 },
+  { id: "cs_diag", packId: "placement_engineering", title: "CS Fundamentals Mixed Diagnostic", source: "cs_fundamentals", endpoint: "/api/cs/questions?limit=10", check: "/api/cs/check", durationMin: 10 },
+  { id: "apt_diag", packId: "placement_engineering", title: "Placement Aptitude Diagnostic", source: "aptitude", endpoint: "/api/aptitude/questions?limit=10", check: "/api/aptitude/check", durationMin: 10 },
+  { id: "school_diag", packId: "school_revision", title: "CBSE Class 9–10 Maths Check", source: "school", endpoint: "/api/school/overview", check: "/api/school/check", durationMin: 15 },
 ];
 
 export default function AssessmentPage() {
@@ -55,6 +55,8 @@ export default function AssessmentPage() {
         };
       });
       setQuestions(list);
+    } catch {
+      setQuestions([]);
     } finally {
       setLoading(false);
     }
@@ -104,22 +106,33 @@ export default function AssessmentPage() {
         />
 
         {!selectedTest ? (
-          <div className="grid md:grid-cols-3 gap-5">
-            {CATALOG.map((c) => (
-              <div key={c.id} className="surface p-5 flex flex-col justify-between gap-4">
-                <div>
-                  <Badge tone="neutral">{c.durationMin} mins · 10 Questions</Badge>
-                  <h2 className="font-display text-lg font-bold text-[var(--ink)] mt-3">{c.title}</h2>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1.5">
-                    Server-verified deterministic scoring with per-topic mastery summary upon completion.
-                  </p>
-                </div>
-                <Button variant="brand" size="sm" onClick={() => startAssessment(c)}>
-                  Begin Assessment <ArrowRight className="w-3.5 h-3.5" />
-                </Button>
+          CATALOG.filter((c) => c.packId === activePack.pack_id).length === 0 ? (
+            <div className="surface p-6 max-w-2xl space-y-3">
+              <div className="text-sm font-semibold text-[var(--ink)]">
+                {activePack.display_name} Proficiency &amp; Practice Checks
               </div>
-            ))}
-          </div>
+              <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
+                Timed CS/Maths diagnostics belong to Placement Engineering and School Revision. For Adult English evaluations, use Guided Practice &amp; Regional Bridge.
+              </p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-3 gap-5">
+              {CATALOG.filter((c) => c.packId === activePack.pack_id).map((c) => (
+                <div key={c.id} className="surface p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <Badge tone="neutral">{c.durationMin} mins · 10 Questions</Badge>
+                    <h2 className="font-display text-lg font-bold text-[var(--ink)] mt-3">{c.title}</h2>
+                    <p className="text-xs text-[var(--ink-soft)] mt-1.5">
+                      Server-verified deterministic scoring with per-topic mastery summary upon completion.
+                    </p>
+                  </div>
+                  <Button variant="brand" size="sm" onClick={() => startAssessment(c)}>
+                    Begin Assessment <ArrowRight className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )
         ) : loading ? (
           <LoadingSkeleton rows={4} />
         ) : report ? (

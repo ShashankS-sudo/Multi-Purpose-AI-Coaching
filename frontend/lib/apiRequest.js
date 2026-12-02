@@ -1,16 +1,52 @@
 // lib/apiRequest.js
 // Unified multi-tenant API client with localStorage session/header injection,
-// 20s GET response caching, strict HTTP validation forwarding, and clean offline fallbacks.
-
-import { getMock } from "./mockFallback";
+// 20s GET response caching, strict HTTP validation forwarding, cloud/ngrok URL resolution,
+// and safe error normalization.
 
 const DEFAULT_TENANT = "00000000-0000-0000-0000-000000000001";
 const CACHE_TTL_MS = 20_000;
 
 let getCache = new Map();
+let pendingPrefSync = null;
 
 export function clearApiCache() {
   getCache = new Map();
+}
+
+export function registerPendingPrefSync(promise) {
+  if (!promise) return;
+  const wrapped = Promise.resolve(promise).finally(() => {
+    if (pendingPrefSync === wrapped) pendingPrefSync = null;
+  });
+  pendingPrefSync = wrapped;
+}
+
+export function formatApiError(errPayload, fallbackText = "Request failed") {
+  if (!errPayload) return fallbackText;
+  if (typeof errPayload === "string") return errPayload;
+
+  const detail = errPayload.detail ?? errPayload.message ?? errPayload.error;
+  if (typeof detail === "string" && detail.trim()) return detail.trim();
+
+  if (Array.isArray(detail)) {
+    const msgs = detail
+      .map((item) => {
+        if (typeof item === "string") return item;
+        if (item && typeof item === "object") {
+          return item.msg || item.message || item.detail || "";
+        }
+        return "";
+      })
+      .filter(Boolean);
+    if (msgs.length > 0) return msgs.join("; ");
+  }
+
+  if (detail && typeof detail === "object") {
+    const nested = detail.message || detail.msg || detail.error;
+    if (typeof nested === "string" && nested.trim()) return nested.trim();
+  }
+
+  return fallbackText;
 }
 
 export function resolveBackendUrl(path) {
@@ -67,17 +103,18 @@ function buildHeaders(extra = {}) {
   return headers;
 }
 
-const USE_MOCK_FALLBACK =
-  typeof process !== "undefined" && process.env.NEXT_PUBLIC_USE_MOCK_FALLBACK === "true";
-
 export async function apiRequest(endpoint, options = {}) {
   const {
     method = "GET",
     body,
     isForm = false,
     skipCache = false,
-    allowMock = true,
+    bypassSyncWait = false,
   } = options;
+
+  if (!bypassSyncWait && pendingPrefSync && !endpoint.startsWith("/api/auth/preferences")) {
+    await pendingPrefSync;
+  }
 
   if (method === "GET" && !skipCache) {
     const cached = getCache.get(endpoint);
@@ -99,43 +136,25 @@ export async function apiRequest(endpoint, options = {}) {
     fetchOpts.body = JSON.stringify(body);
   }
 
-  try {
-    const res = await fetch(resolveBackendUrl(endpoint), fetchOpts);
-    if (!res.ok) {
-      const errJson = await res.json().catch(() => null);
-      const msg = errJson?.detail || errJson?.message || res.statusText || "Request failed";
-      const err = new Error(msg);
-      err.status = res.status;
-      err.isHttp = true;
-      throw err;
-    }
-    const contentType = res.headers.get("content-type") || "";
-    const data = contentType.includes("application/json")
-      ? await res.json()
-      : await res.text();
-
-    if (method === "GET" && !skipCache) {
-      getCache.set(endpoint, { expires: Date.now() + CACHE_TTL_MS, data });
-    }
-    return data;
-  } catch (err) {
-    const neverMock =
-      allowMock === false ||
-      endpoint.startsWith("/api/auth/") ||
-      endpoint.startsWith("/api/coding/run") ||
-      endpoint.startsWith("/api/resume/review") ||
-      endpoint.startsWith("/api/tutor/");
-
-    if (
-      !neverMock &&
-      USE_MOCK_FALLBACK &&
-      (err?.status === undefined || err?.status >= 500 || err?.status === 404)
-    ) {
-      const mock = getMock(endpoint, options);
-      if (mock !== undefined) return mock;
-    }
+  const res = await fetch(resolveBackendUrl(endpoint), fetchOpts);
+  if (!res.ok) {
+    const errJson = await res.json().catch(() => null);
+    const msg = formatApiError(errJson, res.statusText || "Request failed");
+    const err = new Error(msg);
+    err.status = res.status;
+    err.isHttp = true;
     throw err;
   }
+
+  const contentType = res.headers.get("content-type") || "";
+  const data = contentType.includes("application/json")
+    ? await res.json()
+    : await res.text();
+
+  if (method === "GET" && !skipCache) {
+    getCache.set(endpoint, { expires: Date.now() + CACHE_TTL_MS, data });
+  }
+  return data;
 }
 
 export function switchTenantCacheReset() {

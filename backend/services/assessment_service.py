@@ -477,9 +477,25 @@ def explain_mcq_question(
             "key_takeaway": str(data.get("key_takeaway") or base_expl),
         }
 
+    def _resolve_correct_option_text() -> str:
+        if isinstance(options, dict):
+            return str(options.get(correct_opt, ""))
+        if isinstance(options, list):
+            target = str(correct_opt).strip().upper()
+            for idx_opt, item in enumerate(options):
+                if isinstance(item, dict):
+                    item_key = str(item.get("key") or (["A", "B", "C", "D"][idx_opt] if idx_opt < 4 else "")).strip().upper()
+                    if item_key == target:
+                        return str(item.get("text") or item.get("label") or "")
+                elif idx_opt < 4 and ["A", "B", "C", "D"][idx_opt] == target:
+                    return str(item)
+        return ""
+
     def _fallback(_err: str) -> dict[str, Any]:
+        opt_text = _resolve_correct_option_text()
+        suffix = f" — {opt_text}" if opt_text else ""
         return {
-            "summary": f"Correct Answer: Option {correct_opt} — {options.get(correct_opt, '')}",
+            "summary": f"Correct Answer: Option {correct_opt}{suffix}",
             "steps": [
                 f"Review question prompt: {stem}",
                 f"Apply core concept: {base_expl}",
@@ -512,7 +528,7 @@ def get_or_create_daily_plan(
     daily_minutes: int = 60,
 ) -> dict[str, Any]:
     """Rule-based E6 Daily Plan fitting daily_minutes, carrying forward uncompleted yesterday items."""
-    daily_minutes = max(20, min(180, int(daily_minutes)))
+    daily_minutes = max(15, min(180, int(daily_minutes)))
     today = date.today()
     yesterday = today - timedelta(days=1)
 

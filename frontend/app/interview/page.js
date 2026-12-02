@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MessagesSquare, Send, BookOpen, Lock, ChevronLeft, ChevronRight, Bot } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
+import PackBoundaryCard from "@/components/access/PackBoundaryCard";
 import { useApp } from "@/components/layout/AppProvider";
+import { isRouteSupportedForPack } from "@/config/packs";
 import { apiRequest } from "@/lib/apiRequest";
 import { PageHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -20,7 +22,8 @@ const HR_PROMPTS = [
 ];
 
 export default function InterviewPage() {
-  const { isAuthenticated, notify } = useApp();
+  const { activePack, isAuthenticated, notify } = useApp();
+  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/interview");
   const [tab, setTab] = useState("tutor");
   const [subjects, setSubjects] = useState([]);
   const [bank, setBank] = useState([]);
@@ -40,8 +43,17 @@ export default function InterviewPage() {
   const [hrAnswer, setHrAnswer] = useState({});
 
   useEffect(() => {
+    if (!routeSupported) {
+      setSubjects([]);
+      setBank([]);
+      setLoading(false);
+      return;
+    }
+    let active = true;
+    setLoading(true);
     apiRequest("/api/interview/questions")
       .then((res) => {
+        if (!active) return;
         const subs = res?.subjects || [];
         const qs = res?.questions || [];
         setSubjects(subs);
@@ -49,8 +61,16 @@ export default function InterviewPage() {
         setBank(qs);
         if (qs[0]?.id) setSelectedQuestionId(qs[0].id);
       })
-      .finally(() => setLoading(false));
-  }, []);
+      .catch(() => {
+        if (!active) return;
+        setSubjects([]);
+        setBank([]);
+      })
+      .finally(() => active && setLoading(false));
+    return () => {
+      active = false;
+    };
+  }, [routeSupported, activePack.pack_id]);
 
   const filteredQuestions =
     tutorSubjectFilter === "ALL"
@@ -146,6 +166,18 @@ export default function InterviewPage() {
     } finally {
       setSending(false);
     }
+  }
+
+  if (!routeSupported) {
+    return (
+      <AppShell>
+        <PackBoundaryCard
+          routePath="/interview"
+          moduleTitle="Interview Studio"
+          description="Technical mock interviews and software engineering rubric scoring belong to Placement Engineering."
+        />
+      </AppShell>
+    );
   }
 
   return (
@@ -314,7 +346,7 @@ export default function InterviewPage() {
                   <div className="font-medium text-[var(--ink)] inline-flex items-center gap-1">
                     <Lock className="w-3.5 h-3.5" /> Auth Required for Live Sessions
                   </div>
-                  <p>Sign in via OTP to store interview rubrics in PostgreSQL.</p>
+                  <p>Sign in to save your interview sessions and rubric scores to your profile.</p>
                   <Link href="/login"><Button size="sm" variant="secondary">Sign in</Button></Link>
                 </div>
               )}

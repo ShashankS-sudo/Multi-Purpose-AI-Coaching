@@ -23,8 +23,8 @@ if not raw_db_url:
 
 def get_connection():
     """Establish connection to Neon DB with DNS resolution fallback."""
-    from services.db import get_db_connection
-    return get_db_connection(tenant_id="__system__")
+    from services.db import open_direct_connection
+    return open_direct_connection(tenant_id="__system__")
 
 
 def ingest_pack_and_taxonomy(cur, default_tenant_id: str, pack_json_name: str):
