@@ -64,6 +64,7 @@ export default function RegisterPage() {
           state: locale.state,
           learning_mode: locale.learning_mode,
           language: locale.language,
+          active_pack: form.pack_id,
         },
       });
       setUserSha(res.user_sha_key || "");
@@ -98,9 +99,10 @@ export default function RegisterPage() {
         email: res.email,
         name: res.name,
         user_sha_key: res.user_sha_key || userSha,
-        role: "student",
+        role: res.role || "student",
+        active_pack: res.active_pack || form.pack_id,
       };
-      updateUserSession(sessionUser, res.user_sha_key || userSha, "student");
+      updateUserSession(sessionUser, res.user_sha_key || userSha, sessionUser.role);
 
       if (form.pack_id === "school_revision" && form.guardian_consent) {
         await apiRequest("/api/school/consent", {

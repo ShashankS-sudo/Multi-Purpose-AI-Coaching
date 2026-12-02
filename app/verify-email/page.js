@@ -27,10 +27,18 @@ export default function VerifyEmailPage() {
         allowMock: false,
         body: { email: email.trim(), otp: otp.trim(), send_welcome: false },
       });
+      const verifiedRole = res.role || "student";
       updateUserSession(
-        { user_id: res.user_id, email: res.email, name: res.name, user_sha_key: res.user_sha_key, role: "student" },
+        {
+          user_id: res.user_id,
+          email: res.email,
+          name: res.name,
+          user_sha_key: res.user_sha_key,
+          role: verifiedRole,
+          active_pack: res.active_pack || "placement_engineering",
+        },
         res.user_sha_key,
-        "student"
+        verifiedRole
       );
       notify("Email verified!", "success");
       router.push("/dashboard");

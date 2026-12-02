@@ -72,6 +72,7 @@ function LoginInner() {
         name: res.name,
         user_sha_key: res.user_sha_key || userSha,
         role: res.role || "student",
+        active_pack: res.active_pack || "placement_engineering",
       };
       updateUserSession(sessionUser, res.user_sha_key || userSha, sessionUser.role);
       notify("Signed in successfully.", "success");

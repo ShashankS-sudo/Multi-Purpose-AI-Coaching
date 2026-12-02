@@ -90,41 +90,41 @@ const PICKED_BY_PACK = {
       tag: "MINOR-SAFE TUTOR",
       tagClass: "bg-[#EDF0F4] text-[#657B93]",
       duration: "15 min",
-      symbol: "✳",
+      symbol: "AI",
       symbolClass: "bg-[#EDF0F4] text-[#667F98]",
       title: "CBSE Maths Doubt Tutor",
       desc: "Ask step-by-step maths doubts inside a strictly scoped minor-safe room.",
       diff: "Safe Mode",
       diffClass: "bg-[#E7F4EF] text-[#2B967E]",
-      topic: "Zero Rankings",
+      topic: "Curriculum Scoped",
       href: "/coach",
     },
   ],
   adult_english: [
     {
-      tag: "REGIONAL BRIDGE",
+      tag: "LANGUAGE BRIDGE",
       tagClass: "bg-[#E6F3F0] text-[#258E7C]",
       duration: "10 min",
-      symbol: "⌘",
+      symbol: "EN",
       symbolClass: "bg-[#E5F3F0] text-[#299784]",
-      title: "Sarvam AI Phrase Coach",
-      desc: "Turn thoughts in 11 Indian languages into Simple & Polite English.",
+      title: "Phrase Coaching",
+      desc: "Turn thoughts in Hindi or Kannada into clear Simple & Polite English.",
       diff: "Beginner",
       diffClass: "bg-[#E7F4EF] text-[#2B967E]",
-      topic: "36 States Mapped",
+      topic: "3 Languages Supported",
       href: "/practice",
     },
     {
       tag: "VOCABULARY",
       tagClass: "bg-[#EAF2F8] text-[#3B7BA8]",
       duration: "15 min",
-      symbol: "◈",
+      symbol: "VB",
       symbolClass: "bg-[#EAF2F8] text-[#367EAF]",
       title: "150 Everyday Cards",
       desc: "Build real workplace and travel vocabulary with audio pronunciation.",
       diff: "Easy",
       diffClass: "bg-[#E7F4EF] text-[#2B967E]",
-      topic: "20 Micro-Lessons",
+      topic: "12 Lessons",
       href: "/practice",
     },
     {
@@ -144,12 +144,12 @@ const PICKED_BY_PACK = {
 };
 
 export default function DashboardPage() {
-  const { activePack, user, isAuthenticated, safetyProfile } = useApp();
+  const { hydrated, activePack, user, isAuthenticated, safetyProfile, t } = useApp();
   const [readiness, setReadiness] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!hydrated || !isAuthenticated) return;
     let cancelled = false;
     async function load() {
       setLoading(true);
@@ -271,7 +271,7 @@ export default function DashboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [activePack.pack_id, isAuthenticated]);
+  }, [hydrated, activePack.pack_id, isAuthenticated]);
 
   const pickedCards =
     PICKED_BY_PACK[activePack.pack_id] || PICKED_BY_PACK.placement_engineering;
@@ -282,57 +282,57 @@ export default function DashboardPage() {
       {loading || !readiness ? (
         <LoadingSkeleton rows={5} />
       ) : (
-        <div className="space-y-7">
+        <div className="flex-1 flex flex-col justify-between gap-6">
           {/* Page Greeting Header */}
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[var(--line)]">
             <div>
-              <div className="text-[10px] font-bold tracking-[1.2px] uppercase text-[#94A0AF]">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
                 {activePack.display_name} · {safetyProfile?.label}
               </div>
-              <h1 className="text-2xl sm:text-[26px] font-semibold tracking-tight text-[var(--ink)] mt-1.5">
-                Good afternoon, {displayName} <span className="text-[var(--signal)] text-lg">✳</span>
+              <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-[var(--ink)] mt-1">
+                {t("dash.greeting", "Good afternoon")}, {displayName}
               </h1>
-              <p className="text-xs text-[var(--ink-soft)] mt-1">
-                Small, consistent steps make measurable progress synced directly with PostgreSQL.
+              <p className="text-xs sm:text-sm text-[var(--ink-soft)] mt-1">
+                {t("dash.subtitle", "Small, consistent steps build steady progress across your learning plan.")}
               </p>
             </div>
             <Link
               href="/learning-plan"
               className="btn-wipe inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--ink)] border border-[var(--ink)]"
             >
-              <span className="inline-flex items-center gap-1.5"><Plus className="w-3.5 h-3.5" /> Plan a session</span>
+              <span className="inline-flex items-center gap-1.5"><Plus className="w-3.5 h-3.5" /> {t("dash.plan_session", "Plan a session")}</span>
             </Link>
           </div>
 
-          {/* Swiss Ink Hero Card (#13263D + Accent Colors) */}
+          {/* Learning Journey Banner */}
           <div className="v-hero-card">
             <div className="relative z-10 flex flex-col justify-between">
               <div>
-                <div className="text-[11px] font-medium text-[#A4B8C5]">
-                  (Your learning journey)
+                <div className="text-[11px] font-medium uppercase tracking-wider text-[#A4B8C5]">
+                  {t("dash.journey", "Learning Journey")}
                 </div>
-                <h2 className="font-display text-3xl sm:text-[34px] font-semibold leading-[1.08] tracking-tight mt-3 mb-2.5 text-white">
-                  You&apos;re closer than
+                <h2 className="font-display text-2xl sm:text-[32px] font-semibold leading-[1.1] tracking-tight mt-2.5 mb-2 text-white">
+                  {t("dash.hero_title_1", "You're closer than")}
                   <br />
-                  you think.
+                  {t("dash.hero_title_2", "you think.")}
                 </h2>
                 <p className="text-xs text-[#B9C7D2] leading-relaxed max-w-[280px] mb-4">
-                  One focused session updates your real skill graph cleanly.
+                  {t("dash.hero_desc", "One focused session updates your mastery progress cleanly.")}
                 </p>
               </div>
               <div>
                 <Link
                   href="/learning-plan"
-                  className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-white text-[var(--ink)] text-xs font-semibold hover:bg-[var(--accent-soft)] transition"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-[var(--ink)] text-xs font-semibold hover:bg-[var(--accent-soft)] transition"
                 >
-                  Continue learning <ArrowUpRight className="w-3.5 h-3.5" />
+                  {t("dash.continue_learning", "Continue learning")} <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
 
-            {/* Sharp Tabular Readiness Matrix Readout */}
+            {/* Tabular Readiness Readout */}
             <div className="flex flex-col justify-between border-l border-white/15 pl-6 max-lg:border-l-0 max-lg:pl-0 max-lg:pt-6">
-              <div className="text-[11px] text-[#A4B8C5]">({activePack.labels.score_name})</div>
+              <div className="text-[11px] uppercase tracking-wider text-[#A4B8C5]">{activePack.labels.score_name}</div>
               <div className="my-3">
                 <div className="text-5xl font-semibold tnum text-white leading-none">
                   {readiness.score}
@@ -341,7 +341,7 @@ export default function DashboardPage() {
                   )}
                 </div>
                 <div className="text-xs text-[#82B7B2] mt-2 tnum">
-                  {readiness.attempts} recorded attempts · Live DB sync
+                  {readiness.attempts} recorded attempts
                 </div>
               </div>
               <div className="h-1.5 bg-white/15 w-full">
@@ -355,10 +355,12 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Right Column Daily Plan + Next Up */}
+            {/* Today's Plan & Next Up */}
             <div className="lg:border-l lg:border-white/15 lg:pl-6 max-lg:pt-6 flex flex-col justify-between relative z-10">
               <div>
-                <div className="text-[11px] text-[#A4B8C5]">(Today&apos;s plan)</div>
+                <div className="text-[11px] uppercase tracking-wider text-[#A4B8C5]">
+                  {t("dash.todays_plan", "Today's Plan")}
+                </div>
                 <div className="text-2xl font-semibold tnum text-white mt-1.5 mb-2">
                   {readiness.planDone}{" "}
                   <small className="text-xs font-normal text-[#A4B8C5]">
@@ -375,8 +377,8 @@ export default function DashboardPage() {
                 </div>
                 <div className="text-[11px] text-[#B9C7D2] tnum">
                   {readiness.planTotal
-                    ? `${Math.round((readiness.planDone / readiness.planTotal) * 100)}% of today's plan · ${readiness.planMinutes}m estimated`
-                    : "No tasks queued yet — generate a plan"}
+                    ? `${Math.round((readiness.planDone / readiness.planTotal) * 100)}% complete · ${readiness.planMinutes}m estimated`
+                    : "No tasks queued yet"}
                 </div>
               </div>
 
@@ -387,7 +389,7 @@ export default function DashboardPage() {
                   <Code2 className="w-4 h-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[10px] text-[#A4B8C5]">(Next up)</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#A4B8C5]">{t("dash.next_up", "Next Up")}</div>
                   <div className="text-xs font-semibold text-white truncate">{readiness.nextTitle}</div>
                   <div className="text-[11px] text-[#B9C7D2] truncate">{readiness.nextMeta}</div>
                 </div>
@@ -402,26 +404,26 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Section Row: Your Overview */}
+          {/* Section Row: Overview KPIs */}
           <div>
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--ink)]">
-              <div>
-                <h2 className="text-base font-semibold text-[var(--ink)]">(Your overview)</h2>
-                <p className="text-xs text-[var(--ink-soft)]">Live telemetry computed from saved backend submissions.</p>
+            <div className="flex items-center justify-between pb-2.5 mb-3.5 border-b border-[var(--ink)]">
+              <div className="flex items-baseline gap-3">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--ink)]">{t("dash.overview", "Overview")}</h2>
+                <span className="text-xs text-[var(--ink-soft)] hidden sm:inline">{t("dash.overview_sub", "Measured from your submitted work")}</span>
               </div>
               <Link href="/assessment" className="u-anim text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1">
-                View full report <ArrowUpRight className="w-3.5 h-3.5" />
+                {t("dash.view_report", "View full report")} <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {/* Stat 1 */}
-              <article className="surface-strong p-4 flex flex-col justify-between min-h-[132px]">
-                <div className="flex items-center justify-between text-xs text-[var(--ink-soft)]">
-                  <span>({activePack.labels.score_name})</span>
+              <article className="surface-strong p-4 flex flex-col justify-between min-h-[120px]">
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-soft)]">
+                  <span>{activePack.labels.score_name}</span>
                   <Compass className="w-4 h-4 text-[var(--accent)]" />
                 </div>
-                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight">
+                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight my-1.5">
                   {readiness.score}
                   {typeof readiness.score === "number" && (
                     <span className="text-xs font-normal text-[var(--ink-soft)] ml-0.5">/100</span>
@@ -433,40 +435,40 @@ export default function DashboardPage() {
               </article>
 
               {/* Stat 2 */}
-              <article className="surface-strong p-4 flex flex-col justify-between min-h-[132px]">
-                <div className="flex items-center justify-between text-xs text-[var(--ink-soft)]">
-                  <span>(Planned today)</span>
+              <article className="surface-strong p-4 flex flex-col justify-between min-h-[120px]">
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-soft)]">
+                  <span>{t("dash.planned_today", "Planned Today")}</span>
                   <Clock3 className="w-4 h-4 text-[var(--signal)]" />
                 </div>
-                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight">
+                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight my-1.5">
                   {readiness.planMinutes} <span className="text-xs font-normal text-[var(--ink-soft)]">min</span>
                 </div>
                 <div className="text-[11px] text-[var(--ink-soft)] tnum">
-                  {readiness.planDone} of {readiness.planTotal} planned modules complete
+                  {readiness.planDone} of {readiness.planTotal} modules completed
                 </div>
               </article>
 
               {/* Stat 3 */}
-              <article className="surface-strong p-4 flex flex-col justify-between min-h-[132px]">
-                <div className="flex items-center justify-between text-xs text-[var(--ink-soft)]">
-                  <span>(Recorded attempts)</span>
+              <article className="surface-strong p-4 flex flex-col justify-between min-h-[120px]">
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-soft)]">
+                  <span>{t("dash.recorded_attempts", "Recorded Attempts")}</span>
                   <Code2 className="w-4 h-4 text-[#4A6FA0]" />
                 </div>
-                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight">
+                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight my-1.5">
                   {readiness.attempts}
                 </div>
                 <div className="text-[11px] text-[var(--ink-soft)] tnum">
-                  Across {readiness.focus.length} skill areas tracked in DB
+                  Across {readiness.focus.length} active skill areas
                 </div>
               </article>
 
               {/* Stat 4 */}
-              <article className="surface-strong p-4 flex flex-col justify-between min-h-[132px]">
-                <div className="flex items-center justify-between text-xs text-[var(--ink-soft)]">
-                  <span>(Active days · 7d)</span>
+              <article className="surface-strong p-4 flex flex-col justify-between min-h-[120px]">
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-soft)]">
+                  <span>{t("dash.active_days", "Active Days (7d)")}</span>
                   <Flame className="w-4 h-4 text-[var(--signal)]" />
                 </div>
-                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight">
+                <div className="text-3xl font-semibold tnum text-[var(--ink)] tracking-tight my-1.5">
                   {readiness.streak} <span className="text-xs font-normal text-[var(--ink-soft)]">days</span>
                 </div>
                 <div className="grid grid-cols-7 gap-1 pt-1" aria-label={`${readiness.streak} active days out of 7`}>
@@ -487,26 +489,28 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* 2-Column Grid: Subject Mastery Chart + Focus Areas */}
-          <div className="grid lg:grid-cols-[1.35fr_1fr] gap-4">
+          {/* 2-Column Grid: Subject Mastery + Focus Areas */}
+          <div className="grid lg:grid-cols-[1.35fr_1fr] gap-4 flex-1 items-stretch">
             <section className="surface-strong p-5 flex flex-col justify-between">
               <div className="flex items-start justify-between pb-3 mb-4 border-b border-[var(--line)]">
                 <div>
-                  <h3 className="text-sm font-semibold text-[var(--ink)]">(Subject mastery)</h3>
-                  <p className="text-xs text-[var(--ink-soft)]">Computed from your real backend submissions</p>
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">{t("dash.subject_mastery", "Subject Mastery")}</h3>
+                  <p className="text-xs text-[var(--ink-soft)]">{t("dash.subject_mastery_sub", "Performance across attempted modules")}</p>
                 </div>
-                <span className="text-[11px] font-medium px-2 py-0.5 border border-[var(--ink)] text-[var(--ink)]">
-                  Live DB
+                <span className="text-[11px] font-medium px-2 py-0.5 border border-[var(--line)] bg-[var(--paper)] text-[var(--ink-soft)]">
+                  {t("dash.saved_progress", "Saved Progress")}
                 </span>
               </div>
 
               {readiness.focus.length === 0 ? (
-                <EmptyState
-                  title="No mastery data recorded yet"
-                  description="Complete an Aptitude quiz, Coding problem, or Practice module to build your mastery profile."
-                />
+                <div className="flex-1 flex items-center justify-center">
+                  <EmptyState
+                    title="No mastery data recorded yet"
+                    description="Complete an Aptitude quiz, Coding problem, or Practice module to build your mastery profile."
+                  />
+                </div>
               ) : (
-                <div className="h-[160px] flex gap-2 pt-2">
+                <div className="h-[170px] flex gap-2 pt-2 mt-auto">
                   <div className="w-8 flex flex-col justify-between text-[10px] tnum text-[var(--ink-soft)] pb-6">
                     <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
                   </div>
@@ -534,18 +538,18 @@ export default function DashboardPage() {
             </section>
 
             <section className="surface-strong p-5 flex flex-col justify-between">
-              <div>
+              <div className="flex-1">
                 <div className="flex items-start justify-between pb-3 mb-3 border-b border-[var(--line)]">
                   <div>
-                    <h3 className="text-sm font-semibold text-[var(--ink)]">(Focus areas)</h3>
-                    <p className="text-xs text-[var(--ink-soft)]">Skills ranked from recorded attempts</p>
+                    <h3 className="text-sm font-semibold text-[var(--ink)]">{t("dash.focus_areas", "Focus Areas")}</h3>
+                    <p className="text-xs text-[var(--ink-soft)]">{t("dash.focus_areas_sub", "Skills ranked from recorded attempts")}</p>
                   </div>
                   <MoreHorizontal className="w-4 h-4 text-[var(--ink-soft)]" />
                 </div>
 
                 {readiness.focus.length === 0 ? (
-                  <p className="text-xs text-[var(--ink-soft)] py-6">
-                    No attempts yet. Launch any module below to generate live skill focus insights.
+                  <p className="text-xs text-[var(--ink-soft)] py-8">
+                    No attempts yet. Launch any recommended module below to build your focus summary.
                   </p>
                 ) : (
                   <div className="space-y-4 mt-4">
@@ -581,20 +585,23 @@ export default function DashboardPage() {
               </div>
 
               <Link href="/learning-plan" className="u-anim text-xs font-semibold text-[var(--accent)] mt-5 inline-flex items-center gap-1 self-start">
-                Explore your learning plan →
+                {t("dash.explore_plan", "Explore your learning plan")} →
               </Link>
             </section>
           </div>
 
-          {/* 3-Column Recommendation Cards ("Picked for you") */}
+          {/* 3-Column Recommendation Cards */}
           <div>
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--ink)]">
-              <div>
-                <h2 className="text-base font-semibold text-[var(--ink)]">(Picked for you)</h2>
-                <p className="text-xs text-[var(--ink-soft)]">Curated curriculum modules ready to launch.</p>
+            <div className="flex items-center justify-between pb-2.5 mb-3.5 border-b border-[var(--ink)]">
+              <div className="flex items-baseline gap-3">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--ink)]">{t("dash.recommended_next", "Recommended Next")}</h2>
+                <span className="text-xs text-[var(--ink-soft)] hidden sm:inline">{t("dash.recommended_sub", "Structured modules ready to launch")}</span>
               </div>
-              <Link href="/practice" className="u-anim text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1">
-                See all practice <ArrowUpRight className="w-3.5 h-3.5" />
+              <Link
+                href={activePack.pack_id === "placement_engineering" ? "/aptitude" : "/practice"}
+                className="u-anim text-xs font-semibold text-[var(--accent)] inline-flex items-center gap-1"
+              >
+                {t("dash.see_all_practice", "See all practice")} <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 

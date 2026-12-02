@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { UploadCloud, FileText, Download, Trash2 } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
+import PackBoundaryCard from "@/components/access/PackBoundaryCard";
 import { useApp } from "@/components/layout/AppProvider";
+import { isRouteSupportedForPack } from "@/config/packs";
 import { apiRequest, resolveBackendUrl } from "@/lib/apiRequest";
 import { PageHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -12,7 +14,8 @@ import { Textarea } from "@/components/ui/Input";
 import { EmptyState, ConfirmationDialog } from "@/components/ui/Feedback";
 
 export default function ResumePage() {
-  const { notify } = useApp();
+  const { activePack, notify } = useApp();
+  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/resume");
   const [file, setFile] = useState(null);
   const [jd, setJd] = useState("");
   const [result, setResult] = useState(null);
@@ -51,6 +54,18 @@ export default function ResumePage() {
     setResult(null);
     setFile(null);
     notify("Resume document deleted.", "info");
+  }
+
+  if (!routeSupported) {
+    return (
+      <AppShell>
+        <PackBoundaryCard
+          routePath="/resume"
+          moduleTitle="Resume Intelligence & JD Match"
+          description="ATS keyword extraction and technical resume review belong strictly to Placement Engineering."
+        />
+      </AppShell>
+    );
   }
 
   return (

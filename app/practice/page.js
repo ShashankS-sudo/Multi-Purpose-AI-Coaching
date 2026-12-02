@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, Languages, CheckCircle2, Mic, Square, ArrowLeft, ArrowRight, Sparkles, Send } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
+import PackBoundaryCard from "@/components/access/PackBoundaryCard";
 import { useApp } from "@/components/layout/AppProvider";
 import { apiRequest, resolveBackendUrl } from "@/lib/apiRequest";
 import {
   INDIAN_STATES,
   SARVAM_LANGUAGES,
   getStateDefaultLanguage,
+  isRouteSupportedForPack,
 } from "@/config/packs";
 import { PageHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -41,6 +43,8 @@ export default function PracticePage() {
   const [spoken, setSpoken] = useState("");
   const [evalRes, setEvalRes] = useState(null);
 
+  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/practice");
+
   // Tutor Engine AI Speaking Studio state
   const [studioLessons, setStudioLessons] = useState([]);
   const [studioProviders, setStudioProviders] = useState([]);
@@ -57,6 +61,13 @@ export default function PracticePage() {
   const audioChunksRef = useRef([]);
 
   useEffect(() => {
+    if (!routeSupported) {
+      setLessons([]);
+      setVocab([]);
+      setLoading(false);
+      return;
+    }
+    let active = true;
     setLoading(true);
     const endpoint =
       activePack.pack_id === "school_revision"
@@ -64,6 +75,7 @@ export default function PracticePage() {
         : "/api/english/overview";
     apiRequest(endpoint)
       .then((res) => {
+        if (!active) return;
         const rawLessons = res?.lessons || [];
         const normalized = rawLessons.map((l, idx) => {
           let title = l.title || l.content?.title || "";
@@ -90,8 +102,16 @@ export default function PracticePage() {
         setLessonIdx(0);
         setTranslated("");
       })
-      .finally(() => setLoading(false));
-  }, [activePack.pack_id]);
+      .catch(() => {
+        if (!active) return;
+        setLessons([]);
+        setVocab([]);
+      })
+      .finally(() => active && setLoading(false));
+    return () => {
+      active = false;
+    };
+  }, [activePack.pack_id, routeSupported]);
 
   useEffect(() => {
     if (tab !== "speaking_studio" || studioOnline !== null) return;
@@ -337,13 +357,25 @@ export default function PracticePage() {
     setEvalRes(res);
   }
 
+  if (!routeSupported) {
+    return (
+      <AppShell>
+        <PackBoundaryCard
+          routePath="/practice"
+          moduleTitle="Guided Practice & Regional Bridge"
+          description="Workplace English lessons and CBSE Maths micro-lessons belong to Adult English and School Revision. For Placement Engineering practice, use Aptitude, Coding, Interview, or Resume Review."
+        />
+      </AppShell>
+    );
+  }
+
   return (
     <AppShell>
       <div className="space-y-6">
         <PageHeader
           badge={<Badge tone="accent">{activePack.display_name}</Badge>}
           title="Guided Practice & Regional Bridge"
-          subtitle="Learn via structured micro-lessons and Sarvam AI translation across 11 Indian languages."
+          subtitle="Learn via structured micro-lessons and bilingual coaching in English, Hindi, and Kannada."
           actions={
             <Tabs
               activeId={tab}

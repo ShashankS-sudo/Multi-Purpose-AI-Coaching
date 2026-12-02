@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ShieldCheck, Trash2, Save } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
 import { useApp } from "@/components/layout/AppProvider";
@@ -38,6 +38,11 @@ export default function ProfilePage() {
   } = useApp();
 
   const [name, setName] = useState(user?.name || "");
+  useEffect(() => {
+    if (user?.name) {
+      setName((prev) => prev || user.name);
+    }
+  }, [user?.name]);
   const [guardianName, setGuardianName] = useState("");
   const [consentSaved, setConsentSaved] = useState(false);
   const [emailAlerts, setEmailAlerts] = useState(true);
@@ -50,9 +55,16 @@ export default function ProfilePage() {
     try {
       await apiRequest("/api/auth/preferences", {
         method: "POST",
-        body: { state: userState, language: regionalLanguage, learning_mode: learningMode },
-      }).catch(() => {});
+        body: {
+          state: userState,
+          language: regionalLanguage,
+          learning_mode: learningMode,
+          active_pack: activePack.pack_id,
+        },
+      });
       notify("Profile and language preferences saved.", "success");
+    } catch (err) {
+      notify(err?.message || "Unable to save preferences.", "error");
     } finally {
       setSaving(false);
     }
@@ -201,17 +213,20 @@ export default function ProfilePage() {
           </div>
 
           <div className="surface p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[var(--ink)]">Session &amp; Role Management</h2>
-            <Select
-              id="role-preview"
-              label="Workspace Role View (RBAC)"
-              value={userRole}
-              onChange={(e) => switchRole(e.target.value)}
-            >
-              <option value="student">Student</option>
-              <option value="teacher">Teacher / Coach</option>
-              <option value="admin">Institutional Admin</option>
-            </Select>
+            <h2 className="text-sm font-semibold text-[var(--ink)]">Session &amp; Access Level</h2>
+            <div className="p-3 border border-[var(--line)] bg-[var(--paper)] flex items-center justify-between text-xs">
+              <span className="text-[var(--ink-soft)]">Verified Account Role</span>
+              <Badge tone={userRole === "admin" || userRole === "teacher" ? "brand" : "neutral"}>
+                {userRole === "admin"
+                  ? "Administrator"
+                  : userRole === "teacher"
+                  ? "Teacher / Coach"
+                  : "Student"}
+              </Badge>
+            </div>
+            <p className="text-[11px] text-[var(--ink-soft)]">
+              Account roles are assigned and verified server-side.
+            </p>
             <Button size="sm" variant="destructive" onClick={() => setConfirmClear(true)}>
               <Trash2 className="w-3.5 h-3.5" /> Clear Session &amp; Sign Out
             </Button>

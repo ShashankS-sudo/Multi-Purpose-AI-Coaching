@@ -5,10 +5,10 @@ import { Lock, ArrowRight, UserPlus, Sparkles, Code2, Target, Compass } from "lu
 import { VidhwanLogo } from "@/components/brand/VidhwanLogo";
 
 const UNLOCKED_MODULES = [
-  { icon: Target, label: "Live readiness & topic mastery synced with PostgreSQL" },
+  { icon: Target, label: "Live readiness & topic mastery saved to your profile" },
   { icon: Compass, label: "Adaptive learning plan, Aptitude drills & School revision" },
   { icon: Code2, label: "Coding sandbox, Interview practice & Resume review" },
-  { icon: Sparkles, label: "Multilingual Vidwan AI Coach across 11 languages" },
+  { icon: Sparkles, label: "Multilingual Vidwan AI Coach in English, Hindi & Kannada" },
 ];
 
 export default function LoginGate({ featureName = "this workspace" }) {

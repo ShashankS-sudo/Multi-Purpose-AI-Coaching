@@ -57,14 +57,6 @@ export const SARVAM_LANGUAGES = [
   { code: "en-IN", label: "English", nativeLabel: "English" },
   { code: "hi-IN", label: "Hindi", nativeLabel: "हिन्दी" },
   { code: "kn-IN", label: "Kannada", nativeLabel: "ಕನ್ನಡ" },
-  { code: "ta-IN", label: "Tamil", nativeLabel: "தமிழ்" },
-  { code: "te-IN", label: "Telugu", nativeLabel: "తెలుగు" },
-  { code: "ml-IN", label: "Malayalam", nativeLabel: "മലയാളം" },
-  { code: "mr-IN", label: "Marathi", nativeLabel: "मराठी" },
-  { code: "bn-IN", label: "Bengali", nativeLabel: "বাংলা" },
-  { code: "gu-IN", label: "Gujarati", nativeLabel: "ગુજરાતી" },
-  { code: "pa-IN", label: "Punjabi", nativeLabel: "ਪੰਜਾਬੀ" },
-  { code: "od-IN", label: "Odia", nativeLabel: "ଓଡ଼ିଆ" },
 ];
 
 export const INDIAN_STATES = [
@@ -79,42 +71,10 @@ export const INDIAN_STATES = [
 ];
 
 export const STATE_DEFAULT_LANG = {
-  "Andhra Pradesh": "te-IN",
-  "Arunachal Pradesh": "hi-IN",
-  "Assam": "bn-IN",
-  "Bihar": "hi-IN",
-  "Chhattisgarh": "hi-IN",
-  "Goa": "mr-IN",
-  "Gujarat": "gu-IN",
-  "Haryana": "hi-IN",
-  "Himachal Pradesh": "hi-IN",
-  "Jharkhand": "hi-IN",
-  "Karnataka": "kn-IN",
-  "Kerala": "ml-IN",
-  "Madhya Pradesh": "hi-IN",
-  "Maharashtra": "mr-IN",
-  "Manipur": "hi-IN",
-  "Meghalaya": "en-IN",
-  "Mizoram": "en-IN",
-  "Nagaland": "en-IN",
-  "Odisha": "od-IN",
-  "Punjab": "pa-IN",
-  "Rajasthan": "hi-IN",
-  "Sikkim": "hi-IN",
-  "Tamil Nadu": "ta-IN",
-  "Telangana": "te-IN",
-  "Tripura": "bn-IN",
-  "Uttar Pradesh": "hi-IN",
-  "Uttarakhand": "hi-IN",
-  "West Bengal": "bn-IN",
-  "Andaman and Nicobar Islands": "hi-IN",
-  "Chandigarh": "pa-IN",
-  "Dadra and Nagar Haveli and Daman and Diu": "gu-IN",
-  "Delhi": "hi-IN",
-  "Jammu and Kashmir": "hi-IN",
-  "Ladakh": "hi-IN",
-  "Lakshadweep": "ml-IN",
-  "Puducherry": "ta-IN",
+  Karnataka: "kn-IN",
+  Meghalaya: "en-IN",
+  Mizoram: "en-IN",
+  Nagaland: "en-IN",
 };
 
 export function getStateDefaultLanguage(state) {
@@ -135,6 +95,18 @@ export const PACKS = {
     accent_soft: "#E5EFF8",
     badge_text: "Placement",
     languages: ["en-IN", "hi-IN", "kn-IN"],
+    supported_routes: [
+      "/dashboard",
+      "/learning-plan",
+      "/aptitude",
+      "/coding",
+      "/interview",
+      "/resume",
+      "/assessment",
+      "/coach",
+      "/profile",
+      "/admin",
+    ],
     goal_types: [
       { id: "placement_ready", label: "Get placement-ready" },
       { id: "interview_prep", label: "Crack technical interviews" },
@@ -188,6 +160,16 @@ export const PACKS = {
     accent_soft: "#E1F3F0",
     badge_text: "School",
     languages: ["en-IN", "hi-IN", "kn-IN"],
+    supported_routes: [
+      "/dashboard",
+      "/learning-plan",
+      "/practice",
+      "/aptitude",
+      "/assessment",
+      "/coach",
+      "/profile",
+      "/admin",
+    ],
     goal_types: [
       { id: "exam_prep", label: "Board exam readiness (Class 10)" },
       { id: "daily_revision", label: "Consistent daily Maths revision" },
@@ -226,14 +208,23 @@ export const PACKS = {
     version: "2.0.0",
     status: "active",
     display_name: "Adult English",
-    short_description: "Practical workplace and everyday English powered by Sarvam AI across 11 Indian languages, with gentle non-punitive feedback.",
+    short_description: "Practical workplace and everyday English with bilingual coaching across English, Hindi, and Kannada, with gentle feedback.",
     audience: "adult_learners",
     audience_label: "Adult Learner",
     safety_profile: "adult_gentle",
     accent_color: "#4A6FA0",
     accent_soft: "#EAEFF5",
     badge_text: "English",
-    languages: ["en-IN", "hi-IN", "kn-IN", "ta-IN", "te-IN", "ml-IN", "mr-IN", "bn-IN", "gu-IN", "pa-IN", "od-IN"],
+    languages: ["en-IN", "hi-IN", "kn-IN"],
+    supported_routes: [
+      "/dashboard",
+      "/learning-plan",
+      "/practice",
+      "/assessment",
+      "/coach",
+      "/profile",
+      "/admin",
+    ],
     goal_types: [
       { id: "workplace_english", label: "Speak clearly at work" },
       { id: "everyday_english", label: "Everyday & travel English" },
@@ -280,6 +271,7 @@ export const PACKS = {
     accent_soft: "#E6F2F0",
     badge_text: "Guardrail",
     languages: ["en-IN"],
+    supported_routes: [],
     goal_types: [],
     taxonomy: {},
     activities: [],
@@ -304,6 +296,12 @@ export const RUNNABLE_PACKS = Object.values(PACKS).filter(
 
 export function getPack(packId) {
   return PACKS[packId] || PACKS.placement_engineering;
+}
+
+export function isRouteSupportedForPack(packId, pathname) {
+  const pack = getPack(packId);
+  const routes = pack.supported_routes || [];
+  return routes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 
 export function getSafety(packId) {
