@@ -84,7 +84,7 @@ def looks_suspicious(text: str) -> bool:
 def pseudonymise_learner(user_id: str | None) -> str | None:
     if not user_id:
         return None
-    secret = (os.getenv("AUTH_SHA_SECRET") or "vidwan-anon-salt").encode("utf-8")
+    secret = (os.getenv("AUTH_SHA_SECRET") or "vidhwan-anon-salt").encode("utf-8")
     return hmac.new(secret, user_id.strip().encode("utf-8"), hashlib.sha256).hexdigest()[:32]
 
 

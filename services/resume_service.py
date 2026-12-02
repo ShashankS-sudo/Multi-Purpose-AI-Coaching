@@ -55,7 +55,7 @@ ACTION_VERBS = {
 
 
 def _sign_secret() -> bytes:
-    return (os.getenv("AUTH_SHA_SECRET") or "vidwan-resume-dev-secret").encode("utf-8")
+    return (os.getenv("AUTH_SHA_SECRET") or "vidhwan-resume-dev-secret").encode("utf-8")
 
 
 def generate_signed_download_token(document_id: str, user_id: str, ttl_seconds: int = 300) -> tuple[str, int]:
