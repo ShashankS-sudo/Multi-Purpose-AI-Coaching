@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import os
 import re
+import threading
+import time
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -15,6 +17,8 @@ from config.loader import get_settings, resolve_secret
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 _AUDIO_ID_RE = re.compile(r"^[A-Za-z0-9_.\-]+$")
 _LOCAL_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+_LOOPBACK_CIRCUIT_LOCK = threading.Lock()
+_LOOPBACK_OFFLINE_UNTIL: dict[str, float] = {}
 
 
 class TutorEngineError(Exception):
@@ -122,6 +126,10 @@ def _request(
 
     url = f"{base_url}{path}"
     is_loopback = _is_loopback_url(base_url)
+    if is_loopback:
+        with _LOOPBACK_CIRCUIT_LOCK:
+            if time.monotonic() < _LOOPBACK_OFFLINE_UNTIL.get(base_url, 0.0):
+                raise TutorEngineError(503, f"Tutor Engine at {base_url} recently unreachable (fast fallback).")
     headers: dict[str, str] = {}
     if include_auth and api_key:
         headers["X-Internal-API-Key"] = api_key
@@ -132,7 +140,7 @@ def _request(
     req_kwargs: dict[str, Any] = {
         "headers": headers,
         "params": params,
-        "timeout": (4.0 if is_loopback else 10.0, float(timeout_s if timeout_s is not None else default_timeout)),
+        "timeout": (0.35 if is_loopback else 10.0, float(timeout_s if timeout_s is not None else default_timeout)),
     }
     if is_loopback:
         req_kwargs["proxies"] = {"http": None, "https": None}
@@ -145,9 +153,20 @@ def _request(
 
     try:
         resp = requests.request(method, url, **req_kwargs)
+        if is_loopback:
+            with _LOOPBACK_CIRCUIT_LOCK:
+                _LOOPBACK_OFFLINE_UNTIL.pop(base_url, None)
+    except requests.ConnectTimeout as exc:
+        if is_loopback:
+            with _LOOPBACK_CIRCUIT_LOCK:
+                _LOOPBACK_OFFLINE_UNTIL[base_url] = time.monotonic() + 30.0
+        raise TutorEngineError(503, f"Cannot reach Tutor Engine at {base_url}: ConnectTimeout") from exc
     except requests.Timeout as exc:
         raise TutorEngineError(504, "Tutor Engine request timed out.") from exc
     except requests.RequestException as exc:
+        if is_loopback:
+            with _LOOPBACK_CIRCUIT_LOCK:
+                _LOOPBACK_OFFLINE_UNTIL[base_url] = time.monotonic() + 30.0
         raise TutorEngineError(503, f"Cannot reach Tutor Engine at {base_url}: {exc.__class__.__name__}") from exc
 
     if resp.status_code >= 400:

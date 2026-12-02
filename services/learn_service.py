@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from services.ai_gateway import DEFAULT_TENANT_ID, run_ai_text
+from services.cache_service import cache_get_json, cache_set_json
 from services.db import get_db_connection
 
 LANG_NAMES = {
@@ -15,6 +16,10 @@ LANG_NAMES = {
 
 def list_placement_lessons(node_id: str | None = None) -> dict[str, Any]:
     """Return Pack 1 lesson cards with taxonomy translations, runnable snippets, and server-gated check questions."""
+    cache_key = f"curriculum:placement_lessons:{node_id or 'all'}"
+    cached = cache_get_json(cache_key)
+    if isinstance(cached, dict):
+        return cached
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
@@ -79,7 +84,9 @@ def list_placement_lessons(node_id: str | None = None) -> dict[str, Any]:
             }
         )
 
-    return {"nodes": nodes, "lessons": lessons_out}
+    result = {"nodes": nodes, "lessons": lessons_out}
+    cache_set_json(cache_key, result, ttl_s=600)
+    return result
 
 
 def check_lesson_question(

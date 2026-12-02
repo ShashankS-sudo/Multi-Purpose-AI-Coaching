@@ -23,6 +23,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from config.loader import get_settings
 from services.ai_gateway import DEFAULT_TENANT_ID, RateLimitExceededError, check_llm_health
+from services.cache_service import cache_get_json, cache_set_json, check_redis_health
 from services.assessment_service import (
     compute_readiness_snapshot,
     explain_mcq_question,
@@ -34,12 +35,20 @@ from services.assessment_service import (
     update_plan_item_status,
 )
 from services.auth_service import (
+    invalidate_user_auth_cache,
     login_user,
+    normalize_pack_id,
     register_user,
     resend_otp,
     update_user_preferences,
     verify_otp,
     verify_user_sha_access,
+)
+from services.tutor_service import (
+    get_coach_context,
+    get_coach_session_history,
+    start_coach_session,
+    submit_coach_message,
 )
 from services.coaching_service import (
     request_coding_hint,
@@ -105,9 +114,12 @@ from services.tutor_chat_service import (
     clear_tutor_chat_session,
     delete_tutor_chat_session,
     send_coding_tutor_message,
+    send_general_coach_message,
     send_interview_tutor_message,
     start_coding_tutor_session,
+    start_general_coach_session,
     start_interview_tutor_session,
+    switch_general_coach_pack,
     switch_interview_tutor_question,
 )
 from services.tutor_engine_client import (
@@ -275,12 +287,33 @@ class RegisterRequest(BaseModel):
     age_band: str = "adult"
     state: Optional[str] = None
     learning_mode: str = "direct_english"
+    active_pack: str = "placement_engineering"
 
 
 class PreferencesUpdateRequest(BaseModel):
     state: Optional[str] = None
     language: str = "en-IN"
     learning_mode: str = "direct_english"
+    active_pack: Optional[str] = None
+
+
+class CoachStartRequest(BaseModel):
+    pack_id: Optional[str] = None
+    module: str = "coach"
+    topic: Optional[str] = None
+
+
+class CoachMessageRequest(BaseModel):
+    message: str
+    pack_id: Optional[str] = None
+    module: str = "coach"
+    topic: Optional[str] = None
+    question_id: Optional[str] = None
+    question_text: Optional[str] = None
+
+
+class AdminRoleUpdateRequest(BaseModel):
+    role: str
 
 
 class SchoolConsentRequest(BaseModel):
@@ -432,6 +465,22 @@ class TutorInterviewChatRequest(BaseModel):
     ai_provider: Optional[str] = None
 
 
+class TutorCoachSessionCreateRequest(BaseModel):
+    pack_id: Optional[str] = None
+    ai_provider: Optional[str] = None
+
+
+class TutorCoachPackSwitchRequest(BaseModel):
+    pack_id: str
+
+
+class TutorCoachChatRequest(BaseModel):
+    pack_id: Optional[str] = None
+    message: str
+    extra_context: Optional[str] = None
+    ai_provider: Optional[str] = None
+
+
 def _require_auth(x_user_id: Optional[str], x_user_sha_key: Optional[str]) -> dict:
     if not x_user_id or not x_user_sha_key:
         raise HTTPException(status_code=401, detail="Missing X-User-Id or X-User-Sha-Key header")
@@ -450,45 +499,83 @@ def _optional_auth(x_user_id: Optional[str], x_user_sha_key: Optional[str]) -> d
         raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
+def _require_admin(
+    x_user_id: Optional[str],
+    x_user_sha_key: Optional[str],
+    allow_teacher: bool = True,
+) -> dict:
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    allowed = ("admin", "teacher") if allow_teacher else ("admin",)
+    if auth.get("role") not in allowed:
+        raise HTTPException(
+            status_code=403,
+            detail="Administrator authorization required for this resource.",
+        )
+    return auth
+
+
+def _require_pack_access(auth: dict, allowed_packs: tuple[str, ...]) -> None:
+    if auth.get("active_pack") not in allowed_packs:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Current active package '{auth.get('active_pack')}' does not permit access to this module.",
+        )
+
+
+def _require_pack_if_auth(
+    x_user_id: Optional[str],
+    x_user_sha_key: Optional[str],
+    allowed_packs: tuple[str, ...],
+) -> dict | None:
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    if auth:
+        _require_pack_access(auth, allowed_packs)
+    return auth
+
+
 # ---------------------------------------------------------------------------
 # Health & Stats
 # ---------------------------------------------------------------------------
 @app.get("/api/health")
 def health():
     settings = get_settings()
-    with get_db_connection() as conn:
-        cur = conn.cursor()
-        counts = {}
-        for tbl in [
-            "questions",
-            "cs_fundamentals_questions",
-            "school_questions",
-            "coding_problems",
-            "coding_tests",
-            "interview_questions",
-            "english_questions",
-            "lessons",
-            "vocabulary_items",
-            "listening_items",
-            "role_play_scenarios",
-        ]:
+    counts = cache_get_json("health:table_counts")
+    if not isinstance(counts, dict):
+        with get_db_connection() as conn:
+            cur = conn.cursor()
+            counts = {}
+            for tbl in [
+                "questions",
+                "cs_fundamentals_questions",
+                "school_questions",
+                "coding_problems",
+                "coding_tests",
+                "interview_questions",
+                "english_questions",
+                "lessons",
+                "vocabulary_items",
+                "listening_items",
+                "role_play_scenarios",
+            ]:
+                try:
+                    cur.execute(f"SELECT COUNT(*) FROM {tbl};")
+                    counts[tbl] = cur.fetchone()[0]
+                except Exception:
+                    conn.rollback()
+                    counts[tbl] = 0
             try:
-                cur.execute(f"SELECT COUNT(*) FROM {tbl};")
-                counts[tbl] = cur.fetchone()[0]
+                cur.execute("SELECT COUNT(*) FROM lessons WHERE title IS NOT NULL AND node_id NOT LIKE 'eng_%' AND node_id NOT LIKE 'school_%';")
+                counts["placement_lessons"] = cur.fetchone()[0]
             except Exception:
                 conn.rollback()
-                counts[tbl] = 0
-        try:
-            cur.execute("SELECT COUNT(*) FROM lessons WHERE title IS NOT NULL AND node_id NOT LIKE 'eng_%' AND node_id NOT LIKE 'school_%';")
-            counts["placement_lessons"] = cur.fetchone()[0]
-        except Exception:
-            conn.rollback()
-            counts["placement_lessons"] = 0
+                counts["placement_lessons"] = 0
+        cache_set_json("health:table_counts", counts, ttl_s=300)
     return {
         "status": "ok",
         "sandbox_provider": settings.sandbox.provider,
         "compilers": settings.sandbox.compilers,
         "llm": check_llm_health(),
+        "redis": check_redis_health(),
         "sarvam": sarvam_status(),
         "tutor_engine": get_tutor_engine_health(),
         "tts_voices": TTS_VOICES,
@@ -516,7 +603,14 @@ def api_locales_recommend(state: Optional[str] = Query(default=None)):
 def list_aptitude_questions(
     node_id: Optional[str] = Query(default=None),
     limit: int = Query(default=15, ge=1, le=100),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
 ):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
+    cache_key = f"curriculum:aptitude:{node_id or 'all'}:{limit}"
+    cached = cache_get_json(cache_key)
+    if isinstance(cached, dict):
+        return cached
     with get_db_connection() as conn:
         cur = conn.cursor()
         if node_id:
@@ -541,7 +635,7 @@ def list_aptitude_questions(
                 (limit,),
             )
         rows = cur.fetchall()
-    return {
+    result = {
         "questions": [
             {
                 "id": str(r[0]),
@@ -553,10 +647,17 @@ def list_aptitude_questions(
             for r in rows
         ]
     }
+    cache_set_json(cache_key, result, ttl_s=600)
+    return result
 
 
 @app.post("/api/aptitude/check")
-def check_aptitude_answer(req: AptitudeCheckRequest):
+def check_aptitude_answer(
+    req: AptitudeCheckRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
@@ -580,7 +681,15 @@ def check_aptitude_answer(req: AptitudeCheckRequest):
 # Placement Pack: Coding Coach (OnlineCompiler.io Sandbox)
 # ---------------------------------------------------------------------------
 @app.get("/api/coding/problems")
-def list_coding_problems():
+def list_coding_problems(
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
+    cache_key = "curriculum:coding_problems:all"
+    cached = cache_get_json(cache_key)
+    if isinstance(cached, dict):
+        return cached
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
@@ -622,7 +731,9 @@ def list_coding_problems():
                 "sample_tests": samples_by_prob.get(str(pid), []),
             }
         )
-    return {"problems": out}
+    result = {"problems": out}
+    cache_set_json(cache_key, result, ttl_s=600)
+    return result
 
 
 @app.post("/api/coding/run")
@@ -631,7 +742,7 @@ def run_coding_submission(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
+    auth = _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     try:
         if req.custom_input is not None and not req.problem_id:
             return execute_code(language=req.language, code=req.code, stdin_input=req.custom_input)
@@ -668,7 +779,12 @@ def run_coding_submission(
 # Placement Pack: Technical Interview (8 Subject Sets)
 # ---------------------------------------------------------------------------
 @app.get("/api/interview/questions")
-def list_interview_questions(subject: Optional[str] = Query(default=None)):
+def list_interview_questions(
+    subject: Optional[str] = Query(default=None),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute("SELECT DISTINCT subject FROM interview_questions ORDER BY subject;")
@@ -713,7 +829,11 @@ def list_interview_questions(subject: Optional[str] = Query(default=None)):
 # Adult English Pack: Proficiency Check, Lessons, Vocab, Listening, Role-Play
 # ---------------------------------------------------------------------------
 @app.get("/api/english/overview")
-def get_english_overview():
+def get_english_overview(
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("adult_english",))
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
@@ -1036,7 +1156,7 @@ def api_school_overview(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
+    auth = _require_pack_if_auth(x_user_id, x_user_sha_key, ("school_revision",))
     return get_school_overview(
         user_id=auth["user_id"] if auth else None,
         tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
@@ -1059,7 +1179,12 @@ def api_school_consent(
 
 
 @app.post("/api/school/check")
-def api_school_check(req: AptitudeCheckRequest):
+def api_school_check(
+    req: AptitudeCheckRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("school_revision",))
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
@@ -1085,7 +1210,7 @@ def api_school_tutor(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
+    auth = _require_pack_if_auth(x_user_id, x_user_sha_key, ("school_revision",))
     try:
         return ask_school_tutor(
             question=req.question,
@@ -1107,6 +1232,7 @@ def api_school_plan(
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
     auth = _require_auth(x_user_id, x_user_sha_key)
+    _require_pack_access(auth, ("school_revision",))
     effective_minutes = daily_minutes if daily_minutes is not None else (minutes_per_day if minutes_per_day is not None else 30)
     return get_school_revision_plan(
         user_id=auth["user_id"],
@@ -1121,11 +1247,239 @@ def api_school_teacher_dashboard(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
+    auth = _require_admin(x_user_id, x_user_sha_key, allow_teacher=True)
     return get_school_teacher_dashboard(
-        tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        tenant_id=auth["tenant_id"],
         threshold=threshold,
     )
+
+
+# ---------------------------------------------------------------------------
+# Role-Protected Administrative Endpoints (401 Unauthenticated / 403 Unauthorized)
+# ---------------------------------------------------------------------------
+@app.get("/api/admin/overview")
+def api_admin_overview(
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_admin(x_user_id, x_user_sha_key, allow_teacher=True)
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*), COUNT(*) FILTER (WHERE is_verified) FROM users;")
+        total_users, verified_users = cur.fetchone()
+        cur.execute(
+            """
+            SELECT active_pack, COUNT(*)
+            FROM users
+            GROUP BY active_pack;
+            """
+        )
+        pack_distribution = {str(r[0] or "placement_engineering"): int(r[1]) for r in cur.fetchall()}
+        cur.execute(
+            """
+            SELECT COALESCE(pack_id, 'unknown'), COUNT(*), COUNT(*) FILTER (WHERE status = 'blocked_injection')
+            FROM ai_usage_logs
+            GROUP BY COALESCE(pack_id, 'unknown');
+            """
+        )
+        ai_stats = [
+            {"pack_id": r[0], "calls": int(r[1]), "blocked_injections": int(r[2])}
+            for r in cur.fetchall()
+        ]
+    return {
+        "role": auth["role"],
+        "total_users": int(total_users or 0),
+        "verified_users": int(verified_users or 0),
+        "pack_distribution": pack_distribution,
+        "ai_stats": ai_stats,
+        "llm_health": check_llm_health(),
+    }
+
+
+@app.get("/api/admin/users")
+def api_admin_list_users(
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _require_admin(x_user_id, x_user_sha_key, allow_teacher=False)
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            SELECT u.id::text, u.email, u.name, u.is_verified, COALESCE(u.active_pack, 'placement_engineering'),
+                   COALESCE(m.role, 'learner'), u.created_at
+            FROM users u
+            LEFT JOIN memberships m ON m.user_id = u.id
+            ORDER BY u.created_at DESC
+            LIMIT 100;
+            """
+        )
+        rows = cur.fetchall()
+    return {
+        "users": [
+            {
+                "id": r[0],
+                "email": r[1],
+                "name": r[2],
+                "is_verified": bool(r[3]),
+                "active_pack": r[4],
+                "role": r[5],
+                "created_at": r[6].isoformat() if r[6] else None,
+            }
+            for r in rows
+        ]
+    }
+
+
+@app.post("/api/admin/users/{target_user_id}/role")
+def api_admin_update_user_role(
+    target_user_id: str,
+    req: AdminRoleUpdateRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_admin(x_user_id, x_user_sha_key, allow_teacher=False)
+    allowed_db_roles = ("learner", "coach", "tenant_admin", "platform_admin")
+    clean_role = req.role.strip().lower()
+    if clean_role not in allowed_db_roles:
+        raise HTTPException(status_code=400, detail=f"Invalid role. Expected one of: {allowed_db_roles}")
+    with get_db_connection() as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT id FROM users WHERE id = %s::uuid;", (target_user_id,))
+        if not cur.fetchone():
+            raise HTTPException(status_code=404, detail="Target user not found")
+        cur.execute("SELECT tenant_id FROM memberships WHERE user_id = %s::uuid LIMIT 1;", (target_user_id,))
+        m_row = cur.fetchone()
+        t_id = str(m_row[0]) if m_row else auth["tenant_id"]
+        cur.execute("DELETE FROM memberships WHERE user_id = %s::uuid AND tenant_id = %s::uuid;", (target_user_id, t_id))
+        cur.execute(
+            "INSERT INTO memberships (user_id, tenant_id, role) VALUES (%s::uuid, %s::uuid, %s);",
+            (target_user_id, t_id, clean_role),
+        )
+        cur.execute(
+            "INSERT INTO audit_logs (tenant_id, actor_id, action, target) VALUES (%s::uuid, %s::uuid, %s, %s);",
+            (t_id, auth["user_id"], f"admin.role_updated:{clean_role}", target_user_id),
+        )
+        conn.commit()
+    invalidate_user_auth_cache(target_user_id)
+    return {"user_id": target_user_id, "role": clean_role}
+
+
+# ---------------------------------------------------------------------------
+# Package-Isolated, Grounded AI Coach Endpoints
+# ---------------------------------------------------------------------------
+@app.get("/api/coach/context")
+def api_coach_context(
+    pack_id: Optional[str] = Query(default=None),
+    module: str = Query(default="coach"),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    target_pack = normalize_pack_id(pack_id) if pack_id else auth["active_pack"]
+    return get_coach_context(
+        user_id=auth["user_id"],
+        tenant_id=auth["tenant_id"],
+        pack_id=target_pack,
+        module=module,
+    )
+
+
+@app.post("/api/coach/session/start")
+def api_coach_session_start(
+    req: CoachStartRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    target_pack = normalize_pack_id(req.pack_id) if req.pack_id else auth["active_pack"]
+    return start_coach_session(
+        user_id=auth["user_id"],
+        tenant_id=auth["tenant_id"],
+        pack_id=target_pack,
+        module=req.module,
+        topic=req.topic,
+    )
+
+
+@app.get("/api/coach/session/{session_id}")
+def api_coach_session_history(
+    session_id: str,
+    pack_id: Optional[str] = Query(default=None),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    try:
+        return get_coach_session_history(
+            session_id=session_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            expected_pack_id=pack_id,
+        )
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/api/coach/session/{session_id}/message")
+def api_coach_session_message(
+    session_id: str,
+    req: CoachMessageRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    target_pack = normalize_pack_id(req.pack_id) if req.pack_id else auth["active_pack"]
+    try:
+        return submit_coach_message(
+            session_id=session_id,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            pack_id=target_pack,
+            message=req.message,
+            module=req.module,
+            topic=req.topic,
+            question_id=req.question_id,
+            question_text=req.question_text,
+            learning_mode=auth.get("learning_mode", "direct_english"),
+            language=auth.get("language", "en-IN"),
+        )
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/coach/ask")
+def api_coach_ask(
+    req: CoachMessageRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _require_auth(x_user_id, x_user_sha_key)
+    target_pack = normalize_pack_id(req.pack_id) if req.pack_id else auth["active_pack"]
+    try:
+        return submit_coach_message(
+            session_id=None,
+            user_id=auth["user_id"],
+            tenant_id=auth["tenant_id"],
+            pack_id=target_pack,
+            message=req.message,
+            module=req.module,
+            topic=req.topic,
+            question_id=req.question_id,
+            question_text=req.question_text,
+            learning_mode=auth.get("learning_mode", "direct_english"),
+            language=auth.get("language", "en-IN"),
+        )
+    except RateLimitExceededError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 # ---------------------------------------------------------------------------
@@ -1142,6 +1496,7 @@ def api_register(req: RegisterRequest):
             age_band=req.age_band,
             state=req.state,
             learning_mode=req.learning_mode,
+            active_pack=req.active_pack,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -1160,6 +1515,7 @@ def api_auth_preferences(
             state=req.state,
             language=req.language,
             learning_mode=req.learning_mode,
+            active_pack=req.active_pack,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -1221,7 +1577,14 @@ def list_cs_questions(
     node_id: Optional[str] = Query(default=None),
     difficulty: Optional[str] = Query(default=None),
     limit: int = Query(default=25, ge=1, le=400),
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
 ):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
+    cache_key = f"curriculum:cs:{subject or 'all'}:{node_id or 'all'}:{difficulty or 'all'}:{limit}"
+    cached = cache_get_json(cache_key)
+    if isinstance(cached, dict):
+        return cached
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
@@ -1253,7 +1616,7 @@ def list_cs_questions(
             tuple(params),
         )
         rows = cur.fetchall()
-    return {
+    result = {
         "subjects": subjects,
         "questions": [
             {
@@ -1267,10 +1630,17 @@ def list_cs_questions(
             for r in rows
         ],
     }
+    cache_set_json(cache_key, result, ttl_s=600)
+    return result
 
 
 @app.post("/api/cs/check")
-def check_cs_answer(req: AptitudeCheckRequest):
+def check_cs_answer(
+    req: AptitudeCheckRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     with get_db_connection() as conn:
         cur = conn.cursor()
         cur.execute(
@@ -1384,6 +1754,7 @@ def api_coding_hint(
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
     auth = _require_auth(x_user_id, x_user_sha_key)
+    _require_pack_access(auth, ("placement_engineering",))
     try:
         return request_coding_hint(
             problem_id=req.problem_id,
@@ -1454,6 +1825,7 @@ def api_interview_session_start(
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
     auth = _require_auth(x_user_id, x_user_sha_key)
+    _require_pack_access(auth, ("placement_engineering",))
     try:
         return start_interview_session(
             subject=req.subject,
@@ -1567,6 +1939,7 @@ async def api_resume_review(
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
     auth = _require_auth(x_user_id, x_user_sha_key)
+    _require_pack_access(auth, ("placement_engineering",))
     pdf_bytes = await file.read()
     try:
         return upload_and_review_resume(
@@ -1818,12 +2191,14 @@ def api_set_workspace_role(
 ):
     auth = _require_auth(x_user_id, x_user_sha_key)
     try:
-        return set_workspace_role(
+        res = set_workspace_role(
             user_id=auth["user_id"],
             tenant_id=auth["tenant_id"],
             role=req.role,
             enabled=req.enabled,
         )
+        invalidate_user_auth_cache(auth["user_id"])
+        return res
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ValueError as exc:
@@ -1917,7 +2292,7 @@ def api_get_admin_usage(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _require_auth(x_user_id, x_user_sha_key)
+    auth = _require_admin(x_user_id, x_user_sha_key, allow_teacher=False)
     try:
         return get_admin_usage_console(user_id=auth["user_id"], tenant_id=auth["tenant_id"])
     except PermissionError as exc:
@@ -1930,7 +2305,7 @@ def api_update_admin_config(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _require_auth(x_user_id, x_user_sha_key)
+    auth = _require_admin(x_user_id, x_user_sha_key, allow_teacher=False)
     try:
         return update_tenant_config(
             user_id=auth["user_id"],
@@ -1969,7 +2344,20 @@ def api_tutor_health():
 
 @app.get("/api/tutor/providers")
 def api_tutor_providers():
-    return _tutor_proxy(list_tutor_providers)
+    try:
+        return list_tutor_providers()
+    except TutorEngineError:
+        model_name = get_settings().active_llm.model_name
+        return {
+            "default_provider": "direct_gateway",
+            "providers": [
+                {
+                    "id": "direct_gateway",
+                    "label": f"Direct Gateway ({model_name})",
+                    "available": True,
+                }
+            ],
+        }
 
 
 @app.get("/api/tutor/speech/health")
@@ -2025,7 +2413,7 @@ def api_tutor_speaking_create_session(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    _optional_auth(x_user_id, x_user_sha_key)
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("adult_english",))
     return _tutor_proxy(te_create_speaking_session, req.lesson_id, req.ai_provider)
 
 
@@ -2052,7 +2440,7 @@ async def api_tutor_speaking_repeat(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    _optional_auth(x_user_id, x_user_sha_key)
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("adult_english",))
     raw_bytes = await audio.read()
     return await _tutor_proxy_async(
         te_speaking_repeat,
@@ -2074,7 +2462,7 @@ async def api_tutor_speaking_conversation(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    _optional_auth(x_user_id, x_user_sha_key)
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("adult_english",))
     raw_bytes = await audio.read() if audio is not None else None
     if raw_bytes == b"":
         raw_bytes = None
@@ -2098,7 +2486,7 @@ async def api_tutor_speaking_assess(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    _optional_auth(x_user_id, x_user_sha_key)
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("adult_english",))
     raw_bytes = await audio.read() if audio is not None else None
     if raw_bytes == b"":
         raw_bytes = None
@@ -2119,11 +2507,13 @@ def api_tutor_speaking_delete_session(session_id: str):
 
 
 # ---------------------------------------------------------------------------
-# DB-Backed Coding Tutor & Interview Prep Chatbots (via Tutor Engine)
+# DB-Backed Coding Tutor, Interview Prep & General Coach Chatbots (Tutor Engine)
 # ---------------------------------------------------------------------------
 async def _tutor_chat_call(fn, *args, **kwargs):
     try:
         return await asyncio.to_thread(fn, *args, **kwargs)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     except TutorItemNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except RateLimitExceededError as exc:
@@ -2140,7 +2530,7 @@ async def api_tutor_coding_create_session(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
+    auth = _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     return await _tutor_chat_call(
         start_coding_tutor_session,
         problem_id=req.problem_id,
@@ -2156,7 +2546,7 @@ async def api_tutor_coding_chat(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
+    auth = _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     return await _tutor_chat_call(
         send_coding_tutor_message,
         session_id=session_id,
@@ -2198,7 +2588,7 @@ async def api_tutor_interview_create_session(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    _optional_auth(x_user_id, x_user_sha_key)
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     return await _tutor_chat_call(
         start_interview_tutor_session,
         question_id=req.question_id,
@@ -2213,7 +2603,7 @@ async def api_tutor_interview_switch_question(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    _optional_auth(x_user_id, x_user_sha_key)
+    _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     return await _tutor_chat_call(
         switch_interview_tutor_question,
         session_id=session_id,
@@ -2228,7 +2618,7 @@ async def api_tutor_interview_chat(
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
 ):
-    auth = _optional_auth(x_user_id, x_user_sha_key)
+    auth = _require_pack_if_auth(x_user_id, x_user_sha_key, ("placement_engineering",))
     return await _tutor_chat_call(
         send_interview_tutor_message,
         session_id=session_id,
@@ -2252,6 +2642,96 @@ async def api_tutor_interview_clear(
 
 @app.delete("/api/tutor/interview/sessions/{session_id}", status_code=204)
 async def api_tutor_interview_delete(
+    session_id: str,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _optional_auth(x_user_id, x_user_sha_key)
+    await _tutor_chat_call(delete_tutor_chat_session, session_id)
+    return Response(status_code=204)
+
+
+@app.post("/api/tutor/coach/sessions", status_code=201)
+async def api_tutor_coach_create_session(
+    req: TutorCoachSessionCreateRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    target_pack = normalize_pack_id(req.pack_id) if req.pack_id else (auth["active_pack"] if auth else "placement_engineering")
+    if auth and auth.get("active_pack") != target_pack:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Current active package '{auth.get('active_pack')}' does not permit starting a session for '{target_pack}'.",
+        )
+    return await _tutor_chat_call(
+        start_general_coach_session,
+        pack_id=req.pack_id or target_pack,
+        user_id=auth["user_id"] if auth else None,
+        ai_provider=req.ai_provider,
+    )
+
+
+@app.patch("/api/tutor/coach/sessions/{session_id}/pack")
+async def api_tutor_coach_switch_pack(
+    session_id: str,
+    req: TutorCoachPackSwitchRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    clean_req_pack = normalize_pack_id(req.pack_id)
+    if auth and auth.get("active_pack") != clean_req_pack:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Current active package '{auth.get('active_pack')}' does not permit switching to '{req.pack_id}'.",
+        )
+    return await _tutor_chat_call(
+        switch_general_coach_pack,
+        session_id=session_id,
+        pack_id=req.pack_id,
+        user_id=auth["user_id"] if auth else None,
+    )
+
+
+@app.post("/api/tutor/coach/sessions/{session_id}/chat")
+async def api_tutor_coach_chat(
+    session_id: str,
+    req: TutorCoachChatRequest,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    auth = _optional_auth(x_user_id, x_user_sha_key)
+    target_pack = req.pack_id or (auth["active_pack"] if auth else None)
+    if auth and req.pack_id and normalize_pack_id(req.pack_id) != auth.get("active_pack"):
+        raise HTTPException(
+            status_code=403,
+            detail=f"Current active package '{auth.get('active_pack')}' does not match '{req.pack_id}'.",
+        )
+    return await _tutor_chat_call(
+        send_general_coach_message,
+        session_id=session_id,
+        pack_id=target_pack,
+        message=req.message,
+        user_id=auth["user_id"] if auth else None,
+        tenant_id=auth["tenant_id"] if auth else DEFAULT_TENANT_ID,
+        extra_context=req.extra_context,
+        ai_provider=req.ai_provider,
+    )
+
+
+@app.post("/api/tutor/coach/sessions/{session_id}/clear")
+async def api_tutor_coach_clear(
+    session_id: str,
+    x_user_id: Optional[str] = Header(default=None),
+    x_user_sha_key: Optional[str] = Header(default=None),
+):
+    _optional_auth(x_user_id, x_user_sha_key)
+    return await _tutor_chat_call(clear_tutor_chat_session, session_id)
+
+
+@app.delete("/api/tutor/coach/sessions/{session_id}", status_code=204)
+async def api_tutor_coach_delete(
     session_id: str,
     x_user_id: Optional[str] = Header(default=None),
     x_user_sha_key: Optional[str] = Header(default=None),
