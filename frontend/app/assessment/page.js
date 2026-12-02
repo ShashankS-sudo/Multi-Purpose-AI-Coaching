@@ -17,6 +17,24 @@ const CATALOG = [
   { id: "school_diag", packId: "school_revision", title: "CBSE Class 9–10 Maths Check", source: "school", endpoint: "/api/school/overview", check: "/api/school/check", durationMin: 15 },
 ];
 
+function normalizeAssessmentOptions(rawOptions) {
+  if (Array.isArray(rawOptions)) {
+    return rawOptions.map((opt, i) => {
+      if (opt && typeof opt === "object") {
+        const key = String(opt.key ?? ["A", "B", "C", "D"][i] ?? i);
+        const text = String(opt.text ?? opt.label ?? opt.value ?? "");
+        return { key, label: text.startsWith(`${key}.`) ? text : `${key}. ${text}` };
+      }
+      const key = ["A", "B", "C", "D"][i] ?? String(i);
+      return { key, label: `${key}. ${String(opt)}` };
+    });
+  }
+  if (rawOptions && typeof rawOptions === "object") {
+    return Object.entries(rawOptions).map(([k, v]) => ({ key: k, label: `${k}. ${v}` }));
+  }
+  return [];
+}
+
 export default function AssessmentPage() {
   const { activePack } = useApp();
   const [selectedTest, setSelectedTest] = useState(null);
@@ -43,17 +61,12 @@ export default function AssessmentPage() {
     setLoading(true);
     try {
       const res = await apiRequest(test.endpoint);
-      const list = (res?.questions || []).slice(0, 10).map((q) => {
-        const opts = q.options && typeof q.options === "object" && !Array.isArray(q.options)
-          ? Object.entries(q.options).map(([k, v]) => ({ key: k, label: `${k}. ${v}` }))
-          : [];
-        return {
-          id: q.id,
-          topic: q.subject || q.chapter || q.node_id || "General",
-          stem: q.stem || q.question || "",
-          options: opts,
-        };
-      });
+      const list = (res?.questions || []).slice(0, 10).map((q) => ({
+        id: q.id,
+        topic: q.subject || q.chapter || q.node_id || "General",
+        stem: q.stem || q.question || "",
+        options: normalizeAssessmentOptions(q.options),
+      }));
       setQuestions(list);
     } catch {
       setQuestions([]);

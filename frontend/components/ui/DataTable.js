@@ -67,7 +67,7 @@ export function DataTable({
             <tbody className="divide-y divide-[var(--line)]">
               {slice.map((row, idx) => (
                 <tr
-                  key={row.id ?? idx}
+                  key={row.id != null ? `${String(row.id)}-${idx}` : idx}
                   onClick={() => onRowClick?.(row)}
                   className={`text-sm ${onRowClick ? "hover:bg-[var(--paper)] cursor-pointer transition-colors" : ""}`}
                 >
