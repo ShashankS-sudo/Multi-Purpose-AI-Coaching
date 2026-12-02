@@ -13,7 +13,6 @@ export const UI_TRANSLATIONS = {
     "nav.assessment": "Assessment",
     "nav.coach": "AI coach",
     "nav.profile": "Profile",
-    "nav.admin": "Admin",
 
     "ui.language": "Language",
     "ui.language_bridge": "Language Bridge",
@@ -63,7 +62,6 @@ export const UI_TRANSLATIONS = {
     "nav.assessment": "मूल्यांकन",
     "nav.coach": "एआई कोच",
     "nav.profile": "प्रोफ़ाइल",
-    "nav.admin": "प्रशासन",
 
     "ui.language": "भाषा",
     "ui.language_bridge": "भाषा सेतु",
@@ -113,7 +111,6 @@ export const UI_TRANSLATIONS = {
     "nav.assessment": "ಮೌಲ್ಯಮಾಪನ",
     "nav.coach": "ಎಐ ಕೋಚ್",
     "nav.profile": "ಪ್ರೊಫೈಲ್",
-    "nav.admin": "ನಿರ್ವಹಣೆ",
 
     "ui.language": "ಭಾಷೆ",
     "ui.language_bridge": "ಭಾಷಾ ಸೇತುವೆ",

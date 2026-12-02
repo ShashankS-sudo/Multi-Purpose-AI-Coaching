@@ -374,7 +374,7 @@ def run_all_tests() -> None:
         assert "log" in tc_chat.json()["reply"].lower()
         assert client.delete(f"/api/tutor/coach/sessions/{tc_sid}", headers=headers).status_code == 204
 
-        # Full Vidwan /api/coach/session/* using general-ai-coach
+        # Full Vidhwan /api/coach/session/* using general-ai-coach
         pe_sess = client.post("/api/coach/session/start", headers=headers, json={"pack_id": "placement_engineering", "module": "coding"}).json()
         pe_sid = pe_sess["session_id"]
         pe_ok = client.post(

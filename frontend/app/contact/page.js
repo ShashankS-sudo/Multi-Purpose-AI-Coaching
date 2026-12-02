@@ -23,7 +23,7 @@ export default function ContactPage() {
       <MarketingNav />
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-12 space-y-6">
         <div>
-          <Badge tone="brand" className="mb-2">Contact Vidwan Labs</Badge>
+          <Badge tone="brand" className="mb-2">Contact Vidhwan Labs</Badge>
           <h1 className="font-display text-3xl font-bold text-[var(--ink)]">Start a conversation</h1>
           <p className="text-sm text-[var(--ink-soft)] mt-1">
             Questions about institutional cohorts, CBSE deployments, or custom learning packs? Send an inquiry below.

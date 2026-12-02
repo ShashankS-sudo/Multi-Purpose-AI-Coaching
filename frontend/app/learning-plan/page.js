@@ -27,6 +27,41 @@ export default function LearningPlanPage() {
     let active = true;
     setLoading(true);
 
+    if (activePack.pack_id === "adult_english") {
+      apiRequest("/api/english/overview", { skipCache: true })
+        .then((res) => {
+          if (!active) return;
+          const lessons = res?.lessons || [];
+          const targetCount = Math.max(1, Math.min(lessons.length || 3, Math.round(minutes / 10)));
+          const list = lessons.slice(0, targetCount).map((les, idx) => ({
+            id: les.id || `eng_plan_${idx}`,
+            title: les.title || (les.node_id || `English Lesson ${idx + 1}`).replace(/_/g, " "),
+            type: "english_lesson",
+            minutes: les.duration_min || 10,
+            reason: "Everyday & workplace English micro-lesson",
+            status: "pending",
+          }));
+          if (list.length === 0) {
+            list.push({
+              id: "eng_bridge_daily",
+              title: "Regional Bridge & Spoken Clarity Drill",
+              type: "speaking",
+              minutes: Math.min(15, minutes),
+              reason: "Practise polite everyday phrases in English, Hindi, or Kannada",
+              status: "pending",
+            });
+          }
+          setItems(list);
+        })
+        .catch(() => {
+          if (active) setItems([]);
+        })
+        .finally(() => active && setLoading(false));
+      return () => {
+        active = false;
+      };
+    }
+
     const endpoint =
       activePack.pack_id === "school_revision"
         ? `/api/school/plan?minutes_per_day=${minutes}`
@@ -60,10 +95,12 @@ export default function LearningPlanPage() {
 
   async function toggle(id, nextStatus) {
     setItems((prev) => prev.map((it) => (it.id === id ? { ...it, status: nextStatus } : it)));
-    await apiRequest(`/api/plan/item/${encodeURIComponent(id)}/status`, {
-      method: "POST",
-      body: { status: nextStatus },
-    }).catch(() => {});
+    if (activePack.pack_id === "placement_engineering") {
+      await apiRequest(`/api/plan/item/${encodeURIComponent(id)}/status`, {
+        method: "POST",
+        body: { status: nextStatus },
+      }).catch(() => {});
+    }
     notify(`Updated step to ${nextStatus}.`, "success");
   }
 
@@ -112,7 +149,7 @@ export default function LearningPlanPage() {
             title="No scheduled modules yet"
             description="Complete a diagnostic or practice question to generate your personalized roadmap."
             action={
-              <Link href="/aptitude">
+              <Link href={activePack.pack_id === "placement_engineering" ? "/aptitude" : "/practice"}>
                 <Button variant="brand" size="sm">Start Practice <ArrowRight className="w-3.5 h-3.5" /></Button>
               </Link>
             }

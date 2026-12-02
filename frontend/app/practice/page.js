@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Volume2, Languages, CheckCircle2, Mic, Square, ArrowLeft, ArrowRight, Sparkles, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Volume2, Languages, CheckCircle2, Mic, ArrowLeft, ArrowRight } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
-import PackBoundaryCard from "@/components/access/PackBoundaryCard";
 import { useApp } from "@/components/layout/AppProvider";
 import { apiRequest, resolveBackendUrl } from "@/lib/apiRequest";
 import {
@@ -21,6 +20,8 @@ import { LoadingSkeleton } from "@/components/ui/Feedback";
 
 export default function PracticePage() {
   const {
+    hydrated,
+    isAuthenticated,
     activePack,
     userState,
     learningMode,
@@ -43,22 +44,8 @@ export default function PracticePage() {
   const [spoken, setSpoken] = useState("");
   const [evalRes, setEvalRes] = useState(null);
 
-  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/practice");
-
-  // Tutor Engine AI Speaking Studio state
-  const [studioLessons, setStudioLessons] = useState([]);
-  const [studioProviders, setStudioProviders] = useState([]);
-  const [studioProvider, setStudioProvider] = useState("");
-  const [studioOnline, setStudioOnline] = useState(null);
-  const [selectedStudioLesson, setSelectedStudioLesson] = useState("");
-  const [studioSession, setStudioSession] = useState(null);
-  const [studioInput, setStudioInput] = useState("");
-  const [studioBusy, setStudioBusy] = useState(false);
-  const [studioTurnMeta, setStudioTurnMeta] = useState(null);
-  const [studioAssessment, setStudioAssessment] = useState(null);
-  const [recording, setRecording] = useState(false);
-  const mediaRecRef = useRef(null);
-  const audioChunksRef = useRef([]);
+  const routeSupported =
+    hydrated && isAuthenticated && isRouteSupportedForPack(activePack.pack_id, "/practice");
 
   useEffect(() => {
     if (!routeSupported) {
@@ -113,25 +100,6 @@ export default function PracticePage() {
     };
   }, [activePack.pack_id, routeSupported]);
 
-  useEffect(() => {
-    if (tab !== "speaking_studio" || studioOnline !== null) return;
-    Promise.all([
-      apiRequest("/api/tutor/speaking/lessons", { allowMock: false, skipCache: true }),
-      apiRequest("/api/tutor/providers", { allowMock: false, skipCache: true }),
-    ])
-      .then(([lesRes, provRes]) => {
-        const list = lesRes?.lessons || [];
-        setStudioLessons(list);
-        if (list[0]) setSelectedStudioLesson(list[0].id);
-        const provs = provRes?.providers || [];
-        setStudioProviders(provs);
-        const def = provs.find((p) => p.available)?.id || provRes?.default_provider || "ollama";
-        setStudioProvider(def);
-        setStudioOnline(true);
-      })
-      .catch(() => setStudioOnline(false));
-  }, [tab, studioOnline]);
-
   const currentLesson = lessons[lessonIdx];
 
   async function handleTranslate() {
@@ -169,169 +137,6 @@ export default function PracticePage() {
     }
   }
 
-  function playTtsDescriptor(tts, fallbackText = "") {
-    if (tts?.mode === "audio" && tts?.audio_url) {
-      new Audio(resolveBackendUrl(tts.audio_url)).play().catch(() => {});
-      return;
-    }
-    const speakText = tts?.text || fallbackText;
-    if (speakText && typeof window !== "undefined" && "speechSynthesis" in window) {
-      const u = new SpeechSynthesisUtterance(speakText);
-      if (tts?.language) u.lang = tts.language;
-      if (tts?.rate) u.rate = tts.rate;
-      window.speechSynthesis.speak(u);
-    }
-  }
-
-  async function startStudioSession() {
-    if (!selectedStudioLesson || studioBusy) return;
-    setStudioBusy(true);
-    setStudioTurnMeta(null);
-    setStudioAssessment(null);
-    try {
-      const s = await apiRequest("/api/tutor/speaking/sessions", {
-        method: "POST",
-        allowMock: false,
-        body: {
-          lesson_id: selectedStudioLesson,
-          ...(studioProvider ? { ai_provider: studioProvider } : {}),
-        },
-      });
-      setStudioSession(s);
-    } catch (err) {
-      notify(err?.message || "Could not start Speaking Studio session.", "error");
-    } finally {
-      setStudioBusy(false);
-    }
-  }
-
-  async function speakStudioPrompt(text) {
-    if (!text) return;
-    try {
-      const res = await apiRequest("/api/tutor/speech/synthesize", {
-        method: "POST",
-        allowMock: false,
-        body: { text },
-      });
-      playTtsDescriptor(res, text);
-    } catch {
-      playTtsDescriptor(null, text);
-    }
-  }
-
-  async function moveStudioSentence(action) {
-    if (!studioSession || studioBusy) return;
-    setStudioBusy(true);
-    try {
-      const s = await apiRequest(`/api/tutor/speaking/sessions/${studioSession.session_id}`, {
-        method: "PATCH",
-        allowMock: false,
-        body: { action },
-      });
-      setStudioSession(s);
-    } catch (err) {
-      notify(err?.message || "Unable to update sentence.", "error");
-    } finally {
-      setStudioBusy(false);
-    }
-  }
-
-  async function sendStudioTurn({ hint = false, audioBlob = null } = {}) {
-    if (!studioSession || studioBusy) return;
-    const isRepeat = studioSession.mode === "listen_repeat";
-    if (isRepeat && !audioBlob) {
-      notify("Use Record to practice Listen & Repeat pronunciation.", "info");
-      return;
-    }
-    const text = studioInput.trim();
-    if (!isRepeat && !hint && !text && !audioBlob) return;
-
-    setStudioBusy(true);
-    try {
-      const form = new FormData();
-      if (isRepeat) {
-        form.append("audio", audioBlob, "recording.webm");
-        const res = await apiRequest(`/api/tutor/speaking/sessions/${studioSession.session_id}/repeat`, {
-          method: "POST",
-          allowMock: false,
-          isForm: true,
-          body: form,
-        });
-        if (res?.session) setStudioSession(res.session);
-        setStudioTurnMeta({ repeat: res?.feedback });
-      } else {
-        if (text) form.append("message", text);
-        if (audioBlob) form.append("audio", audioBlob, "recording.webm");
-        form.append("hint", hint ? "true" : "false");
-        form.append("synthesize_reply", "true");
-        const res = await apiRequest(`/api/tutor/speaking/sessions/${studioSession.session_id}/conversation`, {
-          method: "POST",
-          allowMock: false,
-          isForm: true,
-          body: form,
-        });
-        setStudioInput("");
-        if (res?.session) setStudioSession(res.session);
-        setStudioTurnMeta({ conversation: res });
-        if (res?.tts) playTtsDescriptor(res.tts, res.reply);
-      }
-    } catch (err) {
-      notify(err?.message || "Speaking turn failed.", "error");
-    } finally {
-      setStudioBusy(false);
-    }
-  }
-
-  async function assessStudioSession() {
-    if (!studioSession || studioBusy) return;
-    setStudioBusy(true);
-    try {
-      const form = new FormData();
-      const res = await apiRequest(`/api/tutor/speaking/sessions/${studioSession.session_id}/assess`, {
-        method: "POST",
-        allowMock: false,
-        isForm: true,
-        body: form,
-      });
-      setStudioAssessment(res);
-      if (res?.session) setStudioSession(res.session);
-    } catch (err) {
-      notify(err?.message || "Send at least one message before assessment.", "error");
-    } finally {
-      setStudioBusy(false);
-    }
-  }
-
-  async function toggleRecording() {
-    if (recording) {
-      mediaRecRef.current?.stop();
-      setRecording(false);
-      return;
-    }
-    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-      notify("Microphone recording requires HTTPS or localhost.", "error");
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const rec = new MediaRecorder(stream);
-      audioChunksRef.current = [];
-      rec.ondataavailable = (ev) => {
-        if (ev.data?.size > 0) audioChunksRef.current.push(ev.data);
-      };
-      rec.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(audioChunksRef.current, { type: rec.mimeType || "audio/webm" });
-        if (blob.size > 0) sendStudioTurn({ audioBlob: blob });
-      };
-      mediaRecRef.current = rec;
-      rec.start();
-      setRecording(true);
-    } catch {
-      notify("Microphone permission denied or unavailable.", "error");
-    }
-  }
-
   async function handleBridge(e) {
     e.preventDefault();
     if (!phrase.trim()) return;
@@ -360,11 +165,9 @@ export default function PracticePage() {
   if (!routeSupported) {
     return (
       <AppShell>
-        <PackBoundaryCard
-          routePath="/practice"
-          moduleTitle="Guided Practice & Regional Bridge"
-          description="Workplace English lessons and CBSE Maths micro-lessons belong to Adult English and School Revision. For Placement Engineering practice, use Aptitude, Coding, Interview, or Resume Review."
-        />
+        <div className="p-6 text-xs text-[var(--ink-soft)]">
+          Guided Practice &amp; Regional Bridge belongs to Adult English and School Revision.
+        </div>
       </AppShell>
     );
   }
@@ -383,7 +186,6 @@ export default function PracticePage() {
               items={[
                 { id: "lessons", label: `Micro-Lessons (${lessons.length})` },
                 { id: "bridge", label: "Sarvam Regional Coach" },
-                { id: "speaking_studio", label: "AI Speaking Studio" },
                 ...(vocab.length > 0 ? [{ id: "vocab", label: `Vocabulary (${vocab.length})` }] : []),
               ]}
             />
@@ -510,194 +312,6 @@ export default function PracticePage() {
                 <p className="text-xs text-[var(--ink-soft)]">{v.definition}</p>
               </div>
             ))}
-          </div>
-        ) : tab === "speaking_studio" ? (
-          <div className="space-y-4">
-            {studioOnline === false ? (
-              <div className="surface p-6 text-sm text-[var(--ink-soft)]">
-                Tutor Engine Speaking Studio is currently offline. Start standalone <code className="font-mono">tutor-engine</code> on port <code className="font-mono">8001</code> to enable offline Whisper STT + Kokoro TTS drills and roleplay assessment.
-              </div>
-            ) : (
-              <div className="grid lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-4 surface p-5 space-y-4">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
-                    Tutor Engine Session
-                  </div>
-                  <Select
-                    id="studio-lesson"
-                    label="Speaking Lesson"
-                    value={selectedStudioLesson}
-                    onChange={(e) => setSelectedStudioLesson(e.target.value)}
-                  >
-                    {studioLessons.map((les) => (
-                      <option key={les.id} value={les.id}>
-                        {les.title} ({les.mode?.replace(/_/g, " ")})
-                      </option>
-                    ))}
-                  </Select>
-
-                  {studioProviders.length > 0 && (
-                    <Select
-                      id="studio-provider"
-                      label="AI Provider"
-                      value={studioProvider}
-                      onChange={(e) => setStudioProvider(e.target.value)}
-                    >
-                      {studioProviders.map((p) => (
-                        <option key={p.id} value={p.id} disabled={!p.available}>
-                          {p.label} {p.available ? "" : "(unavailable)"}
-                        </option>
-                      ))}
-                    </Select>
-                  )}
-
-                  <Button variant="brand" size="sm" loading={studioBusy} onClick={startStudioSession} className="w-full">
-                    <Sparkles className="w-3.5 h-3.5" /> {studioSession ? "Restart Session" : "Start Speaking Session"}
-                  </Button>
-                </div>
-
-                <div className="lg:col-span-8 surface p-5 space-y-4">
-                  {!studioSession ? (
-                    <div className="text-sm text-[var(--ink-soft)]">
-                      Choose a Listen &amp; Repeat drill, Guided Conversation, or Roleplay Assessment on the left and click <strong>Start Speaking Session</strong>.
-                    </div>
-                  ) : (
-                    <>
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line)]">
-                        <div>
-                          <div className="text-sm font-semibold text-[var(--ink)]">{studioSession.lesson?.title}</div>
-                          <div className="text-xs text-[var(--ink-soft)]">
-                            {studioSession.ai_provider_label} · {studioSession.mode?.replace(/_/g, " ")}
-                          </div>
-                        </div>
-                        <Badge tone={studioSession.completed ? "success" : "accent"} className="tnum">
-                          {studioSession.completed ? "Completed" : `Turns: ${studioSession.turn_count}`}
-                        </Badge>
-                      </div>
-
-                      {studioSession.mode === "listen_repeat" ? (
-                        <div className="space-y-4">
-                          {(() => {
-                            const sents = studioSession.lesson?.sentences || [];
-                            const cur = sents[studioSession.sentence_index] || sents[0];
-                            return cur ? (
-                              <div className="p-4 rounded-none bg-[var(--paper)] border border-[var(--line)] space-y-3">
-                                <div className="flex justify-between text-xs text-[var(--ink-soft)] tnum">
-                                  <span>Sentence {studioSession.sentence_index + 1} of {studioSession.total_sentences}</span>
-                                  <span>{studioSession.completed_sentences?.length || 0} mastered</span>
-                                </div>
-                                <div className="text-base font-semibold text-[var(--ink)]">{cur.text}</div>
-                                <div className="flex flex-wrap gap-2">
-                                  <Button size="sm" variant="secondary" onClick={() => speakStudioPrompt(cur.text)}>
-                                    <Volume2 className="w-3.5 h-3.5" /> Play Sentence
-                                  </Button>
-                                  <Button size="sm" variant={recording ? "destructive" : "brand"} loading={studioBusy} onClick={toggleRecording}>
-                                    {recording ? <><Square className="w-3.5 h-3.5" /> Stop &amp; Check</> : <><Mic className="w-3.5 h-3.5" /> Record Repeat</>}
-                                  </Button>
-                                  <Button size="sm" variant="tertiary" onClick={() => moveStudioSentence("prev")}>
-                                    <ArrowLeft className="w-3.5 h-3.5" /> Prev
-                                  </Button>
-                                  <Button size="sm" variant="tertiary" onClick={() => moveStudioSentence("next")}>
-                                    Next <ArrowRight className="w-3.5 h-3.5" />
-                                  </Button>
-                                </div>
-                              </div>
-                            ) : null;
-                          })()}
-
-                          {studioTurnMeta?.repeat && (
-                            <div className="p-4 rounded-none bg-[var(--signal-soft)] border border-[var(--signal)] text-xs space-y-1.5">
-                              <div className="font-semibold text-[var(--ink)] tnum">
-                                {studioTurnMeta.repeat.status_label} ({studioTurnMeta.repeat.similarity_percent}%)
-                              </div>
-                              <div>Heard: &ldquo;{studioTurnMeta.repeat.recognized_transcript || "(silence)"}&rdquo;</div>
-                              <div className="text-[var(--ink-soft)]">{studioTurnMeta.repeat.feedback}</div>
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <div className="space-y-4">
-                          <div className="max-h-64 overflow-y-auto space-y-2.5 pr-1">
-                            {(studioSession.messages || []).map((m, i) => (
-                              <div
-                                key={i}
-                                className={`p-3 rounded-none text-xs whitespace-pre-line max-w-[85%] ${
-                                  m.role === "user"
-                                    ? "ml-auto bg-[var(--ink)] text-white"
-                                    : "bg-[var(--paper)] border border-[var(--line)] text-[var(--ink)]"
-                                }`}
-                              >
-                                {m.content}
-                              </div>
-                            ))}
-                          </div>
-
-                          {studioTurnMeta?.conversation && (studioTurnMeta.conversation.correction || studioTurnMeta.conversation.hint) && (
-                            <div className="p-3 rounded-none bg-[var(--accent-soft)] border border-[var(--line)] text-xs space-y-1">
-                              {studioTurnMeta.conversation.correction && (
-                                <div><strong>Gentle tip:</strong> {studioTurnMeta.conversation.correction}</div>
-                              )}
-                              {studioTurnMeta.conversation.explanation && (
-                                <div className="text-[var(--ink-soft)]">{studioTurnMeta.conversation.explanation}</div>
-                              )}
-                              {studioTurnMeta.conversation.hint && (
-                                <div><strong>Try saying:</strong> {studioTurnMeta.conversation.hint}</div>
-                              )}
-                            </div>
-                          )}
-
-                          <div className="flex flex-wrap gap-2">
-                            <input
-                              value={studioInput}
-                              onChange={(e) => setStudioInput(e.target.value)}
-                              disabled={studioBusy}
-                              placeholder="Type your reply or record voice..."
-                              className="flex-1 min-w-[200px] h-9 rounded-none border border-[var(--line)] px-3 text-xs bg-[var(--paper-raised)] focus:outline-none focus:border-[var(--ink)]"
-                            />
-                            <Button size="sm" variant="brand" disabled={!studioInput.trim() || studioBusy} onClick={() => sendStudioTurn()}>
-                              <Send className="w-3.5 h-3.5" /> Send
-                            </Button>
-                            <Button size="sm" variant={recording ? "destructive" : "secondary"} disabled={studioBusy} onClick={toggleRecording}>
-                              {recording ? <><Square className="w-3.5 h-3.5" /> Stop</> : <><Mic className="w-3.5 h-3.5" /> Voice</>}
-                            </Button>
-                            <Button size="sm" variant="secondary" disabled={studioBusy} onClick={() => sendStudioTurn({ hint: true })}>
-                              Hint
-                            </Button>
-                            <Button size="sm" variant="primary" disabled={studioBusy || studioSession.turn_count < 1} onClick={assessStudioSession}>
-                              Finish &amp; Assess
-                            </Button>
-                          </div>
-
-                          {studioAssessment && (
-                            <div className="p-4 rounded-none bg-[var(--paper)] border border-[var(--ink)] space-y-2.5 text-xs">
-                              <div className="flex items-center justify-between">
-                                <span className="font-semibold text-sm text-[var(--ink)] tnum">
-                                  Assessment Score: {studioAssessment.score}/100
-                                </span>
-                                <Badge tone={studioAssessment.passed ? "success" : "warning"}>
-                                  {studioAssessment.passed ? "Passed" : `Target ${studioAssessment.threshold}`}
-                                </Badge>
-                              </div>
-                              <div className="flex flex-wrap gap-1.5">
-                                {Object.entries(studioAssessment.breakdown || {}).map(([k, v]) => (
-                                  <Badge key={k} tone="neutral" className="tnum">{k.replace(/_/g, " ")}: {v}</Badge>
-                                ))}
-                              </div>
-                              <p className="text-[var(--ink)]">{studioAssessment.summary}</p>
-                              {studioAssessment.corrected_sentences?.length > 0 && (
-                                <div className="text-[var(--signal)]">
-                                  Suggested phrasing: {studioAssessment.corrected_sentences.join(" · ")}
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              </div>
-            )}
           </div>
         ) : (
           <div className="grid lg:grid-cols-2 gap-6">

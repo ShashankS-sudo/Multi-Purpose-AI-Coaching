@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MessagesSquare, Send, BookOpen, Lock, ChevronLeft, ChevronRight, Bot } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
-import PackBoundaryCard from "@/components/access/PackBoundaryCard";
 import { useApp } from "@/components/layout/AppProvider";
 import { isRouteSupportedForPack } from "@/config/packs";
 import { apiRequest } from "@/lib/apiRequest";
@@ -22,8 +21,8 @@ const HR_PROMPTS = [
 ];
 
 export default function InterviewPage() {
-  const { activePack, isAuthenticated, notify } = useApp();
-  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/interview");
+  const { hydrated, activePack, isAuthenticated, notify } = useApp();
+  const routeSupported = hydrated && isAuthenticated && isRouteSupportedForPack(activePack.pack_id, "/interview");
   const [tab, setTab] = useState("tutor");
   const [subjects, setSubjects] = useState([]);
   const [bank, setBank] = useState([]);
@@ -171,11 +170,9 @@ export default function InterviewPage() {
   if (!routeSupported) {
     return (
       <AppShell>
-        <PackBoundaryCard
-          routePath="/interview"
-          moduleTitle="Interview Studio"
-          description="Technical mock interviews and software engineering rubric scoring belong to Placement Engineering."
-        />
+        <div className="p-6 text-xs text-[var(--ink-soft)]">
+          Interview Studio is available exclusively in Placement Engineering.
+        </div>
       </AppShell>
     );
   }

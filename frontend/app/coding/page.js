@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Play, Send, Lightbulb, Terminal, Clock, ShieldCheck, Unlock, Sparkles } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
-import PackBoundaryCard from "@/components/access/PackBoundaryCard";
 import { useApp } from "@/components/layout/AppProvider";
 import { isRouteSupportedForPack } from "@/config/packs";
 import { apiRequest } from "@/lib/apiRequest";
@@ -21,8 +20,8 @@ const LANGS = [
 ];
 
 export default function CodingPage() {
-  const { activePack } = useApp();
-  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/coding");
+  const { hydrated, isAuthenticated, activePack } = useApp();
+  const routeSupported = hydrated && isAuthenticated && isRouteSupportedForPack(activePack.pack_id, "/coding");
   const [problems, setProblems] = useState([]);
   const [problem, setProblem] = useState(null);
   const [language, setLanguage] = useState("python");
@@ -193,11 +192,9 @@ export default function CodingPage() {
   if (!routeSupported) {
     return (
       <AppShell>
-        <PackBoundaryCard
-          routePath="/coding"
-          moduleTitle="Coding Workspace"
-          description="Isolated multi-language coding problems and Socratic hints belong strictly to Placement Engineering."
-        />
+        <div className="p-6 text-xs text-[var(--ink-soft)]">
+          Coding Workspace is available exclusively in Placement Engineering.
+        </div>
       </AppShell>
     );
   }

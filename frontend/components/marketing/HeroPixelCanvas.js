@@ -22,7 +22,7 @@ const FONT_5X7 = {
 };
 
 const WORDS = [
-  { text: "VIDWAN", code: "01", caption: "Structured AI learning and guided placement practice" },
+  { text: "VIDHWAN", code: "01", caption: "Structured AI learning and guided placement practice" },
   { text: "LEARN", code: "02", caption: "CS core fundamentals, aptitude drills & CBSE Maths revision" },
   { text: "PRACTISE", code: "03", caption: "Hands-on coding challenges paired with progressive hints" },
   { text: "PROGRESS", code: "04", caption: "Measured topic mastery built from your real attempts" },
@@ -249,7 +249,7 @@ export default function HeroPixelCanvas() {
           pointerRef.current = { x: -9999, y: -9999 };
         }}
         className="w-full block cursor-pointer select-none"
-        aria-label="Interactive Vidwan matrix graphic"
+        aria-label="Interactive Vidhwan matrix graphic"
       />
 
       {/* Restrained Caption & Mode Switcher Strip */}

@@ -1,5 +1,5 @@
 // components/brand/VidhwanLogo.js
-// Clean typographic brand identifier ("Vidwan Labs") reserving structured space
+// Clean typographic brand identifier ("Vidhwan Labs") reserving structured space
 // until the final visual logo artwork is supplied.
 
 export function VidhwanMark() {
@@ -26,7 +26,7 @@ export function VidhwanLogo({
           color: isDark ? "#FFFFFF" : "var(--ink)",
         }}
       >
-        Vidwan{" "}
+        Vidhwan{" "}
         <span
           style={{
             color: isDark ? "#E5EFF8" : "var(--accent)",

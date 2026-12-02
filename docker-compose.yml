@@ -1,7 +1,7 @@
 services:
   redis:
     image: redis:7-alpine
-    container_name: vidwan-redis
+    container_name: vidhwan-redis
     restart: unless-stopped
     ports:
       - "127.0.0.1:6379:6379"
@@ -14,7 +14,7 @@ services:
 
   db:
     image: postgres:16-alpine
-    container_name: vidwan-db
+    container_name: vidhwan-db
     restart: unless-stopped
     environment:
       POSTGRES_USER: "${POSTGRES_USER:-postgres}"
@@ -34,7 +34,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: vidwan-backend
+    container_name: vidhwan-backend
     restart: unless-stopped
     depends_on:
       db:
@@ -60,7 +60,7 @@ services:
 
   ollama:
     image: ollama/ollama:latest
-    container_name: vidwan-ollama
+    container_name: vidhwan-ollama
     profiles: ["ai-local"]
     restart: unless-stopped
     ports:
@@ -76,7 +76,7 @@ services:
 
   ollama-init:
     image: ollama/ollama:latest
-    container_name: vidwan-ollama-init
+    container_name: vidhwan-ollama-init
     profiles: ["ai-local"]
     restart: "no"
     depends_on:

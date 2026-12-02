@@ -3,8 +3,8 @@
 // Sarvam AI Indian regional languages, and 36 Indian States/UTs mapping.
 
 export const BRAND = {
-  name: "Vidwan",
-  wordmark: "Vidwan Labs",
+  name: "Vidhwan",
+  wordmark: "Vidhwan Labs",
   orange: "#EE7E0E",
   obsidian: "#0B0E14",
 };
@@ -105,7 +105,6 @@ export const PACKS = {
       "/assessment",
       "/coach",
       "/profile",
-      "/admin",
     ],
     goal_types: [
       { id: "placement_ready", label: "Get placement-ready" },
@@ -168,7 +167,6 @@ export const PACKS = {
       "/assessment",
       "/coach",
       "/profile",
-      "/admin",
     ],
     goal_types: [
       { id: "exam_prep", label: "Board exam readiness (Class 10)" },
@@ -223,7 +221,6 @@ export const PACKS = {
       "/assessment",
       "/coach",
       "/profile",
-      "/admin",
     ],
     goal_types: [
       { id: "workplace_english", label: "Speak clearly at work" },
@@ -312,12 +309,12 @@ export function getSafety(packId) {
 export const TENANTS = {
   "00000000-0000-0000-0000-000000000001": {
     id: "00000000-0000-0000-0000-000000000001",
-    name: "Vidwan Engineering Campus",
+    name: "Vidhwan Engineering Campus",
     default_pack: "placement_engineering",
   },
   tenant_school_cbse: {
     id: "tenant_school_cbse",
-    name: "Vidwan CBSE Academy",
+    name: "Vidhwan CBSE Academy",
     default_pack: "school_revision",
   },
   tenant_ngo_english: {

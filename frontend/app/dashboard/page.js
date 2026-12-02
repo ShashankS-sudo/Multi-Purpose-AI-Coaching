@@ -134,7 +134,7 @@ const PICKED_BY_PACK = {
       symbol: "▤",
       symbolClass: "bg-[#EDF0F4] text-[#667F98]",
       title: "Gentle Spoken Check-In",
-      desc: "Practise calm customer calls and interviews with kind corrections.",
+      desc: "Practise calm customer calls and workplace conversations with kind corrections.",
       diff: "Guided",
       diffClass: "bg-[#EDF0F4] text-[#687D93]",
       topic: "No Penalties",
@@ -506,7 +506,13 @@ export default function DashboardPage() {
                 <div className="flex-1 flex items-center justify-center">
                   <EmptyState
                     title="No mastery data recorded yet"
-                    description="Complete an Aptitude quiz, Coding problem, or Practice module to build your mastery profile."
+                    description={
+                      activePack.pack_id === "placement_engineering"
+                        ? "Complete an Aptitude quiz, Coding problem, or Mock Interview to build your mastery profile."
+                        : activePack.pack_id === "school_revision"
+                        ? "Complete a CBSE Maths quiz or Practice lesson to build your mastery profile."
+                        : "Complete an English lesson, Vocabulary card, or Regional Bridge drill to build your fluency profile."
+                    }
                   />
                 </div>
               ) : (

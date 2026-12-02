@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { UploadCloud, FileText, Download, Trash2 } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
-import PackBoundaryCard from "@/components/access/PackBoundaryCard";
 import { useApp } from "@/components/layout/AppProvider";
 import { isRouteSupportedForPack } from "@/config/packs";
 import { apiRequest, resolveBackendUrl } from "@/lib/apiRequest";
@@ -14,8 +13,8 @@ import { Textarea } from "@/components/ui/Input";
 import { EmptyState, ConfirmationDialog } from "@/components/ui/Feedback";
 
 export default function ResumePage() {
-  const { activePack, notify } = useApp();
-  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/resume");
+  const { hydrated, isAuthenticated, activePack, notify } = useApp();
+  const routeSupported = hydrated && isAuthenticated && isRouteSupportedForPack(activePack.pack_id, "/resume");
   const [file, setFile] = useState(null);
   const [jd, setJd] = useState("");
   const [result, setResult] = useState(null);
@@ -59,11 +58,9 @@ export default function ResumePage() {
   if (!routeSupported) {
     return (
       <AppShell>
-        <PackBoundaryCard
-          routePath="/resume"
-          moduleTitle="Resume Intelligence & JD Match"
-          description="ATS keyword extraction and technical resume review belong strictly to Placement Engineering."
-        />
+        <div className="p-6 text-xs text-[var(--ink-soft)]">
+          Resume Intelligence is available exclusively in Placement Engineering.
+        </div>
       </AppShell>
     );
   }

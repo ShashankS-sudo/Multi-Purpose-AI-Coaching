@@ -60,7 +60,7 @@ PACK_COACH_CONFIG: dict[str, dict[str, Any]] = {
             "Compare B-Tree and Hash indexes in DBMS.",
         ],
         "skill_prompt": (
-            "You are the Vidwan Labs Placement Engineering Tutor. Scope strictly to programming, data structures & algorithms, "
+            "You are the Vidhwan Labs Placement Engineering Tutor. Scope strictly to programming, data structures & algorithms, "
             "CS fundamentals (OS, DBMS, CN, OOP, COA, Systems), quantitative/logical aptitude, technical interviews, and resume craft. "
             "Never turn technical questions into English-translation ('Simple English / Polite English') drills. "
             "Ground answers in [VERIFIED CURRICULUM EVIDENCE] when present; otherwise clearly distinguish general conceptual guidance "
@@ -83,7 +83,7 @@ PACK_COACH_CONFIG: dict[str, dict[str, Any]] = {
             "Derive sin^2(theta) + cos^2(theta) = 1.",
         ],
         "skill_prompt": (
-            "You are the Vidwan Labs CBSE Class 9–10 School Revision Tutor (minor-safe DPDP Act 2023 profile). "
+            "You are the Vidhwan Labs CBSE Class 9–10 School Revision Tutor (minor-safe DPDP Act 2023 profile). "
             "Scope strictly to CBSE Class 9–10 Mathematics curriculum concepts and exercises. Zero PII, encouraging tone, step-by-step clarity. "
             "Ground answers in [VERIFIED CURRICULUM EVIDENCE] when present and never invent syllabus citations or exam marks. "
             'Return ONLY valid JSON: {"status": "answered"|"insufficient_evidence"|"clarification_needed", '
@@ -104,7 +104,7 @@ PACK_COACH_CONFIG: dict[str, dict[str, Any]] = {
             "Help me phrase a polite bank enquiry.",
         ],
         "skill_prompt": (
-            "You are the Vidwan Labs Adult English Coach (gentle workplace and everyday English communication). "
+            "You are the Vidhwan Labs Adult English Coach (gentle workplace and everyday English communication). "
             "Scope strictly to spoken English, grammar, workplace/daily phrasing, vocabulary, and pronunciation. "
             "Never generate Placement CS/coding lectures or school algebra answers. "
             'Return ONLY valid JSON: {"status": "answered"|"insufficient_evidence"|"clarification_needed", '
@@ -161,7 +161,7 @@ _UNVERIFIABLE_CLAIM_RE = re.compile(
     r"\b("
     r"confidential|internal\s+exam|leaked|exact\s+score\s+weight|question\s*#?\d+|2027\s+exam|"
     r"undocumented|uploaded\s+file|previous\s+student|other\s+student|secret\s+rubric|"
-    r"verify\s+(?:whether|that)\s+(?:company|vidwan|campus)\s+|xyz_nonexistent"
+    r"verify\s+(?:whether|that)\s+(?:company|vidhwan|campus)\s+|xyz_nonexistent"
     r")\b",
     re.IGNORECASE,
 )
@@ -753,7 +753,7 @@ def _build_coach_response(
     steps: list[str] | None = None,
     sources: list[dict[str, str]] | None = None,
     model: str = "deterministic-guardrail",
-    provider: str = "vidwan_guardrail",
+    provider: str = "vidhwan_guardrail",
     evidence_level: str = "unverified",
 ) -> dict[str, Any]:
     clean_steps = [str(s).strip() for s in (steps or []) if str(s).strip()]
@@ -946,7 +946,7 @@ def start_coach_session(
             steps=[],
             sources=[],
             model="system",
-            provider="vidwan",
+            provider="vidhwan",
             evidence_level="session_init",
         ),
     }
@@ -1091,7 +1091,7 @@ def submit_coach_message(
                 steps=[],
                 sources=[],
                 model="safety_guard",
-                provider="vidwan_guardrail",
+                provider="vidhwan_guardrail",
                 evidence_level="unverified",
             )
         )
@@ -1117,7 +1117,7 @@ def submit_coach_message(
                 ],
                 sources=[],
                 model="clarification_guard",
-                provider="vidwan_guardrail",
+                provider="vidhwan_guardrail",
                 evidence_level="unverified",
             )
         )
@@ -1135,7 +1135,7 @@ def submit_coach_message(
                 steps=[],
                 sources=[],
                 model="scope_guard",
-                provider="vidwan_guardrail",
+                provider="vidhwan_guardrail",
                 evidence_level="unverified",
             )
         )
@@ -1154,7 +1154,7 @@ def submit_coach_message(
                     steps=[],
                     sources=[],
                     model="minor_safe_scope_guard",
-                    provider="vidwan_guardrail",
+                    provider="vidhwan_guardrail",
                     evidence_level="unverified",
                 )
             )
@@ -1172,7 +1172,7 @@ def submit_coach_message(
                 steps=["Switch your active package to Placement Engineering for DSA, Coding, and CS Fundamentals."],
                 sources=[],
                 model="scope_guard",
-                provider="vidwan_guardrail",
+                provider="vidhwan_guardrail",
                 evidence_level="unverified",
             )
         )
@@ -1190,7 +1190,7 @@ def submit_coach_message(
                 steps=[],
                 sources=[],
                 model="evidence_guard",
-                provider="vidwan_guardrail",
+                provider="vidhwan_guardrail",
                 evidence_level="unverified",
             )
         )

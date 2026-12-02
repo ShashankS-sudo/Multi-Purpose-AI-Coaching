@@ -13,7 +13,7 @@ This guide explains how to keep **Vidhwan** ([`Vidwan-Lab-Project`](.)) and **Tu
               │ HTTPS
               ▼
   ┌──────────────────────────────────────────────────────────┐
-  │ Cloud Frontend (Vercel / Netlify) — Vidwan `frontend/`   │
+  │ Cloud Frontend (Vercel / Netlify) — Vidhwan `frontend/`  │
   │  • Next.js 16 UI + App Router                            │
   │  • `/api/auth/*` & `/api/mail/*` → calls BACKEND_API_BASE│
   │    server-side and dispatches OTP email via SMTP         │
@@ -24,7 +24,7 @@ This guide explains how to keep **Vidhwan** ([`Vidwan-Lab-Project`](.)) and **Tu
               ▼                               ▼
   ┌──────────────────────────────────────────────────────────┐
   │ Cloud Backend (Railway / Render / Fly.io / Cloud Run)    │
-  │ — Vidwan `backend/` (FastAPI)                            │
+  │ — Vidhwan `backend/` (FastAPI)                           │
   │  • PostgreSQL persistence & RLS                          │
   │  • Code sandbox, ATS resume scan, readiness, plans       │
   │  • Coding Tutor & Interview Prep DB context orchestration│
