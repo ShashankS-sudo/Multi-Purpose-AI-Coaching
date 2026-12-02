@@ -14,7 +14,6 @@ import {
   Target,
   Sparkles,
   UserCircle2,
-  ShieldCheck,
   ChevronDown,
   Search,
   Bell,
@@ -40,7 +39,6 @@ const WORKSPACE_NAV = [
   { href: "/assessment", label: "Assessment", labelKey: "nav.assessment", icon: Target },
   { href: "/coach", label: "AI coach", labelKey: "nav.coach", icon: Sparkles, pill: "NEW" },
   { href: "/profile", label: "Profile", labelKey: "nav.profile", icon: UserCircle2 },
-  { href: "/admin", label: "Admin", labelKey: "nav.admin", icon: ShieldCheck },
 ];
 
 const SHORT_LANG_CODE = {
@@ -60,7 +58,6 @@ const CRUMB_LABELS = {
   "/assessment": "Assessment",
   "/coach": "AI coach",
   "/profile": "Profile & settings",
-  "/admin": "Platform overview",
 };
 
 export default function AppShell({ children }) {
@@ -71,7 +68,6 @@ export default function AppShell({ children }) {
     activePack,
     switchPack,
     user,
-    userRole,
     isAuthenticated,
     logoutUser,
     isOffline,
@@ -82,12 +78,22 @@ export default function AppShell({ children }) {
     notify,
   } = useApp();
 
-  const visibleNav = WORKSPACE_NAV.filter((item) => {
-    if (item.href === "/admin") {
-      return userRole === "admin" || userRole === "teacher";
+  const visibleNav = hydrated
+    ? WORKSPACE_NAV.filter((item) =>
+        isRouteSupportedForPack(activePack.pack_id, item.href)
+      )
+    : [];
+
+  const routeSupported =
+    !hydrated ||
+    !isAuthenticated ||
+    isRouteSupportedForPack(activePack.pack_id, pathname);
+
+  useEffect(() => {
+    if (hydrated && isAuthenticated && !isRouteSupportedForPack(activePack.pack_id, pathname)) {
+      router.replace("/dashboard");
     }
-    return isRouteSupportedForPack(activePack.pack_id, item.href);
-  });
+  }, [hydrated, isAuthenticated, activePack.pack_id, pathname, router]);
 
   const [packMenuOpen, setPackMenuOpen] = useState(false);
   const [bridgeOpen, setBridgeOpen] = useState(false);
@@ -159,7 +165,7 @@ export default function AppShell({ children }) {
         {/* Top Utility Strip: Brand, Pack Switcher, Search, Language Bridge, Account */}
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <Link href="/" className="focus-ring inline-flex shrink-0" aria-label="Vidwan Labs Home">
+            <Link href="/" className="focus-ring inline-flex shrink-0" aria-label="Vidhwan Labs Home">
               <VidhwanLogo size={26} />
             </Link>
 
@@ -457,6 +463,15 @@ export default function AppShell({ children }) {
           </div>
         ) : !isAuthenticated ? (
           <LoginGate featureName={crumb} />
+        ) : !routeSupported ? (
+          <div className="surface-strong p-6 max-w-lg mx-auto my-8 text-center space-y-2">
+            <div className="text-sm font-semibold text-[var(--ink)]">
+              Module not available in {activePack.display_name}
+            </div>
+            <p className="text-xs text-[var(--ink-soft)]">
+              Redirecting you to your {activePack.display_name} dashboard...
+            </p>
+          </div>
         ) : (
           children
         )}
@@ -464,7 +479,7 @@ export default function AppShell({ children }) {
 
       {/* Compact Grounded Footer */}
       <footer className="mt-auto border-t border-[var(--line)] max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-soft)]">
-        <span>Vidwan Labs</span>
+        <span>Vidhwan Labs</span>
         <Link href="/profile" className="hover:text-[var(--ink)] underline-offset-2 hover:underline">
           {t("ui.preferences", "Preferences & Support")}
         </Link>

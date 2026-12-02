@@ -18,12 +18,12 @@ export default function AboutPage() {
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-12 space-y-10">
         <div className="surface p-6 sm:p-10 space-y-5">
           <VidhwanLogo size={40} />
-          <Badge tone="brand">About Vidwan</Badge>
+          <Badge tone="brand">About Vidhwan</Badge>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--ink)]">
             Empowering purposeful learning through structured coaching technology.
           </h1>
           <p className="text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed max-w-3xl">
-            Vidwan Labs builds intelligent learning and coaching software helping engineering candidates, CBSE Class 9–10 students, and adult English learners move forward step-by-step with confidence.
+            Vidhwan Labs builds intelligent learning and coaching software helping engineering candidates, CBSE Class 9–10 students, and adult English learners move forward step-by-step with confidence.
           </p>
         </div>
 

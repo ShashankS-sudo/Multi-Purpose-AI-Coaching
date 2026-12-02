@@ -274,7 +274,7 @@ export function AppProvider({ children }) {
       userRole,
       switchRole,
       isAuthenticated: Boolean(user),
-      tenant: TENANTS[tenantId] || { id: tenantId, name: "Vidwan Campus" },
+      tenant: TENANTS[tenantId] || { id: tenantId, name: "Vidhwan Campus" },
       tenants: TENANTS,
       switchTenant,
       updateUserSession,

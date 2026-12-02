@@ -38,7 +38,7 @@ const PROGRAMME_COLUMNS = [
       { id: "math", code: "SC", title: "60 Verified CBSE Class 9–10 Maths Problems", meta: "Quadratics · Trigonometry · Geometry", href: "/aptitude", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
       { id: "les", code: "LS", title: "12 Micro-Lessons with Guided Step Breakdown", meta: "Bilingual Support · Steady Pacing", href: "/practice", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
       { id: "saf", code: "AI", title: "Minor-Safe Maths Doubt Tutor", meta: "Curriculum Scoped · Off-Topic Protection", href: "/coach", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
-      { id: "tch", code: "TD", title: "Teacher Class Gap & Cohort Overview", meta: "Real-Time Class Topic Insights", href: "/admin", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
+      { id: "tch", code: "DP", title: "DPDP Minor-Safe Progress & Daily Plan", meta: "Guided Study Pacing · Zero Leaderboards", href: "/learning-plan", hoverBg: "#159C87", hoverFg: "#FFFFFF" },
     ],
   },
   {
@@ -57,7 +57,7 @@ const PROGRAMME_COLUMNS = [
 
 const FAQ_ITEMS = [
   {
-    q: "How does Vidwan protect school learners & guide independent thinking?",
+    q: "How does Vidhwan protect school learners & guide independent thinking?",
     a: "School Revision uses strict minor-safe moderation: academic topic scoping, no public peer leaderboards, and multi-level hints that teach reasoning rather than giving away direct answers.",
   },
   {
@@ -136,7 +136,7 @@ export function HeroBanner() {
               <span className="text-[var(--accent)]">Practise with intelligence.</span>
               <span className="block mt-1">
                 <span className="text-[var(--ink-soft)] font-medium">Structured modules. </span>
-                <span className="text-[var(--signal)] font-semibold">Progress with Vidwan.</span>
+                <span className="text-[var(--signal)] font-semibold">Progress with Vidhwan.</span>
               </span>
             </h1>
             <p className="text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed max-w-2xl">
@@ -166,7 +166,7 @@ export function PlatformIntroduction() {
   const pillars = [
     {
       title: "Unified Learning Path",
-      body: "Instead of scattering quizzes, coding practice, interview rooms, and speaking drills across separate apps, Vidwan brings your entire daily plan into one structured workspace.",
+      body: "Instead of scattering quizzes, coding practice, interview rooms, and speaking drills across separate apps, Vidhwan brings your entire daily plan into one structured workspace.",
       accent: "var(--accent)",
     },
     {
@@ -332,7 +332,7 @@ export function HowVidhwanWorks() {
       <div className="v-grid gap-y-12">
         <div className="col-span-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <p className="lg:col-span-3 text-xs font-medium uppercase tracking-wider text-[var(--ink-soft)]">
-            How Vidwan Works
+            How Vidhwan Works
           </p>
           <h2 className="lg:col-span-9 t-h2-ed text-[var(--ink)]">
             Every workflow structured by track and ready from day one.

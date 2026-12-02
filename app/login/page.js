@@ -117,7 +117,7 @@ function LoginInner() {
             <div>
               <h1 className="font-display text-2xl font-bold text-[var(--ink)]">Welcome back</h1>
               <p className="text-xs text-[var(--ink-soft)] mt-1">
-                Sign in with your verified Vidwan account.
+                Sign in with your verified Vidhwan account.
               </p>
             </div>
 

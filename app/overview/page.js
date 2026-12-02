@@ -17,7 +17,7 @@ export default function OverviewPage() {
               Built as one unified system, configured per audience.
             </h1>
             <p className="text-base text-[var(--ink-soft)] max-w-2xl leading-relaxed">
-              Vidwan brings together structured assessments, bilingual English coaching in English, Hindi, and Kannada, coding sandboxes, and guided interviews inside one learning workspace.
+              Vidhwan brings together structured assessments, bilingual English coaching in English, Hindi, and Kannada, coding sandboxes, and guided interviews inside one learning workspace.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link href="/dashboard">

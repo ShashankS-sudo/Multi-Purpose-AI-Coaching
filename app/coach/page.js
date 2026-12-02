@@ -23,7 +23,7 @@ const DEFAULT_PROMPTS_BY_PACK = {
   ],
   adult_english: [
     "How do I politely ask my manager for leave tomorrow?",
-    "Teach me to introduce myself clearly at a job interview.",
+    "Teach me to introduce myself clearly at work.",
     "Help me phrase a polite bank enquiry.",
   ],
 };
@@ -275,7 +275,7 @@ export default function CoachPage() {
               <Badge tone="neutral">{activePack.display_name}</Badge>
             </div>
           }
-          title="Vidwan AI Coach"
+          title="Vidhwan AI Coach"
           subtitle={`Focused tutoring strictly scoped to ${activePack.display_name} materials and curriculum boundaries.`}
           actions={
             <Button size="sm" variant="secondary" onClick={resetChat} disabled={loading}>

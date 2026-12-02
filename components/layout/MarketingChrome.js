@@ -46,7 +46,7 @@ export function MarketingNav({ darkHero = false, flushTop = false }) {
             <Link
               href="/"
               className="shrink-0 focus-ring inline-flex items-center py-1"
-              aria-label="Vidwan Labs home"
+              aria-label="Vidhwan Labs home"
             >
               <VidhwanLogo theme={darkHero ? "dark" : "light"} size={28} />
             </Link>
@@ -163,7 +163,7 @@ export function MarketingFooter() {
         <div className="sm:col-span-2 lg:col-span-5 space-y-4">
           <VidhwanLogo theme="dark" size={32} />
           <p className="text-xs sm:text-sm text-[#B9C7D2] leading-relaxed max-w-sm">
-            Structured practice, guided coding labs, multilingual coaching, and learner-safe study paths built by Vidwan Labs.
+            Structured practice, guided coding labs, multilingual coaching, and learner-safe study paths built by Vidhwan Labs.
           </p>
         </div>
 
@@ -180,10 +180,9 @@ export function MarketingFooter() {
         <div className="lg:col-span-2 space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#A4B8C5]">Company</h3>
           <ul className="space-y-2.5 text-xs text-white">
-            <li><Link href="/about" className="u-anim">About Vidwan</Link></li>
+            <li><Link href="/about" className="u-anim">About Vidhwan</Link></li>
             <li><Link href="/contact" className="u-anim">Contact</Link></li>
             <li><Link href="/coach" className="u-anim">AI Coach</Link></li>
-            <li><Link href="/admin" className="u-anim">Institutional Console</Link></li>
           </ul>
         </div>
 
@@ -200,7 +199,7 @@ export function MarketingFooter() {
 
       <div className="border-t border-white/15 px-4 sm:px-7 py-4">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#A4B8C5]">
-          <span>Vidwan Labs · Structured Learning &amp; AI Coaching</span>
+          <span>Vidhwan Labs · Structured Learning &amp; AI Coaching</span>
           <span>Placement Engineering · School Revision · Adult English</span>
         </div>
       </div>

@@ -164,7 +164,7 @@ export default function RegisterPage() {
         {step === 0 && (
           <form onSubmit={handleCreateAccount} className="space-y-4">
             <div>
-              <h1 className="font-display text-2xl font-bold text-[var(--ink)]">Create your Vidwan account</h1>
+              <h1 className="font-display text-2xl font-bold text-[var(--ink)]">Create your Vidhwan account</h1>
               <p className="text-xs text-[var(--ink-soft)] mt-1">
                 Start with your active learning pack. You can switch packs anytime.
               </p>

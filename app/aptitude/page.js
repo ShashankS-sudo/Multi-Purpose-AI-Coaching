@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   Clock,
   CheckCircle2,
@@ -11,8 +10,6 @@ import {
   Code2,
   BrainCircuit,
   Sigma,
-  ArrowUpRight,
-  Layers,
 } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
 import { useApp } from "@/components/layout/AppProvider";
@@ -106,7 +103,8 @@ function normalizeQ(raw) {
 
 export default function AptitudePage() {
   const { hydrated, isAuthenticated, activePack, switchPack, notify } = useApp();
-  const routeSupported = isRouteSupportedForPack(activePack.pack_id, "/aptitude");
+  const routeSupported = hydrated && isAuthenticated && isRouteSupportedForPack(activePack.pack_id, "/aptitude");
+  const visibleBanks = BANKS.filter((b) => b.packId === activePack.pack_id);
 
   const [bankId, setBankId] = useState(() =>
     activePack.pack_id === "school_revision" ? "school" : "cs_fundamentals"
@@ -134,7 +132,7 @@ export default function AptitudePage() {
     }
   }, [activePack.pack_id]);
 
-  const bank = BANKS.find((b) => b.id === bankId) || BANKS[0];
+  const bank = visibleBanks.find((b) => b.id === bankId) || visibleBanks[0] || BANKS[0];
   const ActiveIcon = bank.icon;
 
   function handleSelectCategory(targetBank) {
@@ -245,77 +243,8 @@ export default function AptitudePage() {
   if (!routeSupported) {
     return (
       <AppShell>
-        <div className="space-y-6">
-          <PageHeader
-            badge={<Badge tone="neutral">Package Boundary · {activePack.display_name}</Badge>}
-            title="Aptitude & Mathematics Modules"
-            subtitle="Your current package focuses on English communication rather than quantitative or CS problem banks."
-          />
-
-          <div
-            className="surface-strong p-6 sm:p-8 max-w-3xl space-y-5"
-            style={{ borderTop: "3px solid var(--pack-english)" }}
-          >
-            <div className="flex items-start gap-4">
-              <span
-                className="w-10 h-10 border grid place-items-center shrink-0"
-                style={{
-                  background: "var(--pack-english-soft)",
-                  borderColor: "var(--pack-english)",
-                  color: "var(--pack-english)",
-                }}
-              >
-                <Layers className="w-5 h-5" />
-              </span>
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--pack-english)]">
-                  Adult English Package Active
-                </div>
-                <h2 className="text-lg font-semibold text-[var(--ink)]">
-                  Aptitude &amp; Mathematics belong to Placement Engineering and School Revision
-                </h2>
-                <p className="text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
-                  English lessons and bilingual practice remain in{" "}
-                  <span className="font-medium text-[var(--ink)]">Adult English</span>. To access
-                  CS Fundamentals (400), Quantitative / Logical / Verbal (300), or CBSE Class 9–10
-                  Mathematics (60), switch to the corresponding learning package below.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[var(--line)]">
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => {
-                  switchPack("placement_engineering");
-                  setBankId("cs_fundamentals");
-                  notify("Switched to Placement Engineering", "success");
-                }}
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                <span>Switch to Placement Engineering</span>
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  switchPack("school_revision");
-                  setBankId("school");
-                  notify("Switched to School Revision", "success");
-                }}
-              >
-                <Sigma className="w-3.5 h-3.5" />
-                <span>Switch to School Revision (CBSE Maths)</span>
-              </Button>
-              <Link
-                href="/practice"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--pack-english)] hover:underline ml-auto"
-              >
-                Open Adult English Practice <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
+        <div className="p-6 text-xs text-[var(--ink-soft)]">
+          This module is not available in {activePack.display_name}.
         </div>
       </AppShell>
     );
@@ -343,8 +272,16 @@ export default function AptitudePage() {
               </Badge>
             </div>
           }
-          title="Aptitude, CS & Mathematics"
-          subtitle="Three dedicated problem banks — CS core subjects, placement reasoning, and CBSE Class 9–10 revision — backed by server answer keys."
+          title={
+            activePack.pack_id === "school_revision"
+              ? "CBSE Class 9–10 Mathematics"
+              : "Aptitude & CS Fundamentals"
+          }
+          subtitle={
+            activePack.pack_id === "school_revision"
+              ? "Verified CBSE Class 9–10 Mathematics revision questions backed by server answer keys."
+              : "Two dedicated placement problem banks — CS core subjects and placement reasoning — backed by server answer keys."
+          }
           actions={
             <div className="flex items-center gap-2">
               <Button
@@ -361,13 +298,15 @@ export default function AptitudePage() {
           }
         />
 
-        {/* Three Distinct Learning Category Selectors */}
+        {/* Pack-Scoped Question Bank Selectors */}
         <div
           role="tablist"
-          aria-label="Aptitude Question Categories"
-          className="grid grid-cols-1 md:grid-cols-3 gap-3.5"
+          aria-label="Question Categories"
+          className={`grid grid-cols-1 gap-3.5 ${
+            visibleBanks.length > 1 ? "md:grid-cols-2" : "max-w-md"
+          }`}
         >
-          {BANKS.map((cat) => {
+          {visibleBanks.map((cat) => {
             const Icon = cat.icon;
             const active = cat.id === bankId;
             return (
